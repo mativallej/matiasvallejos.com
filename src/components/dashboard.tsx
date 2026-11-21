@@ -872,12 +872,12 @@ function PressMarquee() {
   )
 }
 
-export function PressStripCard() {
+export function PressStripCard({ href = "#press", label }: { href?: string; label?: string } = {}) {
   const t = useTranslations("Impact")
 
   return (
     <motion.a
-      href="#press"
+      href={href}
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -888,7 +888,7 @@ export function PressStripCard() {
         <PressMarquee />
       </div>
       <span className="absolute bottom-3 left-4 font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-        {t("pressStrip.tag")}
+        {label ?? t("pressStrip.tag")}
       </span>
     </motion.a>
   )

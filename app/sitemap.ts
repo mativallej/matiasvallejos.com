@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/seo"
 
 const STATIC_ROUTES: { path: string; changeFrequency: "weekly" | "monthly"; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/founders", changeFrequency: "weekly", priority: 0.9 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/projects", changeFrequency: "weekly", priority: 0.9 },
   { path: "/books", changeFrequency: "monthly", priority: 0.6 },

@@ -12,6 +12,46 @@
     "blog": "blog",
     "books": "books"
   },
+  "Home": {
+    "roleLine1": "From football",
+    "roleLine2": "Co-founder of Tegu",
+    "promise": "I'm Mati. I spent 16 years in football and today I'm building Tegu, an app that sorts out the repairs in your home.",
+    "promiseSub": "Here are both stories: where I come from and what I'm building.",
+    "ctaTegu": "Try Tegu",
+    "ctaFollow": "Follow",
+    "storiesTitle": "My story",
+    "stories": {
+      "football": {
+        "tag": "Football",
+        "title": "16 years in Argentine football. I never made the first team.",
+        "desc": "From the youth teams of Rafaela and Belgrano to writing code. What football gave me instead of a career.",
+        "cta": "Read the story (in Spanish)",
+        "alt": "Mati in the Atlético de Rafaela youth team"
+      },
+      "dad": {
+        "tag": "My dad",
+        "title": "Released by Instituto, he ended up playing for Racing, coached by Maradona.",
+        "desc": "My dad, Abelardo Vallejos. The full story, on Instagram (in Spanish).",
+        "cta": "See it on Instagram",
+        "alt": ""
+      },
+      "tegu": {
+        "tag": "Today",
+        "title": "What I'm building: Tegu.",
+        "desc": "Tell the AI what broke at home and get offers from verified pros. Live in Córdoba and Buenos Aires (CABA).",
+        "cta": "Discover Tegu",
+        "alt": "Today: a coffee, two laptops and the product's note map"
+      }
+    },
+    "pressTag": "Tegu in the press",
+    "founders": {
+      "tag": "Are you a founder?",
+      "text": "I also write about building a startup from Córdoba: product, code and what I'm learning.",
+      "linkBuilder": "What I build",
+      "linkBlog": "Blog",
+      "linkProjects": "Projects"
+    }
+  },
   "Hero": {
     "panelSection": "Section",
     "panelHome": "Home",

@@ -12,6 +12,46 @@
     "blog": "blog",
     "books": "libros"
   },
+  "Home": {
+    "roleLine1": "Vengo del fútbol",
+    "roleLine2": "Co-founder de Tegu",
+    "promise": "Soy Mati. Pasé 16 años en el fútbol y hoy construyo Tegu, una app que te soluciona los arreglos de tu casa.",
+    "promiseSub": "Acá te cuento las dos historias: de dónde vengo y lo que estoy construyendo.",
+    "ctaTegu": "Probá Tegu",
+    "ctaFollow": "Seguime",
+    "storiesTitle": "Mi historia",
+    "stories": {
+      "football": {
+        "tag": "El fútbol",
+        "title": "16 años en el fútbol. No llegué a primera.",
+        "desc": "De las inferiores de Rafaela y Belgrano a escribir código. Lo que el fútbol me dio en vez de una carrera.",
+        "cta": "Leer la historia",
+        "alt": "Mati en las inferiores de Atlético de Rafaela"
+      },
+      "dad": {
+        "tag": "Mi viejo",
+        "title": "Lo dejaron libre en Instituto y terminó jugando en Racing, dirigido por Maradona.",
+        "desc": "Mi viejo, Abelardo Vallejos. La historia completa, en Instagram.",
+        "cta": "Verla en Instagram",
+        "alt": ""
+      },
+      "tegu": {
+        "tag": "Hoy",
+        "title": "Lo que estoy construyendo: Tegu.",
+        "desc": "Le contás a la IA qué se rompió en tu casa y te llegan ofertas de profesionales verificados. En Córdoba Capital y CABA.",
+        "cta": "Conocer Tegu",
+        "alt": "Hoy: un café, dos laptops y el mapa de notas del producto"
+      }
+    },
+    "pressTag": "Tegu en los medios",
+    "founders": {
+      "tag": "¿Sos founder?",
+      "text": "También escribo sobre construir una startup desde Córdoba: producto, código y lo que voy aprendiendo.",
+      "linkBuilder": "Lo que construyo",
+      "linkBlog": "Blog",
+      "linkProjects": "Proyectos"
+    }
+  },
   "Hero": {
     "panelSection": "Sección",
     "panelHome": "Inicio",

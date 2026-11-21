@@ -1,25 +1,12 @@
 import type { Metadata } from "next"
-import dynamic from "next/dynamic"
 import { setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
-import { Hero } from "@/components/hero"
-import { Now } from "@/components/now"
-import { Products } from "@/components/products"
-import { Writing } from "@/components/writing"
-import { Press } from "@/components/press"
-import { OpenSource } from "@/components/open-source"
-import { Contact } from "@/components/contact"
+import { HomeHero, HomeStories, HomeFounders } from "@/components/home"
 import { Footer } from "@/components/footer"
-
-const ShipStatus = dynamic(() =>
-  import("@/components/ship-status").then((m) => m.ShipStatus),
-)
 import { JsonLd } from "@/components/json-ld"
 import { pressItemListSchema } from "@/lib/schema"
 import { buildAlternates } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
-import { getFeaturedPosts } from "@/lib/blog"
-import { format, parseISO } from "date-fns"
 
 export async function generateMetadata({
   params,
@@ -32,6 +19,9 @@ export async function generateMetadata({
   }
 }
 
+// Home = the page behind the Instagram / TikTok bio link.
+// Short, phone-first: who I am, the two stories, two actions.
+// The previous long home (build log, GitHub, open source) lives at /founders.
 export default async function Page({
   params,
 }: {
@@ -40,27 +30,14 @@ export default async function Page({
   const { locale } = await params
   setRequestLocale(locale)
 
-  const featured = getFeaturedPosts()
-  const posts = featured.map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    date: format(parseISO(post.date), "MMM yyyy"),
-    tags: post.tags,
-  }))
-
   return (
     <main className="min-h-screen bg-[#080706]">
       <JsonLd data={pressItemListSchema()} />
       <Navbar />
-      <Hero />
-      <Now />
-      <Products />
-      <Writing posts={posts} />
-      <OpenSource />
-      <Press locale={locale} />
-      <Contact />
+      <HomeHero />
+      <HomeStories />
+      <HomeFounders />
       <Footer />
-      <ShipStatus />
     </main>
   )
 }
