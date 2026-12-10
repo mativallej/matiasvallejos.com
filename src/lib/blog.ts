@@ -22,6 +22,12 @@ export type PostAudio = {
   sourceLabel?: string
 }
 
+export type PostCover = {
+  src: string
+  alt: string
+  caption?: string
+}
+
 export type BlogPost = {
   slug: string
   title: string
@@ -32,6 +38,7 @@ export type BlogPost = {
   featured: boolean
   twitterUrl: string | null
   audio: PostAudio | null
+  cover: PostCover | null
   content: string
 }
 
@@ -53,6 +60,17 @@ function parseAudio(raw: unknown): PostAudio | null {
     sourceUrl: typeof sourceUrl === "string" ? sourceUrl : undefined,
     sourceLabel: typeof sourceLabel === "string" ? sourceLabel : undefined,
   }
+}
+
+// `cover` is an optional frontmatter block. `alt` is required at parse time, not by
+// convention: a cover without alt text is a mute image for a screen reader and for Google,
+// so it is treated as no cover at all.
+function parseCover(raw: unknown): PostCover | null {
+  if (!raw || typeof raw !== "object") return null
+  const { src, alt, caption } = raw as Record<string, unknown>
+  if (typeof src !== "string" || src.length === 0) return null
+  if (typeof alt !== "string" || alt.length === 0) return null
+  return { src, alt, caption: typeof caption === "string" ? caption : undefined }
 }
 
 function calculateReadTime(content: string): string {
@@ -85,6 +103,7 @@ export const getAllPosts = cache((): BlogPost[] => {
       featured: data.featured || false,
       twitterUrl: data.twitterUrl || null,
       audio: parseAudio(data.audio),
+      cover: parseCover(data.cover),
       content,
     }
   })
@@ -108,13 +127,17 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPostWithHtm
   const fileContent = fs.readFileSync(filePath, "utf-8")
   const { data, content } = matter(fileContent)
 
+  // `allowDangerousHtml` on both ends lets raw HTML blocks in a post pass through
+  // verbatim — without it remark-rehype silently drops them, which is what was swallowing
+  // the YouTube embed. Blog content is first-party Markdown committed to this repo, never
+  // user input, so there is nothing here to sanitize against.
   const result = await unified()
     .use(remarkParse)
     .use(remarkGfm)
-    .use(remarkRehype)
+    .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "wrap" })
-    .use(rehypeStringify)
+    .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content)
 
   return {
@@ -127,6 +150,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPostWithHtm
     featured: data.featured || false,
     twitterUrl: data.twitterUrl || null,
     audio: parseAudio(data.audio),
+    cover: parseCover(data.cover),
     content,
     html: String(result),
     readTime: calculateReadTime(content),

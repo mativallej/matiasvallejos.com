@@ -139,7 +139,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
       category: "AI home-services marketplace",
     },
     outcomes: [
-      { value: "3,000+", label: "registered users" },
+      { value: "5,020", label: "registered users" },
       { value: "500+", label: "tasks created" },
       { value: "$400K", label: "billed by pros" },
       { value: "~5 min", label: "first response" },
@@ -297,7 +297,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
       category: "Marketplace de servicios con IA",
     },
     outcomes: [
-      { value: "3.000+", label: "usuarios registrados" },
+      { value: "5.020", label: "usuarios registrados" },
       { value: "500+", label: "tareas creadas" },
       { value: "$400.000", label: "facturado por pros" },
       { value: "~5 min", label: "primera respuesta" },

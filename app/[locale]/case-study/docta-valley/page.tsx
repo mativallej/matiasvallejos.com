@@ -37,7 +37,7 @@ const CONTENT: Record<DVLocale, {
       "Docta Valley connects founders, builders and makers across Córdoba, Argentina — a space to share ideas, make real connections, and launch startups from the interior of the country.",
     meta: { roleL: "Role", role: "Co-Founder", yearL: "Since", year: "2025", locL: "Where", loc: "Córdoba, Argentina", catL: "What", cat: "Tech community" },
     metrics: [
-      { value: "+200", label: "builders" },
+      { value: "+300", label: "builders" },
       { value: "+4", label: "events" },
       { value: "+12", label: "startups" },
     ],
@@ -56,7 +56,7 @@ const CONTENT: Record<DVLocale, {
       "Docta Valley conecta a founders, builders y makers de Córdoba, Argentina — un espacio para compartir ideas, generar conexiones reales y lanzar startups desde el interior del país.",
     meta: { roleL: "Rol", role: "Co-Founder", yearL: "Desde", year: "2025", locL: "Dónde", loc: "Córdoba, Argentina", catL: "Qué", cat: "Comunidad tech" },
     metrics: [
-      { value: "+200", label: "builders" },
+      { value: "+300", label: "builders" },
       { value: "+4", label: "eventos" },
       { value: "+12", label: "startups" },
     ],

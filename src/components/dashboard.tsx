@@ -278,7 +278,7 @@ export function ResultsCard() {
   const impacts: Impact[] = [
     {
       key: "tegu",
-      value: "3.000+",
+      value: "5.020",
       label: t("tegu.label"),
       tagline: t("tegu.tagline"),
       tldr: t.raw("tegu.tldr") as string[],
@@ -294,6 +294,7 @@ export function ResultsCard() {
           { label: "Jun", value: 2220 },
           { label: "Jul", value: 2220 },
           { label: "Aug", value: 3000 },
+          { label: "Dec", value: 5020 },
         ],
         historical: [
           { label: "Feb", value: 0 },
@@ -303,6 +304,7 @@ export function ResultsCard() {
           { label: "Jun", value: 2220 },
           { label: "Jul", value: 2220 },
           { label: "Aug", value: 3000 },
+          { label: "Dec", value: 5020 },
         ],
       },
     },

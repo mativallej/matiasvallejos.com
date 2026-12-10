@@ -14,7 +14,7 @@ import "@/styles/globals.css"
 
 const SITE_TITLE = "Matias Vallejos — Entrepreneur & Co-Founder @ Tegu"
 const SITE_DESCRIPTION =
-  "Entrepreneur in LatAm. Building Tegu (2,200 users), co-founded Docta Valley (240+ builders), shipping open source. I treat product and engineering as one discipline."
+  "Entrepreneur in LatAm. Building Tegu (5,020 users), co-founded Docta Valley (300+ builders), shipping open source. I treat product and engineering as one discipline."
 const SITE_OG_IMAGE = `${SITE_URL}/og-1200x630.jpg`
 
 export const metadata: Metadata = {

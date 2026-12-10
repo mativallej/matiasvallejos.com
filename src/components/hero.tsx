@@ -258,7 +258,7 @@ export function Hero() {
           className="relative w-full text-left rounded-2xl border border-[#3D3935]/60 p-4 pb-9 hover:border-[#57534E] transition-colors group flex flex-col items-start gap-2 min-h-[170px] overflow-hidden cursor-pointer"
         >
           <span className="font-serif text-[34px] md:text-[44px] leading-none tracking-tight text-[#F5E6B0]">
-            +240
+            +300
           </span>
           <p className="text-[13px] text-[#FAFAF9] leading-snug font-medium">
             {t('secondary.communityTitle')}
@@ -385,7 +385,7 @@ export function Hero() {
               <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 p-5">
                 <div className="flex flex-col gap-1">
                   <span className="font-serif text-[28px] md:text-[32px] leading-none tracking-tight text-[#F5E6B0]">
-                    +240
+                    +300
                   </span>
                   <p className="text-[13px] text-[#FAFAF9] leading-snug font-medium">
                     {t('secondary.communityTitle')}

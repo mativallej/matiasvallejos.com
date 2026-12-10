@@ -18,8 +18,8 @@ export async function generateMetadata({
   return {
     title: isEs ? "Proyectos" : "Projects",
     description: isEs
-      ? "Productos que construyo: Tegu (marketplace AI de servicios para el hogar), Docta Valley (comunidad de +240 builders en Córdoba) y AI Expense Tracker."
-      : "Products I build: Tegu (AI marketplace for home services in Argentina), Docta Valley (240+ builder community in Córdoba), and AI Expense Tracker.",
+      ? "Productos que construyo: Tegu (marketplace AI de servicios para el hogar), Docta Valley (comunidad de +300 builders en Córdoba) y AI Expense Tracker."
+      : "Products I build: Tegu (AI marketplace for home services in Argentina), Docta Valley (300+ builder community in Córdoba), and AI Expense Tracker.",
     alternates: buildAlternates("/projects", locale as Locale),
   }
 }

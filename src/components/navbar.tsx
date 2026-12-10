@@ -12,6 +12,7 @@ const navLinks = [
   { key: "products", href: "/projects", scroll: false },
   { key: "blog", href: "/blog", scroll: false },
   { key: "books", href: "/books", scroll: false },
+  { key: "plan", href: "/plan", scroll: false },
 ] as const
 
 export function Navbar() {
