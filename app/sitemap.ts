@@ -10,6 +10,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: "weekly" | "monthly"; prio
   { path: "/books", changeFrequency: "monthly", priority: 0.6 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
   { path: "/press", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/plan", changeFrequency: "monthly", priority: 0.8 },
 ]
 
 function localized(path: string): { en: string; es: string } {

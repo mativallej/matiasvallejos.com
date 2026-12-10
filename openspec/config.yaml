@@ -1,0 +1,106 @@
+schema: spec-driven
+
+context: |
+  Idioma: español. La prosa de los artefactos va en español neutro-AR; el copy de
+  la página va en voseo rioplatense. La estructura del documento y las palabras
+  normativas (SHALL, MUST, WHEN, THEN) quedan en inglés, y los slugs de change y
+  de capability también.
+
+  Producto: matiasvallejos.com, el sitio de marca personal de Matías Vallejos.
+  No es un producto con usuarios: es una superficie de credibilidad. Lo que se
+  publica acá lo lee alguien que viene de un artículo, de X o de LinkedIn y
+  quiere verificar si lo que dijo es cierto.
+
+  Stack: Next.js 16 App Router, React 19, TypeScript 5, Tailwind, shadcn/ui
+  (Radix), next-intl, framer-motion, next-themes. Deploy en Vercel.
+  Ver CLAUDE.md para el detalle.
+
+  i18n ES LA RESTRICCIÓN DOMINANTE. Locales `en` y `es` en src/i18n/routing.ts
+  con localePrefix "as-needed": `en` sin prefijo, `/es/...` para español. TODA
+  ruta de usuario vive bajo app/[locale]/. El middleware es proxy.ts en la raíz
+  (Next 16 renombró middleware.ts → proxy.ts; NO revertirlo). Para navegar se
+  usan los helpers de src/i18n/navigation.ts, nunca next/link ni next/navigation
+  directo.
+
+  PRECEDENTE DE CONTENIDO BILINGÜE — el sitio NO traduce los datos. Los módulos
+  de src/data/ (press.ts, books.ts, now.ts, products.ts) tienen UNA sola copia,
+  escrita en español, y se renderizan igual en los dos locales. Lo único que sale
+  de messages/en.json y messages/es.json es el cromo: títulos de sección,
+  labels, CTAs. Un change nuevo copia ese patrón: datos en español en src/data/,
+  cromo en messages/*.json. Duplicar el contenido por locale es un costo de
+  mantenimiento que este repo decidió no pagar.
+
+  CAPA DE CONTENIDO — los posts del blog son Markdown en content/blog/ con
+  frontmatter de gray-matter, y src/lib/blog.ts es la única fuente de verdad para
+  leerlos (getAllPosts, getFeaturedPosts, getAllPostSlugs, getPostBySlug). Nunca
+  releer el filesystem por afuera. El resto del contenido (products, books,
+  press, now) son módulos TS en src/data/ que se editan a mano.
+
+  REGLA DURA DEL PROYECTO — "se publica el método, no el inventario de brechas".
+  Decidido el 2026-12-10. Este sitio muestra CÓMO trabaja Matías: las horas, la
+  rutina, el loop de revisión, los principios con los que decide, y cómo se mide.
+  NO publica la lista granular de lo que todavía no sabe hacer: libros sin leer,
+  cursos sin empezar, skills pendientes, casilleros sin tildar.
+
+  El motivo no es cosmético. Matías está buscando trabajo por contract/fractional,
+  y una lista pública de pendientes se lee, del otro lado de la mesa, como un
+  inventario de sus brechas. Además, el roadmap de origen nombra a tres personas
+  como benchmark y los terceros se nombran con OK por pieza, nunca abierto.
+
+  Lo que sí se mantiene de la honestidad: **lo que se publica no se maquilla**.
+  Nada de porcentajes de avance inventados, nada de barras de progreso, nada de
+  métricas que no salgan de una fuente real. Y la página dice que el plan está
+  en curso y puede no salir. La diferencia es entre admitir incertidumbre (sí) y
+  publicar una lista de debilidades (no).
+
+  REGLA DURA #2 — una página con fecha que se queda vieja hace daño neto. Toda
+  superficie que declara "ahora" o "lo que viene" tiene que renderizar cuándo se
+  actualizó por última vez, y decirlo aunque quede feo.
+
+  SIN TEST RUNNER. No hay vitest ni jest en este repo, y next.config.mjs tiene
+  typescript.ignoreBuildErrors: true, así que `npm run build` NO atrapa errores de
+  tipo. Lo verificable acá es: `npx tsc --noEmit`, `npm run lint`,
+  `npm run build`, y un curl o una visita manual contra `npm run start`.
+  Un requirement que no se pueda chequear con una de esas cuatro cosas no es un
+  requirement.
+
+  REUSAR ANTES QUE CREAR:
+  - src/components/page-header.tsx, navbar.tsx, footer.tsx — el chrome de toda
+    página interna.
+  - src/components/json-ld.tsx + src/lib/schema.ts (breadcrumbSchema) +
+    src/lib/seo.ts (buildAlternates, buildBreadcrumbs, SITE_URL) — el combo de
+    SEO que ya usan /about, /books y /press. Copiarlo, no reinventarlo.
+  - src/lib/utils.ts — cn() para mergear clases. Nunca concatenar strings.
+  - src/components/now.tsx + src/data/now.ts — ya existe un log mensual de lo
+    shipeado (buildLogs). Antes de dibujar una línea de tiempo nueva, mirar esa.
+  - app/sitemap.ts — STATIC_ROUTES es una lista a mano. Una ruta nueva que no se
+    agregue ahí no existe para Google.
+
+rules:
+  proposal:
+    - Declarar qué ruta nueva aparece y qué ve alguien que llega desde el artículo del blog.
+    - Si el change agrega una superficie con fecha, declarar cada cuánto hay que actualizarla y qué pasa si no se actualiza.
+    - Nunca inventar un número ni un estado de avance.
+    - No publicar listas de pendientes personales - libros sin leer, cursos sin empezar, skills que faltan. Ver la regla dura del proyecto.
+  specs:
+    - Un SHALL por requirement. Escenarios en WHEN/THEN.
+    - Todo requirement tiene que ser chequeable con `npx tsc --noEmit`, `npm run lint`, `npm run build`, o un curl contra `npm run start`. Si no se puede chequear con eso, no es un requirement.
+    - Citar el helper o el componente existente que se reusa antes de proponer uno nuevo.
+    - Todo requirement de ruta declara su comportamiento en los DOS locales (`/x` y `/es/x`).
+  design:
+    - Declarar dónde vive el dato y quién lo edita a mano.
+    - Si el change crea una superficie nueva, justificar por qué no entra en una que ya existe (/about, /now, /projects, /blog).
+  tasks:
+    - Cada tarea nombra el archivo que toca y el comando que la verifica.
+
+operations:
+  apply:
+    guidance:
+      - UNO POR VEZ. Se implementa un change, se cierra, se limpia el contexto, y recién ahí el siguiente.
+      - Antes de cerrar - npx tsc --noEmit, npm run lint y npm run build. El build NO chequea tipos, así que tsc no es opcional.
+      - Si el change toca UI, verificar en mobile real - cero overflow horizontal a 375px.
+      - Si el change agrega una ruta, agregarla a STATIC_ROUTES en app/sitemap.ts en la misma tarea, no después.
+      - Toda ruta nueva se verifica en los dos locales antes de darla por hecha.
+  archive:
+    guidance:
+      - Dejar escrito en tasks.md qué quedó hecho y qué quedó afuera, con fecha.

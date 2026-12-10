@@ -27,7 +27,11 @@ export async function generateMetadata({
   try {
     const post = await getPostBySlug(slug)
     const url = absoluteUrl(`/${slug}`)
-    const ogImage = `${SITE_URL}/og-1200x630.jpg`
+    // og:image y twitter:image tienen que ser absolutas: una ruta relativa pasa los
+    // validadores pero X y LinkedIn no la resuelven, y la tarjeta sale sin imagen.
+    const ogImage = post.cover
+      ? `${SITE_URL}${post.cover.src}`
+      : `${SITE_URL}/og-1200x630.jpg`
     return {
       title: post.title,
       description: post.description,
@@ -41,7 +45,7 @@ export async function generateMetadata({
         publishedTime: post.date,
         tags: post.tags,
         authors: ["Matias Vallejos"],
-        images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+        images: [{ url: ogImage, width: 1200, height: 630, alt: post.cover?.alt ?? post.title }],
       },
       twitter: {
         card: "summary_large_image",
@@ -130,6 +134,29 @@ export default async function BlogPostPage({
             )}
           </div>
         </header>
+
+        {/* Cover, when the post ships one. Goes after the header, not before the
+            title: a 567px-tall image above the <h1> pushes the title below the fold on
+            mobile, and the reader already clicked — the title did its job in the card.
+            width/height are explicit even with the image optimizer off, so the browser
+            reserves the space and the page doesn't jump on load. */}
+        {post.cover && (
+          <figure className="mb-12">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={post.cover.src}
+              alt={post.cover.alt}
+              width={1200}
+              height={630}
+              className="w-full h-auto rounded-lg border border-[#3D3935]/60"
+            />
+            {post.cover.caption && (
+              <figcaption className="mt-3 font-mono text-caption text-[#57534E]">
+                {post.cover.caption}
+              </figcaption>
+            )}
+          </figure>
+        )}
 
         {/* Audio version, when the post ships one */}
         {post.audio && <PostAudio audio={post.audio} locale={locale} />}

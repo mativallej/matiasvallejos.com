@@ -10,7 +10,8 @@
     "about": "about",
     "products": "projects",
     "blog": "blog",
-    "books": "books"
+    "books": "books",
+    "plan": "plan"
   },
   "Hero": {
     "panelSection": "Section",
@@ -29,7 +30,7 @@
       "communityTag": "Community",
       "communityTitle": "Builders in Docta Valley"
     },
-    "intro": "For technical founders in LatAm who actually want to ship. I'm a entrepreneur — I write code, talk to users, and treat both as one discipline. Building from Córdoba is harder than from SF, and that's the unfair advantage. Currently shipping Tegu (2,200 users), Docta Valley (240+ builders), and open source (118K views on launch).",
+    "intro": "For technical founders in LatAm who actually want to ship. I'm a entrepreneur — I write code, talk to users, and treat both as one discipline. Building from Córdoba is harder than from SF, and that's the unfair advantage. Currently shipping Tegu (5,020 users), Docta Valley (300+ builders), and open source (118K views on launch).",
     "beliefLead": "I believe the best code is the code that creates impact — not the code that impresses other developers. Every project I touch starts with a question:",
     "beliefQuote": "What problem are we actually solving?",
     "beliefClose": "I don't write code for the sake of it. I build products that people actually use — tools that feel right, work fast, and get out of the way. Less architecture, more shipping.",
@@ -51,12 +52,12 @@
     "updated": "Live",
     "tegu": {
       "label": "Tegu updates",
-      "tagline": "Monthly log · updated Aug 2026",
+      "tagline": "Monthly log · updated Dec 2026",
       "deltaMonth": "+800 month",
       "deltaWeek": "+65 week",
       "chartLabel": "Total users (cumulative)",
       "tldr": [
-        "3,000+ registered users · Córdoba, organic",
+        "5,020 registered users · Córdoba, organic",
         "Installments live with 0% commission · first $150K job offered in cuotas",
         "Tegu 1.3: no form — 100% conversational AI · 6 quotes in 10 min"
       ],
@@ -159,6 +160,10 @@
     "whatNow": "What I'm doing now",
     "consolePlaceholder": "try: git checkout tegu · or type a log entry",
     "buildLog": {
+      "2026-12": [
+        "Passed 5,020 registered users on Tegu",
+        "Docta Valley reached 300 people in the community"
+      ],
       "2026-08": [
         "Installments in the app: 0% commission, first $150K job offered",
         "Tegu 1.3: no form — posting is 100% conversational AI (voice + photos)",
@@ -341,6 +346,30 @@
     "typeRadio": "Radio",
     "typeVideo": "Video",
     "typePodcast": "Podcast"
+  },
+  "Plan": {
+    "label": "Plan",
+    "title": "Where I'm going.",
+    "titleAccent": "Written while it runs.",
+    "description": "One timeline: where I come from, the plan I'm running right now, and the point it converges on. Published while it runs, not once it's done.",
+    "updated": "Updated on {date}",
+    "staleAgo": "{months, plural, one {not updated in # month} other {not updated in # months}}",
+    "outdatedWarning": "This page hasn't been touched in over four months. The content may not reflect the real state of the plan.",
+    "pastLabel": "Where I come from",
+    "pastTitle": "2008 — 2026",
+    "pastIntro": "I don't retell this part here — the articles do. Each milestone links to the piece that tells it in full.",
+    "presentLabel": "Where I am",
+    "presentTitle": "The plan I'm running",
+    "hoursTitle": "The hours",
+    "blocksTitle": "The convergence blocks",
+    "loopTitle": "The 30-day loop",
+    "futureLabel": "Where I'm going",
+    "futureTitle": "The point it converges on",
+    "destinationTitle": "The destination",
+    "principlesTitle": "How I decide what gets in",
+    "metricsTitle": "How I measure it",
+    "caveatTitle": "The open part",
+    "articleCta": "Read the method in full"
   },
   "BlogPost": {
     "backToBlog": "back to blog",

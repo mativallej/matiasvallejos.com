@@ -29,11 +29,11 @@ export interface NowData {
 }
 
 export const now: NowData = {
-  updatedAt: "August 2026",
+  updatedAt: "December 2026",
   teguMetrics: [
     {
       label: "Usuarios",
-      value: "3.000+",
+      value: "5.020",
       description: "Personas que ya confían en Tegu para resolver lo que necesitan en su hogar.",
       direction: "up",
     },
@@ -63,6 +63,15 @@ export const now: NowData = {
     },
   ],
   buildLogs: [
+    {
+      month: "December 2026",
+      days: [10, 10],
+      projects: ["tegu", "docta-valley"],
+      highlights: [
+        "Superamos los 5.020 usuarios registrados en Tegu",
+        "Docta Valley llegó a 300 personas en la comunidad",
+      ],
+    },
     {
       month: "August 2026",
       days: [9, 12, 20, 24, 25],
