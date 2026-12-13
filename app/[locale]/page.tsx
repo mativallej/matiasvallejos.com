@@ -6,6 +6,7 @@ import { Hero } from "@/components/hero"
 import { Now } from "@/components/now"
 import { Products } from "@/components/products"
 import { Writing } from "@/components/writing"
+import { ReflexionesHome } from "@/components/reflexiones-home"
 import { Press } from "@/components/press"
 import { OpenSource } from "@/components/open-source"
 import { Contact } from "@/components/contact"
@@ -19,6 +20,7 @@ import { pressItemListSchema } from "@/lib/schema"
 import { buildAlternates } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { getFeaturedPosts } from "@/lib/blog"
+import { getLatestReflexiones } from "@/lib/reflexiones"
 import { format, parseISO } from "date-fns"
 
 export async function generateMetadata({
@@ -40,6 +42,11 @@ export default async function Page({
   const { locale } = await params
   setRequestLocale(locale)
 
+  const latestReflexiones = getLatestReflexiones(3).map((r) => ({
+    slug: r.slug,
+    title: r.title,
+  }))
+
   const featured = getFeaturedPosts()
   const posts = featured.map((post) => ({
     slug: post.slug,
@@ -56,6 +63,7 @@ export default async function Page({
       <Now />
       <Products />
       <Writing posts={posts} />
+      <ReflexionesHome reflexiones={latestReflexiones} />
       <OpenSource />
       <Press locale={locale} />
       <Contact />

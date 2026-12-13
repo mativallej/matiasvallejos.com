@@ -12,7 +12,7 @@ import { CursorDot } from "@/components/cursor-dot"
 import { rootGraph } from "@/lib/schema"
 import "@/styles/globals.css"
 
-const SITE_TITLE = "Matias Vallejos — Entrepreneur & Co-Founder @ Tegu"
+const SITE_TITLE = "Matias Vallejos — Entrepreneur & Founder @ Tegu"
 const SITE_DESCRIPTION =
   "Entrepreneur in LatAm. Building Tegu (5,020 users), co-founded Docta Valley (300+ builders), shipping open source. I treat product and engineering as one discipline."
 const SITE_OG_IMAGE = `${SITE_URL}/og-1200x630.jpg`
@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   keywords: [
     "Matias Vallejos",
     "Entrepreneur",
-    "Co-Founder",
+    "Founder",
     "Tegu",
     "Docta Valley",
     "LatAm",
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Matias Vallejos — Co-Founder @ Tegu, Entrepreneur",
+        alt: "Matias Vallejos — Founder @ Tegu, Entrepreneur",
       },
     ],
   },

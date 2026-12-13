@@ -11,7 +11,8 @@
     "products": "proyectos",
     "blog": "blog",
     "books": "libros",
-    "plan": "plan"
+    "plan": "plan",
+    "reflexiones": "reflexiones"
   },
   "Hero": {
     "greeting": "hola, soy",
@@ -23,7 +24,7 @@
     "ctaLongExpanded": "ocultar",
     "ctaPrimary": "Conocé Tegu",
     "ctaSecondary": "hablemos",
-    "tagline": "Co-founder de <tegu>Tegu</tegu>. Construyo producto desde Córdoba, Argentina.",
+    "tagline": "Founder de <tegu>Tegu</tegu>. Construyo producto desde Córdoba, Argentina.",
     "taglineWriting": "<blog>Escribo</blog> para entenderme — y para que a otro le sirva.",
     "intro": "Para founders técnicos en LatAm que quieren shippear. Soy emprendedor — escribo código, hablo con usuarios y los trato como una sola disciplina. Construir desde Córdoba es harder que desde SF, y esa es la ventaja injusta. Construyendo Tegu (5.020 usuarios), Docta Valley (+300 builders) y open source (118K vistas en su lanzamiento).",
     "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: enviar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas."
@@ -202,6 +203,11 @@
     "title": "Blog",
     "viewAll": "ver todos →"
   },
+  "Reflexiones": {
+    "label": "Reflexiones",
+    "more": "ver más",
+    "mantra": ""
+  },
   "Press": {
     "title": "Prensa",
     "feature": "aparición",
@@ -325,7 +331,17 @@
     "description": "Ensayos sobre construir producto, craft de diseño y vida como maker independiente en Argentina. Sin relleno, sin thought leadership — sólo reflexiones honestas del trabajo.",
     "filterAll": "todos",
     "post": "post",
-    "posts": "posts"
+    "posts": "posts",
+    "statsPosts": "{count, plural, one {artículo} other {artículos}}",
+    "statsWords": "{count, plural, one {palabra} other {palabras}}",
+    "statsMinutes": "min de lectura"
+  },
+  "ReflexionesPage": {
+    "label": "Reflexiones",
+    "title": "Reflexiones",
+    "description": "Lo que voy aprendiendo en el camino.",
+    "back": "volver a reflexiones",
+    "empty": "Todavía no hay reflexiones publicadas."
   },
   "PressPage": {
     "label": "Prensa",
@@ -430,11 +446,12 @@
     "viewLess": "ver menos"
   },
   "Contact": {
-    "available": "disponible para colaboraciones",
-    "title": "¿Tenés una idea de producto? Construyámosla juntos.",
-    "subtitle": "Trabajo mejor con founders y equipos chicos que cuidan el detalle y quieren enviar algo significativo.",
-    "cta": "contactame →",
-    "openFor": "Abierto a: colabs de founder · ideas de producto · conversaciones con inversores"
+    "label": "Trabajemos juntos",
+    "bubble1": "Llevé Tegu de 0 a 5.020 usuarios.",
+    "bubble2": "Sin equipo de growth, sin inversión, desde Córdoba.",
+    "statement": "Si estás en cero y querés llegar a tus primeros mil usuarios, ya hice ese camino. Puedo ayudarte a recorrerlo.",
+    "cta": "escribime",
+    "story": "cómo lo hice"
   },
   "LatestTweets": {
     "title": "Últimos Tweets",
