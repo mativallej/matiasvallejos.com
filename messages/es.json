@@ -14,38 +14,23 @@
     "plan": "plan"
   },
   "Hero": {
-    "panelSection": "Sección",
-    "panelHome": "Inicio",
-    "roleLine1": "Co-Founder @ Tegu",
-    "roleLine2": "Emprendedor",
-    "role": "Co-Founder @ Tegu · Emprendedor",
-    "available": "Disponible para colaboraciones",
-    "currently": "Lanzando Tegu en Córdoba",
-    "secondary": {
-      "updateTag": "Última de Tegu",
-      "updateTitle": "1 mes monetizando: de 843 a 2.110 usuarios, 8 pros pagaron en 4 días",
-      "blogTag": "Último artículo",
-      "blogTitle": "Para recibir, primero tenes que dar",
-      "projectTag": "Top project",
-      "communityTag": "Comunidad",
-      "communityTitle": "Builders en Docta Valley"
-    },
+    "greeting": "hola, soy",
+    "status": "abierto a hablar",
+    "identityShort": "Soy alguien que escribe, construye y aporta valor a la gente.",
+    "identityShortTail": "Y eso no depende de afuera.",
+    "identityLong": "Soy alguien que aprende a aprender, que escribe para entenderse y que construye desde la confianza, no desde el miedo. Escucho, cuido a la gente que tengo cerca y aporto valor a otros. Una identidad que no depende de un club, de una empresa ni de un aplauso.",
+    "ctaLong": "la versión larga",
+    "ctaLongExpanded": "ocultar",
+    "ctaPrimary": "Conocé Tegu",
+    "ctaSecondary": "hablemos",
+    "tagline": "Co-founder de <tegu>Tegu</tegu>. Construyo producto desde Córdoba, Argentina.",
+    "taglineWriting": "<blog>Escribo</blog> para entenderme — y para que a otro le sirva.",
     "intro": "Para founders técnicos en LatAm que quieren shippear. Soy emprendedor — escribo código, hablo con usuarios y los trato como una sola disciplina. Construir desde Córdoba es harder que desde SF, y esa es la ventaja injusta. Construyendo Tegu (5.020 usuarios), Docta Valley (+300 builders) y open source (118K vistas en su lanzamiento).",
-    "beliefLead": "Creo que el mejor código es el que genera impacto, no el que impresiona a otros desarrolladores. Cada proyecto que toco empieza con una pregunta:",
-    "beliefQuote": "¿Qué problema estamos resolviendo en realidad?",
-    "beliefClose": "No escribo código porque sí. Construyo productos que la gente realmente usa — herramientas que se sienten bien, funcionan rápido y no estorban. Menos arquitectura, más entrega.",
-    "ctaExplore": "explorar tegu",
-    "ctaAbout": "sobre mí",
-    "ctaAboutExpanded": "menos sobre mí",
-    "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: enviar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas.",
-    "aboutCtaPrimary": "Bio completa",
-    "aboutCtaSecondary": "Escribime",
-    "metaLocation": "Ubicación",
-    "metaLocationValue": "Córdoba, Argentina 🇦🇷",
-    "metaFocus": "Foco",
-    "metaFocusValue": "Ingeniería de Producto",
-    "metaSince": "Desde",
-    "metaSinceValue": "2021"
+    "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: enviar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas."
+  },
+  "Building": {
+    "communityTitle": "Builders en Docta Valley",
+    "communityTag": "Comunidad"
   },
   "Impact": {
     "title": "Resultados",
@@ -110,10 +95,18 @@
         ]
       ]
     },
-    "community": { "label": "Builders en la comunidad Docta Valley" },
-    "openSource": { "label": "Stars en GitHub en 6 repos públicos" },
-    "press": { "label": "Apariciones en prensa sobre Tegu" },
-    "reach": { "label": "Vistas en un solo lanzamiento" },
+    "community": {
+      "label": "Builders en la comunidad Docta Valley"
+    },
+    "openSource": {
+      "label": "Stars en GitHub en 6 repos públicos"
+    },
+    "press": {
+      "label": "Apariciones en prensa sobre Tegu"
+    },
+    "reach": {
+      "label": "Vistas en un solo lanzamiento"
+    },
     "makeIt": {
       "label": "Cómo trabajo",
       "line1": "Que sea útil.",

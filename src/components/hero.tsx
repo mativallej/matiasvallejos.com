@@ -1,12 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { ResultsCard, MakeItCard, PressStripCard } from './dashboard';
+import { Building } from './building';
 
 const socialLinks = [
   {
@@ -49,460 +48,174 @@ const socialLinks = [
 
 export function Hero() {
   const t = useTranslations('Hero');
-  const [copied, setCopied] = useState(false);
-  const [socialHover, setSocialHover] = useState(false);
-  const [aboutExpanded, setAboutExpanded] = useState(false);
-  const [aboutAnchor, setAboutAnchor] = useState<{ top: number; left: number; width: number; isMobile: boolean } | null>(null);
-  const [portalReady, setPortalReady] = useState(false);
-  const bioRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    setPortalReady(true);
-  }, []);
-
-  const toggleAbout = () => {
-    if (!aboutExpanded && bioRef.current) {
-      const r = bioRef.current.getBoundingClientRect();
-      const isMobile = window.innerWidth < 768;
-      // On mobile we want the page to stay scrollable, so anchor in document
-      // coordinates (absolute positioning). Desktop stays viewport-anchored.
-      const top = isMobile ? r.top + window.scrollY : r.top;
-      const left = isMobile ? r.left + window.scrollX : r.left;
-      setAboutAnchor({ top, left, width: r.width, isMobile });
-    }
-    setAboutExpanded((v) => !v);
-  };
-
-  useEffect(() => {
-    if (!aboutExpanded) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setAboutExpanded(false);
-    };
-    window.addEventListener('keydown', onKey);
-    // Only lock body scroll on desktop. On mobile we want users to be able to
-    // scroll the page to see the bottom of the expanded card.
-    if (aboutAnchor?.isMobile) {
-      return () => window.removeEventListener('keydown', onKey);
-    }
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-    document.body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-    };
-  }, [aboutExpanded, aboutAnchor?.isMobile]);
-  const [doctaOpen, setDoctaOpen] = useState(false);
-  const [doctaImageIndex, setDoctaImageIndex] = useState(0);
-  const doctaImages = ['/images/projects/docta-valley/event-001.jpeg', '/images/projects/docta-valley/event-002.jpeg'];
-
-  useEffect(() => {
-    if (!doctaOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDoctaOpen(false);
-      if (e.key === 'ArrowRight') setDoctaImageIndex((i) => (i + 1) % doctaImages.length);
-      if (e.key === 'ArrowLeft') setDoctaImageIndex((i) => (i - 1 + doctaImages.length) % doctaImages.length);
-    };
-    window.addEventListener('keydown', onKey);
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-    document.body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-    return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-    };
-  }, [doctaOpen, doctaImages.length]);
-
-
-  const handleCopy = () => {
-    if (typeof window === 'undefined') return;
-    navigator.clipboard?.writeText(window.location.href).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    });
-  };
+  const [longOpen, setLongOpen] = useState(false);
 
   return (
-    <section id="about" className="px-4 lg:px-8 pt-4 pb-4 md:pt-16 md:pb-6 max-w-[1080px] mx-auto">
-      <aside
-        id="hero-panel"
-        className="md:rounded-3xl bg-[#080706] p-0 md:p-3 grid grid-cols-2 md:grid-cols-4 gap-3"
-      >
-        {/* Row 1: Photo + Name+Socials + Bio (spans 2) */}
-        <div className="relative rounded-2xl border border-[#3D3935]/60 overflow-hidden bg-[#12100E] h-full min-h-[200px] md:min-h-[260px]">
-          <button
-            type="button"
-            onClick={(e) => {
-              // Click dentro de la foto: la bandera flotante salta arriba del cursor.
-              window.dispatchEvent(
-                new CustomEvent('flag-to-cursor', {
-                  detail: { x: e.clientX, y: e.clientY },
-                }),
-              );
-            }}
-            aria-label="Mover la bandera de Argentina acá"
-            className="absolute inset-0 w-full h-full cursor-pointer group"
-          >
-            <Image
-              src="/images/me.webp"
-              alt="Matias Vallejos"
-              fill
-              priority
-              sizes="(max-width: 768px) 70vw, 340px"
-              className="object-cover object-center block scale-125 transition-transform duration-500 group-hover:scale-[1.32]"
-            />
-          </button>
-        </div>
-
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={handleCopy}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              handleCopy();
-            }
-          }}
-          className={`relative text-left rounded-2xl border border-[#3D3935]/60 p-4 flex flex-col gap-4 md:gap-3 justify-between h-full md:min-h-[260px] transition-colors group cursor-pointer ${socialHover ? '' : 'hover:border-[#57534E]'}`}
-          data-social-hover={socialHover ? 'true' : 'false'}
-        >
-          <div className="flex flex-col gap-3">
-            <h1 className="font-serif text-[26px] sm:text-[32px] md:text-[40px] font-bold text-white tracking-[-0.03em] leading-[1]">
-              Matias
-              <br />
-              <span className="text-[#FB923C]">Vallejos</span>
-            </h1>
-            <div className="flex flex-col gap-0.5">
-              <p className="font-mono text-[12px] md:text-[15px] text-[#A8A29E] tracking-wide">{t('roleLine1')}</p>
-              <p className="font-mono text-[12px] md:text-[15px] text-[#A8A29E] tracking-wide">{t('roleLine2')}</p>
-            </div>
-          </div>
-          <div className="flex items-center justify-between w-full mt-auto">
-            {socialLinks.map((social, i) => (
-              <motion.a
-                key={social.label}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={social.label}
-                onClick={(e) => e.stopPropagation()}
-                onMouseEnter={() => setSocialHover(true)}
-                onMouseLeave={() => setSocialHover(false)}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut', delay: 0.2 + i * 0.06 }}
-                className="flex items-center justify-center w-8 h-8 rounded-lg border border-[#3D3935]/50 bg-transparent text-[#A8A29E] hover:text-[#A8A29E] hover:border-[#57534E] transition-all duration-200"
-              >
-                {social.icon}
-              </motion.a>
-            ))}
-          </div>
-
-          {/* Copied toast */}
-          <AnimatePresence>
-            {copied && (
-              <motion.div
-                key="copied-toast"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.18, ease: 'easeOut' }}
-                className="absolute inset-0 flex flex-col items-center justify-center bg-[#080706]/90 backdrop-blur-sm gap-2 rounded-2xl"
-              >
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A3B86C" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-                <span className="font-mono text-[12px] text-[#FAFAF9] uppercase tracking-[0.08em]">Link copied</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-
-        <button
-          ref={bioRef}
-          type="button"
-          onClick={toggleAbout}
-          aria-expanded={aboutExpanded}
-          aria-controls="about-extended"
-          className="relative col-span-2 md:col-span-2 w-full text-left rounded-2xl border border-[#3D3935]/60 p-5 pb-9 flex flex-col gap-4 hover:border-[#57534E] transition-colors group cursor-pointer md:min-h-[260px]"
-        >
-          <p className="font-serif text-[15px] md:text-[19px] text-[#FAFAF9] leading-[1.5] tracking-[-0.01em] font-normal">
-            {t('intro')}
-          </p>
-          <span className="absolute bottom-3 left-4 font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-            {aboutExpanded ? t('ctaAboutExpanded') : t('ctaAbout')}
-          </span>
-        </button>
-
-        {/* Row 2: Results (wide, with chart) · GitHub · Community */}
-        <div className="col-span-2 md:col-span-2">
-          <ResultsCard />
-        </div>
-        <div className="col-span-1 md:col-span-1">
-          <MakeItCard />
-        </div>
-        <button
-          type="button"
-          onClick={() => { setDoctaImageIndex(0); setDoctaOpen(true); }}
-          className="relative w-full text-left rounded-2xl border border-[#3D3935]/60 p-4 pb-9 hover:border-[#57534E] transition-colors group flex flex-col items-start gap-2 min-h-[170px] overflow-hidden cursor-pointer"
-        >
-          <span className="font-serif text-[34px] md:text-[44px] leading-none tracking-tight text-[#F5E6B0]">
-            +300
-          </span>
-          <p className="text-[13px] text-[#FAFAF9] leading-snug font-medium">
-            {t('secondary.communityTitle')}
-          </p>
-          <Image
-            src="/images/projects/docta-valley/logo.jpg"
-            alt="Docta Valley"
-            width={32}
-            height={32}
-            className="absolute bottom-3 right-4 h-7 w-7 rounded-full object-cover opacity-90"
-          />
-          <span className="absolute bottom-3 left-4 font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-            {t('secondary.communityTag')}
-          </span>
-        </button>
-
-        {/* Row 3: Press strip (full width) */}
-        <div className="col-span-2 md:col-span-4">
-          <PressStripCard />
-        </div>
-      </aside>
-
-      <AnimatePresence>
-        {doctaOpen && (
-          <motion.div
-            key="docta-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setDoctaOpen(false)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Docta Valley"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[720px] rounded-2xl border border-[#3D3935] bg-[#0C0A09] overflow-hidden shadow-2xl"
+    <section
+      id="about"
+      className="px-4 lg:px-8 pt-10 pb-6 md:pt-14 md:pb-4 max-w-[1080px] mx-auto flex flex-col md:min-h-[calc(100svh-3rem)]"
+    >
+      <div className="max-w-[760px] flex flex-col gap-7 md:gap-9 md:flex-1 md:justify-center md:py-10">
+        {/* Saludo: avatar + nombre a la izquierda, estado a la derecha */}
+        <div className="flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={(e) => {
+                // Easter egg: la bandera flotante salta arriba del cursor.
+                window.dispatchEvent(
+                  new CustomEvent('flag-to-cursor', {
+                    detail: { x: e.clientX, y: e.clientY },
+                  }),
+                );
+              }}
+              aria-label="Mover la bandera de Argentina acá"
+              className="relative h-11 w-11 md:h-12 md:w-12 rounded-full overflow-hidden border border-[#3D3935]/60 shrink-0 cursor-pointer group"
             >
-              <button
-                type="button"
-                onClick={() => setDoctaOpen(false)}
-                aria-label="Close"
-                className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center text-[#FAFAF9] bg-[#080706]/70 hover:bg-[#080706] transition-colors cursor-pointer"
+              <Image
+                src="/images/me.webp"
+                alt="Matias Vallejos"
+                fill
+                priority
+                sizes="48px"
+                className="object-cover object-center scale-125 transition-transform duration-500 group-hover:scale-[1.4]"
+              />
+            </button>
+            <p className="font-mono text-[13px] md:text-[14px] text-[#A8A29E]">
+              {t('greeting')} <span className="text-[#FAFAF9] font-semibold">Mati</span>
+            </p>
+          </div>
+
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#A3B86C]" aria-hidden="true" />
+            {t('status')}
+          </span>
+        </div>
+
+        {/* Identidad: la frase corta es el titular */}
+        <div className="flex flex-col gap-4">
+          <h1 className="font-serif text-[28px] sm:text-[38px] md:text-[48px] font-normal leading-[1.14] tracking-[-0.03em] text-balance">
+            <span className="text-[#FAFAF9]">{t('identityShort')}</span>{' '}
+            <span className="text-[#57534E]">{t('identityShortTail')}</span>
+          </h1>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => setLongOpen((v) => !v)}
+              aria-expanded={longOpen}
+              aria-controls="identity-long"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors cursor-pointer"
+            >
+              {longOpen ? t('ctaLongExpanded') : t('ctaLong')}
+              <motion.span
+                animate={{ rotate: longOpen ? 180 : 0 }}
+                transition={{ duration: 0.2 }}
+                className="inline-block"
+                aria-hidden="true"
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
+                ↓
+              </motion.span>
+            </button>
 
-              {/* Main image */}
-              <div className="relative aspect-[16/10] bg-[#080706]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={doctaImages[doctaImageIndex]}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={doctaImages[doctaImageIndex]}
-                      alt={`Docta Valley event ${doctaImageIndex + 1}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 720px"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {doctaImages.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setDoctaImageIndex((i) => (i - 1 + doctaImages.length) % doctaImages.length)}
-                      aria-label="Previous image"
-                      className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#080706]/60 hover:bg-[#080706] text-[#FAFAF9] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="15 18 9 12 15 6" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDoctaImageIndex((i) => (i + 1) % doctaImages.length)}
-                      aria-label="Next image"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#080706]/60 hover:bg-[#080706] text-[#FAFAF9] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {/* Thumbnails */}
-              {doctaImages.length > 1 && (
-                <div className="flex items-center gap-2 px-5 pt-4">
-                  {doctaImages.map((src, i) => (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setDoctaImageIndex(i)}
-                      aria-label={`Image ${i + 1}`}
-                      className={`relative w-14 h-14 rounded-md overflow-hidden border transition-colors cursor-pointer ${
-                        i === doctaImageIndex ? 'border-[#F5E6B0]' : 'border-[#3D3935] hover:border-[#57534E]'
-                      }`}
-                    >
-                      <Image src={src} alt="" fill sizes="56px" className="object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Footer: copy + CTA */}
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 p-5">
-                <div className="flex flex-col gap-1">
-                  <span className="font-serif text-[28px] md:text-[32px] leading-none tracking-tight text-[#F5E6B0]">
-                    +300
-                  </span>
-                  <p className="text-[13px] text-[#FAFAF9] leading-snug font-medium">
-                    {t('secondary.communityTitle')}
-                  </p>
-                  <span className="font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-                    {t('secondary.communityTag')}
-                  </span>
-                </div>
-                <a
-                  href="https://doctavalley.com.ar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] bg-[#F5E6B0] text-[#080706] px-4 py-2.5 rounded-md hover:bg-[#E8D89E] transition-colors duration-200 self-start sm:self-end"
-                >
-                  doctavalley.com.ar
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {portalReady &&
-        createPortal(
-          <AnimatePresence initial={false}>
-            {aboutExpanded && aboutAnchor && (
-              <>
+            <AnimatePresence initial={false}>
+              {longOpen && (
                 <motion.div
-                  key="about-backdrop"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2 }}
-                  onClick={() => setAboutExpanded(false)}
-                  className="fixed inset-0 z-[80] bg-[#080706]/85 backdrop-blur-md cursor-default"
-                  aria-hidden="true"
-                />
-                <motion.div
-                  id="about-extended"
-                  key="about-popup"
+                  id="identity-long"
+                  key="identity-long"
                   initial={{ opacity: 0, height: 0 }}
                   animate={{ opacity: 1, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  style={{
-                    position: aboutAnchor.isMobile ? 'absolute' : 'fixed',
-                    top: aboutAnchor.top,
-                    left: aboutAnchor.left,
-                    width: aboutAnchor.width,
-                    ...(aboutAnchor.isMobile
-                      ? {}
-                      : { maxHeight: `calc(100vh - ${aboutAnchor.top}px - 16px)` }),
-                  }}
-                  className={`z-[90] ${aboutAnchor.isMobile ? 'overflow-hidden' : 'overflow-y-auto overflow-x-hidden overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'} rounded-2xl border border-[#3D3935] bg-[#0C0A09] shadow-2xl`}
-                  role="dialog"
-                  aria-modal="true"
-                  aria-label="About me"
+                  transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+                  className="overflow-hidden"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setAboutExpanded(false)}
-                    aria-label="Close about section"
-                    className="w-full text-left p-5 pb-9 relative cursor-pointer flex flex-col gap-4 hover:bg-[#12100E] transition-colors"
-                  >
-                    <p className="font-serif text-[15px] md:text-[19px] text-[#FAFAF9] leading-[1.5] tracking-[-0.01em] font-normal">
-                      {t('intro')}
-                    </p>
-                    <p className="text-[13px] md:text-[14px] text-[#A8A29E] leading-relaxed">
-                      {t('aboutExtended')}
-                    </p>
-                    <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
-                      <span
-                        role="button"
-                        tabIndex={0}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setAboutExpanded(false);
-                          requestAnimationFrame(() => {
-                            document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                          });
-                        }}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            setAboutExpanded(false);
-                            requestAnimationFrame(() => {
-                              document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                            });
-                          }
-                        }}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.04em] text-[#A8A29E] border border-[#3D3935] px-3 py-2 rounded-md hover:text-white hover:border-[#57534E] transition-colors cursor-pointer"
-                      >
-                        {t('aboutCtaSecondary')} →
-                      </span>
-                      <Link
-                        href="/about"
-                        onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-3 py-2 rounded-md hover:bg-[#E8742A] transition-colors"
-                      >
-                        {t('aboutCtaPrimary')} →
-                      </Link>
-                    </div>
-                    <span className="absolute bottom-3 left-4 font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-                      {t('ctaAboutExpanded')}
-                    </span>
-                  </button>
+                  <p className="pt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E] border-l border-[#3D3935] pl-4">
+                    {t('identityLong')}
+                  </p>
                 </motion.div>
-              </>
-            )}
-          </AnimatePresence>,
-          document.body,
-        )}
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Qué hago, en dos líneas */}
+        <div className="flex flex-col gap-1.5">
+          <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
+            {t.rich('tagline', {
+              tegu: (chunks) => (
+                <a
+                  href="https://tegu.ar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FAFAF9] hover:text-[#FB923C] transition-colors"
+                >
+                  {chunks}
+                </a>
+              ),
+            })}
+          </p>
+          <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
+            {t.rich('taglineWriting', {
+              blog: (chunks) => (
+                <Link
+                  href="/blog"
+                  className="text-[#FAFAF9] hover:text-[#FB923C] transition-colors"
+                >
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
+        </div>
+
+        {/* CTA: una acción primaria, una secundaria */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <a
+            href="https://tegu.ar"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-5 py-3 rounded-md hover:bg-[#E8742A] transition-colors duration-200"
+          >
+            {t('ctaPrimary')}
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+              →
+            </span>
+          </a>
+          <a
+            href="#contact"
+            className="group inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors"
+          >
+            {t('ctaSecondary')}
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </div>
+
+        {/* Redes: peso mínimo, sin caja */}
+        <div className="flex items-center gap-4">
+          {socialLinks.map((social, i) => (
+            <motion.a
+              key={social.label}
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut', delay: 0.2 + i * 0.06 }}
+              className="flex items-center justify-center text-[#57534E] hover:text-[#FAFAF9] transition-colors duration-200"
+            >
+              {social.icon}
+            </motion.a>
+          ))}
+        </div>
+      </div>
+
+      {/* Las cards se anclan al bottom del fold */}
+      <div className="mt-10 md:mt-0">
+        <Building />
+      </div>
     </section>
   );
 }
