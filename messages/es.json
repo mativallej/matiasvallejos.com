@@ -447,10 +447,14 @@
   },
   "Contact": {
     "label": "Trabajemos juntos",
-    "bubble1": "Llevé Tegu de 0 a 5.020 usuarios.",
-    "bubble2": "Sin equipo de growth, sin inversión, desde Córdoba.",
     "statement": "Si estás en cero y querés llegar a tus primeros mil usuarios, ya hice ese camino. Puedo ayudarte a recorrerlo.",
-    "cta": "escribime",
+    "bubble1": "Llevé Tegu de 0 a 5.020 usuarios. Sin equipo de growth, sin inversión, desde Córdoba.",
+    "bubble2": "¿En qué estás trabajando vos?",
+    "placeholder": "Estoy construyendo…",
+    "send": "enviar",
+    "hint": "Escribí acá y te abro el mail con tu mensaje listo.",
+    "sentNote": "Te abrí el mail con tu mensaje. Apretá enviar y te respondo.",
+    "mailSubject": "Hola Mati",
     "story": "cómo lo hice"
   },
   "LatestTweets": {

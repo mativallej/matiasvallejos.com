@@ -447,10 +447,14 @@
   },
   "Contact": {
     "label": "Let's work together",
-    "bubble1": "I took Tegu from 0 to 5,020 users.",
-    "bubble2": "No growth team, no funding, from Córdoba.",
     "statement": "If you're at zero and want to reach your first thousand users, I've already walked that road. I can help you walk it.",
-    "cta": "write to me",
+    "bubble1": "I took Tegu from 0 to 5,020 users. No growth team, no funding, from Córdoba.",
+    "bubble2": "What are you working on?",
+    "placeholder": "I'm building…",
+    "send": "send",
+    "hint": "Write here and I'll open your mail with the message ready.",
+    "sentNote": "I opened your mail with the message. Hit send and I'll get back to you.",
+    "mailSubject": "Hi Mati",
     "story": "how I did it"
   },
   "LatestTweets": {
