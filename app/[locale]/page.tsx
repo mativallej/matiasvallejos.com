@@ -21,6 +21,7 @@ import { buildAlternates } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { getFeaturedPosts } from "@/lib/blog"
 import { getLatestReflexiones } from "@/lib/reflexiones"
+import { type WritingEntry } from "@/components/writing-card"
 import { format, parseISO } from "date-fns"
 
 export async function generateMetadata({
@@ -42,12 +43,27 @@ export default async function Page({
   const { locale } = await params
   setRequestLocale(locale)
 
-  const latestReflexiones = getLatestReflexiones(3).map((r) => ({
+  const reflexiones = getLatestReflexiones(3)
+  const latestReflexiones = reflexiones.map((r) => ({
     slug: r.slug,
     title: r.title,
   }))
 
   const featured = getFeaturedPosts()
+
+  // La card de "Escribo" alterna entre lo ultimo del blog y las reflexiones.
+  const writing: WritingEntry[] = [
+    ...featured.slice(0, 2).map((post) => ({
+      href: `/${post.slug}`,
+      title: post.title,
+      kind: "blog" as const,
+    })),
+    ...reflexiones.slice(0, 2).map((r) => ({
+      href: `/reflexiones/${r.slug}`,
+      title: r.title,
+      kind: "reflexion" as const,
+    })),
+  ]
   const posts = featured.map((post) => ({
     slug: post.slug,
     title: post.title,
@@ -59,7 +75,7 @@ export default async function Page({
     <main className="min-h-screen bg-[#080706]">
       <JsonLd data={pressItemListSchema()} />
       <Navbar />
-      <Hero />
+      <Hero writing={writing} />
       <Now />
       <Products />
       <Writing posts={posts} />

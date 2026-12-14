@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { Building } from './building';
+import { type WritingEntry } from './writing-card';
 
 const socialLinks = [
   {
@@ -46,7 +47,7 @@ const socialLinks = [
   },
 ];
 
-export function Hero() {
+export function Hero({ writing }: { writing: WritingEntry[] }) {
   const t = useTranslations('Hero');
   const [longOpen, setLongOpen] = useState(false);
 
@@ -214,7 +215,7 @@ export function Hero() {
 
       {/* Las cards se anclan al bottom del fold */}
       <div className="mt-10 md:mt-0">
-        <Building />
+        <Building writing={writing} />
       </div>
     </section>
   );

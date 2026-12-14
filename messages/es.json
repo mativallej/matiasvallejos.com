@@ -203,6 +203,13 @@
     "title": "Blog",
     "viewAll": "ver todos →"
   },
+  "WritingCard": {
+    "label": "Escribo",
+    "blog": "blog",
+    "reflexiones": "reflexiones",
+    "kindBlog": "Último artículo",
+    "kindReflexion": "Última reflexión"
+  },
   "Reflexiones": {
     "label": "Reflexiones",
     "more": "ver más",

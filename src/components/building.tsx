@@ -5,13 +5,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { ResultsCard, MakeItCard, PressStripCard } from './dashboard';
+import { WritingCard, type WritingEntry } from './writing-card';
 
 const doctaImages = [
   '/images/projects/docta-valley/event-001.jpeg',
   '/images/projects/docta-valley/event-002.jpeg',
 ];
 
-export function Building() {
+export function Building({ writing }: { writing: WritingEntry[] }) {
   const t = useTranslations('Building');
   const [doctaOpen, setDoctaOpen] = useState(false);
   const [doctaImageIndex, setDoctaImageIndex] = useState(0);
@@ -71,8 +72,11 @@ export function Building() {
           </span>
         </button>
 
-        <div className="col-span-2 md:col-span-4">
+        <div className="col-span-2 md:col-span-2">
           <PressStripCard />
+        </div>
+        <div className="col-span-2 md:col-span-2">
+          <WritingCard entries={writing} />
         </div>
       </div>
 

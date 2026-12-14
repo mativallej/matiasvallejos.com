@@ -846,14 +846,14 @@ function PressMarquee() {
   const loop = [...logos, ...logos, ...logos]
 
   return (
-    <div className="relative overflow-hidden w-full h-10 flex items-center">
+    <div className="relative overflow-hidden w-full h-14 md:h-16 flex items-center">
       <div className="flex items-center gap-12 animate-marquee [animation-duration:30s] md:[animation-duration:12s] whitespace-nowrap">
         {loop.map((p, i) => {
           const { w, h } = logoDims(p.logo!)
           return (
           <div
             key={`${p.outlet}-${i}`}
-            className="flex items-center justify-center shrink-0 w-[120px] h-10"
+            className="flex items-center justify-center shrink-0 w-[130px] md:w-[165px] h-14 md:h-16"
           >
             <Image
               src={p.logo!}
@@ -862,7 +862,7 @@ function PressMarquee() {
               width={w}
               height={h}
               loading="lazy"
-              className="max-h-7 max-w-full w-auto object-contain grayscale brightness-200 opacity-60 hover:grayscale-0 hover:brightness-100 hover:opacity-100 transition-all"
+              className="max-h-10 md:max-h-12 max-w-full w-auto object-contain grayscale brightness-200 opacity-60 hover:grayscale-0 hover:brightness-100 hover:opacity-100 transition-all"
             />
           </div>
           )
@@ -884,7 +884,7 @@ export function PressStripCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5, delay: 0.26 }}
-      className="relative rounded-2xl border border-[#3D3935]/60 p-4 pb-9 hover:border-[#57534E] transition-colors group overflow-hidden flex flex-col"
+      className="relative h-full min-h-[170px] rounded-2xl border border-[#3D3935]/60 p-4 pb-9 hover:border-[#57534E] transition-colors group overflow-hidden flex flex-col"
     >
       <div className="flex-1 flex items-center">
         <PressMarquee />
