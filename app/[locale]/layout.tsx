@@ -1,5 +1,6 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
+import { STIX_Two_Text, JetBrains_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
@@ -11,6 +12,18 @@ import { DraggableFlag } from "@/components/draggable-flag"
 import { CursorDot } from "@/components/cursor-dot"
 import { rootGraph } from "@/lib/schema"
 import "@/styles/globals.css"
+
+const stixTwoText = STIX_Two_Text({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-stix",
+})
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
+})
 
 const SITE_TITLE = "Matias Vallejos — Entrepreneur & Founder @ Tegu"
 const SITE_DESCRIPTION =
@@ -115,7 +128,7 @@ export default async function LocaleLayout({
   const htmlLang = LOCALE_HTML_LANG[locale as Locale]
 
   return (
-    <html lang={htmlLang} className="dark">
+    <html lang={htmlLang} className={`dark ${stixTwoText.variable} ${jetBrainsMono.variable}`}>
       <body className="font-sans antialiased bg-[#080706] text-white">
         <JsonLd data={rootGraph()} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

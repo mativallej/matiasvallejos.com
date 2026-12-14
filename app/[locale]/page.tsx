@@ -10,6 +10,7 @@ import { ReflexionesHome } from "@/components/reflexiones-home"
 import { Press } from "@/components/press"
 import { OpenSource } from "@/components/open-source"
 import { Contact } from "@/components/contact"
+import { Mantra } from "@/components/mantra"
 import { Footer } from "@/components/footer"
 
 const ShipStatus = dynamic(() =>
@@ -83,6 +84,7 @@ export default async function Page({
       <OpenSource />
       <Press locale={locale} />
       <Contact />
+      <Mantra />
       <Footer />
       <ShipStatus />
     </main>
