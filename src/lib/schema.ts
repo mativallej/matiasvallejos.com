@@ -24,7 +24,7 @@ export function personSchema() {
     name: "Matias Vallejos",
     url: SITE_URL,
     image: absoluteUrl("/images/me.webp"),
-    jobTitle: "Entrepreneur & Co-Founder",
+    jobTitle: "Entrepreneur & Founder",
     worksFor: { "@id": ORG_ID },
     homeLocation: {
       "@type": "Place",

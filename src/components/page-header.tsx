@@ -1,5 +1,6 @@
 "use client"
 
+import { type ReactNode } from "react"
 import { motion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
@@ -9,9 +10,11 @@ interface PageHeaderProps {
   title: string
   titleAccent?: string
   description: string
+  /** Dato opcional que se cuelga debajo de la bajada (ej: el contador del blog). */
+  meta?: ReactNode
 }
 
-export function PageHeader({ label, title, titleAccent, description }: PageHeaderProps) {
+export function PageHeader({ label, title, titleAccent, description, meta }: PageHeaderProps) {
   const t = useTranslations("PageHeader")
   return (
     <motion.header
@@ -43,6 +46,7 @@ export function PageHeader({ label, title, titleAccent, description }: PageHeade
         <p className="text-body text-[#A8A29E] max-w-[560px] leading-relaxed">
           {description}
         </p>
+        {meta}
       </div>
     </motion.header>
   )

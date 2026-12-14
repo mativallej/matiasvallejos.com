@@ -1,5 +1,6 @@
 import React from "react"
 import type { Metadata, Viewport } from "next"
+import { STIX_Two_Text, JetBrains_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
 import { setRequestLocale } from "next-intl/server"
@@ -12,7 +13,19 @@ import { CursorDot } from "@/components/cursor-dot"
 import { rootGraph } from "@/lib/schema"
 import "@/styles/globals.css"
 
-const SITE_TITLE = "Matias Vallejos — Entrepreneur & Co-Founder @ Tegu"
+const stixTwoText = STIX_Two_Text({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-stix",
+})
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-jetbrains",
+})
+
+const SITE_TITLE = "Matias Vallejos — Entrepreneur & Founder @ Tegu"
 const SITE_DESCRIPTION =
   "Entrepreneur in LatAm. Building Tegu (5,020 users), co-founded Docta Valley (300+ builders), shipping open source. I treat product and engineering as one discipline."
 const SITE_OG_IMAGE = `${SITE_URL}/og-1200x630.jpg`
@@ -27,7 +40,7 @@ export const metadata: Metadata = {
   keywords: [
     "Matias Vallejos",
     "Entrepreneur",
-    "Co-Founder",
+    "Founder",
     "Tegu",
     "Docta Valley",
     "LatAm",
@@ -67,7 +80,7 @@ export const metadata: Metadata = {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Matias Vallejos — Co-Founder @ Tegu, Entrepreneur",
+        alt: "Matias Vallejos — Founder @ Tegu, Entrepreneur",
       },
     ],
   },
@@ -115,7 +128,7 @@ export default async function LocaleLayout({
   const htmlLang = LOCALE_HTML_LANG[locale as Locale]
 
   return (
-    <html lang={htmlLang} className="dark">
+    <html lang={htmlLang} className={`dark ${stixTwoText.variable} ${jetBrainsMono.variable}`}>
       <body className="font-sans antialiased bg-[#080706] text-white">
         <JsonLd data={rootGraph()} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>

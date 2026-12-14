@@ -4,9 +4,10 @@ import { Navbar } from "@/components/navbar"
 import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
 import { BlogList } from "@/components/blog-list"
+import { BlogStats } from "@/components/blog-stats"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/schema"
-import { getAllPosts, getAllTags } from "@/lib/blog"
+import { getAllPosts, getAllTags, getBlogStats } from "@/lib/blog"
 import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
@@ -50,6 +51,7 @@ export default async function BlogPage({
 
   const posts = getAllPosts()
   const tags = getAllTags()
+  const stats = getBlogStats()
 
   const serializedPosts = posts.map((post) => ({
     slug: post.slug,
@@ -73,6 +75,17 @@ export default async function BlogPage({
         title={t("title")}
         titleAccent={t("titleAccent")}
         description={t("description")}
+        meta={
+          <BlogStats
+            stats={stats}
+            locale={locale as Locale}
+            labels={{
+              posts: t("statsPosts", { count: stats.posts }),
+              words: t("statsWords", { count: stats.words }),
+              minutes: t("statsMinutes", { count: stats.minutes }),
+            }}
+          />
+        }
       />
       <BlogList posts={serializedPosts} tags={tags} />
       <div className="pt-24" />

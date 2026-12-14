@@ -115,6 +115,41 @@ export const getFeaturedPosts = cache((): BlogPost[] => {
   return getAllPosts().filter((post) => post.featured)
 })
 
+export type BlogStats = {
+  posts: number
+  words: number
+  minutes: number
+}
+
+// El conteo es de prosa, no de markdown. Los bloques de código, el HTML embebido
+// y las URLs de los links no son palabras escritas, así que se descartan antes de
+// contar; del link queda el texto visible, que sí se escribió.
+function countWords(markdown: string): number {
+  const prose = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+    .replace(/^\s{0,3}>\s?/gm, " ")
+    .replace(/^#{1,6}\s+/gm, " ")
+    .replace(/^\s*[-*+]\s+/gm, " ")
+    .replace(/[*_~|]/g, " ")
+
+  return prose.split(/\s+/).filter(Boolean).length
+}
+
+export const getBlogStats = cache((): BlogStats => {
+  const posts = getAllPosts()
+  const words = posts.reduce((total, post) => total + countWords(post.content), 0)
+
+  return {
+    posts: posts.length,
+    words,
+    minutes: Math.max(1, Math.ceil(words / WORDS_PER_MINUTE)),
+  }
+})
+
 export const getAllTags = cache((): string[] => {
   const posts = getAllPosts()
   const tagSet = new Set<string>()

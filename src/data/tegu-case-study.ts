@@ -105,7 +105,7 @@ export const caseImages = {
   ],
   // Parallel to team.bios
   team: [
-    { name: "Matías Vallejos", role: "CEO & Co-Founder", photo: "/images/case-study/tegu/team/matias.png" },
+    { name: "Matías Vallejos", role: "Founder", photo: "/images/case-study/tegu/team/matias.png" },
     { name: "Lucas Segurola", role: "CTO & Co-Founder", photo: "/images/case-study/tegu/team/lucas.jpeg" },
     { name: "Ezequiel Obreque", role: "Principal Software Engineer", photo: "/images/case-study/tegu/team/eze.jpeg" },
   ],
@@ -130,7 +130,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
       "Tegu is the first app to put rules on one of Argentina's most informal markets: home services. It flips the usual script — you don't search for professionals, verified professionals find you. It's free for clients; the pro pays a subscription for real demand, not a commission per job. Built in public, decision by decision.",
     meta: {
       roleLabel: "Role",
-      role: "CEO & Co-Founder — product, design, in public",
+      role: "Founder — product, design, in public",
       yearLabel: "Since",
       year: "2026",
       locationLabel: "Where",
@@ -265,7 +265,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
     quote: {
       text: "I don't know if we'll make it. But here we are. Thank you, Córdoba.",
       author: "Matías Vallejos",
-      role: "CEO & Co-Founder",
+      role: "Founder",
     },
     banner: {
       heading: "Need something fixed at home?",
@@ -288,7 +288,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
       "Tegu es la primera app que le pone reglas a uno de los mercados más informales de Argentina: los servicios del hogar. Le damos la vuelta a lo de siempre: no buscás profesionales, los profesionales verificados te buscan a vos. Para el cliente es gratis; el profesional paga una suscripción por demanda real, no una comisión por trabajo. Todo construido en público, decisión por decisión.",
     meta: {
       roleLabel: "Rol",
-      role: "CEO & Co-Founder — producto, diseño, en público",
+      role: "Founder — producto, diseño, en público",
       yearLabel: "Desde",
       year: "2026",
       locationLabel: "Dónde",
@@ -423,7 +423,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
     quote: {
       text: "No sé si lo vamos a lograr. Pero acá estamos. Gracias Córdoba.",
       author: "Matías Vallejos",
-      role: "CEO & Co-Founder",
+      role: "Founder",
     },
     banner: {
       heading: "¿Necesitás resolver algo en casa?",

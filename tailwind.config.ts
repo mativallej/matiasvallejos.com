@@ -60,8 +60,9 @@ const config: Config = {
         "accent-sky": "#7CA5C4",
       },
       fontFamily: {
-        sans: ["STIX Two Text", "serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["var(--font-stix)", "Georgia", "serif"],
+        serif: ["var(--font-stix)", "Georgia", "serif"],
+        mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
       },
       fontSize: {
         "display-lg": [

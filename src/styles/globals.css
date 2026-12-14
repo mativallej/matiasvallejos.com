@@ -8,10 +8,6 @@ html {
   scroll-behavior: smooth;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -122,7 +118,7 @@ body {
   --tweet-border: 1px solid #3D3935;
   --tweet-font-color: #FAFAF9;
   --tweet-font-color-secondary: #78716C;
-  --tweet-font-family: "STIX Two Text", serif;
+  --tweet-font-family: var(--font-stix), Georgia, serif;
   --tweet-color-blue-primary: #E8742A;
   --tweet-color-blue-secondary: #FB923C;
   --tweet-color-blue-secondary-hover: rgba(251, 146, 60, 0.1);
