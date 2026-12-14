@@ -28,7 +28,7 @@ export function ReflexionBubbles({
   if (items.length === 0) return null
 
   return (
-    <ul className="flex flex-wrap items-center gap-y-6 pt-8 pb-10">
+    <ul className="flex flex-wrap items-center gap-y-6 pl-[34px] pt-8 pb-10">
       {items.map((item, i) => {
         const size = SIZES[i % SIZES.length]
         const tint = TINTS[i % TINTS.length]
@@ -42,7 +42,7 @@ export function ReflexionBubbles({
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45, ease: [0.25, 0.46, 0.45, 0.94], delay: i * 0.08 }}
             // El margen negativo es lo que las monta una sobre otra.
-            style={{ width: size, height: size, marginLeft: i === 0 ? 0 : -34, marginTop: offset }}
+            style={{ width: size, height: size, marginLeft: -34, marginTop: offset }}
             className="relative shrink-0"
           >
             <Link
@@ -68,7 +68,7 @@ export function ReflexionBubbles({
             ease: [0.25, 0.46, 0.45, 0.94],
             delay: items.length * 0.08,
           }}
-          style={{ width: 124, height: 124, marginLeft: -22, marginTop: 16, zIndex: 30 }}
+          style={{ width: 124, height: 124, marginLeft: -34, marginTop: 16, zIndex: 30 }}
           className="relative shrink-0"
         >
           <Link
