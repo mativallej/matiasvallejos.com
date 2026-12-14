@@ -387,6 +387,14 @@
     "caveatTitle": "La parte abierta",
     "articleCta": "Leer el método en largo"
   },
+  "PlanSection": {
+    "label": "El plan",
+    "cta": "ver el plan completo"
+  },
+  "Library": {
+    "label": "Biblioteca",
+    "cta": "ver la biblioteca"
+  },
   "BlogPost": {
     "backToBlog": "volver al blog",
     "readOnTwitter": "leer en twitter",

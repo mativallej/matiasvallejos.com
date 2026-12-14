@@ -387,6 +387,14 @@
     "caveatTitle": "The open part",
     "articleCta": "Read the method in full"
   },
+  "PlanSection": {
+    "label": "The plan",
+    "cta": "see the full plan"
+  },
+  "Library": {
+    "label": "Library",
+    "cta": "see the library"
+  },
   "BlogPost": {
     "backToBlog": "back to blog",
     "readOnTwitter": "read on twitter",

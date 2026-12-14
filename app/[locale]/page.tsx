@@ -11,6 +11,8 @@ import { Press } from "@/components/press"
 import { OpenSource } from "@/components/open-source"
 import { Contact } from "@/components/contact"
 import { Mantra } from "@/components/mantra"
+import { PlanSection } from "@/components/plan-section"
+import { Library } from "@/components/library"
 import { Footer } from "@/components/footer"
 
 const ShipStatus = dynamic(() =>
@@ -22,6 +24,8 @@ import { buildAlternates } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { getFeaturedPosts } from "@/lib/blog"
 import { getLatestReflexiones } from "@/lib/reflexiones"
+import { plan } from "@/data/plan"
+import { books } from "@/data/books"
 import { type WritingEntry } from "@/components/writing-card"
 import { format, parseISO } from "date-fns"
 
@@ -43,6 +47,17 @@ export default async function Page({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
+
+  const milestones = plan.past.map((m) => ({
+    when: m.when,
+    title: m.title,
+    note: m.note,
+  }))
+
+  // Al estante solo van los destacados; el resto vive en /books.
+  const shelf = books
+    .filter((b) => b.destacado)
+    .map((b) => ({ id: b.id, title: b.title, author: b.author, category: b.category }))
 
   const reflexiones = getLatestReflexiones(3)
   const latestReflexiones = reflexiones.map((r) => ({
@@ -80,7 +95,9 @@ export default async function Page({
       <Now />
       <Products />
       <Writing posts={posts} />
+      <PlanSection milestones={milestones} />
       <ReflexionesHome reflexiones={latestReflexiones} />
+      <Library books={shelf} total={books.length} />
       <OpenSource />
       <Press locale={locale} />
       <Contact />
