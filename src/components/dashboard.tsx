@@ -35,14 +35,43 @@ function formatTick(v: number): string {
   return Math.round(v).toString()
 }
 
+/**
+ * Proyecta una serie `{label, value}` hacia adelante.
+ *
+ * **Una proyeccion no es un dato**, y por eso se dibuja punteada y apagada, detras
+ * de una linea que marca donde termina lo medido. El metodo es el mismo que el de
+ * /building-in-public y es el mas simple que se puede defender: el promedio de los
+ * ultimos 3 saltos, repetido. "A este ritmo", no un modelo.
+ *
+ * Devuelve vacio si la serie es corta o si el ritmo no es positivo: una proyeccion
+ * plana o cayendo no aporta nada y ensucia la tarjeta.
+ */
+function projectSeries(
+  data: { label: string; value: number }[],
+  ahead = 3,
+): { label: string; value: number }[] {
+  if (data.length < 4) return []
+  const deltas = data.slice(-4).map((d, i, a) => (i ? d.value - a[i - 1].value : 0)).slice(1)
+  const rate = deltas.reduce((t, d) => t + d, 0) / deltas.length
+  if (rate <= 0) return []
+  let v = data[data.length - 1].value
+  return Array.from({ length: ahead }, (_, i) => {
+    v += rate
+    return { label: `+${i + 1}`, value: Math.round(v) }
+  })
+}
+
 function Sparkline({
   data,
   color,
   height = 60,
   showAxes = false,
+  projection = false,
 }: {
   data: { label: string; value: number }[]
   color: string
+  /** Dibuja la proyeccion punteada a continuacion de lo medido. */
+  projection?: boolean
   /** Rendered SVG height in px. ViewBox aspect is preserved via non-scaling stretch. */
   height?: number
   /** Show Y/X axis ticks + gridlines for a more readable chart. */
@@ -60,11 +89,13 @@ function Sparkline({
 
   if (data.length < 2) return null
 
-  const values = data.map((d) => d.value)
+  const ahead = projection ? projectSeries(data) : []
+  const all = [...data, ...ahead]
+  const values = all.map((d) => d.value)
   const min = Math.min(...values)
   const max = Math.max(...values)
   const range = max - min || 1
-  const stepX = VBW / (data.length - 1)
+  const stepX = VBW / (all.length - 1)
 
   const points = data.map((d, i) => ({
     x: i * stepX,
@@ -76,7 +107,19 @@ function Sparkline({
   const lineD = points
     .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`)
     .join(" ")
-  const areaD = `${lineD} L ${VBW.toFixed(1)} ${VBH} L 0 ${VBH} Z`
+  const lastX = (data.length - 1) * stepX
+  const areaD = `${lineD} L ${lastX.toFixed(1)} ${VBH} L 0 ${VBH} Z`
+
+  // La punteada arranca en el ultimo punto medido: la continuidad es visual, no un dato.
+  const futureD = ahead.length
+    ? [data[data.length - 1], ...ahead]
+        .map((d, k) => {
+          const x = (data.length - 1 + k) * stepX
+          const y = VBH - ((d.value - min) / range) * VBH
+          return `${k === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`
+        })
+        .join(" ")
+    : ""
   const fillId = `spark-fill-${color.replace("#", "")}`
 
   const safeHoverIdx =
@@ -178,6 +221,29 @@ function Sparkline({
           strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
+        {futureD && (
+          <>
+            {/* Donde termina lo medido. Lo de la derecha no paso todavia. */}
+            <line
+              x1={lastX}
+              x2={lastX}
+              y1={0}
+              y2={VBH}
+              stroke="#3D3935"
+              strokeWidth="0.75"
+              vectorEffect="non-scaling-stroke"
+            />
+            <path
+              d={futureD}
+              fill="none"
+              stroke={color}
+              strokeOpacity="0.4"
+              strokeWidth="1.5"
+              strokeDasharray="3 3"
+              vectorEffect="non-scaling-stroke"
+            />
+          </>
+        )}
         {hoverIdx !== null && (
           <line
             x1={active.x}
@@ -420,7 +486,7 @@ export function ResultsCard() {
             </p>
             {previewSeries && previewSeries.length > 1 && (
               <div className="mt-1 -mx-1">
-                <Sparkline data={previewSeries} color={current.accent} />
+                <Sparkline data={previewSeries} color={current.accent} projection />
               </div>
             )}
           </motion.div>
