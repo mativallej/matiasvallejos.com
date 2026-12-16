@@ -40,8 +40,8 @@ export function AuthorBio({ locale }: Props) {
           </div>
           <p className="text-body-sm text-[#A8A29E] leading-relaxed">
             {isEs
-              ? "Emprendedor & Founder de Tegu. Construyo productos lean desde Córdoba, Argentina. Co-fundé Docta Valley (+300 builders) y publico open source."
-              : "Entrepreneur & Founder @ Tegu. Building lean products from Córdoba, Argentina. Co-founded Docta Valley (300+ builders) and ship open source."}
+              ? "Emprendedor & Co-founder de Tegu. Construyo productos lean desde Córdoba, Argentina. Co-fundé Docta Valley (+300 builders) y publico open source."
+              : "Entrepreneur & Co-founder @ Tegu. Building lean products from Córdoba, Argentina. Co-founded Docta Valley (300+ builders) and ship open source."}
           </p>
           <div className="flex items-center gap-4 mt-1 font-mono text-caption text-[#8A857F]">
             <a

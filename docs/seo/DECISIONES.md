@@ -235,7 +235,7 @@ redacción; las cuatro palabras ya están decididas y **no se negocian**.
 
 ### ✅ La forma, cerrada — 2026-12-16 (Matías)
 
-> **"Emprendedor. Founder de Tegu y Docta Valley."**
+> **"Emprendedor. Co-founder de Tegu y Docta Valley."**
 
 Es lo que faltaba: la decisión de arriba cerró la **dirección** —builder, emprendedor,
 creador y escritor— y dejó la **forma** abierta, porque `jobTitle` es un string y eso
@@ -246,23 +246,23 @@ Aplicada en los cinco lugares que publican el posicionamiento:
 
 | Dónde | Qué dice ahora |
 |---|---|
-| `messages/*.json` → `Meta.jobTitle` | `Emprendedor. Founder de Tegu y Docta Valley` · `Entrepreneur. Founder of Tegu and Docta Valley` |
-| `Meta.title` y `Meta.ogAlt` | `Matias Vallejos — Emprendedor. Founder de Tegu y Docta Valley` |
-| `Meta.description` | la misma frase, más Córdoba y la línea de la escritura |
+| `messages/*.json` → `Meta.jobTitle` | `Emprendedor. Co-founder de Tegu y Docta Valley` · `Entrepreneur. Co-founder of Tegu and Docta Valley` |
+| `Meta.title` y `Meta.ogAlt` | `Matias Vallejos — Co-founder de Tegu y Docta Valley` — sin la categoría, por largo |
+| `Meta.description` | igual que el título, más Córdoba y la línea de la escritura |
 | `Hero.tagline` | la misma frase, con Tegu y Docta Valley linkeados |
 | `public/llms.txt:3` | la misma frase, en inglés y sin el español mezclado |
 
-**Dos cosas que esto deja abiertas, y las cierra Matías:**
+**Las dos cosas que esto abrió, cerradas el mismo día (Matías):**
 
-1. **`founder` contra `co-founder`.** Esta redacción dice *"Founder de Tegu y Docta
-   Valley"*. `src/components/author-bio.tsx:43` sigue diciendo *"Co-fundé Docta
-   Valley"*, y `llms.txt` decía *"Co-founder of Tegu"* en la misma línea en la que
-   ahora dice *"Founder of"*. Son dos relaciones distintas con la misma empresa. Se
-   aplicó la de Matías y **no se tocó `author-bio.tsx`**: cambiar founder por
-   co-founder es otro hecho, y no es de un agente.
-2. **El `<title>` se pasa de 60.** 61 caracteres en español y 64 en inglés, contra 46
-   y 47. Google corta alrededor de los 580px, así que el riesgo de truncado está
-   justo al final del string — donde está "Docta Valley".
+1. **Es `co-founder`, no `founder`** — en Tegu y en Docta Valley. Era la única lectura
+   consistente con el resto del sitio: `author-bio.tsx:43` ya decía *"Co-fundé Docta
+   Valley"*, la línea de tiempo cuenta *"un café en Chacabuco"* con un socio, y el
+   pitch dice *"equipo de tres"*. `author-bio.tsx` no se tocó: ahora coincide.
+2. **El `<title>` entra bajo el corte.** Lleva la frase sin la categoría de adelante:
+   51 caracteres en español y 53 en inglés, contra los 61 y 64 que daba la frase
+   entera. `Meta.description` hace lo mismo y queda en 133 y 145, bajo los 155.
+   `jobTitle` sí lleva la frase completa, con "Emprendedor" adelante: es el campo del
+   que Google arma el renglón del panel y ahí no hay corte de 60.
 
 ### Dónde sigue viviendo el posicionamiento viejo
 
