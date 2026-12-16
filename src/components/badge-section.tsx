@@ -5,6 +5,7 @@ import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
+import { SocialLinks } from "./social-links"
 import type { BadgeCopy } from "./badge-texture"
 
 // three + rapier pesan. No se bajan hasta que la seccion esta por entrar en pantalla.
@@ -127,6 +128,7 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
         </div>
       )}
 
+      {/* La pista y el credito quedan pegados al canvas: hablan de el. */}
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         {mode !== "static" && (
           <span className="font-mono text-micro uppercase text-[#8A857F]">
@@ -141,21 +143,45 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
         >
           {t("credit")}
         </a>
-        {variant === "home" && (
-          <Link
-            href="/about"
-            className="group inline-flex items-center gap-1.5 font-mono text-micro uppercase text-[#A8A29E] hover:text-[#FAFAF9] transition-colors"
-          >
-            {t("cta")}
-            <span
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
-              aria-hidden="true"
-            >
-              →
-            </span>
-          </Link>
-        )}
       </div>
+
+      {/* Las dos salidas y las redes, con la misma forma que el par de /about: la
+          historia es la principal y el contacto la otra.
+
+          Solo en la home. En /about la credencial cuelga al lado de una cabecera que
+          ya tiene sus dos CTA y sus redes, y "mi historia" ahi seria un link a la
+          pagina en la que ya estas. */}
+      {variant === "home" && (
+        <div className="mt-6 flex flex-col items-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#FB923C]/40 bg-[#FB923C]/[0.07] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FB923C] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/[0.12]"
+            >
+              {t("cta")}
+              <span
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </Link>
+            <a
+              href="#contact"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#3D3935]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
+            >
+              {t("ctaContact")}
+              <span
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                →
+              </span>
+            </a>
+          </div>
+          <SocialLinks delay={0} />
+        </div>
+      )}
     </div>
   )
 }
