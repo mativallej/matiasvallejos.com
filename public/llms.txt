@@ -19,7 +19,7 @@
 - [Para recibir, primero tenés que dar](https://www.matiasvallejos.com/para-recibir-primero-tenes-que-dar): On reciprocity in indie building
 
 ## Reading
-- [Books](https://www.matiasvallejos.com/books): Curated reading list with verdicts (must-read, worth-it, skim, skip)
+- [What I read](https://www.matiasvallejos.com/reading): Curated reading list with verdicts (must-read, worth-it, skim, skip)
 
 ## Press
 - [Press page](https://www.matiasvallejos.com/press): Full list of press coverage with quotes

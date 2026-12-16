@@ -10,7 +10,7 @@
     "about": "sobre mí",
     "products": "proyectos",
     "blog": "blog",
-    "books": "libros",
+    "reading": "lecturas",
     "plan": "plan",
     "reflexiones": "reflexiones"
   },
@@ -393,21 +393,12 @@
   },
   "Library": {
     "label": "Biblioteca",
-    "cta": "ver la biblioteca"
+    "cta": "ver lo que leo"
   },
   "BlogPost": {
     "backToBlog": "volver al blog",
     "readOnTwitter": "leer en twitter",
     "buyCafecito": "invitame un cafecito"
-  },
-  "BooksPage": {
-    "label": "Libros",
-    "titleSuffix": "libros.",
-    "titleAccent": "La mayoría no te van a cambiar la vida. Estos quizás sí.",
-    "description": "Lo que leí y lo que realmente me quedó. Los veredictos son honestos — si un libro no valía tu tiempo, lo digo. Ordenados por cuánto moldearon mi pensamiento, no por cuándo los leí.",
-    "book": "libro",
-    "books": "libros",
-    "readPrefix": "leído"
   },
   "ProjectsPage": {
     "label": "Proyectos",
@@ -481,5 +472,64 @@
     "source": "Código",
     "cafecito": "Cafecito",
     "followOn": "Seguime en {label}"
+  },
+  "ReadingPage": {
+    "back": "volver",
+    "title": "Lo que leo",
+    "books": "libros",
+    "myScore": "mi puntaje",
+    "category": "categoría",
+    "read": "leído",
+    "about": "sobre el libro",
+    "hideAbout": "ocultar",
+    "previous": "libro anterior",
+    "next": "libro siguiente",
+    "hint": "deslizá · el estante no termina",
+    "readNotes": "leer mis notas"
+  },
+  "NotesIndex": {
+    "label": "Notas",
+    "wip": "próximamente",
+    "biblioteca": {
+      "note": "Notas de los libros que leo"
+    },
+    "myPath": {
+      "note": "Ingeniería, producto y tecnología"
+    },
+    "behavior": {
+      "note": "Cómo y por qué hacemos lo que hacemos"
+    },
+    "essays": {
+      "note": "Frameworks y pensamiento largo"
+    },
+    "conceptsShort": "ideas"
+  },
+  "NotePage": {
+    "back": "todas las notas",
+    "concept": "concepto",
+    "concepts": "conceptos",
+    "seeInReading": "verlo en lo que leo",
+    "conceptIndex": "Índice de conceptos",
+    "conceptsNote": "Cada concepto es una nota aparte. Van subiendo a medida que las publico."
+  },
+  "NotesPage": {
+    "label": "Notas",
+    "title": "Lo que me quedó de cada libro.",
+    "description": "No son reseñas — son notas de trabajo. De qué va el libro, quién lo escribió, y el índice de conceptos que saqué de ahí.",
+    "concepts": "conceptos"
+  },
+  "ConceptPage": {
+    "back": "volver al libro",
+    "previous": "anterior",
+    "next": "siguiente"
+  },
+  "NoteShare": {
+    "download": "descargar todas las notas (.zip)",
+    "x": "compartir en X",
+    "whatsapp": "whatsapp",
+    "instagram": "instagram",
+    "copyLink": "copiar link",
+    "copied": "link copiado",
+    "text": "Mis notas de {title}, de {author} —"
   }
 }

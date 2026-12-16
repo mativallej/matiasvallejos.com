@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { BooksClient } from "./books-client"
+import { ReadingClient } from "./reading-client"
 import { JsonLd } from "@/components/json-ld"
 import { booksItemListSchema, breadcrumbSchema } from "@/lib/schema"
+import { getAllNotes } from "@/lib/notes"
 import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
@@ -16,15 +16,15 @@ export async function generateMetadata({
   const { locale } = await params
   const isEs = locale === "es"
   return {
-    title: isEs ? "Biblioteca" : "Books",
+    title: isEs ? "Lo que leo" : "What I read",
     description: isEs
       ? "Los libros que leí — con veredicto honesto: must-read, worth-it, skim o skip. Lo que aprendí y dónde lo apliqué."
       : "Books I've read — with honest verdicts: must-read, worth-it, skim or skip. What I took from each and where I applied it.",
-    alternates: buildAlternates("/books", locale as Locale),
+    alternates: buildAlternates("/reading", locale as Locale),
   }
 }
 
-export default async function BooksPage({
+export default async function ReadingPage({
   params,
 }: {
   params: Promise<{ locale: string }>
@@ -32,17 +32,21 @@ export default async function BooksPage({
   const { locale } = await params
   setRequestLocale(locale)
   const breadcrumbs = breadcrumbSchema(
-    buildBreadcrumbs(locale as Locale, [{ key: "books", path: "/books" }]),
+    buildBreadcrumbs(locale as Locale, [{ key: "reading", path: "/reading" }]),
   )
+
+  // Qué libro tiene nota escrita, para que el reel pueda ofrecer leerla.
+  const noteByBook: Record<number, string> = {}
+  for (const note of getAllNotes()) {
+    if (note.bookId !== null) noteByBook[note.bookId] = note.slug
+  }
 
   return (
     <main className="min-h-screen bg-[#080706]">
       <JsonLd data={breadcrumbs} />
       <JsonLd data={booksItemListSchema()} />
       <Navbar />
-      <BooksClient />
-      <div className="pt-24" />
-      <Footer />
+      <ReadingClient noteByBook={noteByBook} />
     </main>
   )
 }

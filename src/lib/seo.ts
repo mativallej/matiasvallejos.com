@@ -66,7 +66,8 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
     home: "Home",
     about: "About",
     projects: "Projects",
-    books: "Books",
+    reading: "What I read",
+    notes: "Notes",
     blog: "Blog",
     press: "Press",
     plan: "Plan",
@@ -76,7 +77,8 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
     home: "Inicio",
     about: "Sobre mí",
     projects: "Proyectos",
-    books: "Libros",
+    reading: "Lo que leo",
+    notes: "Notas",
     blog: "Blog",
     press: "Prensa",
     plan: "Plan",
@@ -91,7 +93,7 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
  */
 export function buildBreadcrumbs(
   locale: Locale,
-  segments: { key: "about" | "projects" | "books" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
+  segments: { key: "about" | "projects" | "reading" | "notes" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
 ): { name: string; url: string }[] {
   const labels = BREADCRUMB_LABELS[locale]
   const localePrefix = locale === "es" ? "/es" : ""

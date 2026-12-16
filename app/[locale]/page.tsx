@@ -13,6 +13,7 @@ import { Contact } from "@/components/contact"
 import { Mantra } from "@/components/mantra"
 import { PlanSection } from "@/components/plan-section"
 import { Library } from "@/components/library"
+import { NotesIndex } from "@/components/notes-index"
 import { Footer } from "@/components/footer"
 
 const ShipStatus = dynamic(() =>
@@ -26,6 +27,7 @@ import { getFeaturedPosts } from "@/lib/blog"
 import { getLatestReflexiones } from "@/lib/reflexiones"
 import { plan } from "@/data/plan"
 import { books } from "@/data/books"
+import { getAllNotes, noteConceptCount } from "@/lib/notes"
 import { type WritingEntry } from "@/components/writing-card"
 import { format, parseISO } from "date-fns"
 
@@ -54,10 +56,32 @@ export default async function Page({
     note: m.note,
   }))
 
-  // Al estante solo van los destacados; el resto vive en /books.
+  const notes = getAllNotes()
+  // De qué libro es cada nota, para que el lomo del estante lleve a lo que quedó
+  // de leerlo y no al listado entero.
+  const noteByBook = new Map(
+    notes.filter((n) => n.bookId !== null).map((n) => [n.bookId, n.slug]),
+  )
+
+  // Al estante solo van los destacados; el resto vive en /reading.
   const shelf = books
     .filter((b) => b.destacado)
-    .map((b) => ({ id: b.id, title: b.title, author: b.author, category: b.category }))
+    .map((b) => ({
+      id: b.id,
+      title: b.title,
+      author: b.author,
+      category: b.category,
+      cover: b.cover,
+      noteSlug: noteByBook.get(b.id),
+    }))
+
+  // Las notas de libros viven justo debajo del estante: son lo que quedó de leerlos.
+  const noteEntries = notes.map((note) => ({
+    slug: note.slug,
+    title: note.title,
+    author: note.author,
+    concepts: noteConceptCount(note),
+  }))
 
   const reflexiones = getLatestReflexiones(3)
   const latestReflexiones = reflexiones.map((r) => ({
@@ -80,7 +104,8 @@ export default async function Page({
       kind: "reflexion" as const,
     })),
   ]
-  const posts = featured.map((post) => ({
+  // En la home va solo una muestra de los destacados; el resto vive en /blog.
+  const posts = featured.slice(0, 4).map((post) => ({
     slug: post.slug,
     title: post.title,
     date: format(parseISO(post.date), "MMM yyyy"),
@@ -98,6 +123,7 @@ export default async function Page({
       <PlanSection milestones={milestones} />
       <ReflexionesHome reflexiones={latestReflexiones} />
       <Library books={shelf} total={books.length} />
+      <NotesIndex notes={noteEntries} />
       <OpenSource />
       <Press locale={locale} />
       <Contact />

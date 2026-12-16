@@ -10,7 +10,7 @@
     "about": "about",
     "products": "projects",
     "blog": "blog",
-    "books": "books",
+    "reading": "reading",
     "plan": "plan",
     "reflexiones": "reflections"
   },
@@ -393,21 +393,12 @@
   },
   "Library": {
     "label": "Library",
-    "cta": "see the library"
+    "cta": "see what I read"
   },
   "BlogPost": {
     "backToBlog": "back to blog",
     "readOnTwitter": "read on twitter",
     "buyCafecito": "invitame un cafecito"
-  },
-  "BooksPage": {
-    "label": "Books",
-    "titleSuffix": "books.",
-    "titleAccent": "Most won't change your life. These might.",
-    "description": "What I read and what I actually kept. Verdicts are honest — if a book wasn't worth your time, I say so. Sorted by how much they shaped my thinking, not by when I read them.",
-    "book": "book",
-    "books": "books",
-    "readPrefix": "read"
   },
   "ProjectsPage": {
     "label": "Projects",
@@ -481,5 +472,64 @@
     "source": "Source",
     "cafecito": "Cafecito",
     "followOn": "Follow on {label}"
+  },
+  "ReadingPage": {
+    "back": "back",
+    "title": "What I read",
+    "books": "books",
+    "myScore": "my score",
+    "category": "category",
+    "read": "read",
+    "about": "about",
+    "hideAbout": "hide",
+    "previous": "previous book",
+    "next": "next book",
+    "hint": "swipe · the shelf never ends",
+    "readNotes": "read my notes"
+  },
+  "NotesIndex": {
+    "label": "Notes",
+    "wip": "coming soon",
+    "biblioteca": {
+      "note": "Notes from the books I read"
+    },
+    "myPath": {
+      "note": "Engineering, product and technology"
+    },
+    "behavior": {
+      "note": "How and why we do what we do"
+    },
+    "essays": {
+      "note": "Frameworks and long-form thinking"
+    },
+    "conceptsShort": "ideas"
+  },
+  "NotePage": {
+    "back": "all notes",
+    "concept": "concept",
+    "concepts": "concepts",
+    "seeInReading": "see it in what I read",
+    "conceptIndex": "Concept index",
+    "conceptsNote": "Each concept is a note of its own. They go up as I publish them."
+  },
+  "NotesPage": {
+    "label": "Notes",
+    "title": "What I kept from each book.",
+    "description": "Not reviews — working notes. What the book is for, who wrote it, and the index of concepts I pulled out of it.",
+    "concepts": "concepts"
+  },
+  "ConceptPage": {
+    "back": "back to the book",
+    "previous": "previous",
+    "next": "next"
+  },
+  "NoteShare": {
+    "download": "download all notes (.zip)",
+    "x": "share on X",
+    "whatsapp": "whatsapp",
+    "instagram": "instagram",
+    "copyLink": "copy link",
+    "copied": "link copied",
+    "text": "My notes on {title}, by {author} —"
   }
 }

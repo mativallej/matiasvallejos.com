@@ -38,6 +38,14 @@ const nextConfig = {
       },
     ]
   },
+  // /books fue la url publica hasta diciembre 2026; esta en el sitemap viejo
+  // y en links externos, asi que se redirige en vez de romperse.
+  async redirects() {
+    return [
+      { source: "/books", destination: "/reading", permanent: true },
+      { source: "/es/books", destination: "/es/reading", permanent: true },
+    ]
+  },
 }
 
 export default withNextIntl(nextConfig)

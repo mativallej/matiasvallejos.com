@@ -107,7 +107,7 @@ Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 │   └── [locale]/              # All user-facing routes (locale-scoped)
 │       ├── layout.tsx         # Root layout (loads CursorDot, DraggableFlag, Analytics)
 │       ├── page.tsx
-│       ├── about/, blog/, books/, products/, writing/, design-system/, [slug]/
+│       ├── about/, blog/, reading/, products/, writing/, design-system/, [slug]/
 │       └── ...
 ├── content/
 │   └── blog/                  # Markdown blog posts
