@@ -50,6 +50,10 @@ mide y qué se puede tocar.
   legal, `sameAs`, una cifra— que no esté ya en el sitio o en ese archivo.
 - **Una URL no se borra: se redirige.** Precedente en `next.config.mjs` (`/books` →
   `/reading`), y el 301 y la salida del sitemap van en el mismo commit.
+- `node scripts/lighthouse-watch.mjs --base http://localhost:3123` mide Lighthouse
+  móvil sobre un build local, **mediana de 5 corridas**. Una corrida sola no es un
+  dato: sobre el mismo build dieron 47 y 90 (`docs/seo/ANTIPATRONES.md` E2). Sale con
+  código 1 si accesibilidad, SEO o best practices bajan de 100.
 - `node scripts/seo-watch.mjs` es el trip-wire: sitemap, canarios, 404, `robots.txt`,
   cortes de title/description y el grafo de entidad. Sale con código 1 si rompe una
   invariante. Con `--append` escribe la fila en `docs/seo/measure/`.

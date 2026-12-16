@@ -664,6 +664,54 @@ cruzar las URLs con impresiones de `Pages.csv` contra sus códigos de estado en
 producción. Toda URL con impresiones que no devuelva 200 o 301 es una fila del
 reporte.
 
+<a id="c11"></a>
+
+## C11 · El `hreflang` salía de dos lugares que decían cosas distintas
+
+**Invariante:** el `hreflang` de una URL se declara **en un solo lugar**. Google lee
+el header `Link` y el `<link>` del HTML como la misma declaración; si los dos existen
+y no coinciden, no hay forma de saber a cuál le va a creer.
+
+**Estado: `ARREGLADO` 2026-12-16 · falta deploy.**
+
+Había dos emisores y ninguno sabía del otro:
+
+| Emisor | Qué declaraba |
+|---|---|
+| `buildAlternates` → `<link>` en el HTML | `hrefLang="en-US"` / `"es-AR"` / `x-default`, **con el corte por tipo de página de [`D-03`](DECISIONES.md#d-03)** |
+| `createMiddleware(routing)` → header `Link` | `hreflang="en"` / `"es"` / `x-default`, **en toda ruta que matchea el matcher** |
+
+Dos problemas, y el segundo es el grave:
+
+1. **Códigos distintos para el mismo par:** `en` contra `en-US`, `es` contra `es-AR`.
+2. **El header deshacía D-03.** La decisión sacó el `hreflang` del HTML en blog,
+   reflexiones, notas y conceptos —es el mismo texto en español servido en dos URLs,
+   y Google ya había desindexado 3 y cambiado la canónica a 2—. El header lo seguía
+   declarando igual. La decisión quedaba **aplicada a medias y sin que se notara**:
+   el HTML se veía correcto.
+
+```bash
+# Antes — el HTML no trae hreflang y el header sí, sobre la misma URL
+curl -s -o /dev/null -D - https://www.matiasvallejos.com/la-marca-es-producto | grep -i '^link:'
+# → link: <...>; rel="alternate"; hreflang="en", <...>; rel="alternate"; hreflang="es", ...
+curl -s https://www.matiasvallejos.com/la-marca-es-producto | grep -ioE '<link rel="alternate"[^>]*>'
+# → (vacío)
+```
+
+**El arreglo:** `alternateLinks: false` en `defineRouting()` (`src/i18n/routing.ts`).
+El `hreflang` sale ahora sólo de `buildAlternates`, que es el único de los dos que
+conoce el corte por tipo de página.
+
+**Por qué no se vio antes.** El audit del 2026-12-14 midió **el HTML servido** y nada
+más. Un emisor que vive en un header HTTP es invisible para cualquier barrido que
+mire el cuerpo de la respuesta — la misma familia de error que
+[`D1`](#d1): el comando devolvía lo correcto sobre la mitad equivocada del problema.
+
+**Guardia: `ninguna`.** `seo-watch.mjs` cuenta `hreflang` en el `<head>`; no mira los
+headers. Agregar esa columna es barato y todavía no está.
+
+---
+
 ---
 
 # D · Método — las trampas de medir esto
@@ -744,13 +792,69 @@ con cara de precisión**. Las reglas que se aplican:
 
 <a id="e1"></a>
 
-## E1 · Core Web Vitals
+## E1 · Core Web Vitals de campo
 
-**Estado: `NO MEDIDO`.** No hay ninguna corrida de Lighthouse ni de CrUX en el repo.
-**No se escribe un número estimado**: se escribe que no se midió, y cuánto cuesta
-medirlo (una corrida de `npx lighthouse`, diez minutos).
+**Invariante:** lo que entra en Core Web Vitals sale de **usuarios reales** (CrUX, 28
+días), no de una corrida de laboratorio.
+
+**Estado: `NO MEDIDO`.** El 2026-12-16 se midió **laboratorio** —ver
+[`measure/lighthouse.md`](measure/lighthouse.md)— y eso **no** es esto. La API de
+PageSpeed Insights sin key da 429 por cuota compartida; con una key gratis se mide en
+minutos.
+
+**No se escribe un número estimado.** Un verde en laboratorio no es un verde en
+campo, y acá ni siquiera se sabe si hay suficiente tráfico para que CrUX tenga datos.
 
 **Guardia: `ninguna`.**
+
+<a id="e2"></a>
+
+## E2 · Una sola corrida de Lighthouse no es un dato
+
+**Invariante:** todo número de Lighthouse que se escriba es la **mediana de N ≥ 5**
+corridas sobre el mismo build.
+
+**Estado: `ARREGLADO` 2026-12-16.** Medido ese día, dos corridas seguidas sobre el
+**mismo build** dieron performance **47** y **90**. La primera compartía CPU con un
+`next build` corriendo en paralelo. Sobre la de 47 se empezó a diagnosticar un
+problema de hidratación que **no existía**: el TBT real era 120 ms, no 4.030 ms.
+
+```bash
+node scripts/lighthouse-watch.mjs --base http://localhost:3123 --runs 5
+```
+
+**Guardia: `trip-wire`** — `scripts/lighthouse-watch.mjs` corre N veces y guarda la
+mediana. Sale con código 1 si a11y, SEO o best practices bajan de 100, o si TBT o CLS
+pasan el corte.
+
+<a id="e3"></a>
+
+## E3 · Las imágenes de Markdown no pasan por el optimizador
+
+**Invariante:** ninguna imagen del sitio se sirve en su tamaño original.
+
+**Estado: `ARREGLADO` 2026-12-16 · falta deploy.**
+
+El resto del sitio usa `next/image`. El cuerpo de un post **no**: sale de Markdown por
+`rehype-stringify`, que emite un `<img src>` pelado —sin optimizador, sin `srcset` y
+sin `loading`—. Medido sobre `/la-marca-es-producto`:
+
+| | Antes | Después |
+|---|---|---|
+| Peso de la página | **1.322 KB** | **485 KB** |
+| De eso, imágenes | **914 KB** | **124 KB** |
+| LCP (simulado, mediana de 5) | **8.486 ms** | **2.278 ms** |
+| Performance | **74** | **92** |
+
+Una sola de esas imágenes era un PNG de **355 KB**, y las cinco se bajaban **antes**
+de que pintara el primer párrafo, que es el elemento LCP de un post.
+
+**El arreglo:** `src/lib/rehype-images.ts`, enchufado en los tres pipelines de
+Markdown (`blog.ts`, `notes.ts`, `reflexiones.ts`). Agrega `loading="lazy"` y manda el
+`src` por `/_next/image` con `srcset`.
+
+**Guardia: `ninguna`.** El corte de peso de página todavía no está en
+`lighthouse-watch.mjs`.
 
 ---
 

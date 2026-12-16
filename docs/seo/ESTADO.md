@@ -26,7 +26,8 @@ que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 | Línea de base | ✅ [`audit/audit-2026-12-14.md`](audit/audit-2026-12-14.md) |
 | **Serie histórica** | ⬜ **un solo export.** Hasta el segundo, nada puede decir "mejoró" |
 | Vercel Analytics | ⬜ emite, ningún export bajó |
-| Core Web Vitals | ⬜ no medido |
+| Lighthouse (laboratorio) | ✅ [`measure/lighthouse.md`](measure/lighthouse.md) · trip-wire `scripts/lighthouse-watch.mjs` |
+| Core Web Vitals (campo, CrUX) | ⬜ **no medido** — es lo que Google usa. PSI sin key da 429 |
 | GSC por API | ⬜ manual — [`D-01`](DECISIONES.md#d-01) |
 
 ## 2. Indexación — ✅ arreglado, falta deploy
@@ -202,6 +203,35 @@ título largo se salía de pantalla en 360px.
 > ⚠️ **Esto es auditoría de código, no de render.** No hay navegador headless en el
 > entorno y no se instaló uno. **Nadie miró el sitio a 360px todavía**, y eso no lo
 > reemplaza un `grep`.
+
+## 4quater. Rendimiento — medido por primera vez el 2026-12-16
+
+**Antes de esto no había ninguna corrida de Lighthouse en el repo.** Ahora hay una
+serie, un script y un audit: [`audit/audit-perf-2026-12-16.md`](audit/audit-perf-2026-12-16.md).
+
+| Página | Perf | A11y | BP | SEO |
+|---|---|---|---|---|
+| Home | 90 → **90** | 92 → **100** | 100 | 92 → **100** |
+| Post | 74 → **92** | 92 → **100** | 100 | 92 → **100** |
+
+**El hallazgo grande es el post, no la home.** Las imágenes del cuerpo de un post
+salen de Markdown y no pasaban por `next/image`: **914 KB de imágenes sin optimizar**,
+bajándose antes de que pintara el primer párrafo. Un PNG solo pesaba 355 KB. Con el
+optimizador y `loading="lazy"`, la página pasó de **1.322 KB a 485 KB** y el LCP de
+**8.486 ms a 2.278 ms**. Son 14 de los 15 posts del sitemap.
+
+**La home se queda en 90 y el techo está en ~95.** Está medido, no estimado: el LCP
+simulado sólo reacciona al peso del **JavaScript** (~3,6 ms por KB), y la home sirve
+299 KB. Sacar framer-motion entero —19 componentes— vale **175 ms y cero puntos**; se
+midió con la biblioteca stubbeada antes de tocar nada. El refactor no se hizo por eso.
+
+**Lo que se revirtió:** `content-visibility: auto` en las secciones. No movió el score
+y rompía `/#contact` en carga fría por 2.731 px.
+
+> ⚠️ **Esto es laboratorio.** Lo que Google usa para rankear es el campo (CrUX), y
+> **sigue sin medir** — [`E1`](ANTIPATRONES.md#e1).
+
+---
 
 ## 5. Qué sigue
 

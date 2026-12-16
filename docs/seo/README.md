@@ -115,6 +115,13 @@ docs/seo/
 └── GLOSSARY.md
 ```
 
+Dos trip-wires, y miden cosas distintas:
+
+```
+scripts/seo-watch.mjs         ← sitemap, canarios, robots, metadata, grafo de entidad
+scripts/lighthouse-watch.mjs  ← Lighthouse móvil, mediana de N corridas
+```
+
 El crudo no vive acá: está en
 [`../analytics/data/`](../analytics/data/README.md), una carpeta por fuente, **con
 ventana obligatoria**.
