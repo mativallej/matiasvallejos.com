@@ -8,6 +8,7 @@ import remarkGfm from "remark-gfm"
 import remarkRehype from "remark-rehype"
 import rehypeSlug from "rehype-slug"
 import rehypeStringify from "rehype-stringify"
+import { rehypeOptimizeImages } from "./rehype-images"
 
 /**
  * Las notas de libros. El origen es el vault de Obsidian, pero acá nunca se lo
@@ -114,6 +115,7 @@ export const getConcept = cache(
       .use(remarkGfm)
       .use(remarkRehype)
       .use(rehypeSlug)
+      .use(rehypeOptimizeImages)
       .use(rehypeStringify)
       .process(concept.content)
     return { ...concept, html: String(file) }
@@ -216,6 +218,7 @@ export const getNoteBySlug = cache(async (slug: string): Promise<NoteWithHtml | 
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeSlug)
+    .use(rehypeOptimizeImages)
     .use(rehypeStringify)
     .process(note.content)
 

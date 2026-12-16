@@ -9,6 +9,7 @@ import remarkRehype from "remark-rehype"
 import rehypeSlug from "rehype-slug"
 import rehypeAutolinkHeadings from "rehype-autolink-headings"
 import rehypeStringify from "rehype-stringify"
+import { rehypeOptimizeImages } from "./rehype-images"
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog")
 const WORDS_PER_MINUTE = 200
@@ -186,6 +187,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPostWithHtm
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "wrap" })
+    .use(rehypeOptimizeImages)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content)
 

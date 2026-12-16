@@ -7,6 +7,7 @@ import remarkParse from "remark-parse"
 import remarkGfm from "remark-gfm"
 import remarkRehype from "remark-rehype"
 import rehypeStringify from "rehype-stringify"
+import { rehypeOptimizeImages } from "./rehype-images"
 
 const REFLEXIONES_DIR = path.join(process.cwd(), "content/reflexiones")
 
@@ -67,6 +68,7 @@ export const getReflexionBySlug = cache(async (slug: string): Promise<ReflexionW
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype)
+    .use(rehypeOptimizeImages)
     .use(rehypeStringify)
     .process(content)
 
