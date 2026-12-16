@@ -20,7 +20,16 @@ export async function generateMetadata({
   const { locale } = await params
   const isEs = locale === "es"
   return {
-    title: isEs ? "Sobre mí" : "About",
+    // `absolute` saltea el template del layout, que agregaria " · Matias Vallejos"
+    // y dejaria el nombre dos veces. Va primero el nombre porque esta es la pagina
+    // de la entidad: media con 157 impresiones y 0,64% de CTR con el title anterior
+    // ("About · Matias Vallejos"), que enterraba el nombre al final.
+    // docs/seo/ANTIPATRONES.md#b5
+    title: {
+      absolute: isEs
+        ? "Matias Vallejos — quién soy y cómo trabajo"
+        : "Matias Vallejos — who I am and how I work",
+    },
     description: isEs
       ? "Matías Vallejos — Emprendedor, founder de Tegu. Builder, emprendedor y escritor desde Córdoba, Argentina."
       : "Matias Vallejos — Entrepreneur, founder of Tegu. Builder, entrepreneur and writer from Córdoba, Argentina.",

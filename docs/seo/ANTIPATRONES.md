@@ -177,6 +177,10 @@ curl -s https://www.matiasvallejos.com/about \
 > la causa es el mismo error que [`D1`](#d1) describe. El título es un síntoma; la
 > página vacía es la causa.
 
+> ✅ **Cerrado el 2026-12-16, pendiente de deploy.** Matías reescribió `/about`:
+> `AboutIntro`, `WhatIDo` y `AboutTimeline`, **3.123 caracteres de texto visible**
+> contra el placeholder anterior. Medido contra un build local.
+
 **Guardia: `ninguna`.** Un `test` que prohíba publicar una ruta del sitemap cuyo cuerpo
 tenga menos de N palabras la atajaría, y **el umbral es de Matías**, no del test.
 
@@ -266,8 +270,12 @@ Engineer who bridges code and product"*. **`jobTitle` es el renglón que Google
 muestra debajo del nombre en un panel**: dos respuestas no es matiz de copy, es la
 entidad diciendo dos cosas.
 
-**Guardia: `ninguna`.** **Bloqueado por [`D-05`](DECISIONES.md#d-05).** Es cómo se
-presenta una persona — no lo decide un agente.
+> ✅ **Cerrado el 2026-12-16, pendiente de deploy.** Matías cerró
+> [`D-05`](DECISIONES.md#d-05) y los cuatro lugares dicen lo mismo. Verificado contra
+> un build local: `jobTitle` y `<title>` dan los dos *"Entrepreneur, founder of Tegu"*.
+
+**Guardia: `ninguna`.** Era, y sigue siendo, **cómo se presenta una persona**: si la
+frase cambia, la cambia Matías, no un agente.
 
 <a id="a4"></a>
 
@@ -421,7 +429,16 @@ caracteres, el nombre al final. Medido: **157 impresiones, 1 clic, 0,64% de CTR,
 posición 10,79.** Rankea y falla en el clic — es el caso de libro de "arreglá el
 título", no "escribí más contenido".
 
-**Guardia: `ninguna`.** Relacionado con [`D-04`](DECISIONES.md#d-04).
+> ✅ **Cerrado el 2026-12-16, pendiente de deploy.** El `<title>` pasa a
+> *"Matias Vallejos — quién soy y cómo trabajo"*, con `absolute` para saltear el
+> template del layout, que si no dejaba el nombre dos veces.
+>
+> ⚠️ **No es el mismo que el de la home a propósito.** [`D-04`](DECISIONES.md#d-04-cierre)
+> decidió que la home gana el SERP del nombre; dos títulos idénticos las pondrían a
+> competir entre ellas, que es justo lo que esa decisión viene a cerrar.
+
+**Guardia: `trip-wire`** — `seo-watch.mjs` mide el largo y los repetidos, no si el
+nombre va primero. Eso sigue sin guardia.
 
 ---
 

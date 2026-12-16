@@ -4,7 +4,7 @@
 [`audit/`](audit/README.md) ni una serie como [`measure/`](measure/README.md). Es lo
 que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 
-**Última actualización:** 2026-12-16 (segunda del día)
+**Última actualización:** 2026-12-16 (cierre de sesión)
 
 > **Qué es cada cosa, para no buscar dos veces.** [`README`](README.md) es la puerta ·
 > [`POSICIONAMIENTO`](POSICIONAMIENTO.md) es a quién le vende el sitio ·
@@ -169,12 +169,46 @@ followers*, y lo asimétrico de la cuenta no es su tamaño.
 > el número en este repo, así que ya no puede divergir **dentro** del sitio — pero
 > entre los dos sitios sí, y eso lo resuelve Matías.
 
+## 4ter. Lo que se arregló el 2026-12-16 — todo pendiente de deploy
+
+| | Antes | Ahora |
+|---|---|---|
+| **Errores de tipos** | **12**, escondidos por `ignoreBuildErrors` | **0** |
+| URLs en el sitemap | 25 | **106** |
+| Grupos de `robots.txt` desalineados | 9 | **0** |
+| `<title>` sobre 60 | 10 | **7** — los 7 son títulos de artículos de Matías |
+| `description` sobre 155 | 21 | **1** |
+| `/products` | **404** con 33 impresiones | **301** a `/projects` |
+| `/es` | title y description **en inglés** | en español |
+| `llms.txt` | *"Product Engineer"* | *"Emprendedor, founder de Tegu"* |
+| `Person.alternateName` | ausente | las dos variantes de D-06 |
+| `ProfilePage` | ausente | en la home, **sólo** el locale por defecto |
+| `/about` | placeholder *"We're working on it"* | 3.123 caracteres de texto real |
+| `<title>` de `/about` | *"About · Matias Vallejos"* | el nombre primero |
+| Páginas de proyecto | eyebrow *"Estamos trabajando en esto."* | etiqueta neutra |
+| `dateModified` | siempre `datePublished` | sólo si el post declara `updated` |
+| Invariantes rotas | 2 | **0** |
+
+### Mobile
+
+Auditado el 2026-12-16 sobre lo que se construyó esta sesión. **Sin `whitespace-nowrap`
+sin acotar, sin anchos fijos de tres dígitos, sin grillas que no colapsen, `viewport`
+correcto y gutter de 16px en las cuatro páginas tocadas.** Los SVG escalan con
+`w-full` y su texto compensa el factor con `useVizScale()`.
+
+Se arregló un desborde real: el tooltip del gráfico tenía `whitespace-nowrap` y un
+título largo se salía de pantalla en 360px.
+
+> ⚠️ **Esto es auditoría de código, no de render.** No hay navegador headless en el
+> entorno y no se instaló uno. **Nadie miró el sitio a 360px todavía**, y eso no lo
+> reemplaza un `grep`.
+
 ## 5. Qué sigue
 
 **Lo mecánico está hecho.** Lo que queda, en orden:
 
 1. **Desplegar la rama.** Es lo único que separa todo esto de estar en producción.
-2. **`/about` escrita** — hoy sirve un placeholder con 157 impresiones. En curso.
+2. ~~`/about` escrita~~ — **hecho**.
 3. **Una URL por oferta** ([`D-10`](DECISIONES.md#d-10)) — el pitch existe en la home
    y no se puede linkear desde LinkedIn, que es el canal real.
 4. **El `0 → 5.020` como página propia** ([`D-11`](DECISIONES.md#d-11)) — la prueba,
