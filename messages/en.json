@@ -478,7 +478,9 @@
     "principlesTitle": "How I decide what gets in",
     "metricsTitle": "How I measure it",
     "caveatTitle": "The open part",
-    "articleCta": "Read the method in full"
+    "articleCta": "Read the method in full",
+    "contactCta": "Let's talk",
+    "aboutCta": "About me"
   },
   "PlanSection": {
     "label": "The plan",

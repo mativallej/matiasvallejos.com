@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { setRequestLocale, getTranslations } from "next-intl/server"
+import { Link } from "@/i18n/navigation"
 import { Navbar } from "@/components/navbar"
 import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
@@ -63,6 +64,30 @@ export default async function PlanPage({
         title={t("title")}
         titleAccent={t("titleAccent")}
         description={t("description")}
+        meta={
+          // Mismo par que los otros hero: contacto como accion principal, y el
+          // about como la secundaria para el que todavia no sabe quien escribe esto.
+          <div className="mt-1 flex flex-wrap items-center gap-3">
+            <Link
+              href="/#contact"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#FB923C]/40 bg-[#FB923C]/[0.07] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FB923C] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/[0.12]"
+            >
+              {t("contactCta")}
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                →
+              </span>
+            </Link>
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-2 rounded-full border border-[#3D3935]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
+            >
+              {t("aboutCta")}
+              <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                →
+              </span>
+            </Link>
+          </div>
+        }
       />
 
       {/* La fecha va arriba, antes de la línea de tiempo: la antigüedad es parte

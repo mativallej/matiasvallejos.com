@@ -478,7 +478,9 @@
     "principlesTitle": "Con qué criterio decido qué entra",
     "metricsTitle": "Cómo me mido",
     "caveatTitle": "La parte abierta",
-    "articleCta": "Leer el método en largo"
+    "articleCta": "Leer el método en largo",
+    "contactCta": "Hablemos",
+    "aboutCta": "Sobre mí"
   },
   "PlanSection": {
     "label": "El plan",
