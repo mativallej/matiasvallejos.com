@@ -124,30 +124,34 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
           <BadgeStatic copy={copy} />
         </div>
       ) : (
-        <div className={`relative w-full ${height}`}>
-          {/* La pared de ladrillos, apoyada en el piso a los dos lados de la
-              credencial: sin esto la credencial cuelga sola en una franja vacia de
-              620px.
+        /* Tres columnas en desktop: la pared, la credencial, la pared.
 
-              Va por encima del canvas para que se pueda hacer clic —cada ladrillo
-              lleva a su fuente—, y el hueco entre ladrillo y ladrillo deja pasar el
-              puntero, asi la credencial se sigue pudiendo arrastrar.
+           Antes el canvas ocupaba el ancho entero y las paredes se le montaban
+           encima, que es lo unico que las hacia clickeables —el canvas se come el
+           puntero— pero tambien lo que tapaba la credencial cuando se la tiraba para
+           el costado. Con una columna para cada cosa no se pisan: la credencial
+           nunca queda abajo de un ladrillo y los ladrillos siguen siendo links.
 
-              Desde `md` nada mas: abajo de eso no hay costados que llenar, y la
-              pared entera va debajo del canvas. */}
+           `items-end` apoya las dos paredes en el piso de la franja.
+
+           En el telefono la grilla no existe: el canvas va a lo ancho y la pared
+           entera va abajo, que es donde entra. */
+        <div
+          className={`relative w-full ${height} ${
+            variant === "home"
+              ? "md:grid md:grid-cols-[1fr_minmax(300px,44%)_1fr] md:items-end md:gap-2"
+              : ""
+          }`}
+        >
           {variant === "home" && (
-            <>
-              <WordPile
-                half="left"
-                className="absolute bottom-0 left-0 hidden w-[34%] md:flex"
-              />
-              <WordPile
-                half="right"
-                className="absolute bottom-0 right-0 hidden w-[34%] md:flex"
-              />
-            </>
+            <WordPile half="left" className="hidden md:flex" />
           )}
-          {mode === "3d" && <Lanyard copy={copy} active={inView} />}
+          <div className="relative h-full">
+            {mode === "3d" && <Lanyard copy={copy} active={inView} />}
+          </div>
+          {variant === "home" && (
+            <WordPile half="right" className="hidden md:flex" />
+          )}
         </div>
       )}
 
