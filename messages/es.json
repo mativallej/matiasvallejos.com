@@ -10,7 +10,7 @@
       },
       "founder": {
         "title": "Emprendedor",
-        "description": "Co-founder de Tegu, online en Córdoba desde marzo de 2026. Equipo de tres, bootstrap, cero inversores.",
+        "description": "Founder de Tegu, online en Córdoba desde marzo de 2026. Equipo de tres, bootstrap, cero inversores.",
         "link": "Conocé Tegu"
       },
       "writer": {
@@ -195,7 +195,7 @@
     "ctaAbout": "más sobre mí",
     "ctaPrimary": "Conocé Tegu",
     "ctaSecondary": "hablemos",
-    "tagline": "Emprendedor. Co-founder de <tegu>Tegu</tegu> y <docta>Docta Valley</docta>. Construyo producto desde Córdoba, Argentina.",
+    "tagline": "Founder @ <tegu>Tegu</tegu> — de 0 a 5.020 usuarios, bootstrap, desde Córdoba · Emprendedor",
     "taglineWriting": "<blog>Escribo</blog> para entenderme — y para que a otro le sirva.",
     "intro": "Para founders técnicos en LatAm que quieren shippear. Soy emprendedor — escribo código, hablo con usuarios y los trato como una sola disciplina. Construir desde Córdoba es harder que desde SF, y esa es la ventaja injusta. Construyendo Tegu (5.020 usuarios), Docta Valley (+300 builders) y open source (118K vistas en su lanzamiento).",
     "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: lanzar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas."
@@ -327,11 +327,11 @@
     "spanish": "Español"
   },
   "Meta": {
-    "title": "Matias Vallejos — Co-founder de Tegu y Docta Valley",
-    "description": "Co-founder de Tegu y Docta Valley. Construyo producto desde Córdoba, Argentina. Escribo para entenderme — y para que a otro le sirva.",
-    "ogAlt": "Matias Vallejos — Co-founder de Tegu y Docta Valley",
+    "title": "Matias Vallejos — Founder de Tegu",
+    "description": "Founder de Tegu y co-founder de Docta Valley. Construyo producto desde Córdoba, Argentina. Escribo para entenderme — y para que a otro le sirva.",
+    "ogAlt": "Matias Vallejos — Founder de Tegu",
     "identity": "Soy alguien que aprende a aprender, que escribe para entenderse y que construye desde la confianza, no desde el miedo. Escucho, cuido a la gente que tengo cerca y aporto valor a otros. Una identidad que no depende de un club, de una empresa ni de un aplauso.",
-    "jobTitle": "Emprendedor. Co-founder de Tegu y Docta Valley"
+    "jobTitle": "Emprendedor. Founder de Tegu y co-founder de Docta Valley"
   },
   "Navbar": {
     "tagline": "Matias Vallejos",

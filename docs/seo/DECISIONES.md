@@ -235,34 +235,35 @@ redacción; las cuatro palabras ya están decididas y **no se negocian**.
 
 ### ✅ La forma, cerrada — 2026-12-16 (Matías)
 
-> **"Emprendedor. Co-founder de Tegu y Docta Valley."**
+> **Tagline:** *"Founder @ Tegu — de 0 a 5.020 usuarios, bootstrap, desde Córdoba ·
+> Emprendedor"* · *"Founder @ Tegu — 0 to 5,020 users, bootstrapped, from Córdoba ·
+> Entrepreneur"*
+>
+> **`jobTitle`:** *"Emprendedor. Founder de Tegu y co-founder de Docta Valley"*
 
-Es lo que faltaba: la decisión de arriba cerró la **dirección** —builder, emprendedor,
-creador y escritor— y dejó la **forma** abierta, porque `jobTitle` es un string y eso
-son cuatro palabras. Esta redacción la eligió Matías, y suma Docta Valley, que no
-estaba en ninguno de los campos de la entidad.
+La decisión de arriba cerró la **dirección** y dejó la **forma** abierta. Esta es la
+forma, y suma Docta Valley, que no estaba en ningún campo de la entidad.
 
-Aplicada en los cinco lugares que publican el posicionamiento:
+**El reparto, que es el punto fino:** **Founder en Tegu, co-founder en Docta Valley.**
+Son dos relaciones distintas y el sitio las decía mezcladas — `llms.txt` abría con
+"founder de Tegu" y seguía con "Co-founder of Tegu", y `author-bio` decía
+"Co-fundé Docta Valley" al lado de "Founder de Tegu". Ahora cada empresa lleva la suya
+en los nueve lugares donde vive el posicionamiento: `Meta.jobTitle`, `Meta.title`,
+`Meta.ogAlt`, `Meta.description`, `Hero.tagline`, `About.foundations`, `WhatIDo`,
+`author-bio`, `llms.txt`, el `README`, el `manifest` y la `description` de `/about`.
 
-| Dónde | Qué dice ahora |
-|---|---|
-| `messages/*.json` → `Meta.jobTitle` | `Emprendedor. Co-founder de Tegu y Docta Valley` · `Entrepreneur. Co-founder of Tegu and Docta Valley` |
-| `Meta.title` y `Meta.ogAlt` | `Matias Vallejos — Co-founder de Tegu y Docta Valley` — sin la categoría, por largo |
-| `Meta.description` | igual que el título, más Córdoba y la línea de la escritura |
-| `Hero.tagline` | la misma frase, con Tegu y Docta Valley linkeados |
-| `public/llms.txt:3` | la misma frase, en inglés y sin el español mezclado |
+**Lo que queda anotado y no cierra un agente:**
 
-**Las dos cosas que esto abrió, cerradas el mismo día (Matías):**
-
-1. **Es `co-founder`, no `founder`** — en Tegu y en Docta Valley. Era la única lectura
-   consistente con el resto del sitio: `author-bio.tsx:43` ya decía *"Co-fundé Docta
-   Valley"*, la línea de tiempo cuenta *"un café en Chacabuco"* con un socio, y el
-   pitch dice *"equipo de tres"*. `author-bio.tsx` no se tocó: ahora coincide.
-2. **El `<title>` entra bajo el corte.** Lleva la frase sin la categoría de adelante:
-   51 caracteres en español y 53 en inglés, contra los 61 y 64 que daba la frase
-   entera. `Meta.description` hace lo mismo y queda en 133 y 145, bajo los 155.
-   `jobTitle` sí lleva la frase completa, con "Emprendedor" adelante: es el campo del
-   que Google arma el renglón del panel y ahí no hay corte de 60.
+1. **El `<title>` no lleva el tagline.** El tagline mide 89 caracteres en inglés y 91
+   en español; el `<title>` corta a los 60. Lleva `Matias Vallejos — Founder de Tegu`,
+   33 caracteres. Si el tagline tiene que estar en el SERP, hay que acortarlo primero.
+2. **El 5.020 del tagline está pendiente de reconciliar.** `src/data/bip.ts:24` lo
+   marca: `tegu.ar/building-in-public` publica "3.000+ usuarios registrados" y acá el
+   pitch dice 5.020. Son el mismo dato en dos sitios públicos de la misma empresa, y
+   ahora el número está en el tagline de la home.
+3. **El `· Entrepreneur` del tagline en español** quedó tal cual lo escribió Matías en
+   el documento de marca, pero el resto del sitio usa "Emprendedor"; acá se tradujo
+   para no mezclar idiomas en la misma línea.
 
 ### Dónde sigue viviendo el posicionamiento viejo
 

@@ -31,8 +31,8 @@ export async function generateMetadata({
         : "Matias Vallejos — who I am and how I work",
     },
     description: isEs
-      ? "Matías Vallejos — Co-founder de Tegu y Docta Valley. Builder, emprendedor y escritor desde Córdoba, Argentina."
-      : "Matias Vallejos — Co-founder of Tegu and Docta Valley. Builder, entrepreneur and writer from Córdoba, Argentina.",
+      ? "Matías Vallejos — Founder de Tegu y co-founder de Docta Valley. Builder, emprendedor y escritor desde Córdoba, Argentina."
+      : "Matias Vallejos — Founder of Tegu and co-founder of Docta Valley. Builder, entrepreneur and writer from Córdoba, Argentina.",
     alternates: buildAlternates("/about", locale as Locale),
   }
 }

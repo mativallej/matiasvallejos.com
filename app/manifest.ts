@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Matias Vallejos",
     short_name: "Matias",
     description:
-      "Entrepreneur. Co-founder of Tegu and Docta Valley. Building product from Córdoba, Argentina.",
+      "Founder of Tegu and co-founder of Docta Valley. Building product from Córdoba, Argentina.",
     start_url: "/",
     display: "standalone",
     background_color: "#080706",
