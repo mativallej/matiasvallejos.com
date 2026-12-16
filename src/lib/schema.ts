@@ -30,6 +30,18 @@ export function personSchema(meta: PersonMeta) {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Matias Vallejos",
+    /**
+     * Las variantes con las que se lo busca — D-06, cerrada el 2026-12-16.
+     *
+     * No son decorativas: `matias vallejo`, sin la s final, junta **70 impresiones
+     * propias en posicion 7,31**, cuatro posiciones peor que la forma canonica, y
+     * sin esto Google no tiene como saber que son la misma persona.
+     *
+     * **Solo van las que Matias confirmo.** Un `alternateName` inventado es una
+     * afirmacion falsa sobre una persona real, en el formato que Google lee como
+     * verdad declarada.
+     */
+    alternateName: ["Matías Vallejos", "Matias Vallejo"],
     url: SITE_URL,
     image: absoluteUrl("/images/me.webp"),
     jobTitle: meta.jobTitle,
@@ -88,6 +100,29 @@ export function rootGraph(meta: PersonMeta) {
   return {
     "@context": "https://schema.org",
     "@graph": [personSchema(meta), organizationSchema(), websiteSchema()],
+  }
+}
+
+export const PROFILE_PAGE_ID = `${SITE_URL}/#profilepage`
+
+/**
+ * `ProfilePage` con `mainEntity` apuntando a la `Person`.
+ *
+ * Es la diferencia entre *"esta pagina menciona a alguien"* y *"esta pagina **es**
+ * la pagina de esta persona"*, que es la senal de la que sale un Knowledge Panel.
+ *
+ * **Va solo en la home**, no en el layout: D-04, cerrada por Matias el 2026-12-16.
+ * Si viajara a todas las rutas, las diez URLs que hoy se pelean el SERP del nombre
+ * dirian las diez lo mismo, que es justo el problema que esto viene a resolver.
+ */
+export function profilePageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": PROFILE_PAGE_ID,
+    url: SITE_URL,
+    mainEntity: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   }
 }
 
