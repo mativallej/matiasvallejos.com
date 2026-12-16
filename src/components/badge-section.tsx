@@ -6,6 +6,7 @@ import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { SocialLinks } from "./social-links"
+import { WordPile } from "./word-pile"
 import type { BadgeCopy } from "./badge-texture"
 
 // three + rapier pesan. No se bajan hasta que la seccion esta por entrar en pantalla.
@@ -124,8 +125,36 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
         </div>
       ) : (
         <div className={`relative w-full ${height}`}>
+          {/* La pared de ladrillos, apoyada en el piso a los dos lados de la
+              credencial: sin esto la credencial cuelga sola en una franja vacia de
+              620px.
+
+              Va por encima del canvas para que se pueda hacer clic —cada ladrillo
+              lleva a su fuente—, y el hueco entre ladrillo y ladrillo deja pasar el
+              puntero, asi la credencial se sigue pudiendo arrastrar.
+
+              Desde `md` nada mas: abajo de eso no hay costados que llenar, y la
+              pared entera va debajo del canvas. */}
+          {variant === "home" && (
+            <>
+              <WordPile
+                half="left"
+                className="absolute bottom-0 left-0 hidden w-[34%] md:flex"
+              />
+              <WordPile
+                half="right"
+                className="absolute bottom-0 right-0 hidden w-[34%] md:flex"
+              />
+            </>
+          )}
           {mode === "3d" && <Lanyard copy={copy} active={inView} />}
         </div>
+      )}
+
+      {/* En el telefono el muro va abajo, acotado: a 343px de ancho la lista entera
+          son diez filas de pildoras y se come la pantalla. */}
+      {variant === "home" && (
+        <WordPile limit={24} className="mb-5 px-2 md:hidden" />
       )}
 
       {/* La pista y el credito quedan pegados al canvas: hablan de el. */}
