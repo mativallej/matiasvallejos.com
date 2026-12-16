@@ -25,7 +25,12 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/images/emoji-512.webp",
         sizes: "512x512",
         type: "image/webp",
-        purpose: "any maskable",
+        // `any`, no `maskable`. Un icono maskable necesita zona segura —el contenido
+        // dentro del 80% central— porque Android lo recorta a circulo o squircle.
+        // No hay un asset con ese padding: declararlo igual significa publicar un
+        // icono que se va a ver cortado. Si alguna vez se genera uno, va como una
+        // entrada aparte con `purpose: "maskable"`.
+        purpose: "any",
       },
     ],
   }

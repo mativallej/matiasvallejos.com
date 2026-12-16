@@ -18,7 +18,7 @@ const cardVariants = {
     scale: 1,
     transition: {
       duration: 0.4,
-      ease: "easeOut",
+      ease: "easeOut" as const,
       delay: i * 0.08,
     },
   }),
@@ -32,7 +32,7 @@ export function Products() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-mono text-caption text-[#A8A29E] uppercase">

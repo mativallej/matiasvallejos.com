@@ -63,7 +63,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                 initial={{ opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, ease: "easeOut", delay: (i % 4) * 0.05 }}
+                transition={{ duration: 0.45, ease: "easeOut" as const, delay: (i % 4) * 0.05 }}
                 className="relative py-4 md:py-5"
               >
                 <span

@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Link } from "@/i18n/navigation"
-import { buildAlternates } from "@/lib/seo"
+import { buildAlternates, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { CaseMetrics } from "@/components/case-metrics"
 
@@ -80,11 +80,11 @@ export async function generateMetadata({
   const title = `Docta Valley — ${c.label}`
   return {
     title,
-    description: c.intro,
+    description: metaDescription(c.intro),
     alternates: buildAlternates("/case-study/docta-valley", locale as Locale),
     openGraph: {
       title,
-      description: c.intro,
+      description: metaDescription(c.intro),
       type: "article",
       url: "https://www.matiasvallejos.com/case-study/docta-valley",
       images: [`https://www.matiasvallejos.com${IMAGES.gallery[0]}`],

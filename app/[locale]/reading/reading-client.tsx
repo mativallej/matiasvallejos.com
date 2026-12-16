@@ -306,7 +306,7 @@ export function ReadingClient({
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.28, ease: "easeOut" }}
+              transition={{ duration: 0.28, ease: "easeOut" as const }}
             >
               <div className="flex items-center gap-3">
                 <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
@@ -396,7 +396,7 @@ export function ReadingClient({
                     initial={{ opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
                     exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
+                    transition={{ duration: 0.25, ease: "easeOut" as const }}
                     className="overflow-hidden"
                   >
                     <p className="mt-5 max-w-[46ch] text-[14px] leading-relaxed text-[#A8A29E] md:text-[15px]">

@@ -20,7 +20,7 @@ const rowVariants: Variants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut", delay: Math.min(i, 8) * 0.05 },
+    transition: { duration: 0.4, ease: "easeOut" as const, delay: Math.min(i, 8) * 0.05 },
   }),
 }
 

@@ -67,7 +67,7 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
-                transition={{ duration: 0.45, ease: "easeOut", delay: i * 0.06 }}
+                transition={{ duration: 0.45, ease: "easeOut" as const, delay: i * 0.06 }}
                 style={{ "--spine-h": `${height}px` } as CSSProperties}
                 className="group shrink-0 h-[var(--spine-h)] w-[52px] md:w-[58px] hover:h-[292px] hover:w-[196px] transition-[width,height] duration-300 ease-out"
               >

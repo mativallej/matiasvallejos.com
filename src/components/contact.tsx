@@ -99,7 +99,7 @@ export function Contact() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.45, ease: "easeOut", delay: i * 0.14 }}
+            transition={{ duration: 0.45, ease: "easeOut" as const, delay: i * 0.14 }}
             className="relative self-start max-w-[92%]"
           >
             <div className={`bg-[#1C1917] px-5 py-3.5 rounded-[20px] ${i === 1 ? "rounded-bl-[6px]" : ""}`}>
@@ -125,7 +125,7 @@ export function Contact() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              transition={{ duration: 0.35, ease: "easeOut" as const }}
               className="relative self-end max-w-[92%] mt-2"
             >
               <div className="bg-[#FB923C] px-5 py-3.5 rounded-[20px] rounded-br-[6px]">

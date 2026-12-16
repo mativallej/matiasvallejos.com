@@ -26,7 +26,15 @@ export async function generateMetadata({
   if (!note) return {}
 
   return {
-    title: `${note.title} — ${note.author}`,
+    // 60 caracteres incluido el sufijo " · Matias Vallejos" que agrega el layout,
+    // que son 18 fijos. Si el autor no entra, se cae: ya esta en la pagina y en el
+    // h1. docs/seo/ANTIPATRONES.md#b3
+    title:
+      `${note.title} — ${note.author}`.length <= 60 - 18
+        ? `${note.title} — ${note.author}`
+        : note.title.length <= 60 - 18
+          ? note.title
+          : `${note.title.slice(0, 60 - 19).trimEnd()}…`,
     description: metaDescription(
       note.focused ||
         `Mis notas de ${note.title}, de ${note.author}: de qué va el libro y el índice de conceptos que me llevé.`,

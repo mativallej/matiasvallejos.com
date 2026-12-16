@@ -62,7 +62,7 @@ export function NotesIndex({ notes }: { notes: NoteEntry[] }) {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.4, ease: "easeOut", delay: Math.min(g, 4) * 0.06 }}
+            transition={{ duration: 0.4, ease: "easeOut" as const, delay: Math.min(g, 4) * 0.06 }}
           >
             {/* La cabecera del rubro: la ruta, de qué va, y cuántas hay. */}
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">

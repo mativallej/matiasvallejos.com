@@ -32,7 +32,7 @@ function Curve({ from, to }: { from: string; to: string }) {
           initial={{ pathLength: 0 }}
           whileInView={{ pathLength: 1 }}
           viewport={inView}
-          transition={{ duration: 1.1, ease: "easeInOut" }}
+          transition={{ duration: 1.1, ease: "easeInOut" as const }}
         />
         <motion.circle
           cx="198"
@@ -97,7 +97,7 @@ function Specimen() {
         initial={{ opacity: 0, y: 8 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={inView}
-        transition={{ duration: 0.45, ease: "easeOut" }}
+        transition={{ duration: 0.45, ease: "easeOut" as const }}
         className="font-serif text-[46px] leading-[0.8] text-[#FAFAF9]"
       >
         Aa
@@ -170,7 +170,7 @@ export function WhatIDo() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
         <div className="flex items-center justify-between gap-4 mb-6">
           <h2 className="font-mono text-caption text-[#A8A29E] uppercase tracking-[0.08em]">
@@ -220,7 +220,7 @@ export function WhatIDo() {
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, ease: "easeOut", delay: i * 0.07 }}
+              transition={{ duration: 0.4, ease: "easeOut" as const, delay: i * 0.07 }}
             >
               {card.external ? (
                 <a href={card.href} target="_blank" rel="noopener noreferrer" className={className}>

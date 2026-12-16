@@ -73,7 +73,7 @@ export function Footer() {
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.6, ease: "easeOut" as const }}
       className="px-4 lg:px-8 pt-16 pb-8 max-w-[1080px] mx-auto border-t border-[#3D3935]"
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 md:gap-8">
@@ -91,7 +91,7 @@ export function Footer() {
               transition={{
                 duration: 1.6,
                 repeat: Infinity,
-                ease: "easeInOut",
+                ease: "easeInOut" as const,
                 delay: i * 0.2,
               }}
               whileHover={{ opacity: 1, scale: 1.05 }}

@@ -8,7 +8,7 @@ import { Link } from "@/i18n/navigation"
 import { JsonLd } from "@/components/json-ld"
 import { products } from "@/data/products"
 import { breadcrumbSchema, creativeWorkSchema } from "@/lib/schema"
-import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
+import { buildAlternates, buildBreadcrumbs, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { CaseMetrics } from "@/components/case-metrics"
 
@@ -26,18 +26,18 @@ export async function generateMetadata({
   if (!project) return { title: "Project Not Found" }
   return {
     title: project.title,
-    description: project.description,
+    description: metaDescription(project.description),
     alternates: buildAlternates(`/projects/${slug}`, locale as Locale),
     openGraph: {
       title: project.title,
-      description: project.description,
+      description: metaDescription(project.description),
       type: "article",
       url: `https://www.matiasvallejos.com/projects/${slug}`,
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
-      description: project.description,
+      description: metaDescription(project.description),
     },
   }
 }
@@ -87,6 +87,10 @@ export default async function ProjectCaseStudyPage({
             </span>
           ) : null}
           <span className="font-mono text-caption text-[#57534E] uppercase tracking-[0.12em]">
+            {/* Si el proyecto no declara `subtitle`, cae en una etiqueta neutra.
+                Antes caia en "Estamos trabajando en esto", que es un placeholder y
+                estaba a la vista en las tres paginas de proyecto, con 61 impresiones
+                entre ellas. Lo bueno es poner el subtitle real en products.ts. */}
             {project.subtitle ?? t("title")}
           </span>
         </div>

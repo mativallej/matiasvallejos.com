@@ -43,7 +43,7 @@ export function WritingCard({ entries }: { entries: WritingEntry[] }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.3, ease: "easeOut" }}
+          transition={{ duration: 0.3, ease: "easeOut" as const }}
           className="flex-1 flex flex-col justify-center"
         >
           <span

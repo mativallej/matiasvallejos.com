@@ -13,7 +13,7 @@ const rowVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut", delay: i * 0.08 },
+    transition: { duration: 0.4, ease: "easeOut" as const, delay: i * 0.08 },
   }),
 }
 
@@ -142,7 +142,7 @@ export function Press({ locale }: { locale: string }) {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-mono text-caption text-[#A8A29E] uppercase">
@@ -158,7 +158,7 @@ export function Press({ locale }: { locale: string }) {
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
+            transition={{ duration: 0.5, ease: "easeOut" as const }}
           >
             <VideoPlayer item={featuredVideo} />
           </motion.div>

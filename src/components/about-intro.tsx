@@ -69,7 +69,7 @@ export function AboutIntro() {
             <motion.h1
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
+              transition={{ duration: 0.6, ease: "easeOut" as const }}
               className="font-serif text-[28px] sm:text-[36px] md:text-[44px] font-normal leading-[1.14] tracking-[-0.03em] text-balance"
             >
               <span className="text-[#FAFAF9]">{tHero("identityShort")}</span>{" "}
