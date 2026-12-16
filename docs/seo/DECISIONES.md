@@ -342,6 +342,59 @@ reflexiones sí, los conceptos de las notas no —viven como ancla dentro de la 
 
 **Quién decide:** Matías. **Forma de la respuesta:** a, b (con el número) o c.
 
+### 🔸 Medido — 2026-12-16
+
+Matías: *"las notas son muy importantes, los blogs también"*. Antes de decidir, los
+números, porque **cambian cuál de las tres opciones es razonable**:
+
+| Tipo | Cuántos | Mediana de palabras | Bajo 150 palabras | En el sitemap |
+|---|---|---|---|---|
+| Posts | 15 | **982** | **0 de 15** | ✅ los 15 |
+| Notas (hub por libro) | 14 | 98 | 14 de 14 | ❌ |
+| **Conceptos** | **166** | **79** | **120 de 166** | ❌ |
+| Reflexiones | 1 | 1.046 | 0 de 1 | ❌ |
+
+```bash
+find content/concepts -name '*.md' | wc -l    # → 166
+ls content/blog/*.md | wc -l                   # → 15
+```
+
+**Los tres grupos son casos distintos y mezclarlos es el error:**
+
+**1. Los posts ya están resueltos.** Mediana de 982 palabras, ninguno fino. Están los
+15 en el sitemap y 12 tienen impresiones. Su único problema es el lado `/es/`, que es
+[`D-03`](#d-03), no éste.
+
+**2. Las 14 notas son hubs y los hubs se juzgan por sus enlaces, no por su texto.**
+98 palabras es poco para un artículo y normal para un índice. Son 14, cada una sobre
+un libro distinto, y son el nivel que le da estructura a los 166 conceptos. **No hay
+argumento para dejarlas afuera.**
+
+**3. Los 166 conceptos son la decisión de verdad.** Meterlos todos **multiplica el
+sitio por ocho** —de 25 URLs a más de 200— de una sola vez, y:
+
+- **120 de 166 tienen menos de 150 palabras.** El más corto tiene **3**.
+- Los más cortos son **sólo la cita de un libro ajeno, sin comentario propio**. Eso es
+  fino, es duplicado —la cita existe en otro lado— y es texto de un tercero.
+- Los que **sí** traen análisis propio son otra cosa y valen: el de *Escaping the
+  Build Trap* sobre betting tiene ~250 palabras de lectura suya, y eso no está en
+  ninguna otra parte de internet.
+
+**El corte natural no es el largo total: es si hay algo propio además de la cita.**
+Un concepto con comentario aporta lo que ninguna otra página aporta; uno que es sólo
+la cita, no. Es medible —palabras fuera del `>` del blockquote— **y el número lo pone
+Matías**, no el test.
+
+> ⚠️ **Y hay un problema aparte que hay que arreglar igual, entren o no al índice.**
+> El `<title>` de un concepto es **la cita entera**: mediana de **84 caracteres**,
+> **106 de 166 pasan los 60**, el peor tiene **266**. El slug más largo tiene **245
+> caracteres**. Un título de 266 caracteres se corta y Google elige él qué mostrar.
+> Esto es [`B3`](ANTIPATRONES.md#b3) a escala y **no depende de esta decisión.**
+
+**Y lo primero de todo, que no es una decisión:** `/notes` y `/reading` devuelven
+**404 en producción**. La rama no está desplegada. **Hoy no hay una sola nota
+indexada, ni puede haberla.**
+
 ---
 
 <a id="d-09"></a>

@@ -89,6 +89,33 @@ mismo texto en dos URLs — y lo está resolviendo por su cuenta. Es
 [`D-03`](DECISIONES.md#d-03), y **hasta que se cierre no hay fix correcto**, sólo
 pintura sobre el síntoma.
 
+### Notas, lectura y conceptos — nada de eso está indexado
+
+**Y la razón de fondo no es SEO: no está desplegado.**
+
+```bash
+curl -s -o /dev/null -w '%{http_code}\n' https://www.matiasvallejos.com/notes    # → 404
+curl -s -o /dev/null -w '%{http_code}\n' https://www.matiasvallejos.com/reading  # → 404
+```
+
+| Tipo | Cuántos | Producción | Sitemap |
+|---|---|---|---|
+| Posts | 15 | ✅ 200 | ✅ los 15 |
+| **Notas** (hub por libro) | 14 | **404** | ❌ |
+| **Conceptos** | **166** | **404** | ❌ |
+| Reflexiones | 1 | ✅ 200 | ❌ |
+| Case studies | 3 | ✅ 200, 172 impresiones | ❌ |
+
+**Dos cosas distintas, y hay que hacer las dos:**
+
+1. **Desplegar.** Mientras producción sirva `main`, no hay nada que indexar.
+2. **Ofrecerlas en el sitemap**, que hoy sólo lleva las 8 rutas estáticas, los 15
+   posts y los 3 proyectos.
+
+**Los 166 conceptos necesitan además una decisión** —[`D-08`](DECISIONES.md#d-08),
+medida el 2026-12-16—: 120 de los 166 tienen menos de 150 palabras y el más corto
+tiene 3. Meterlos todos multiplica el sitio por ocho de una vez.
+
 ### Lo que el sitio sirve y el sitemap no ofrece
 
 | Ruta | Estado |
@@ -169,6 +196,7 @@ Lo ejecutable sin esperar a nadie, en orden — detalle en [`ROADMAP.md`](ROADMA
 2. **Los tres `case-study/` al sitemap.** 172 impresiones sin ofrecer.
 3. ~~`/es` con su metadata en español~~ — **hecho el 2026-12-16**, falta deploy.
 4. **Las 18 descripciones bajo 155.**
+5. **Desplegar la rama.** Es lo que habilita notas y lectura: hoy son 404.
 
 Y lo que no es de SEO pero manda: **`/about` escrita**, y **una URL por oferta** — hoy
 el pitch existe en la home y no se puede linkear desde LinkedIn, que es el canal real.
