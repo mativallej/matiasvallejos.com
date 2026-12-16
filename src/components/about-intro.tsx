@@ -123,7 +123,19 @@ export function AboutIntro() {
                     href="https://tegu.ar"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#FAFAF9] hover:text-[#FB923C] transition-colors"
+                    className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
+                  >
+                    {chunks}
+                  </a>
+                ),
+                // `Hero.tagline` suma <docta> ademas de <tegu>. Sin este handler
+                // next-intl tira FORMATTING_ERROR y el parrafo entero no renderiza.
+                docta: (chunks) => (
+                  <a
+                    href="https://doctavalley.com.ar"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
                   >
                     {chunks}
                   </a>
@@ -135,7 +147,7 @@ export function AboutIntro() {
                 blog: (chunks) => (
                   <Link
                     href="/blog"
-                    className="text-[#FAFAF9] hover:text-[#FB923C] transition-colors"
+                    className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
                   >
                     {chunks}
                   </Link>

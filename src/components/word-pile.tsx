@@ -31,6 +31,15 @@ function hash(word: string): number {
   return Math.abs(h)
 }
 
+/**
+ * Lo que tarda un ladrillo en llegar después del anterior.
+ *
+ * 70ms es lo que hace que la pared se lea **ladrillo por ladrillo** y no como un
+ * bloque que aparece entero: cada uno alcanza a apoyarse antes de que caiga el que
+ * sigue. Con 21 ladrillos por lado, la pared tarda un segundo y medio en levantarse.
+ */
+const STEP = 0.07
+
 export function WordPile({
   half,
   limit,
@@ -122,7 +131,15 @@ export function WordPile({
             initial={reduced ? false : { opacity: 0, y: -10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ type: "spring", stiffness: 520, damping: 34, delay: i * 0.022 }}
+            transition={{
+              type: "spring",
+              stiffness: 620,
+              damping: 30,
+              // El lado derecho entra corrido medio paso, asi los ladrillos caen
+              // alternando izquierda y derecha en vez de de a dos a la vez: se lee
+              // como una sola pared levantandose, no como dos.
+              delay: i * STEP + (half === "right" ? STEP / 2 : 0),
+            }}
           >
             {external ? (
               <a href={href} target="_blank" rel="noopener noreferrer" className={style}>
