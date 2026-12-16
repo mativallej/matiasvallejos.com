@@ -103,6 +103,7 @@ está, la respuesta es **"no medido"** o una decisión abierta.
 ```
 docs/seo/
 ├── README.md          ← estás acá
+├── ESTADO.md          ← la foto viva: dónde quedó todo hoy. Empezá por acá en cada corrida
 ├── ANTIPATRONES.md    ← las formas en que esto se rompe, con su invariante y su guardia
 ├── DECISIONES.md      ← D-01 a D-09. Las cierra Matías. Append-only
 ├── ROADMAP.md         ← qué se está haciendo, en orden, y qué lo bloquea

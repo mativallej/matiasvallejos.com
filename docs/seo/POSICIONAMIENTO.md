@@ -172,3 +172,110 @@ que necesitás.
 | Si las 120 impresiones no-marca de `/case-study/tegu`, `/projects/docta-valley`, `/la-marca-es-producto` y `/building-in-public-open-source` son de este espacio | **Google anonimiza el 77% de las consultas.** No se va a saber nunca de cuáles vienen |
 | Cuánto de tu tráfico real viene de LinkedIn y X | `@vercel/analytics` emite y **ningún export bajó al repo** |
 | Si Clickie o Zolvers te superan en consultas de Tegu | Haría falta el drilldown de marca de `tegu.ar`, que vive en el otro repo |
+
+---
+
+## 7. Lo que el Brain cambia — 2026-12-16
+
+Matías abrió su vault de Obsidian (`brain-mativallej`, 1.601 notas). Lo que sigue
+sale de ahí. **Nada del contenido privado de ese vault se copia a este repo** — ver
+§8.
+
+### 7.1 · La marca ya está definida, y no dice "canal de ventas"
+
+`Personal Brand/Brand Identity/Foundations/Personal Brand.md` fija el posicionamiento
+y **contradice en parte el encuadre de este documento**:
+
+| | Lo que dice el Brain |
+|---|---|
+| **Posicionamiento** | *"Builder-founder argentino que shipea antes de teorizar"* |
+| **Métrica de éxito** | **respeto y confianza → oportunidades.** No followers, no views |
+| **Lo que NO es** | coach motivacional · thought leader genérico de AI · influencer de productividad · *"expert in everything"* |
+| **Audiencia** | founders técnicos · autodidactas · quien recién empieza en IT · builders argentinos/LATAM |
+
+**Dos choques que hay que resolver, no esconder:**
+
+**1. "Vender sin vender".** El Brain es explícito: *"la marca personal es el canal de
+distribución de Tegu, pero nunca lo pitchea… el momento que lo pitcheás, lo perdés"*,
+y *"cerrar con propósito, no con CTA"*.
+
+**Eso tensiona la propuesta de "una URL por oferta" de §3.** La resolución que propongo
+—y es una hipótesis, no una decisión— es que **la regla es de canal, no de sitio**: en
+LinkedIn y X no se pitchea porque ahí la gente no pidió nada; **en una URL que alguien
+abrió a propósito, sí**, porque ya levantó la mano. Si Matías no compra esa distinción,
+entonces las URLs de oferta no son páginas de venta sino páginas de caso, y el CTA se
+cae. **Es su llamada, no mía.**
+
+**2. La audiencia declarada en el Brain no incluye empresas tradicionales.** Dice
+founders técnicos, autodidactas, gente que empieza en IT y builders LATAM. La respuesta
+del 2026-12-16 sí las incluía. Ver [`D-12`](DECISIONES.md#d-12), que ahora tiene
+evidencia.
+
+### 7.2 · La prueba profesional existe y no está en el sitio
+
+`Material/Outline de mi historia.md` tiene once capítulos. El **Cap. 6 — "La identidad
+nueva"** está marcado como *"el capítulo más desaprovechado de todos"* y es,
+textualmente, *"el único que le habla a su audiencia real —devs y autodidactas— con
+escenas propias en vez de tesis"*.
+
+Contiene exactamente lo que una página de advisory necesita como prueba, y **nada de
+eso está publicado en el sitio**: las horas de aprendizaje registradas, el CV que no
+contestaron y que después usaron de ejemplo, el template que bajó el setup de cada
+proyecto de 15 días a medio día, la arquitectura de ~3.000 envíos diarios con 0,7% de
+error que aguantó el Hot Sale.
+
+> **El relato de fútbol está quemado y el profesional está sin estrenar.** El Brain lo
+> dice con números propios: el beat de los 16 años salió diez veces entre julio y
+> noviembre; el Cap. 6 tiene cinco premisas y **cero piezas**.
+
+**Esto cambia el orden de §5:** el paso 2 no es sólo contar el `0 → 5.020`. Es contar
+el Cap. 6, que es el que convierte a un comprador de advisory — porque prueba criterio
+técnico, no sólo tracción de un marketplace.
+
+⚠️ **Lo escribe Matías.** Un agente no escribe esto: es su voz, su experiencia y su
+material. Lo máximo que puede hacer es estructurarlo después.
+
+### 7.3 · Una regla del Brain que el sitio ya cumple sin saberlo
+
+*"El orden no es negociable en un solo punto: la filosofía va después de la historia.
+Medido dos veces — el manifiesto solo midió 943 y 989 views con 0 follows; la misma
+idea después de la escena, 37.502 y 103 follows."*
+
+**Eso aplica igual a una página.** Una página de oferta que abre con filosofía y cierra
+con el caso está al revés. Abre con la escena o el número; el significado va después.
+Coincide, además, con la nota de AEO del propio vault —*answer-first*, la respuesta en
+la primera oración— que es lo que hace a un pasaje citable por un modelo.
+
+### 7.4 · La cronología canónica y el sitio no coinciden
+
+El Brain fijó la cronología el 2026-11-06 y la declara cerrada: **2018** empieza la
+carrera, **2020** la primera línea de código, **noviembre de 2021** la ruleta en C#.
+
+`content/blog/un-equipo-no-se-busca.md:83` dice *"desde 2018, en paralelo, mientras
+jugaba, ya programaba"*. `content/blog/todo-es-imposible-hasta-que-salis-y-jugas.md:49`
+dice 2020 y está bien.
+
+**Dos posts propios se contradicen, y el Brain ya tenía anotada cuál corregir.**
+
+⛔ **No lo toqué.** La regla de este repo es que un agente no edita el texto de un
+post. Queda reportado.
+
+---
+
+## 8. El límite de privacidad — leído, no copiado
+
+El vault tiene material marcado explícitamente como privado. **Lo leí porque Matías me
+lo indicó. No va a este repo, que es público en GitHub**, y por eso en §7 no hay ni una
+cita de ese material: sólo las conclusiones que afectan al sitio.
+
+La regla que se agrega al sistema, y es más amplia que la que ya estaba:
+
+> **Un agente no publica un hecho sobre Matías que no esté confirmado — y tampoco
+> publica un hecho sobre un tercero, aunque Matías lo haya escrito en su vault.**
+> Consentimiento propio y consentimiento ajeno son dos permisos distintos, y el
+> segundo no lo puede dar él solo.
+
+**Y eso incluye a estos documentos.** Una pregunta abierta sobre si un tercero
+consintió algo no se escribe en un repo público que ese tercero puede leer: se le
+plantea a Matías y la resuelve él. Si de ahí sale un cambio en el sitio, el cambio se
+escribe; la duda, no.

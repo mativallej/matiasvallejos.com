@@ -39,6 +39,66 @@ vivo —que sirve `main`— y contra los exports de
 
 ---
 
+<a id="a-llms"></a>
+
+## A0bis · `llms.txt` sirve un posicionamiento viejo
+
+**Invariante:** `public/llms.txt` dice lo mismo sobre la persona que el hero, el
+`<title>` y el `jobTitle`.
+
+**Cómo se manifiesta.** `llms.txt` se escribe una vez, cuando se arma el sitio, y
+después nadie lo vuelve a mirar: **ningún informe de Search Console lo reporta**, no
+tiene impresiones propias y no sale en ningún crawl de SEO clásico. Mientras tanto es
+**el primer archivo que piden ChatGPT, Claude y Perplexity**, y de ahí sacan la frase
+con la que describen a la persona.
+
+**Estado: `DETECTADO` · S0.** `public/llms.txt:3` dice **"Product Engineer &
+Co-Founder"**, que Matías declaró posicionamiento viejo el 2026-12-16
+([`D-05`](DECISIONES.md#d-05)). La misma línea declara **"240+ tech-builder
+community"** contra los **300+** que publica el sitio.
+
+```bash
+head -3 public/llms.txt
+# → > Product Engineer & Co-Founder. Builds lean digital products...
+grep -c "jobTitle" src/lib/schema.ts   # control positivo: → 1
+```
+
+**Es S0 porque la consecuencia es verificable y ya pasó**: una búsqueda del nombre
+devuelve, en la descripción generada, *"Matias Vallejos is a Product Engineer and
+Co-Founder at Tegu"* — la frase sale textual de ese archivo.
+
+**Guardia: `ninguna`.** Es atajable con un `test` barato: que la primera línea de
+`llms.txt` contenga el `jobTitle` de `schema.ts`. **Dos archivos, un solo hecho.**
+
+---
+
+<a id="a0"></a>
+
+## A0 · La página de entidad sirve un placeholder
+
+**Invariante:** la página que describe a la persona tiene contenido.
+
+**Estado: `DETECTADO` · S1.** `/about` sirve *"We're working on it. The full About page
+is coming soon"* (`messages/en.json`, `messages/es.json`) y acumula **157 impresiones,
+1 clic, 0,64% de CTR, posición 10,79**.
+
+```bash
+curl -s https://www.matiasvallejos.com/about \
+  | perl -0777 -pe 's{<script\b[^>]*>.*?</script>}{ }gs; s{<[^>]*>}{ }g; s{\s+}{ }g' \
+  | grep -o "working on it"
+# → working on it
+```
+
+> ⚠️ **El audit del 2026-12-14 clasificó esto como un problema de título** (`B5`),
+> porque midió el largo del `<title>` y **no leyó la página**. Medir un proxy y deducir
+> la causa es el mismo error que [`D1`](#d1) describe. El título es un síntoma; la
+> página vacía es la causa.
+
+**Guardia: `ninguna`.** Un `test` que prohíba publicar una ruta del sitemap cuyo cuerpo
+tenga menos de N palabras la atajaría, y **el umbral es de Matías**, no del test.
+
+---
+
 # A · Entidad y datos estructurados
 
 Este bloque es el que sostiene el objetivo #1 —ganar el SERP del nombre— y es el único

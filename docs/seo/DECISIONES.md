@@ -27,14 +27,14 @@ con fecha, con lo que se decidió y con el cambio que la implementó. El histori
 | D-02 | ¿La canónica del sitio es `www` o el ápex? | `canonical-host` | **Abierta** |
 | D-03 | ¿El español es traducción del inglés, o contenido propio? | `hreflang-o-separacion` | **Abierta** — acotada el 2026-12-16, ver abajo |
 | D-04 | ¿Qué URL tiene que ganar el SERP de "matias vallejos"? | `serp-del-nombre` | **Abierta** |
-| D-05 | ¿El título de la entidad es *Entrepreneur & Founder* o *Product Engineer*? | `person-entity` | **Abierta** |
+| D-05 | ¿El título de la entidad es *Entrepreneur & Founder* o *Product Engineer*? | `person-entity` | **Decidida 2026-12-16 (Matías)** — ninguno de los dos |
 | D-06 | ¿Qué `alternateName` lleva la `Person`? | `person-entity` | **Abierta — necesita un dato que no está en el repo** |
 | D-07 | ¿El inglés apunta a US o es sólo el idioma por defecto? | `ingles-para-us` | **Cerrada 2026-12-16 (Matías)** — sí, US es comprador real |
 | D-08 | ¿Se indexan todas las reflexiones o hay umbral? | `umbral-de-indexacion` | **Abierta** |
 | D-09 | ¿Qué de AEO se mide, cada cuánto y quién lo llena? | `aeo-panel` | **Abierta** |
 | D-10 | ¿Cuál de las tres ofertas manda en la home? | `url-por-oferta` | **Abierta** |
 | D-11 | ¿El `0 → 5.020` se cuenta entero, con el cómo? | `pagina-de-prueba` | **Abierta** |
-| D-12 | ¿Las empresas tradicionales entran a este sitio? | `cuarto-comprador` | **Abierta — la que más define** |
+| D-12 | ¿Las empresas tradicionales entran a este sitio? | `cuarto-comprador` | **Abierta** — con evidencia nueva, 2026-12-16 |
 
 ---
 
@@ -194,6 +194,55 @@ diciendo dos cosas.
 
 **Quién decide:** Matías. **Forma de la respuesta:** una frase, la que va en
 `jobTitle`, y si el `<title>` la repite o dice otra cosa a propósito.
+
+### ✅ Decidido — 2026-12-16 (Matías)
+
+> **"Mi posicionamiento es como builder, como emprendedor, creador y escritor."**
+
+**Ninguna de las dos opciones de esta decisión era la correcta.** La pregunta estaba
+mal planteada: asumía que había que elegir entre `Entrepreneur & Founder` y
+`Product Engineer`, y **las dos son posicionamiento viejo**.
+
+**El hero ya lo dice bien** y es la fuente de verdad:
+
+> *"Soy alguien que escribe, construye y aporta valor a la gente."*
+> *"Soy alguien que aprende a aprender, que escribe para entenderse y que construye
+> desde la confianza, no desde el miedo… Una identidad que no depende de un club, de
+> una empresa ni de un aplauso."*
+
+**Lo que queda por definir es sólo la forma**, no la dirección: `jobTitle` es **un
+string**, y "builder, emprendedor, creador y escritor" son cuatro. Matías elige la
+redacción; las cuatro palabras ya están decididas y **no se negocian**.
+
+### Dónde sigue viviendo el posicionamiento viejo
+
+Cuatro lugares, cuatro respuestas distintas, y **la peor es la que más pesa**:
+
+| Archivo | Qué dice | Quién lo lee |
+|---|---|---|
+| **`public/llms.txt:3`** | **"Product Engineer & Co-Founder"** | **ChatGPT, Claude, Perplexity.** Es el primer archivo que piden |
+| `src/lib/schema.ts:27` | `jobTitle: "Entrepreneur & Founder"` | Google, para el panel |
+| `app/[locale]/layout.tsx:28` | `"Matias Vallejos — Entrepreneur & Founder @ Tegu"` | El SERP |
+| El hero | lo correcto | La persona que ya llegó |
+
+**`llms.txt` es el más caro de los cuatro y el más fácil de olvidar.** Es el único que
+ningún informe de Search Console va a reportar nunca, y es literalmente de dónde sale
+la frase cuando un modelo lo describe.
+
+⚠️ **`llms.txt:3` también dice "240+ tech-builder community"** y el sitio dice **300+**.
+Mismo archivo, dos datos viejos.
+
+### El resto de la evidencia
+
+Hay además una versión escrita como posicionamiento formal en el material de marca:
+
+> **"Builder-founder argentino que shipea antes de teorizar."**
+
+El mismo documento declara **lo que NO es**: coach motivacional, thought leader
+genérico de AI, influencer de productividad, *"expert in everything"*.
+
+**Eso coincide con lo decidido** —builder y emprendedor están los dos— y agrega el
+límite: el `jobTitle` no puede ser nada de esa lista de "lo que NO soy".
 
 ---
 
@@ -419,3 +468,16 @@ Córdoba y la que más te aleja del posicionamiento que decís querer. **Es una 
 de negocio, no de SEO**, y por eso está acá y no la toma nadie más.
 
 **Quién decide:** Matías. **Forma de la respuesta:** a, b o c.
+
+### 🔸 Evidencia nueva — 2026-12-16
+
+Dos datos empujan a **(a)** o **(b)**, y ninguno la cierra:
+
+1. **La audiencia declarada en el material de marca de Matías no incluye empresas
+   tradicionales.** Dice: founders técnicos, autodidactas, quien recién empieza en IT,
+   builders argentinos y LATAM.
+2. **Ese negocio ya tiene su propio vehículo**, con marca y dominio propios, separado
+   de la marca personal. No necesita esta casa.
+
+**Sigue abierta** porque lo que ese material declara y lo que Matías contestó el
+2026-12-16 no coinciden, y **esa contradicción la resuelve él.**
