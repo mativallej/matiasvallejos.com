@@ -1,6 +1,6 @@
 "use client"
 
-import { useId, useState } from "react"
+import { useEffect, useId, useRef, useState } from "react"
 import { project } from "@/lib/projection"
 
 /**
@@ -27,6 +27,40 @@ const INK = { primary: "#FAFAF9", secondary: "#A8A29E", muted: "#57534E" }
 
 const GRID = "#292524"
 const SURFACE = "#080706"
+
+/* El lienzo de la curva, en unidades del viewBox. */
+const W = 720
+const H = 190
+const PAD = { l: 0, r: 0, t: 12, b: 22 }
+
+/**
+ * Cuanto mide una unidad del viewBox en pixeles de pantalla, al reves: `k` es el
+ * factor por el que hay que multiplicar un tamano para que salga del mismo porte en
+ * cualquier ancho.
+ *
+ * El svg entra con `w-full` y un viewBox fijo, asi que todo lo que lleva adentro se
+ * escala con el contenedor. Las etiquetas de los meses, escritas como 10, salian a
+ * 14px en el desktop (el contenedor llega a 1016 y el viewBox mide 720) y a menos de
+ * 5px en un telefono: ilegibles. Y los puntos de cada pieza, que son links, quedaban
+ * de 3px de radio, imposibles de tocar con el dedo. Midiendo el ancho real se
+ * compensa la escala y el texto y las marcas miden lo mismo en todas las pantallas,
+ * que es lo que dice la nota de arriba ("lineas de 2px, puntos de 8px").
+ */
+function useVizScale() {
+  const ref = useRef<SVGSVGElement>(null)
+  const [k, setK] = useState(1)
+  useEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === "undefined") return
+    const ro = new ResizeObserver(([entry]) => {
+      const px = entry.contentRect.width
+      if (px > 0) setK(W / px)
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  return [ref, k] as const
+}
 
 function monthLabel(month: string, locale: string): string {
   const [y, m] = month.split("-").map(Number)
@@ -70,14 +104,12 @@ export function CumulativeArea({
   // Cambiar la key remonta los <path> y la animacion CSS arranca de nuevo.
   const [run, setRun] = useState(0)
   const gid = useId()
+  const [svgRef, k] = useVizScale()
   if (data.length < 2) return null
 
   const ahead = projection ? project(data) : []
   const all = [...data.map((d) => ({ ...d, projected: false as const })), ...ahead]
 
-  const W = 720
-  const H = 190
-  const PAD = { l: 0, r: 0, t: 12, b: 22 }
   const max = Math.max(...all.map((d) => d.total))
   const x = (i: number) => PAD.l + (i / (all.length - 1)) * (W - PAD.l - PAD.r)
   const y = (v: number) => PAD.t + (1 - v / max) * (H - PAD.t - PAD.b)
@@ -113,9 +145,32 @@ export function CumulativeArea({
     })
     .filter(Boolean) as { title: string; href: string; k: number; cx: number; cy: number }[]
 
+  const hovered = piece !== null ? marks.find((m) => m.k === piece) : null
+
   return (
-    <figure className="mt-6">
+    <figure className="relative mt-6">
+      {hovered && pieces?.[piece!] && (
+        <a
+          href={pieces[piece!].href}
+          className="pointer-events-none absolute z-10 max-w-[min(260px,78vw)] -translate-y-[calc(100%+12px)] rounded-md border border-[#3D3935] bg-[#12100E] px-2.5 py-1.5 text-[12px] leading-snug text-[#FAFAF9] shadow-lg"
+          style={{
+            // Se mantiene dentro del grafico: pegado a izquierda o derecha cuando el
+            // punto esta en un borde, centrado en el resto. Sin esto, en mobile un
+            // titulo largo se sale de pantalla.
+            left: hovered.cx / W < 0.25 ? 0 : hovered.cx / W > 0.75 ? undefined : `${(hovered.cx / W) * 100}%`,
+            right: hovered.cx / W > 0.75 ? 0 : undefined,
+            transform:
+              hovered.cx / W < 0.25 || hovered.cx / W > 0.75
+                ? "translateY(calc(-100% - 12px))"
+                : "translate(-50%, calc(-100% - 12px))",
+            top: `${(hovered.cy / H) * 100}%`,
+          }}
+        >
+          {pieces[piece!].title}
+        </a>
+      )}
       <svg
+        ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="w-full"
         role="img"
@@ -139,6 +194,7 @@ export function CumulativeArea({
             y2={y(v)}
             stroke={GRID}
             strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
           />
         ))}
 
@@ -164,6 +220,7 @@ export function CumulativeArea({
               y2={H - PAD.b}
               stroke={GRID}
               strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
             />
             <path
               key={`p${run}`}
@@ -189,13 +246,14 @@ export function CumulativeArea({
               y2={H - PAD.b}
               stroke={INK.muted}
               strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
             />
             {/* Anillo del color de la superficie, para que el punto no se funda. */}
-            <circle cx={x(active)} cy={y(all[active].total)} r="5.5" fill={SURFACE} />
+            <circle cx={x(active)} cy={y(all[active].total)} r={5.5 * k} fill={SURFACE} />
             <circle
               cx={x(active)}
               cy={y(all[active].total)}
-              r="4"
+              r={4 * k}
               fill={SERIES}
               fillOpacity={all[active].projected ? 0.45 : 1}
             />
@@ -209,16 +267,16 @@ export function CumulativeArea({
             <circle
               cx={m.cx}
               cy={m.cy}
-              r="7"
+              r={9 * k}
               fill="transparent"
               onMouseEnter={() => setPiece(m.k)}
               onMouseLeave={() => setPiece(null)}
             />
-            <circle cx={m.cx} cy={m.cy} r="4" fill={SURFACE} pointerEvents="none" />
+            <circle cx={m.cx} cy={m.cy} r={4 * k} fill={SURFACE} pointerEvents="none" />
             <circle
               cx={m.cx}
               cy={m.cy}
-              r={piece === m.k ? 3.4 : 2.4}
+              r={(piece === m.k ? 3.4 : 2.4) * k}
               fill={piece === m.k ? SERIES : INK.secondary}
               pointerEvents="none"
               className="transition-all duration-150"
@@ -236,6 +294,7 @@ export function CumulativeArea({
             height={H}
             fill="transparent"
             onMouseEnter={() => setHover(i)}
+            onPointerDown={() => setHover(i)}
           />
         ))}
 
@@ -247,7 +306,7 @@ export function CumulativeArea({
               y={H - 6}
               textAnchor={i === 0 ? "start" : i === all.length - 1 ? "end" : "middle"}
               className="font-mono"
-              fontSize="10"
+              fontSize={10 * k}
               fill={i > data.length - 1 ? "#3D3935" : INK.muted}
             >
               {monthLabel(d.month, locale)}
@@ -300,14 +359,6 @@ export function CumulativeArea({
             : nf.format(data[data.length - 1].total)}
         </span>
       </figcaption>
-      {piece !== null && pieces?.[piece] && (
-        <a
-          href={pieces[piece].href}
-          className="mt-2 block text-[13px] text-[#FAFAF9] underline-offset-4 hover:text-[#FB923C] hover:underline"
-        >
-          {pieces[piece].title}
-        </a>
-      )}
       {future && projectionNote && (
         <p className="mt-2 text-[12px] leading-relaxed text-[#57534E]">{projectionNote}</p>
       )}
