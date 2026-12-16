@@ -216,11 +216,16 @@ function Band({ copy }: { copy: BadgeCopy }) {
               <meshStandardMaterial color={EDGE_COLOR} roughness={0.5} metalness={0.25} />
             </RoundedBox>
             {/* Frente y dorso van como laminas apenas despegadas del cuerpo, cada
-                una con su textura y con la misma curva en las esquinas. */}
+                una con su textura y con la misma curva en las esquinas.
+
+                Se montan recien cuando la textura existe: con el material puesto y
+                el map todavia sin subir a la GPU, la credencial parpadea en blanco
+                sobre el fondo negro. Hasta entonces se ve el cuerpo oscuro. */}
+            {faces && (
+            <>
             <mesh position={[0, 1.2, 0.022]} geometry={faceGeo}>
               <meshPhysicalMaterial
-                map={faces?.front ?? null}
-                color={faces ? "#ffffff" : EDGE_COLOR}
+                map={faces.front}
                 clearcoat={1}
                 clearcoatRoughness={0.2}
                 roughness={0.45}
@@ -229,26 +234,30 @@ function Band({ copy }: { copy: BadgeCopy }) {
             </mesh>
             <mesh position={[0, 1.2, -0.022]} rotation={[0, Math.PI, 0]} geometry={faceGeo}>
               <meshPhysicalMaterial
-                map={faces?.back ?? null}
-                color={faces ? "#ffffff" : EDGE_COLOR}
+                map={faces.back}
                 clearcoat={1}
                 clearcoatRoughness={0.2}
                 roughness={0.45}
                 metalness={0.2}
               />
             </mesh>
+            </>
+            )}
             {/* El clip. Pisa el borde de arriba de la credencial y llega hasta donde
                 termina el cordon (1.25 en coordenadas del cuerpo), asi la union no
                 tiene aire en el medio. */}
-            <mesh position={[0, 2.37, 0]}>
-              <boxGeometry args={[0.42, 0.16, 0.07]} />
+            <mesh position={[0, 2.39, 0]}>
+              <boxGeometry args={[0.46, 0.22, 0.09]} />
               <meshStandardMaterial color="#D6D3D1" roughness={0.35} metalness={0.7} />
             </mesh>
           </group>
         </RigidBody>
       </group>
 
-      <mesh ref={band}>
+      {/* frustumCulled={false}: la geometria del cordon se reescribe en cada frame y
+          su bounding sphere queda vieja, asi que three lo daba por fuera de camara y
+          lo hacia aparecer y desaparecer. */}
+      <mesh ref={band} frustumCulled={false}>
         <meshLineGeometry />
         <meshLineMaterial
           args={[{ resolution: new THREE.Vector2(width, height) }]}
@@ -261,10 +270,13 @@ function Band({ copy }: { copy: BadgeCopy }) {
   )
 }
 
-export default function Lanyard({ copy }: { copy: BadgeCopy }) {
+export default function Lanyard({ copy, active = true }: { copy: BadgeCopy; active?: boolean }) {
   return (
     <Canvas
       camera={{ position: [0, 0, 8.2], fov: 25 }}
+      // Fuera de pantalla se congela el loop: no hay por que seguir simulando
+      // fisica mientras se lee el resto de la pagina.
+      frameloop={active ? "always" : "never"}
       gl={{ alpha: true, antialias: true }}
       dpr={[1, 2]}
       // pan-y: la credencial se agarra y se tira, pero la pagina sigue scrolleando.

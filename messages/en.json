@@ -92,19 +92,6 @@
     "credit": "3D badge by Vercel",
     "nationality": "argentine"
   },
-  "Bip": {
-    "title": "Building in public",
-    "viewAll": "see the board",
-    "note": "Whatever can be derived is derived — Tegu's API, GitHub's, this repo — and whatever is written by hand shows when it was measured. If a number wasn't measured, it isn't here.",
-    "works": "jobs completed",
-    "registered": "registered users",
-    "builders": "builders at Docta Valley",
-    "stars": "stars on GitHub",
-    "clicks": "clicks in 12 months",
-    "measured": "measured",
-    "stale": "stale",
-    "auto": "live"
-  },
   "BlogPage": {
     "label": "Blog",
     "title": "Thinking out loud.",

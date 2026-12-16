@@ -92,19 +92,6 @@
     "credit": "badge 3D de Vercel",
     "nationality": "argentino"
   },
-  "Bip": {
-    "title": "Building in public",
-    "viewAll": "ver el tablero",
-    "note": "Lo que se puede derivar se deriva solo —la API de Tegu, la de GitHub, este repo— y lo que se escribe a mano muestra cuándo se midió. Si un número no se midió, no está.",
-    "works": "trabajos terminados",
-    "registered": "usuarios registrados",
-    "builders": "builders en Docta Valley",
-    "stars": "stars en GitHub",
-    "clicks": "clics en 12 meses",
-    "measured": "medido",
-    "stale": "desactualizado",
-    "auto": "en vivo"
-  },
   "BlogPage": {
     "label": "Blog",
     "title": "Pensando en voz alta.",

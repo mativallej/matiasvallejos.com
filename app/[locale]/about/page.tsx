@@ -4,7 +4,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { AboutIntro } from "@/components/about-intro"
 import { AboutTimeline } from "@/components/about-timeline"
-import { Press } from "@/components/press"
+import { WhatIDo } from "@/components/what-i-do"
 import { Contact } from "@/components/contact"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/schema"
@@ -38,13 +38,16 @@ export default async function AboutPage({
     buildBreadcrumbs(locale as Locale, [{ key: "about", path: "/about" }]),
   )
 
+  // Sin `flex` en el <main>: en un contenedor flex, una <section> con `mx-auto` deja
+  // de estirarse y se achica al ancho de su contenido — las secciones quedaban de
+  // anchos distintos y como centradas. Cada una se centra sola con su max-width.
   return (
-    <main className="min-h-screen bg-[#080706] flex flex-col">
+    <main className="min-h-screen bg-[#080706]">
       <JsonLd data={breadcrumbs} />
       <Navbar />
       <AboutIntro />
+      <WhatIDo />
       <AboutTimeline />
-      <Press locale={locale} />
       <Contact />
       <Footer />
     </main>

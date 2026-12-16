@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 import { ResultsCard, MakeItCard, PressStripCard } from './dashboard';
-import { TeguTrendCard } from './tegu-trend-card';
 import { WritingCard, type WritingEntry } from './writing-card';
 
 const doctaImages = [
@@ -48,9 +47,6 @@ export function Building({ writing }: { writing: WritingEntry[] }) {
         </div>
         <div className="col-span-1 md:col-span-1">
           <MakeItCard />
-        </div>
-        <div className="col-span-1 md:col-span-1">
-          <TeguTrendCard />
         </div>
         <button
           type="button"

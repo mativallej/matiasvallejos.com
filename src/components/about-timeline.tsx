@@ -3,6 +3,7 @@
 import { motion, type Variants } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
+import { Link } from "@/i18n/navigation"
 import { useActiveOnScroll } from "@/lib/use-active-on-scroll"
 
 /**
@@ -15,6 +16,18 @@ import { useActiveOnScroll } from "@/lib/use-active-on-scroll"
  * fútbol son 16 años y Tegu nace en marzo de 2026. El empleador no se nombra, y el
  * despido va con la cita suave — nunca como "me echaron".
  */
+/**
+ * El artículo que cuenta ese capítulo en largo. Sólo los que existen: un capítulo
+ * sin pieza escrita no lleva link, no se le inventa uno.
+ */
+const CHAPTER_LINK: Partial<Record<(typeof CHAPTERS)[number], string>> = {
+  futbol: "/todo-es-imposible-hasta-que-salis-y-jugas",
+  libre: "/como-cambiar-de-carrera-cuando-sentis-que-ya-es-tarde",
+  tegu: "/un-equipo-no-se-busca",
+  telegrama: "/quien-me-manda-a-hacer-un-marketplace",
+  hoy: "/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa",
+}
+
 const CHAPTERS = [
   "futbol",
   "carrera",
@@ -57,13 +70,10 @@ export function AboutTimeline() {
   const { setItem, isActive } = useActiveOnScroll(CHAPTERS.length)
 
   return (
-    <section className="px-4 lg:px-8 pt-14 pb-20 md:pt-20 md:pb-28 max-w-[1080px] mx-auto w-full border-t border-[#3D3935]/60">
+    <section id="historia" className="px-4 lg:px-8 scroll-mt-20 pt-14 pb-20 md:pt-20 md:pb-28 max-w-[1080px] mx-auto w-full">
       <div className="mb-10 max-w-[620px]">
-        <span className="font-mono text-caption text-[#57534E] uppercase tracking-[0.08em]">
+        <h2 className="font-mono text-caption text-[#A8A29E] uppercase tracking-[0.08em]">
           {t("label")}
-        </span>
-        <h2 className="font-serif text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.01em] font-bold text-white mt-1">
-          {t("title")}
         </h2>
         <p className="text-body-sm text-[#78716C] leading-relaxed mt-2">
           {t("intro")}
@@ -106,6 +116,20 @@ export function AboutTimeline() {
                 <p className="text-body-sm text-[#A8A29E] leading-relaxed mt-1 max-w-[560px]">
                   {t(`chapters.${key}.note`)}
                 </p>
+                {CHAPTER_LINK[key] && (
+                  <Link
+                    href={CHAPTER_LINK[key]!}
+                    className="group/link mt-3 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#A8A29E] border border-[#3D3935]/60 rounded-md px-2 py-1 hover:text-[#FB923C] hover:border-[#57534E] transition-colors duration-200"
+                  >
+                    {t(`chapters.${key}.link`)}
+                    <span
+                      className="transition-transform duration-200 group-hover/link:translate-x-0.5"
+                      aria-hidden="true"
+                    >
+                      →
+                    </span>
+                  </Link>
+                )}
               </motion.li>
             )
           })}
