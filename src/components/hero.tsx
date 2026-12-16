@@ -131,6 +131,16 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
                   {chunks}
                 </a>
               ),
+              docta: (chunks) => (
+                <a
+                  href="https://doctavalley.com.ar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
+                >
+                  {chunks}
+                </a>
+              ),
             })}
           </p>
           <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">

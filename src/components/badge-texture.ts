@@ -155,8 +155,19 @@ export async function paintBadge(copy: BadgeCopy): Promise<{
   ctx.font = `400 74px ${serif}`
   ctx.fillText(copy.name, 56, 810)
 
+  // El jobTitle lo elige Matias y puede crecer: paso de 28 caracteres a 43 en
+  // español y 46 en ingles. A 25px de mono, 46 caracteres miden ~690px contra los
+  // 656 que hay entre margen y margen, asi que se salia de la credencial. El cuerpo
+  // se achica hasta entrar en vez de cortarse, y el piso son 16px para que siga
+  // siendo legible en la textura.
   ctx.fillStyle = MUTED
-  ctx.font = `500 25px ${mono}`
+  const jobMax = W - 112
+  let jobSize = 25
+  ctx.font = `500 ${jobSize}px ${mono}`
+  while (jobSize > 16 && ctx.measureText(copy.jobTitle).width > jobMax) {
+    jobSize -= 1
+    ctx.font = `500 ${jobSize}px ${mono}`
+  }
   ctx.fillText(copy.jobTitle, 56, 858)
 
   ctx.strokeStyle = BORDER

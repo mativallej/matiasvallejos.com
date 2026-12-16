@@ -233,6 +233,37 @@ mal planteada: asumía que había que elegir entre `Entrepreneur & Founder` y
 string**, y "builder, emprendedor, creador y escritor" son cuatro. Matías elige la
 redacción; las cuatro palabras ya están decididas y **no se negocian**.
 
+### ✅ La forma, cerrada — 2026-12-16 (Matías)
+
+> **"Emprendedor. Founder de Tegu y Docta Valley."**
+
+Es lo que faltaba: la decisión de arriba cerró la **dirección** —builder, emprendedor,
+creador y escritor— y dejó la **forma** abierta, porque `jobTitle` es un string y eso
+son cuatro palabras. Esta redacción la eligió Matías, y suma Docta Valley, que no
+estaba en ninguno de los campos de la entidad.
+
+Aplicada en los cinco lugares que publican el posicionamiento:
+
+| Dónde | Qué dice ahora |
+|---|---|
+| `messages/*.json` → `Meta.jobTitle` | `Emprendedor. Founder de Tegu y Docta Valley` · `Entrepreneur. Founder of Tegu and Docta Valley` |
+| `Meta.title` y `Meta.ogAlt` | `Matias Vallejos — Emprendedor. Founder de Tegu y Docta Valley` |
+| `Meta.description` | la misma frase, más Córdoba y la línea de la escritura |
+| `Hero.tagline` | la misma frase, con Tegu y Docta Valley linkeados |
+| `public/llms.txt:3` | la misma frase, en inglés y sin el español mezclado |
+
+**Dos cosas que esto deja abiertas, y las cierra Matías:**
+
+1. **`founder` contra `co-founder`.** Esta redacción dice *"Founder de Tegu y Docta
+   Valley"*. `src/components/author-bio.tsx:43` sigue diciendo *"Co-fundé Docta
+   Valley"*, y `llms.txt` decía *"Co-founder of Tegu"* en la misma línea en la que
+   ahora dice *"Founder of"*. Son dos relaciones distintas con la misma empresa. Se
+   aplicó la de Matías y **no se tocó `author-bio.tsx`**: cambiar founder por
+   co-founder es otro hecho, y no es de un agente.
+2. **El `<title>` se pasa de 60.** 61 caracteres en español y 64 en inglés, contra 46
+   y 47. Google corta alrededor de los 580px, así que el riesgo de truncado está
+   justo al final del string — donde está "Docta Valley".
+
 ### Dónde sigue viviendo el posicionamiento viejo
 
 Cuatro lugares, cuatro respuestas distintas, y **la peor es la que más pesa**:
