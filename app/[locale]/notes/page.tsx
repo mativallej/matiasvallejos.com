@@ -22,7 +22,7 @@ export async function generateMetadata({
     description: isEs
       ? "Las notas de los libros que leo: de qué va cada uno y el índice de conceptos que me llevé."
       : "Notes from the books I read: what each one is about and the concepts I took from it.",
-    alternates: buildAlternates("/notes", locale as Locale),
+    alternates: buildAlternates("/notes", locale as Locale, { singleLanguage: true }),
   }
 }
 
@@ -108,7 +108,13 @@ export default async function NotesPage({
                           </span>
                           <span className="mt-auto flex items-center gap-3 pt-2 font-mono text-[11px] text-[#3D3935]">
                             {note.rate > 0 && (
-                              <span className="text-[#FB923C]">{"★".repeat(note.rate)}</span>
+                              <span
+                                className="text-[22px] leading-none tracking-[0.08em] text-[#FB923C]"
+                                aria-label={`${note.rate} de 5`}
+                              >
+                                {"★".repeat(note.rate)}
+                                <span className="text-[#57534E]">{"☆".repeat(5 - note.rate)}</span>
+                              </span>
                             )}
                             <span className="tabular-nums">
                               {noteConceptCount(note)} {t("concepts")}

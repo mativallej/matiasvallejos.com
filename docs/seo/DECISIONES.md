@@ -25,16 +25,16 @@ con fecha, con lo que se decidió y con el cambio que la implementó. El histori
 |---|---|---|---|
 | D-01 | ¿Search Console entra por API o el export sigue a mano? | el loop entero | **Abierta** |
 | D-02 | ¿La canónica del sitio es `www` o el ápex? | `canonical-host` | **Abierta** |
-| D-03 | ¿El español es traducción del inglés, o contenido propio? | `hreflang-o-separacion` | **Abierta** — acotada el 2026-12-16, ver abajo |
+| D-03 | ¿El español es traducción del inglés, o contenido propio? | `hreflang-o-separacion` | **Cerrada 2026-12-16 (Matías)** — corte por tipo de página |
 | D-04 | ¿Qué URL tiene que ganar el SERP de "matias vallejos"? | `serp-del-nombre` | **Abierta** |
 | D-05 | ¿El título de la entidad es *Entrepreneur & Founder* o *Product Engineer*? | `person-entity` | **Decidida 2026-12-16 (Matías)** — ninguno de los dos |
 | D-06 | ¿Qué `alternateName` lleva la `Person`? | `person-entity` | **Abierta — necesita un dato que no está en el repo** |
 | D-07 | ¿El inglés apunta a US o es sólo el idioma por defecto? | `ingles-para-us` | **Cerrada 2026-12-16 (Matías)** — sí, US es comprador real |
-| D-08 | ¿Se indexan todas las reflexiones o hay umbral? | `umbral-de-indexacion` | **Abierta** |
+| D-08 | ¿Se indexan todas las reflexiones o hay umbral? | `umbral-de-indexacion` | **Cerrada 2026-12-16 (Matías)** — 80 palabras propias |
 | D-09 | ¿Qué de AEO se mide, cada cuánto y quién lo llena? | `aeo-panel` | **Abierta** |
 | D-10 | ¿Cuál de las tres ofertas manda en la home? | `url-por-oferta` | **Abierta** |
 | D-11 | ¿El `0 → 5.020` se cuenta entero, con el cómo? | `pagina-de-prueba` | **Abierta** |
-| D-12 | ¿Las empresas tradicionales entran a este sitio? | `cuarto-comprador` | **Abierta** — con evidencia nueva, 2026-12-16 |
+| D-12 | ¿Las empresas tradicionales entran a este sitio? | `cuarto-comprador` | **Cerrada 2026-12-16 (Matías)** — no entran |
 
 ---
 
@@ -126,7 +126,26 @@ correcta por SEO — dependen de a quién le escribe.**
 **Quién decide:** Matías. **Forma de la respuesta:** a, b o c, y para la (b), dónde
 cae el corte.
 
-### 🔸 Acotada — 2026-12-16, **sigue abierta**
+### ✅ Decidido — 2026-12-16 (Matías)
+
+**Opción (b): el corte es por tipo de página, no por idioma.**
+
+| | Qué hace |
+|---|---|
+| **Bilingüe de verdad** — home, about, projects, press, plan, los índices, los case studies | Par `en-US` ↔ `es-AR` ↔ `x-default`, con el chrome y el copy traducidos |
+| **Un solo idioma** — blog, reflexiones, notas, conceptos | **Una sola canónica, la sin prefijo, para los dos locales. Cero `hreflang`** |
+
+**La canónica es la sin prefijo y no la `/es/` a propósito:** es la que tiene las
+impresiones y el historial —28 contra 1 en `/la-marca-es-producto`— y es la que Google
+ya venía eligiendo por su cuenta cuando reportó las dos como duplicadas.
+Canonicalizar al revés tiraba eso.
+
+**Implementado el 2026-12-16** en `src/lib/seo.ts` (`buildAlternates(..., { singleLanguage })`)
+y `app/sitemap.ts`. Verificado contra un build local: `/es/la-marca-es-producto`
+canonicaliza a `/la-marca-es-producto` y no emite `hreflang`; `/es` sigue con sus 3
+alternates. **Sigue `DETECTADO` hasta que producción lo sirva.**
+
+### 🔸 Lo que la acotó antes de cerrarse
 
 El cierre de [`D-07`](#d-07) **saca la opción (c) de la mesa**: el inglés no puede ser
 una capa fina si US es comprador. Quedan (a) y (b).
@@ -395,6 +414,28 @@ Matías**, no el test.
 **404 en producción**. La rama no está desplegada. **Hoy no hay una sola nota
 indexada, ni puede haberla.**
 
+### ✅ Decidido — 2026-12-16 (Matías)
+
+**Un concepto entra al índice con 80 palabras propias o más** — texto fuera de la
+cita. **60 de los 166 pasan; los otros 106 se publican con `noindex`, no se borran.**
+
+**Las 14 notas entran todas**, y también la reflexión y los 3 case studies.
+
+El umbral no es un número mágico: es donde el corte deja adentro los libros que
+posicionan y afuera los que son biblioteca personal.
+
+| Libro | Pasan |
+|---|---|
+| `from-zero-to-one` | 8 de 8 |
+| `escaping-the-build-trap` | 13 de 16 |
+| `lean-startup` | 11 de 12 |
+| `despertando-al-gigante` | **0 de 38** |
+| `como-ganar-amigos` | 6 de 41 |
+
+**Implementado el 2026-12-16** en `src/lib/notes.ts`
+(`CONCEPT_INDEX_MIN_OWN_WORDS = 80`), leído por el sitemap y por el `robots` de la
+página de concepto. El sitemap pasó de **25 a 106 URLs**.
+
 ---
 
 <a id="d-09"></a>
@@ -521,6 +562,16 @@ Córdoba y la que más te aleja del posicionamiento que decís querer. **Es una 
 de negocio, no de SEO**, y por eso está acá y no la toma nadie más.
 
 **Quién decide:** Matías. **Forma de la respuesta:** a, b o c.
+
+### ✅ Decidido — 2026-12-16 (Matías)
+
+**Opción (a): no entran.** El sitio es para founders. Las empresas tradicionales se
+atienden por referido, sin superficie propia acá.
+
+**Consecuencia directa:** el posicionamiento no se abre para acomodarlas. La audiencia
+del sitio es la que ya declara el material de marca —founders técnicos, autodidactas,
+builders de Argentina y LATAM— más los founders de US que cerró
+[`D-07`](#d-07).
 
 ### 🔸 Evidencia nueva — 2026-12-16
 

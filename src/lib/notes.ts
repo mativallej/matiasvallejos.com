@@ -33,6 +33,51 @@ export type Concept = {
   content: string
 }
 
+/**
+ * El umbral de indexacion de un concepto — D-08, cerrado por Matias el 2026-12-16.
+ *
+ * Un concepto entra al indice si trae **al menos 80 palabras propias**, o sea
+ * texto fuera de la cita. No se mide el largo total: se mide si aporta algo que
+ * ninguna otra pagina de internet aporta. Una pagina que es solo la cita de un
+ * libro ajeno es fina, duplicada y de un tercero.
+ *
+ * Medido el 2026-12-16 sobre los 166 conceptos: **60 pasan, 106 no**, y 54 de esos
+ * 106 son solo la cita, sin una palabra propia. El corte deja adentro los libros de
+ * producto y negocio (Zero to One 8/8, Lean Startup 11/12, Build Trap 13/16) y
+ * afuera los que son biblioteca personal (Despertando al Gigante 0/38).
+ *
+ * Los que no pasan **se publican igual, con `noindex`**: nunca se borran. `noindex`
+ * es reversible y conserva los enlaces internos; un 404 tira la posicion y no vuelve.
+ */
+export const CONCEPT_INDEX_MIN_OWN_WORDS = 80
+
+/** Palabras del concepto que no son la cita — lo que esta fuera del blockquote. */
+export function conceptOwnWords(content: string): number {
+  const propio = content
+    .split("\n")
+    .filter((l) => !l.trim().startsWith(">"))
+    .join(" ")
+  return propio.replace(/[#*`\[\]()!-]/g, " ").split(/\s+/).filter(Boolean).length
+}
+
+export function isConceptIndexable(concept: Pick<Concept, "content">): boolean {
+  return conceptOwnWords(concept.content) >= CONCEPT_INDEX_MIN_OWN_WORDS
+}
+
+/** Solo los conceptos que pasan el umbral de D-08. Es lo que ofrece el sitemap. */
+export const getIndexableConceptParams = cache(
+  (): { slug: string; concept: string }[] =>
+    fs.existsSync(CONCEPTS_DIR)
+      ? fs
+          .readdirSync(CONCEPTS_DIR)
+          .flatMap((book) =>
+            getConceptsForNote(book)
+              .filter(isConceptIndexable)
+              .map((c) => ({ slug: book, concept: c.slug })),
+          )
+      : [],
+)
+
 export const getConceptsForNote = cache((book: string): Concept[] => {
   const dir = path.join(CONCEPTS_DIR, book)
   if (!fs.existsSync(dir)) return []

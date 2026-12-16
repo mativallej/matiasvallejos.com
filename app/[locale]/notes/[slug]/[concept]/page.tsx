@@ -4,7 +4,13 @@ import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Link } from "@/i18n/navigation"
-import { getAllConceptParams, getConcept, getConceptsForNote, getAllNotes } from "@/lib/notes"
+import {
+  getAllConceptParams,
+  getConcept,
+  getConceptsForNote,
+  getAllNotes,
+  isConceptIndexable,
+} from "@/lib/notes"
 import { buildAlternates } from "@/lib/seo"
 import { routing, type Locale } from "@/i18n/routing"
 
@@ -24,11 +30,46 @@ export async function generateMetadata({
   if (!found) return {}
 
   const book = getAllNotes().find((n) => n.slug === slug)
+  const bookTitle = book?.title ?? slug
+
+  // El titulo del concepto es la cita entera: mediana de 84 caracteres y hasta 266,
+  // asi que el <title> se cortaba y Google elegia el que mostrar.
+  // El presupuesto es 60 caracteres **incluido** el sufijo " · Matias Vallejos" que
+  // agrega el template del layout, que son 18 fijos. Con lo que queda se arma
+  // "<cita recortada> · <libro>", y si el libro no entra se cae solo: vive igual en
+  // la description y en la migaja. docs/seo/ANTIPATRONES.md#b3
+  const BRAND_SUFFIX = " · Matias Vallejos".length
+  const forBook = 3 + bookTitle.length
+  const withBook = 60 - BRAND_SUFFIX - forBook >= 24
+  const title = withBook
+    ? `${truncateAtWord(found.title, 60 - BRAND_SUFFIX - forBook)} · ${bookTitle}`
+    : truncateAtWord(found.title, 60 - BRAND_SUFFIX)
+
+  const description = truncate(
+    `«${found.title}» — de mis notas de ${bookTitle}.`,
+    155,
+  )
+
   return {
-    title: found.title,
-    description: `${found.title} — una nota de ${book?.title ?? slug}.`,
-    alternates: buildAlternates(`/notes/${slug}/${concept}`, locale as Locale),
+    title,
+    description,
+    alternates: buildAlternates(`/notes/${slug}/${concept}`, locale as Locale, { singleLanguage: true }),
+    // Debajo del umbral de D-08 la pagina se publica igual pero no entra al indice:
+    // es solo la cita de un libro ajeno, sin lectura propia. `noindex` es reversible
+    // y conserva los enlaces internos; borrarla no.
+    robots: isConceptIndexable(found) ? undefined : { index: false, follow: true },
   }
+}
+
+function truncate(text: string, max: number): string {
+  return text.length <= max ? text : `${text.slice(0, max - 1).trimEnd()}…`
+}
+
+function truncateAtWord(text: string, max: number): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max)
+  const at = cut.lastIndexOf(" ")
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).trimEnd()}…`
 }
 
 export default async function ConceptPage({

@@ -10,7 +10,7 @@ import { PostAudio } from "@/components/post-audio"
 import { JsonLd } from "@/components/json-ld"
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog"
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema"
-import { buildAlternates, absoluteUrl, SITE_URL, buildBreadcrumbs } from "@/lib/seo"
+import { buildAlternates, metaDescription, absoluteUrl, SITE_URL, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
 export async function generateStaticParams() {
@@ -34,23 +34,30 @@ export async function generateMetadata({
       : `${SITE_URL}/og-1200x630.jpg`
     return {
       title: post.title,
-      description: post.description,
+      description: metaDescription(post.description),
       authors: [{ name: "Matias Vallejos", url: SITE_URL }],
-      alternates: buildAlternates(`/${slug}`, locale as Locale),
+      alternates: buildAlternates(`/${slug}`, locale as Locale, { singleLanguage: true }),
       openGraph: {
         title: post.title,
-        description: post.description,
+        description: metaDescription(post.description),
         url,
         type: "article",
         publishedTime: post.date,
         tags: post.tags,
         authors: ["Matias Vallejos"],
-        images: [{ url: ogImage, width: 1200, height: 630, alt: post.cover?.alt ?? post.title }],
+        images: [
+          {
+            url: ogImage,
+            width: post.cover?.width ?? 1200,
+            height: post.cover?.height ?? 630,
+            alt: post.cover?.alt ?? post.title,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
         title: post.title,
-        description: post.description,
+        description: metaDescription(post.description),
         images: [ogImage],
       },
     }
@@ -146,8 +153,8 @@ export default async function BlogPostPage({
             <img
               src={post.cover.src}
               alt={post.cover.alt}
-              width={1200}
-              height={630}
+              width={post.cover.width}
+              height={post.cover.height}
               className="w-full h-auto rounded-lg border border-[#3D3935]/60"
             />
             {post.cover.caption && (

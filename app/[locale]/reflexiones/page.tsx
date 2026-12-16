@@ -25,7 +25,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: buildAlternates("/reflexiones", locale as Locale),
+    alternates: buildAlternates("/reflexiones", locale as Locale, { singleLanguage: true }),
     openGraph: { title, description, type: "website" },
   }
 }

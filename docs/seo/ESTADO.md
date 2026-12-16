@@ -29,104 +29,55 @@ que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 | Core Web Vitals | ⬜ no medido |
 | GSC por API | ⬜ manual — [`D-01`](DECISIONES.md#d-01) |
 
-## 2. Indexación — la pregunta directa
+## 2. Indexación — ✅ arreglado, falta deploy
 
-**No, no está todo indexado, y el problema tiene un patrón claro: es el lado `/es/`.**
+> **El 2026-12-16 el sitemap pasó de 25 a 106 URLs** y el duplicado entre idiomas se
+> cerró. Verificado contra un build local, trip-wire **sin invariantes rotas**.
+> **Sigue `DETECTADO` hasta que producción deje de servir `main`.**
 
-### Las URLs con problema confirmado por Search Console
+### Lo que ofrece el sitemap ahora
 
-| Estado | Cuántas | Dónde |
+| | Cuántas | Antes |
 |---|---|---|
-| 🔴 **Rastreada y no indexada** | **11** | **8 son `/es/`** |
-| 🟠 **Google eligió otra canónica** | 2 | **las 2 son `/es/`** |
-| 🔵 Página con redirección | 3 | `http://`, `http://www`, el ápex — **esto es correcto y esperable** |
+| Rutas estáticas | 9 | 8 |
+| Posts | 15 | 15 |
+| **Notas** (hub por libro) | **14** | 0 |
+| **Conceptos** (los que pasan D-08) | **60** de 166 | 0 |
+| **Reflexiones** | **1** | 0 |
+| **Case studies** | **3** | 0 — y tenían 172 impresiones |
+| Proyectos | 3 | 3 |
+| **Total** | **106** | **25** |
 
-### Los 15 posts del blog, uno por uno
+Los **106 conceptos** que no pasan el umbral se publican con `noindex, follow`:
+**nunca se borran**. `noindex` es reversible y conserva los enlaces internos; un 404
+tira la posición y no vuelve.
 
-| Post | `/` | `/es/` |
+### El duplicado entre idiomas, cerrado
+
+[`D-03`](DECISIONES.md#d-03): el corte es **por tipo de página, no por idioma**.
+
+- **Blog, reflexiones, notas y conceptos** → una sola canónica, la sin prefijo, para
+  los dos locales, y **cero `hreflang`**. Era el mismo texto en español servido en dos
+  URLs; Google ya había desindexado 3 y cambiado la canónica a 2.
+- **Home, about, projects, press, plan, índices y case studies** → siguen bilingües de
+  verdad, con sus 3 alternates.
+
+Verificado: `/es/la-marca-es-producto` canonicaliza a `/la-marca-es-producto` sin
+`hreflang`; `/es` conserva sus 3.
+
+### Lo que medía mal y ahora no
+
+| | Antes | Ahora |
 |---|---|---|
-| `building-in-public-open-source` | 🟢 26 impr | 🟠 canónica ajena |
-| `carta-de-mi-yo-del-futuro` | 🟢 7 impr | 🟢 9 impr |
-| `como-cambiar-de-carrera-cuando-sentis-que-ya-es-tarde` | ⬜ sin señal | ⬜ sin señal |
-| `como-medis-determina-hacia-donde-vas` | 🟢 17 impr | ⬜ sin señal |
-| `dejar-de-necesitar` | 🟢 4 impr | 🟢 6 impr |
-| `el-coraje-de-vivir-tu-propio-camino` | 🟢 5 impr | 🔴 no indexada |
-| `el-problema-no-era-conectar` | 🟢 4 impr | ⬜ sin señal |
-| `hable-con-los-dos-lados` | 🟢 1 impr | ⬜ sin señal |
-| `la-marca-es-producto` | 🟢 28 impr | 🟠 canónica ajena |
-| `la-reputacion-no-se-guarda-en-ningun-lado` | ⬜ sin señal | 🟢 1 impr |
-| `no-le-pidas-respuestas-a-la-ai` | 🟢 22 impr | 🔴 no indexada |
-| `para-recibir-primero-tenes-que-dar` | 🟢 59 impr | 🔴 no indexada |
-| `quien-me-manda-a-hacer-un-marketplace` | 🟢 6 impr | ⬜ sin señal |
-| `todo-es-imposible-hasta-que-salis-y-jugas` | ⬜ sin señal | 🟢 10 impr |
-| `un-equipo-no-se-busca` | 🟢 3 impr | ⬜ sin señal |
+| `<title>` de concepto | mediana 84, máximo **266** | mediana **56**, máximo **60** |
+| Descriptions sobre 155 | 21 | **6** |
+| Grupos de `robots.txt` desalineados | 9 | **0** |
+| `/products` | **404** con 33 impresiones | **301** a `/projects` |
+| Invariantes rotas | 2 | **0** |
 
-🟢 tiene impresiones, o sea **está indexada** · 🟠 Google eligió otra canónica ·
-🔴 Search Console la reporta rastreada y no indexada · ⬜ sin señal
-
-> ⚠️ **⬜ no quiere decir "no indexada".** Quiere decir que no tiene impresiones y que
-> Search Console no la reporta con problema. Una página puede estar perfectamente
-> indexada y no aparecer nunca para ninguna consulta. **Confirmarlo requiere
-> inspección de URL una por una**, que es manual mientras no haya API
-> ([`D-01`](DECISIONES.md#d-01)). No lo afirmo sin medirlo.
-
-**Lo que sí se puede afirmar, y es el hallazgo:**
-
-- **Los 15 posts en inglés están sanos.** Ninguno tiene problema reportado. 12 de 15
-  tienen impresiones.
-- **5 de los 15 en español tienen problema confirmado** — 3 no indexadas, 2 con
-  canónica ajena. **Un tercio del blog en español.**
-- **Cero problemas del lado inglés. Los cinco están del lado `/es/`.**
-
-**La causa más barata de descartar, y la única que el repo puede atacar solo:** el
-sitemap **no ofrece ninguna URL `/es/`** como `<loc>` propio
-([`C1`](ANTIPATRONES.md#c1)). `hreflang` declara que dos URLs son la misma página en
-dos idiomas; **no las ofrece para rastreo**.
-
-**La causa de fondo es otra y es una decisión:** los posts están escritos en español y
-se sirven iguales en las dos rutas. Para Google eso no es un par de idiomas, es el
-mismo texto en dos URLs — y lo está resolviendo por su cuenta. Es
-[`D-03`](DECISIONES.md#d-03), y **hasta que se cierre no hay fix correcto**, sólo
-pintura sobre el síntoma.
-
-### Notas, lectura y conceptos — nada de eso está indexado
-
-**Y la razón de fondo no es SEO: no está desplegado.**
-
-```bash
-curl -s -o /dev/null -w '%{http_code}\n' https://www.matiasvallejos.com/notes    # → 404
-curl -s -o /dev/null -w '%{http_code}\n' https://www.matiasvallejos.com/reading  # → 404
-```
-
-| Tipo | Cuántos | Producción | Sitemap |
-|---|---|---|---|
-| Posts | 15 | ✅ 200 | ✅ los 15 |
-| **Notas** (hub por libro) | 14 | **404** | ❌ |
-| **Conceptos** | **166** | **404** | ❌ |
-| Reflexiones | 1 | ✅ 200 | ❌ |
-| Case studies | 3 | ✅ 200, 172 impresiones | ❌ |
-
-**Dos cosas distintas, y hay que hacer las dos:**
-
-1. **Desplegar.** Mientras producción sirva `main`, no hay nada que indexar.
-2. **Ofrecerlas en el sitemap**, que hoy sólo lleva las 8 rutas estáticas, los 15
-   posts y los 3 proyectos.
-
-**Los 166 conceptos necesitan además una decisión** —[`D-08`](DECISIONES.md#d-08),
-medida el 2026-12-16—: 120 de los 166 tienen menos de 150 palabras y el más corto
-tiene 3. Meterlos todos multiplica el sitio por ocho de una vez.
-
-### Lo que el sitio sirve y el sitemap no ofrece
-
-| Ruta | Estado |
-|---|---|
-| `/case-study/tegu`, `/case-study/docta-valley`, `/case-study/ai-expense-tracker` | 200, **172 impresiones entre las tres**, fuera del sitemap |
-| `/reflexiones` y sus hojas | 200, fuera del sitemap |
-| `/notes/*` | fuera del sitemap y **sin desplegar** |
-| **`/products`** | **404 con 33 impresiones en posición 5,94** |
-
-Google encontró **41 URLs con impresiones** contra **25 ofrecidas**: llegó a 16 por su
-cuenta y a 11 de ellas decidió no indexarlas.
+Las 6 descriptions y los 10 títulos que siguen largos son **texto escrito por Matías**
+—títulos de post y de libro—. Se recortan sólo en la etiqueta `<meta>`; **el texto
+visible queda intacto**, y reescribirlos más cortos es decisión suya.
 
 ## 3. La página de entidad está vacía
 
@@ -176,30 +127,30 @@ Ver [`A0bis`](ANTIPATRONES.md#a-llms).
 
 </details>
 
-## 4. Las decisiones — 9 abiertas, 2 cerradas
+## 4. Las decisiones — 6 abiertas, 5 cerradas
 
 | | |
 |---|---|
-| ✅ Cerradas | [`D-07`](DECISIONES.md#d-07) — US es comprador real · [`D-05`](DECISIONES.md#d-05) — **builder, emprendedor, creador, escritor** |
-| 🔸 Acotada | [`D-03`](DECISIONES.md#d-03) — el corte entre idiomas no es por idioma, es por tipo de página |
-| 🔴 **Las que más bloquean** | [`D-03`](DECISIONES.md#d-03) (el blog `/es/`) · [`D-12`](DECISIONES.md#d-12) (el posicionamiento) |
-| ⬜ El resto | D-01, D-02, D-04, D-06, D-08, D-09, D-10, D-11 |
+| ✅ Cerradas | [`D-03`](DECISIONES.md#d-03) corte por tipo de página · [`D-05`](DECISIONES.md#d-05) **builder, emprendedor, creador, escritor** · [`D-07`](DECISIONES.md#d-07) US es comprador real · [`D-08`](DECISIONES.md#d-08) 80 palabras propias · [`D-12`](DECISIONES.md#d-12) no entran |
+| 🔴 **Las que más bloquean ahora** | [`D-10`](DECISIONES.md#d-10) y [`D-11`](DECISIONES.md#d-11) — las comerciales, y **las escribe Matías** |
+| ⬜ El resto | D-01, D-02, D-04, D-06, D-09 |
 
-**Mientras D-03 siga abierta, un tercio del blog en español queda como está.**
+**Lo que bloquea ahora no es técnico: es escritura.** D-10 y D-11 —qué oferta manda y cuánto se cuenta del `0 → 5.020`— necesitan texto de Matías, no código.
 
 ## 5. Qué sigue
 
-Lo ejecutable sin esperar a nadie, en orden — detalle en [`ROADMAP.md`](ROADMAP.md):
+**Lo mecánico está hecho.** Lo que queda, en orden:
 
-1. **301 de `/products` → `/projects`.** Dos líneas. 33 impresiones en posición 5,94
-   yendo a un 404, y un 404 no se recupera republicando.
-2. **Los tres `case-study/` al sitemap.** 172 impresiones sin ofrecer.
-3. ~~`/es` con su metadata en español~~ — **hecho el 2026-12-16**, falta deploy.
-4. **Las 18 descripciones bajo 155.**
-5. **Desplegar la rama.** Es lo que habilita notas y lectura: hoy son 404.
+1. **Desplegar la rama.** Es lo único que separa todo esto de estar en producción.
+2. **`/about` escrita** — hoy sirve un placeholder con 157 impresiones. En curso.
+3. **Una URL por oferta** ([`D-10`](DECISIONES.md#d-10)) — el pitch existe en la home
+   y no se puede linkear desde LinkedIn, que es el canal real.
+4. **El `0 → 5.020` como página propia** ([`D-11`](DECISIONES.md#d-11)) — la prueba,
+   lo rankeable y lo citable por un modelo, las tres cosas en una página.
+5. **Segundo export de Search Console**, en enero. Es el que convierte "esto está
+   así" en "esto mejoró".
 
-Y lo que no es de SEO pero manda: **`/about` escrita**, y **una URL por oferta** — hoy
-el pitch existe en la home y no se puede linkear desde LinkedIn, que es el canal real.
+**3 y 4 los escribe Matías.** Un agente estructura y publica; la voz es suya.
 
 ## 6. Cómo se actualiza esto
 

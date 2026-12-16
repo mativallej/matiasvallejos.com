@@ -44,6 +44,10 @@ const nextConfig = {
     return [
       { source: "/books", destination: "/reading", permanent: true },
       { source: "/es/books", destination: "/es/reading", permanent: true },
+      // /products fue la url de proyectos y hoy devuelve 404 con 33 impresiones en
+      // posicion 5,94. Un 404 tira la posicion y no vuelve cuando republicas.
+      { source: "/products", destination: "/projects", permanent: true },
+      { source: "/es/products", destination: "/es/projects", permanent: true },
     ]
   },
 }

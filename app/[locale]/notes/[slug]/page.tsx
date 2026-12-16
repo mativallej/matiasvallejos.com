@@ -7,7 +7,7 @@ import { Footer } from "@/components/footer"
 import { Link } from "@/i18n/navigation"
 import { NoteShare } from "@/components/note-share"
 import { getAllNoteSlugs, getNoteBySlug, noteConceptCount } from "@/lib/notes"
-import { buildAlternates } from "@/lib/seo"
+import { absoluteUrl, buildAlternates, metaDescription } from "@/lib/seo"
 import { routing, type Locale } from "@/i18n/routing"
 
 export function generateStaticParams() {
@@ -27,10 +27,11 @@ export async function generateMetadata({
 
   return {
     title: `${note.title} — ${note.author}`,
-    description:
+    description: metaDescription(
       note.focused ||
-      `Mis notas de ${note.title}, de ${note.author}: de qué va el libro y el índice de conceptos que me llevé.`,
-    alternates: buildAlternates(`/notes/${slug}`, locale as Locale),
+        `Mis notas de ${note.title}, de ${note.author}: de qué va el libro y el índice de conceptos que me llevé.`,
+    ),
+    alternates: buildAlternates(`/notes/${slug}`, locale as Locale, { singleLanguage: true }),
   }
 }
 
@@ -90,9 +91,12 @@ export default async function NotePage({
 
             <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#57534E]">
               {note.rate > 0 && (
-                <span className="text-[#FB923C]" aria-label={`${note.rate} de 5`}>
+                <span
+                  className="text-[26px] leading-none tracking-[0.08em] text-[#FB923C]"
+                  aria-label={`${note.rate} de 5`}
+                >
                   {"★".repeat(note.rate)}
-                  <span className="text-[#3D3935]">{"★".repeat(5 - note.rate)}</span>
+                  <span className="text-[#57534E]">{"☆".repeat(5 - note.rate)}</span>
                 </span>
               )}
               <span className="tabular-nums">
@@ -108,7 +112,12 @@ export default async function NotePage({
               )}
             </div>
 
-            <NoteShare slug={note.slug} title={note.title} author={note.author} />
+            <NoteShare
+              slug={note.slug}
+              title={note.title}
+              author={note.author}
+              url={absoluteUrl(`${locale === "es" ? "/es" : ""}/notes/${note.slug}`)}
+            />
 
           </div>
         </header>
