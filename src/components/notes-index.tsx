@@ -47,12 +47,29 @@ export function NotesIndex({ notes }: { notes: NoteEntry[] }) {
       className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto"
     >
       {/* El mismo encabezado que el resto de las secciones: la etiqueta en mono a
-          la izquierda y el número a la derecha. */}
+          la izquierda, y a la derecha el número con la salida al listado completo
+          — la misma píldora que usa "Escribo" para ir al blog. */}
       <div className="flex items-baseline justify-between gap-4 mb-10">
         <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
           {t("label")}
         </span>
-        <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">{notes.length}</span>
+        <div className="flex items-center gap-3">
+          <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
+            {notes.length}
+          </span>
+          <Link
+            href="/notes"
+            className="group inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200"
+          >
+            {t("viewAll")}
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </Link>
+        </div>
       </div>
 
       <div className="flex flex-col gap-8">
