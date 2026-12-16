@@ -1,11 +1,13 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { useTranslations } from "next-intl"
+import { useTranslations, useLocale } from "next-intl"
 import { PageHeader } from "@/components/page-header"
 import ProjectCard from "@/components/project-card"
 import { products } from "@/data/products"
-import { OpenSourceAll } from "@/components/open-source-all"
+import { GitHubStatsBlock } from "@/components/github-card"
+import { repos, githubUrl } from "@/data/opensource"
+import { FALLBACK_GITHUB_STATS } from "@/lib/github"
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.98 },
@@ -22,6 +24,8 @@ const cardVariants = {
 
 export function ProjectsClient() {
   const t = useTranslations("ProjectsPage")
+  const tAll = useTranslations("OpenSourceAll")
+  const locale = useLocale()
   return (
     <>
       <PageHeader
@@ -58,10 +62,33 @@ export function ProjectsClient() {
             </motion.div>
           ))}
         </div>
+
+        {/* Open source no es otra seccion: es un proyecto mas, a lo ancho de la
+            grilla, con sus numeros, sus repos y el CTA a GitHub. */}
+        <GitHubStatsBlock
+          card
+          blurb={tAll("blurb")}
+          stars={repos.reduce((n, r) => n + r.stars, 0)}
+          forks={repos.reduce((n, r) => n + r.forks, 0)}
+          repos={repos.length}
+          followers={FALLBACK_GITHUB_STATS.followers}
+          locale={locale}
+          labels={{
+            stars: tAll("stars"),
+            forks: tAll("forks"),
+            repos: tAll("repos"),
+            followers: tAll("followers"),
+          }}
+          items={[...repos]
+            .sort((a, b) => b.stars - a.stars)
+            .map((r) => ({ name: r.name, url: r.url, stars: r.stars }))}
+          cta={tAll("cta")}
+          ctaHref={githubUrl}
+        />
       </section>
 
       {/* Debajo de los productos, todo lo que esta publico en GitHub. */}
-      <OpenSourceAll />
+
     </>
   )
 }

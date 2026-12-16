@@ -435,7 +435,13 @@
     "title": "Everything that's public",
     "summary": "{repos} repos · {stars} stars · {forks} forks",
     "filterLabel": "Filter by language",
-    "clear": "show all"
+    "clear": "show all",
+    "blurb": "What I publish in the open: templates, automations and the code of this very site.",
+    "stars": "stars",
+    "forks": "forks",
+    "repos": "repos",
+    "followers": "GitHub followers",
+    "cta": "view on GitHub"
   },
   "Outro": {
     "tag": "Thanks for stopping by",

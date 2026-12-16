@@ -17,7 +17,7 @@ import { bip } from "@/data/bip"
 import { repos } from "@/data/opensource"
 import { Metric, Block } from "./metric"
 import { CumulativeArea } from "./charts"
-import { GitHubStatsBlock } from "./github-stats"
+import { GitHubStatsBlock } from "@/components/github-card"
 import { Typing } from "./typing"
 
 export async function generateMetadata({

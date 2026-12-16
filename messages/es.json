@@ -435,7 +435,13 @@
     "title": "Todo lo que es público",
     "summary": "{repos} repos · {stars} estrellas · {forks} forks",
     "filterLabel": "Filtrar por lenguaje",
-    "clear": "ver todos"
+    "clear": "ver todos",
+    "blurb": "Lo que publico abierto: plantillas, automatizaciones y el código de este mismo sitio.",
+    "stars": "stars",
+    "forks": "forks",
+    "repos": "repos",
+    "followers": "seguidores en GitHub",
+    "cta": "ver en GitHub"
   },
   "Outro": {
     "tag": "Gracias por pasar",
