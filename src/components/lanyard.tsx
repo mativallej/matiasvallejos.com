@@ -101,6 +101,10 @@ function Band({ copy }: { copy: BadgeCopy }) {
 
   const { width, height } = useThree((s) => s.size)
   const [faceGeo] = useState(() => roundedPlane(CARD_W - 0.055, CARD_H - 0.055, CARD_R - 0.02))
+  // Los `args` del material, una sola vez por instancia. Ver el comentario del cordon.
+  const [bandArgs] = useState<ConstructorParameters<typeof MeshLineMaterial>>(() => [
+    { resolution: new THREE.Vector2(width, height) },
+  ])
 
   // El cordon son tres cuerpos encadenados; la credencial cuelga del ultimo con
   // una rotula, que es lo que la deja girar sobre si misma al tirarla.
@@ -254,13 +258,23 @@ function Band({ copy }: { copy: BadgeCopy }) {
         </RigidBody>
       </group>
 
-      {/* frustumCulled={false}: la geometria del cordon se reescribe en cada frame y
-          su bounding sphere queda vieja, asi que three lo daba por fuera de camara y
-          lo hacia aparecer y desaparecer. */}
+      {/* Dos motivos por los que el cordon parpadeaba, los dos aca:
+
+          frustumCulled={false}: setPoints() de meshline no recalcula la bounding
+          sphere (lo hace three una sola vez, perezosamente, con los puntos del primer
+          frame). La geometria se reescribe en cada frame, la esfera queda donde
+          estaba, y three terminaba dando el cordon por fuera de camara.
+
+          Y los `args` del material se crean una sola vez. Antes eran un objeto literal
+          escrito en el JSX, o sea una referencia nueva en cada render, y r3f reconstruye
+          la instancia cuando un arg cambia de referencia: cada hover y cada click sobre
+          la credencial tiraba el material a la basura y recompilaba el shader, asi que
+          el cordon desaparecia justo al tocar la card. El tamano sigue entrando por la
+          prop `resolution`, que r3f copia sobre el uniform cuando cambia la ventana. */}
       <mesh ref={band} frustumCulled={false}>
         <meshLineGeometry />
         <meshLineMaterial
-          args={[{ resolution: new THREE.Vector2(width, height) }]}
+          args={bandArgs}
           color={BAND_COLOR}
           resolution={new THREE.Vector2(width, height)}
           lineWidth={0.42}
