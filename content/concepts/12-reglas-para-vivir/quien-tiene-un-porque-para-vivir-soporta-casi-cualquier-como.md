@@ -2,7 +2,7 @@
 title: "Quien tiene un porqué para vivir soporta casi cualquier cómo"
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Quien tiene un porqué para vivir soporta casi cualquier cómo. — *Nietzsche, citado por Viktor Frankl*

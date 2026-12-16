@@ -2,7 +2,7 @@
 title: "Es claro que la anulación no da resultados con la gente que discierne. Es algo hueco, egoista y poco sincero. Su empleo debe conducir al fracaso y asi ocurre generalmente."
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Es claro que la anulación no da resultados con la gente que discierne. Es algo hueco, egoista y poco sincero. Su empleo debe conducir al fracaso y asi ocurre generalmente.

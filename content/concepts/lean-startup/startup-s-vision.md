@@ -2,7 +2,7 @@
 title: "Startup's vision"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > La visión es el norte de la startup — la estrategia y el producto cambian, la visión no.

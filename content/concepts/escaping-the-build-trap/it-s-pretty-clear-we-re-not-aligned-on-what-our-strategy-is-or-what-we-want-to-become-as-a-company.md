@@ -2,7 +2,7 @@
 title: "It’s pretty clear we’re not aligned on what our strategy is or what we want to become as a company."
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > It’s pretty clear we’re not aligned on what our strategy is or what we want to become as a company.

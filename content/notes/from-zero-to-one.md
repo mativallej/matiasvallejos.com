@@ -7,7 +7,7 @@ focused: ""
 bookId: 23
 cover: "/images/books/23-from-zero-to-one.jpg"
 source: "Startup/From Zero to One - Peter Thiel/From Zero to One - Peter Thiel.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

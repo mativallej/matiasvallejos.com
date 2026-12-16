@@ -2,7 +2,7 @@
 title: "Leadership"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > El líder lean no controla ni planifica — crea las condiciones para que la innovación y el aprendizaje florezcan.

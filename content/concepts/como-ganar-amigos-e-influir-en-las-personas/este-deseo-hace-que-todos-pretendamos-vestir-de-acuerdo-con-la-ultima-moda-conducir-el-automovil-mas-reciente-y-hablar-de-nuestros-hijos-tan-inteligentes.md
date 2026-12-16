@@ -2,7 +2,7 @@
 title: "Este deseo hace que todos pretendamos vestir de acuerdo con la ultima moda, conducir, el automovil mas reciente y hablar de nuestros hijos tan inteligentes"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Este deseo hace que todos pretendamos vestir de acuerdo con la ultima moda, conducir, el automovil mas reciente y hablar de nuestros hijos tan inteligentes

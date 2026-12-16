@@ -2,7 +2,7 @@
 title: "What is an strategy?"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Strategy creation is the process of determining the direction of the company and developing the framework in which people make decisions. Strategies are created at each level and then deployed across the organization.

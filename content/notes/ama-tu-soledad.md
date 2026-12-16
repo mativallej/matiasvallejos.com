@@ -7,7 +7,7 @@ focused: "El enfoque del libro es psicologico y terapeutico, enfocado al princip
 bookId: 14
 cover: "/images/books/14-ama-tu-soledad.jpg"
 source: "Psychology/Ama tu Soledad - Borja Vilaseca.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

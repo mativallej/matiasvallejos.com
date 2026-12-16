@@ -2,7 +2,7 @@
 title: "Lo que te propones determina lo que ves."
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Eso se llama «interés compuesto». Hazlo durante tres años y tu vida será totalmente diferente. Ahora ya aspiras a algo más  

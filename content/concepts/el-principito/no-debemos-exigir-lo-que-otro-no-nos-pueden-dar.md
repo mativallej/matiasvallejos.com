@@ -2,7 +2,7 @@
 title: "No debemos exigir lo que otro no nos pueden dar."
 book: "el-principito"
 group: "El Principito - Antoine de Saint Exupery"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > "No debemos exigir lo que otro no nos pueden dar." Antoine Saint de Exupery

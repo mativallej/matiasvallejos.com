@@ -2,7 +2,7 @@
 title: "Todo hombre que conozco es superior a mi en algun sentido, aprendo de el"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > "Todo hombre que conozco es superior a mi en algun sentido, aprendo de el" Emerson

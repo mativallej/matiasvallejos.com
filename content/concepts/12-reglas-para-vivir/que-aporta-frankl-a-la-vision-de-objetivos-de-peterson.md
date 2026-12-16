@@ -2,7 +2,7 @@
 title: "¿Qué aporta Frankl a la visión de objetivos de Peterson?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Que el sentido no se inventa mirando hacia adentro: se descubre respondiendo a algo que la vida te pide.

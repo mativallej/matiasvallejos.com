@@ -2,7 +2,7 @@
 title: "Los cuatro imperio interiores"
 book: "el-club-de-las-5-am"
 group: "El club de las 5 am - Robin Sharma"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Liderar cada amanecer requiere armonizar mente, corazón, cuerpo y

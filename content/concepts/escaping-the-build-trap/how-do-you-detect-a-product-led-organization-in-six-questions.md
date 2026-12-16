@@ -2,7 +2,7 @@
 title: "How do you detect a product-led organization in six questions?"
 book: "escaping-the-build-trap"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > These are the questions I ask whenever I am brought in to evaluate whether a company has escaped the build trap. They are also the questions I suggest product managers ask during their interviews to see whether this will be the right environment in which to operate.

@@ -4,7 +4,7 @@
 
 ## About
 - [Home](https://www.matiasvallejos.com/): Overview, current focus, products, press
-- [About](https://www.matiasvallejos.com/about): Background, beliefs, timeline
+- [About](https://www.matiasvallejos.com/about): The long version — builder, entrepreneur, writer
 - [Inicio (ES)](https://www.matiasvallejos.com/es): Versión en español
 - [Sobre mí (ES)](https://www.matiasvallejos.com/es/about): Versión en español
 
@@ -33,7 +33,7 @@
 
 ## Key facts
 - Based in Córdoba, Argentina
-- Building digital products since 2021
+- First line of code in 2020, during the pandemic; self-taught
 - Co-founded Docta Valley in 2025
 - Co-founded and currently building Tegu (2026)
 - Writes in English and Spanish (es-AR primary)

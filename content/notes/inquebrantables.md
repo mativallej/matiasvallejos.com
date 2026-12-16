@@ -7,7 +7,7 @@ focused: "Enfoque en psicologia positiva y fe"
 bookId: 29
 cover: "/images/books/29-inquebrantables.jpg"
 source: "Personal Development/Inquebrantables - Daniel Habif.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

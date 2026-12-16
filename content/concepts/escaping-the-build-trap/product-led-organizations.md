@@ -2,7 +2,7 @@
 title: "Product-led organizations"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > The truth is that most organizations out there are not product-led. And yet, being product-led is a winning strategy. If you look at some of the best companies out there today — Amazon, Netflix, and Google, for example — they are not reactively building whatever customer request comes their way. They are not following Agile processes blindly to build whatever features they can, as fast as they can. Instead, they are developing products with the intent to deliver value to their customers.

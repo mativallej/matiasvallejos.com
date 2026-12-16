@@ -2,7 +2,7 @@
 title: "Freud el deseo de ser grande y Dewey el deseo de ser importante"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Freud "el deseo de ser grande" y Dewey "el deseo de ser importante

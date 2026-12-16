@@ -2,7 +2,7 @@
 title: "Ves aquello que te permite avanzar hacia los objetivos que te has establecido y detectas los obstáculos cuando surgen en medio del camino"
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Ves aquello que te permite avanzar hacia los objetivos que te has establecido y detectas los obstáculos cuando surgen en medio del camino.

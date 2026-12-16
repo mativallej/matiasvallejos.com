@@ -2,7 +2,7 @@
 title: "Disciplina de la percepcion"
 book: "el-obstaculo-es-el-camino"
 group: "El obstaculo es el camino - Ryan Holiday"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Nuestras percepciones pueden ser el producto de nuestra fortaleza o nuestra debilidad, las percepciones implica aquello que podemos controlar, concentrarnos en nuestra principal fuerza, que es la fuerza interior, ni la critica externa, ni la subestimacion son parte

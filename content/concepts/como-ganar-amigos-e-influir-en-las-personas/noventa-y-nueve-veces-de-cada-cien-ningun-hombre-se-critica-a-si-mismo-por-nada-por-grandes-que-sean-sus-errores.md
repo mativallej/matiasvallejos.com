@@ -2,7 +2,7 @@
 title: "Noventa y nueve veces de cada cien ningun hombre se critica a si mismo por nada, por grandes que sean sus errores"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Noventa y nueve veces de cada cien ningun hombre se critica a si mismo por nada, por grandes que sean sus errores

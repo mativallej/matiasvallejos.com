@@ -2,7 +2,7 @@
 title: "Why do last will be the first?"
 book: "from-zero-to-one"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > "You must study the endgame before everything else." — Peter Thiel

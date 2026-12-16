@@ -2,7 +2,7 @@
 title: "Discurriré un nuevo plan, intentaré desear aquello que mejore mi vida, sea lo que sea, y voy a empezar ahora mismo. Si eso implica dejar de andar detrás del puesto de mi jefe, lo aceptaré y seguiré adelante."
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > «Discurriré un nuevo plan, intentaré desear aquello que mejore mi vida, sea lo que sea, y voy a empezar ahora mismo. Si eso implica dejar de andar detrás del puesto de mi jefe, lo aceptaré y seguiré adelante».

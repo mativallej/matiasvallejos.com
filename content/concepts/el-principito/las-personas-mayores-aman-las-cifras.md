@@ -2,7 +2,7 @@
 title: "Las personas mayores aman las cifras"
 book: "el-principito"
 group: "El Principito - Antoine de Saint Exupery"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Las personas mayores aman las cifras

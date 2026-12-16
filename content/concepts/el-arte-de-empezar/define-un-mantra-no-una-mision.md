@@ -2,7 +2,7 @@
 title: "Define un mantra no una mision"
 book: "el-arte-de-empezar"
 group: "El arte de empezar - Guy Kawasaki"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Un mantra de 3-4 palabras que capture el sentido de tu empresa es más poderoso que una declaración de misión corporativa. Si no podés resumirlo así, no lo tenés claro.

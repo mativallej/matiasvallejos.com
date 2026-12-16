@@ -2,7 +2,7 @@
 title: "Creating a Good strategic framework"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > When strategy is communicated well in an organization, product development and management are synchronized. The company strategy informs the activities of the product development teams.

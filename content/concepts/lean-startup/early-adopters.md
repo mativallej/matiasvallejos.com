@@ -2,7 +2,7 @@
 title: "Early Adopters"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Los early adopters son el puente entre la visión y el mercado real — el aprendizaje validado empieza con ellos.

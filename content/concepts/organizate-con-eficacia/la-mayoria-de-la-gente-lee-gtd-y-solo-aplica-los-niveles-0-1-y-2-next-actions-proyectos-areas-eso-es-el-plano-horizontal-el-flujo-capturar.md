@@ -2,7 +2,7 @@
 title: "La mayoría de la gente lee GTD y solo aplica los niveles 0, 1 y 2 (next actions, proyectos, áreas). Eso es el plano horizontal, el flujo capturar"
 book: "organizate-con-eficacia"
 group: "Organizate con eficacia - David Allen"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > La mayoría de la gente lee GTD y solo aplica los niveles 0, 1 y 2 (next actions, proyectos, áreas). Eso es el plano horizontal, el flujo capturar/clarificar/organizar/etc.

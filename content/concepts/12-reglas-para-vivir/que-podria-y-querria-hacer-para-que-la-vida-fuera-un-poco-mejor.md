@@ -2,7 +2,7 @@
 title: "¿Qué podría y querría hacer para que la vida fuera un poco mejor?"
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > ¿Qué podría y querría hacer para que la vida fuera un poco mejor?». No te estás imponiendo lo que significa «mejor.

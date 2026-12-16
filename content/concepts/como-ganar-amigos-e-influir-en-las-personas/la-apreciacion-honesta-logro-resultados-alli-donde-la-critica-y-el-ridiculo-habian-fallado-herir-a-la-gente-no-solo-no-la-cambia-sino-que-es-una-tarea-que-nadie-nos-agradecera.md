@@ -2,7 +2,7 @@
 title: "La apreciacion honesta logro resultados alli donde la critica y el ridiculo habian fallado. Herir a la gente no solo no la cambia, sino que es una tarea que nadie nos agradecera."
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > La apreciacion honesta logro resultados alli donde la critica y el ridiculo habian fallado. Herir a la gente no solo no la cambia, sino que es una tarea que nadie nos agradecera.

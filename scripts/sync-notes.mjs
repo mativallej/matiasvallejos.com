@@ -73,6 +73,17 @@ const PRIVATE_RE = new RegExp(
   "i",
 )
 
+/**
+ * Libros que no se publican. Esto NO es privacidad —es una decisión editorial de
+ * Matías sobre qué entra a su biblioteca pública—, y por eso vive en su propia
+ * lista en vez de mezclarse con `PRIVATE_RE`: los dos filtros sacan cosas, pero
+ * por razones distintas y se revisan por separado.
+ *
+ * "365 dias estoico" sale porque no está en `books.ts`: no tiene tapa ni entrada
+ * en /reading, y una nota suelta sin libro detrás queda coja.
+ */
+const EXCLUDED_BOOKS = ["365 dias estoico"]
+
 /** Una conversación de planificación personal fechada, archivada bajo un libro. */
 const PRIVATE_DIRS = ["Objetivos, sentido y el norte"]
 
@@ -318,6 +329,11 @@ function main() {
     const title = author
       ? filename.replace(new RegExp(`\\s*[-–]\\s*${author}\\s*$`, "i"), "").trim()
       : filename
+
+    if (EXCLUDED_BOOKS.some((b) => normalize(b) === normalize(title))) {
+      console.log(`  (omitido por decisión editorial: ${title})`)
+      continue
+    }
 
     const category = relative.split(path.sep)[0]
     const purpose = section(body, ["What is this book for?"])

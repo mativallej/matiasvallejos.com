@@ -2,7 +2,7 @@
 title: "A la larga la adulacion hace mas mal que bien. La adulacion es falsa y como el dinero es falso, nos pone eventualmente en aprietos si queremos hacerla circular"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > A la larga la adulacion hace mas mal que bien. La adulacion es falsa y como el dinero es falso, nos pone eventualmente en aprietos si queremos hacerla circular

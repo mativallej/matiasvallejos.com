@@ -7,7 +7,7 @@ focused: ""
 bookId: 7
 cover: "/images/books/7-el-principito.jpg"
 source: "Personal Development/El Principito - Antoine de Saint Exupéry.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

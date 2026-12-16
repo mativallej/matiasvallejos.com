@@ -2,7 +2,7 @@
 title: "El deseo de sentirse importante es una de las principales diferencias que distinguen al hombre de los animales"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > El deseo de sentirse importante es una de las principales diferencias que distinguen al hombre de los animales

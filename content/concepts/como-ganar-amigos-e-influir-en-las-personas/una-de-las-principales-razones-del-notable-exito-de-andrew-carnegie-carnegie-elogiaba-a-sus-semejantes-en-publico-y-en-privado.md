@@ -2,7 +2,7 @@
 title: "Una de las principales razones del notable exito de Andrew Carnegie. Carnegie elogiaba a sus semejantes en publico y en privado"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Una de las principales razones del notable éxito de Andrew Carnegie. Carnegie elogiaba a sus semejantes en publico y en privado. Carnegie quiso elogiar a sus ayudantes hasta después de muerto. Para su tumba escribio un epitafio que decia: "Aqui yace un hombre que supo como rodearse de hombres mas habiles que el".

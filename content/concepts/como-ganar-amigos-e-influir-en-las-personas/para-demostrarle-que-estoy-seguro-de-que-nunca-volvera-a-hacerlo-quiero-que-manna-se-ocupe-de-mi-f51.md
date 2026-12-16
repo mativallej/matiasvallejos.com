@@ -2,7 +2,7 @@
 title: "Para demostrarle que estoy seguro de que nunca volvera a hacerlo, quiero que mañna se ocupe de mi F51"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Para demostrarle que estoy seguro de que nunca volvera a hacerlo, quiero que mañna se ocupe de mi F51

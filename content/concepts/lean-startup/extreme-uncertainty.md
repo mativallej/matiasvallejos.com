@@ -2,7 +2,7 @@
 title: "Extreme Uncertainty"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > En extrema incertidumbre no se puede planificar — solo experimentar, medir y aprender.

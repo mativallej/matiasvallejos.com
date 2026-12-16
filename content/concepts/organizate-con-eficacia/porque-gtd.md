@@ -2,7 +2,7 @@
 title: "Porque GTD"
 book: "organizate-con-eficacia"
 group: "Organizate con eficacia - David Allen"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Tu cerebro es bueno teniendo ideas, malo guardándolas

@@ -2,7 +2,7 @@
 title: "Most people live in a black-and-white world"
 book: "despertando-al-gigante-que-llevas-dentro"
 group: "Despertando al gigante que llevas dentro"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Most people live in a black-and-white world where they think that they’re either a volunteer with no life of their own, or just a materialistic, achievement-oriented person who doesn’t care to make a difference.

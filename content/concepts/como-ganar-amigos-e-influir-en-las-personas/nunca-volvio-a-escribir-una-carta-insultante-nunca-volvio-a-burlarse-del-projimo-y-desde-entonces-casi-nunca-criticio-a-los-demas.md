@@ -2,7 +2,7 @@
 title: "Nunca volvio a escribir una carta insultante. Nunca volvio a burlarse del projimo. Y desde entonces, casi nunca criticio a los demas"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Nunca volvio a escribir una carta insultante. Nunca volvio a burlarse del projimo. Y desde entonces, casi nunca criticio a los demas

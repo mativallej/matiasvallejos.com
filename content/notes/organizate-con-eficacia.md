@@ -7,7 +7,7 @@ focused: "productividad personal y gestión de tareas"
 bookId: 30
 cover: "/images/books/30-organizate-con-eficacia.jpg"
 source: "Personal Development/Organizate con eficacia.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

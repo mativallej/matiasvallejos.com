@@ -2,7 +2,7 @@
 title: "¿Qué significa \"ves aquello que te permite avanzar hacia tus objetivos y detectás los obstáculos\"?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Que la percepción no es neutral: está organizada por lo que querés. Con un objetivo, el mundo se divide en lo que te acerca, lo que te bloquea y lo demás (que se vuelve invisible). Sin objetivo, nada resalta y nada importa.

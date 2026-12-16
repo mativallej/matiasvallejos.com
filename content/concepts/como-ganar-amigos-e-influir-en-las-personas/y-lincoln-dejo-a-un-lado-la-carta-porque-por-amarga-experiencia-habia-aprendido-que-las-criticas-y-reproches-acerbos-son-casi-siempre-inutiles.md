@@ -2,7 +2,7 @@
 title: "Y Lincoln dejo a un lado la carta, porque por amarga experiencia habia aprendido que las criticas y reproches acerbos son casi siempre inutiles"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > La proxima vez que sintamos la tentacion de reprocharle algo a alguien, saquemos un billete de cinco dolares del bolsillo, miremos el retrato de Lincoln y preguntemos ¿como resolveria Lincoln este problema si estuviera mi lugar?

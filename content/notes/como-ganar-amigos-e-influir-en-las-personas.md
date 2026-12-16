@@ -7,7 +7,7 @@ focused: "El enfoque que tengo actualmente es de ventas y seduccion. Creando un 
 bookId: 21
 cover: "/images/books/21-como-ganar-amigos-e-influir-en-las-personas.jpg"
 source: "Personal Development/Como ganar amigos e influir en las personas - Dale Carnegie/Como ganar amigos e influir en las personas - Dale Carnegie.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: "Primera Parte: Técnicas fundamentales para tratar con el projimo"
     items:

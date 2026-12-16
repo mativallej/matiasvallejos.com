@@ -2,7 +2,7 @@
 title: "El arte del lanzamiento"
 book: "el-arte-de-empezar"
 group: "El arte de empezar - Guy Kawasaki"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Las grandes empresas nacen del deseo de cambiar el mundo con preguntas sencillas, no del deseo de hacerse rico. Si creas algo con sentido, el dinero llega como consecuencia.

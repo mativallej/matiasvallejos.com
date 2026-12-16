@@ -2,7 +2,7 @@
 title: "¿El objetivo va con fecha?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Sí. Elegir el mes primero, después mirar los números y decidir cómo se llega, no si.

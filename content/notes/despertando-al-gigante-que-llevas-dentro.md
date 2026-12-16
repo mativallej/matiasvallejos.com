@@ -7,7 +7,7 @@ focused: ""
 bookId: 18
 cover: "/images/books/18-despertando-al-gigante-interior.jpg"
 source: "Personal Development/Despertando al gigante que llevas dentro.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

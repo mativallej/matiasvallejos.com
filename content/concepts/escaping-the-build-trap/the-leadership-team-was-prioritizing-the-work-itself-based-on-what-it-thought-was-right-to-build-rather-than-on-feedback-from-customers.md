@@ -2,7 +2,7 @@
 title: "The leadership team was prioritizing the work itself, based on what it thought was right to build rather than on feedback from customers."
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > The leadership team was prioritizing the work itself, based on what it thought was right to build rather than on feedback from customers. It was reacting to the customers that screamed the loudest instead of evaluating whether those requests matched the strategic objectives.

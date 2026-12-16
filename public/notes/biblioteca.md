@@ -1,7 +1,7 @@
 # Biblioteca — notas de libros
 
-Las notas de los 15 libros que leí, exportadas de mi vault de Obsidian.
-Actualizado el 2026-12-14 · matiasvallejos.com
+Las notas de los 14 libros que leí, exportadas de mi vault de Obsidian.
+Actualizado el 2026-12-16 · matiasvallejos.com
 
 ---
 
@@ -52,30 +52,6 @@ Jordan Peterson es psicólogo clínico canadiense y profesor de la Universidad d
 - ¿Qué me devolvió el movimiento?
 - ¿El objetivo va con fecha?
 - ¿Qué capítulos de 12 reglas para vivir releer?
-
----
-
-# 365 dias estoico
-
-**Ryan Holiday** · Personal Development
-
-★★☆☆☆
-
-> El enfoque es filosofico, tengo el objetivo de mejorar mi conocimiento estoico todos los dias adquiriendo 1 concepto por dia, 1 pagina por dia y los 365 dias del año
-
-## Índice de conceptos
-
-### Argumentos diarios
-
-- 27 de febrero - Cultivando la indiferencia donde otros crecen en pasión
-
-### Conclusiones y reflexiones
-
-- No debes dar a las circunstancias el poder de despertar la ira ya que no les importa en absoluto.
-
-### Evidencias
-
-- La indiferencia su punto medio sólido que se encuentra entre la virtud y el vicio e incluye riqueza, salud, vida, muerte, placer y dolor.
 
 ---
 

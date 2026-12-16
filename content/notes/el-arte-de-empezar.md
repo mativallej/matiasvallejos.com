@@ -7,7 +7,7 @@ focused: "El enfoque es práctico y orientado a la acción, una guía paso a pas
 bookId: 24
 cover: "/images/books/24-el-arte-de-empezar.jpg"
 source: "Startup/El arte de empezar - Guy Kawasaki/El arte de empezar - Guy Kawasaki.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: ""
     items:

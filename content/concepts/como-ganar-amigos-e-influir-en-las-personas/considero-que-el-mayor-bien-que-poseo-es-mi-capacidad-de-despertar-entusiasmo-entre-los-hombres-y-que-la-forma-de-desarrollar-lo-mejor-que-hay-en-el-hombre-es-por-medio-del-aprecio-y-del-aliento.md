@@ -2,7 +2,7 @@
 title: "Considero que el mayor bien que poseo es mi capacidad de despertar entusiasmo entre los hombres. Y que la forma de desarrollar lo mejor que hay en el hombre es por medio del aprecio y del aliento."
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > "Consider que el mayor bien que poseo es mi capacidad de despertar entusiasmo entre los hombres. Y que la forma de desarrollar lo mejor que hay en el hombre es por medio del aprecio y del aliento.

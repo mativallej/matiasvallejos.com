@@ -2,7 +2,7 @@
 title: "Ahora ya no te importa tanto lo que hagan los demás"
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Ahora ya no te importa tanto lo que hagan los demás

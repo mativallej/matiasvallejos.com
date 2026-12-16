@@ -2,7 +2,7 @@
 title: "Validated Learning"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > El aprendizaje validado es la unidad esencial de progreso — avanzar en la dirección correcta, no avanzar rápido.

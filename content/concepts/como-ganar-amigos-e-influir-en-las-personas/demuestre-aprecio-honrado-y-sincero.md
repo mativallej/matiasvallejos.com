@@ -2,7 +2,7 @@
 title: "Demuestre aprecio honrado y sincero"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Como ganar amigos e influir en las personas - Dale Carnegie"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Demostrar aprecio honrado y sincero implica entender la psicologia humana, que somos producto del aprecio que le damos a otras personas. Somos producto de lo que estamos pensando de nosotros mismos y el principal refuerzo es externo proviene del aprecio.

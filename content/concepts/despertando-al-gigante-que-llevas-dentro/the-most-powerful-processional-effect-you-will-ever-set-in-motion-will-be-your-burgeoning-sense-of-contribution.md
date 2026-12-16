@@ -2,7 +2,7 @@
 title: "the most powerful processional effect you will ever set in motion will be your burgeoning sense of contribution."
 book: "despertando-al-gigante-que-llevas-dentro"
 group: "Despertando al gigante que llevas dentro"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > the most powerful processional effect you will ever set in motion will be your burgeoning sense of contribution.

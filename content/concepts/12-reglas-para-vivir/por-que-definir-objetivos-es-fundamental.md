@@ -2,7 +2,7 @@
 title: "¿Por qué definir objetivos es fundamental?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Porque el objetivo no sirve solo para llegar a algún lado: organiza la percepción y las emociones.

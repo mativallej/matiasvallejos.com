@@ -2,7 +2,7 @@
 title: "Si algunas personas tienen tanta sed de importancia llegan a demencia, imaginemos los milagros que usted o yo podremos lograr si damos al projimo una honrada apreciación de su importancia, del otro lado de la demencia"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Si algunas personas tienen tanta sed de importancia llegan a demencia, imaginemos los milagros que usted o yo podremos lograr si damos al projimo una honrada apreciación de su importancia, del otro lado de la demencia

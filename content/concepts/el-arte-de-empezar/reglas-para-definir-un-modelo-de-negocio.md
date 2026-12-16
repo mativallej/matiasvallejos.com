@@ -2,7 +2,7 @@
 title: "Reglas para definir un modelo de negocio"
 book: "el-arte-de-empezar"
 group: "El arte de empezar - Guy Kawasaki"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > O la empresa gana dinero o muere. Un buen modelo de negocio responde dos preguntas: ¿en los bolsillos de quién está el dinero? y ¿cómo lo hacés llegar a los tuyos?

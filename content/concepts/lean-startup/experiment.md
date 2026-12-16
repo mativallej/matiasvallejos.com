@@ -2,7 +2,7 @@
 title: "Experiment"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Si no podés fallar, no podés aprender — cada experimento transforma una hipótesis en conocimiento validado.

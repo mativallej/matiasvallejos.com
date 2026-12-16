@@ -2,7 +2,7 @@
 title: "The ideology of competition"
 book: "from-zero-to-one"
 group: "From Zero to One - Peter Thiel"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Competir por defecto es una ideología que distrae; crear valor único y

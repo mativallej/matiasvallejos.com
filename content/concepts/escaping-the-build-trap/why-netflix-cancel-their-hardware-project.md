@@ -2,7 +2,7 @@
 title: "Why Netflix cancel their hardware project?"
 book: "escaping-the-build-trap"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > By killing the project, Netflix remained free to partner with various hardware companies, allowing the Netflix app to be embedded on nearly every internet-connected device, which ultimately helped them realize their vision of becoming a global leader in entertainment distribution.

@@ -2,7 +2,7 @@
 title: "No te compares con otro, compárate con quien eras tú antes."
 book: "12-reglas-para-vivir"
 group: "12 reglas para vivir - Jordan Peterson"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 >" No te compares con otro, compárate con quien eras tú antes." Jordan Peterson

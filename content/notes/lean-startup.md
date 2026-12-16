@@ -7,7 +7,7 @@ focused: "El enfoque es estrategico, es un enfoque orientado a emprendedores y g
 bookId: 22
 cover: "/images/books/22-lean-startup.jpg"
 source: "Startup/Lean Startup - Eric Ries/Lean Startup - Eric Ries.md"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 sections:
   - heading: "Vision"
     items:

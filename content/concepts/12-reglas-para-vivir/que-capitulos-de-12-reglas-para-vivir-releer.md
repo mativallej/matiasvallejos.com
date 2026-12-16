@@ -2,7 +2,7 @@
 title: "¿Qué capítulos de 12 reglas para vivir releer?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Cuatro reglas, cada una para una parte distinta del problema.

@@ -2,7 +2,7 @@
 title: "Que es la disciplina de la percepcion?"
 book: "el-obstaculo-es-el-camino"
 group: "Disciplina de la percepcion"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Que es la disciplina de la percepcion?

@@ -2,7 +2,7 @@
 title: "The Lean Startup Movement"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Lean Startup previene fallos y elimina desperdicio usando el aprendizaje validado como unidad de progreso.

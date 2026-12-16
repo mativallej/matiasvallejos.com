@@ -2,7 +2,7 @@
 title: "What did Melissa Perri learn in her career?"
 book: "escaping-the-build-trap"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > When I was first starting off as a product manager, I needed to learn about humility. I learned that my role was not that of the big idea generator but that of the bad idea terminator.

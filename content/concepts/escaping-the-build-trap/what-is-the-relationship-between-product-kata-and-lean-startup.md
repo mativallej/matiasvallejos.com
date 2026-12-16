@@ -2,7 +2,7 @@
 title: "What is the relationship between Product Kata and Lean Startup?"
 book: "escaping-the-build-trap"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Product Kata is Lean Startup with method of combat: Lean Startup gives the strategic frame for what to validate; Product Kata gives the disciplined method to validate it well.

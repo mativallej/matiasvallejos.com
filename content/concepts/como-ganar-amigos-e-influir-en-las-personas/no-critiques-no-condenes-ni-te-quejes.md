@@ -2,7 +2,7 @@
 title: "No critiques, no condenes, ni te quejes"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Como ganar amigos e influir en las personas - Dale Carnegie"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > No criticar ni condenar: Carnegie sugiere evitar las críticas directas a las personas, ya que esto puede generar resentimiento. En su lugar, propone tratar de entender las razones detrás de su comportamiento y encontrar maneras de abordar los problemas de manera constructiva.

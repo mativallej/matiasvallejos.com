@@ -2,7 +2,7 @@
 title: "Adular es decir a la otra persona lo que se piensa de uno mismo"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Adular es decir a la otra persona lo que se piensa de uno mismo

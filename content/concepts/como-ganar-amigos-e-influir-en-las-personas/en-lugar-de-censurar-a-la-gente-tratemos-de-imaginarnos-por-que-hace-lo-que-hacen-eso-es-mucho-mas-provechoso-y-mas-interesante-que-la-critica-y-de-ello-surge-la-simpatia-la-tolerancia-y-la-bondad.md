@@ -2,7 +2,7 @@
 title: "En lugar de censurar a la gente, tratemos de imaginarnos por que hace lo que hacen. Eso es mucho mas provechoso y mas interesante que la critica y de ello surge la simpatia la tolerancia y la bondad."
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > Saberlo todo es perdonarlo todo

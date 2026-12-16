@@ -2,7 +2,7 @@
 title: "What is a MVP?"
 book: "lean-startup"
 group: "FAQ"
-syncedAt: "2026-12-14"
+syncedAt: "2026-12-16"
 ---
 
 > El MVP es la versión mínima del producto que permite completar un ciclo entero del Build-Measure-Learn loop.
