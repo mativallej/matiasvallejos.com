@@ -86,6 +86,20 @@
     "credit": "3D badge by Vercel",
     "nationality": "argentine"
   },
+  "Bip": {
+    "title": "Building in public",
+    "viewAll": "see the board",
+    "claim": "I publish the numbers even when they're small. Anyone can verify a finished job from the outside; a sign-up, nobody can.",
+    "note": "Whatever can be derived is derived — Tegu's API, GitHub's, this repo — and whatever is written by hand shows when it was measured. If a number wasn't measured, it isn't here.",
+    "works": "jobs completed",
+    "registered": "registered users",
+    "builders": "builders at Docta Valley",
+    "stars": "stars on GitHub",
+    "clicks": "clicks in 12 months",
+    "measured": "measured",
+    "stale": "stale",
+    "auto": "live"
+  },
   "BlogPage": {
     "label": "Blog",
     "title": "Thinking out loud.",
@@ -112,16 +126,15 @@
     "title": "What I've built so far",
     "description": "The numbers behind what I build — live where they can be measured, dated where they're written by hand. Tegu, open source, my writing, and this site itself.",
     "teguTitle": "Tegu, measured from the outside",
-    "works": "jobs completed",
+    "works": "jobs with a public page",
     "pros": "professionals",
-    "reviews": "reviews",
     "withProof": "with proof",
     "withProofNote": "{photo} with a photo",
     "scaleTitle": "Scale",
     "registered": "registered users",
     "builders": "builders at Docta Valley",
     "impressionsPerFollower": "impressions per follower",
-    "reachNote": "on {followers, number} followers",
+    "reachNote": "on {followers} followers",
     "ghFollowers": "GitHub followers",
     "osTitle": "Open source",
     "stars": "stars",
@@ -137,8 +150,28 @@
     "impressions": "impressions",
     "namePosition": "rank for my own name",
     "namePositionNote": "not first yet",
-    "latestTitle": "Latest things I wrote",
-    "method": "Blocks marked “auto” recompute themselves: Tegu comes from its public API, open source from GitHub's, and the writing from this repo. The rest I write by hand and they carry the date I measured them — a number that ages gets flagged. None are estimated or rounded: if I didn't measure it, it isn't here."
+    "method": "Blocks marked “auto” recompute themselves: Tegu comes from its public API, open source from GitHub's, and the writing from this repo. The rest I write by hand and they carry the date I measured them — a number that ages gets flagged. None are estimated or rounded: if I didn't measure it, it isn't here.",
+    "curveLabel": "published history, cumulative",
+    "searchSeriesTitle": "Impressions per month",
+    "searchSeriesNote": "Impressions go up and clicks don't: the site shows up for more queries, worse ones. May and December are partial months and aren't compared against full ones.",
+    "conceptsTitle": "Concepts per book",
+    "conceptsNote": "The product and business books are the ones I actually worked through; the rest stayed as quotes. Only those with my own reading make it into the index.",
+    "projectionLabel": "projection",
+    "projectionNote": "The dashed line isn't data: it's the pace I'm on. It's the average of what was added over the last 3 closed months, repeated 6 months forward. If the pace changes, the line changes — and if I miss it, it'll stay written here.",
+    "requests": "requests",
+    "reachSeriesTitle": "Where the people are",
+    "reachSeriesNote": "All in the same unit — people — so the bars can be compared. Impressions per follower stays above as a standalone number because it measures something else.",
+    "reachTegu": "Tegu · registered",
+    "reachX": "X · followers",
+    "reachDocta": "Docta Valley · builders",
+    "reachGithub": "GitHub · followers",
+    "osSeriesTitle": "What it's written in",
+    "osSeriesNote": "One repo per unit. Derived from the repo list itself, not from a separate measurement.",
+    "writingSeriesTitle": "Published, month by month",
+    "writingCurveLabel": "pieces published",
+    "writingSeriesNote": "Essays and reflections, accumulated by the date on each file in the repo.",
+    "measuredLabel": "measured",
+    "replayLabel": "▸ replay"
   },
   "ConceptPage": {
     "back": "back to the book",
@@ -590,6 +623,29 @@
           "13K SEO visits",
           "1 month monetizing · Córdoba only"
         ]
+      }
+    }
+  },
+  "WhatIDo": {
+    "label": "What I do",
+    "claim": "I write code, I talk to users, and I treat both as one discipline.",
+    "viewAll": "see the projects",
+    "cards": {
+      "product": {
+        "title": "Product",
+        "text": "From problem to product: what's worth building, who it's for, and how it gets sold afterwards."
+      },
+      "code": {
+        "title": "Code",
+        "text": "I write it myself. First line in 2020, during the pandemic; today Tegu is in production and whatever I can open lives on GitHub."
+      },
+      "writing": {
+        "title": "Writing",
+        "text": "Essays, reflections and what's left of each book. I write to understand myself — and so it's useful to someone else."
+      },
+      "community": {
+        "title": "Community",
+        "text": "I co-founded Docta Valley: 300+ builders in Córdoba, with in-person events."
       }
     }
   },
