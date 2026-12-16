@@ -3,6 +3,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
+import { Mantra } from "@/components/mantra"
 import { PlanTimeline } from "@/components/plan-timeline"
 import { PlanUpdatedAt } from "@/components/plan-updated-at"
 import { JsonLd } from "@/components/json-ld"
@@ -76,6 +77,7 @@ export default async function PlanPage({
       </div>
 
       <PlanTimeline />
+      <Mantra />
       <Footer />
     </main>
   )

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { Mantra } from "@/components/mantra"
 import { AboutIntro } from "@/components/about-intro"
 import { AboutTimeline } from "@/components/about-timeline"
 import { WhatIDo } from "@/components/what-i-do"
@@ -49,6 +50,7 @@ export default async function AboutPage({
       <WhatIDo />
       <AboutTimeline />
       <Contact />
+      <Mantra />
       <Footer />
     </main>
   )
