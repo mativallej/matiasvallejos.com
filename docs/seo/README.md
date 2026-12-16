@@ -25,6 +25,13 @@ lenguaje te cite con los datos correctos.
 El activo que nadie puede copiar no es el contenido: es que **el nombre y la persona
 sean la misma cosa para el índice**.
 
+> **Actualización del 2026-12-16.** El objetivo dejó de ser uno y pasó a ser tres:
+> **vender advisory** (growth, y producto / marca / autoridad), **alimentar a Tegu** y
+> **sostener la entidad**. Y el canal real declarado es **LinkedIn y X**, lo que cambia
+> el trabajo del sitio de *adquirir* a **convertir**. El mapa de demanda medido y lo
+> que se desprende están en [`POSICIONAMIENTO.md`](POSICIONAMIENTO.md); las decisiones
+> que eso abrió, en [`DECISIONES.md`](DECISIONES.md) D-10 a D-12.
+
 Si hay dudas de vocabulario, [`GLOSSARY.md`](GLOSSARY.md).
 
 ---
@@ -99,6 +106,7 @@ docs/seo/
 ├── ANTIPATRONES.md    ← las formas en que esto se rompe, con su invariante y su guardia
 ├── DECISIONES.md      ← D-01 a D-09. Las cierra Matías. Append-only
 ├── ROADMAP.md         ← qué se está haciendo, en orden, y qué lo bloquea
+├── POSICIONAMIENTO.md ← a quién le vende el sitio, qué se puede ganar y qué no
 ├── AGENT_PROMPT.md    ← el prompt del agente autónomo, para correrlo headless
 ├── audit/             ← fotos fechadas e inmutables
 ├── measure/           ← las tablas donde caen los números, corrida a corrida

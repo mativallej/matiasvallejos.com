@@ -25,13 +25,16 @@ con fecha, con lo que se decidió y con el cambio que la implementó. El histori
 |---|---|---|---|
 | D-01 | ¿Search Console entra por API o el export sigue a mano? | el loop entero | **Abierta** |
 | D-02 | ¿La canónica del sitio es `www` o el ápex? | `canonical-host` | **Abierta** |
-| D-03 | ¿El español es traducción del inglés, o contenido propio? | `hreflang-o-separacion` | **Abierta — la más cara** |
+| D-03 | ¿El español es traducción del inglés, o contenido propio? | `hreflang-o-separacion` | **Abierta** — acotada el 2026-12-16, ver abajo |
 | D-04 | ¿Qué URL tiene que ganar el SERP de "matias vallejos"? | `serp-del-nombre` | **Abierta** |
 | D-05 | ¿El título de la entidad es *Entrepreneur & Founder* o *Product Engineer*? | `person-entity` | **Abierta** |
 | D-06 | ¿Qué `alternateName` lleva la `Person`? | `person-entity` | **Abierta — necesita un dato que no está en el repo** |
-| D-07 | ¿El inglés apunta a US o es sólo el idioma por defecto? | `ingles-para-us` | **Abierta** |
+| D-07 | ¿El inglés apunta a US o es sólo el idioma por defecto? | `ingles-para-us` | **Cerrada 2026-12-16 (Matías)** — sí, US es comprador real |
 | D-08 | ¿Se indexan todas las reflexiones o hay umbral? | `umbral-de-indexacion` | **Abierta** |
 | D-09 | ¿Qué de AEO se mide, cada cuánto y quién lo llena? | `aeo-panel` | **Abierta** |
+| D-10 | ¿Cuál de las tres ofertas manda en la home? | `url-por-oferta` | **Abierta** |
+| D-11 | ¿El `0 → 5.020` se cuenta entero, con el cómo? | `pagina-de-prueba` | **Abierta** |
+| D-12 | ¿Las empresas tradicionales entran a este sitio? | `cuarto-comprador` | **Abierta — la que más define** |
 
 ---
 
@@ -122,6 +125,18 @@ correcta por SEO — dependen de a quién le escribe.**
 
 **Quién decide:** Matías. **Forma de la respuesta:** a, b o c, y para la (b), dónde
 cae el corte.
+
+### 🔸 Acotada — 2026-12-16, **sigue abierta**
+
+El cierre de [`D-07`](#d-07) **saca la opción (c) de la mesa**: el inglés no puede ser
+una capa fina si US es comprador. Quedan (a) y (b).
+
+Y aparece un dato nuevo que empuja a la (b): las reflexiones, las notas y la lectura
+son contenido personal en español que **ningún founder de US va a leer**, mientras que
+las ofertas y el caso de Tegu sí tienen que estar en los dos. **El corte natural no es
+por idioma: es por tipo de página.**
+
+Eso es una hipótesis, no una decisión. **Sigue siendo de Matías.**
 
 ---
 
@@ -239,7 +254,20 @@ tema: que un recruiter que busca "Matias Vallejos" encuentre la cara profesional
 **Lo que hay que saber:** esto cambia qué se escribe, no cómo. Es una decisión de a
 quién le habla el sitio.
 
-**Quién decide:** Matías. **Forma de la respuesta:** a, b o c.
+### ✅ Decidido — 2026-12-16 (Matías)
+
+**Opción (a): US es comprador real.** El comprador declarado es *"founder LatAm o USA
+early stage, founders seed+"*. **El inglés no es decorativo y el español tampoco es
+la versión principal: los dos idiomas tienen comprador.**
+
+**Consecuencias, y la segunda contradice lo que el sitio hace hoy:**
+
+1. Las 360 impresiones de US **sí** son una pérdida, y las consultas que las traen
+   —expense tracker, posición 20 a 50— son del tema equivocado.
+2. **El `x-default` apunta hoy al inglés** y eso ahora es una decisión deliberada, no
+   un default heredado. Queda bien como está.
+3. Esto **no** cierra D-03: que los dos idiomas tengan comprador no dice si el mismo
+   texto va en los dos. Ver abajo.
 
 ---
 
@@ -288,3 +316,106 @@ una tabla de AEO que se llena sola es una tabla inventada.
 resto se declara "no medido". (c) Nada por ahora.
 
 **Quién decide:** Matías. **Forma de la respuesta:** a, b o c; si es (a), cada cuánto.
+
+---
+
+> **Las tres que siguen nacen de las respuestas de Matías del 2026-12-16**, cuando el
+> objetivo del sitio pasó de ser uno —ganar el SERP del nombre— a tres: vender
+> advisory, alimentar a Tegu y sostener la entidad. El análisis de demanda que las
+> fundamenta está en [`POSICIONAMIENTO.md`](POSICIONAMIENTO.md).
+
+<a id="d-10"></a>
+
+## D-10 · ¿Cuál de las tres ofertas manda en la home?
+
+**Contexto.** Hay tres: advisory de **growth**, advisory de **producto / marca /
+autoridad**, y **Tegu** —el sitio es también su funnel—. Hoy la home tiene **una sola
+línea de oferta**, en inglés, y es sólo de growth:
+
+> *"I took Tegu from 0 to 5,020 users. No growth team, no funding, from Córdoba. What
+> are you working on?"*
+
+**El pitch es bueno** —trae el número y nombra la restricción, que es lo que lo hace
+creíble—. El problema es otro: **no tiene URL propia.** No se puede linkear desde
+LinkedIn ni X —que es el canal real—, no puede rankear, no la puede citar un modelo y
+no se puede medir en Search Console.
+
+**Una URL por oferta es trabajo mecánico y no necesita esta decisión.** Lo que sí la
+necesita es **qué dice la home**, que es una sola y no puede liderar con tres cosas.
+
+**Opciones.** (a) Growth manda y las otras dos son secundarias — es la que ya tiene
+prueba numérica. (b) Manda el rol compuesto —*"te ayudo a llevar un producto de 0 a
+sus primeros miles de usuarios"*— y growth, producto y marca son tres caras de eso.
+(c) La home no vende: presenta a la persona, y las ofertas viven en sus URLs.
+
+**Lo que hay que saber:** la (c) es la más honesta con el objetivo de entidad y la que
+menos convierte. La (a) es la que más convierte y la que más te encasilla.
+
+**Quién decide:** Matías. **Forma de la respuesta:** a, b o c.
+
+<a id="d-11"></a>
+
+## D-11 · ¿El `0 → 5.020` se cuenta entero, con el cómo?
+
+**Contexto.** La línea de tiempo de la home ya publica los hitos —`0 → 100 → 600 →
+843 → 2.110 → 3.000 → 5.020`— y **es el mejor activo del sitio**: es la prueba de la
+oferta, es el contenido que puede rankear y es lo que un modelo puede citar. **Las
+tres cosas, la misma página.**
+
+Hoy está enterrada en el scroll de la home, sin URL propia.
+
+Y la demanda está medida: la primera página de *"cómo conseguir los primeros usuarios
+de un marketplace"* son blogs de agencia y páginas de herramientas no-code, **ninguno
+con un caso real atrás**. Tu post `/quien-me-manda-a-hacer-un-marketplace` ya aparece
+en página 1 de `"de 0 a 5000 usuarios" marketplace`.
+
+**La pregunta no es si conviene. Es cuánto contás.**
+
+**Opciones.** (a) El caso entero con el método: qué se hizo en cada salto, qué falló,
+qué números se miraron. Es lo que lo vuelve imbatible y **es lo que regala el
+playbook**. (b) El relato sin el método: los hitos y las lecciones, sin el cómo
+operativo — se guarda para el advisory pago. (c) Sólo los hitos, como está.
+
+**Lo que hay que saber, y es contraintuitivo:** regalar el método suele vender **más**
+advisory, no menos — el que puede ejecutarlo solo no te iba a contratar igual, y el
+que no, ahora sabe exactamente por qué te necesita. **Pero es tu material y es tu
+llamada.**
+
+**Esto además choca con un límite del sistema:** un agente **no escribe este
+contenido**. Es tu voz y tu experiencia. Lo máximo que puede hacer es estructurarlo
+una vez que vos lo escribas.
+
+**Quién decide:** Matías. **Forma de la respuesta:** a, b o c.
+
+<a id="d-12"></a>
+
+## D-12 · ¿Las empresas tradicionales entran a este sitio?
+
+**La que más define, y la que más incómoda es.**
+
+**Contexto.** Los compradores declarados son cuatro, y el cuarto no se parece a los
+otros tres:
+
+| | Idioma | Qué busca | Qué lo convence |
+|---|---|---|---|
+| Founder early stage LatAm | español | los primeros usuarios | que lo hayas hecho sin plata |
+| Founder early stage USA | inglés | lo mismo | lo mismo |
+| Founder seed+ | español | métricas, retención, liquidez | que hables de números |
+| **Empresa tradicional** | **español** | **"quiero digitalizarme"** | **que seas confiable, no rápido** |
+
+**Los tres primeros son el mismo relato en dos idiomas. El cuarto es otro negocio** —
+otra consulta, otra prueba, otro precio, y una señal de marca que compite con la de
+founder. Una empresa tradicional de Córdoba y un founder de San Francisco no comparten
+nada, y una home que le habla a los dos no convierte a ninguno.
+
+**Opciones.** (a) No entran: el sitio es para founders, y las empresas tradicionales
+se atienden por referido sin superficie propia. (b) Entran con su propia URL y su
+propio caso, y la home no las nombra. (c) Entran y son el negocio principal — entonces
+el posicionamiento cambia entero y "emprendedor destacado" pasa a ser el medio, no el
+fin.
+
+**Lo que hay que saber:** la (c) es probablemente la más rentable a corto plazo en
+Córdoba y la que más te aleja del posicionamiento que decís querer. **Es una decisión
+de negocio, no de SEO**, y por eso está acá y no la toma nadie más.
+
+**Quién decide:** Matías. **Forma de la respuesta:** a, b o c.

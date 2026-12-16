@@ -19,6 +19,24 @@ decisión.
 
 ---
 
+## Antes que el SEO — el canal de ventas (2026-12-16)
+
+**Esto no es trabajo de SEO y por eso es el que se posterga.** El canal real es
+LinkedIn y X: el sitio no adquiere, convierte. Un sitio sin superficie de conversión
+no mejora porque rankee mejor. Detalle en [`POSICIONAMIENTO.md`](POSICIONAMIENTO.md).
+
+| # | Trabajo | Bloqueado por | Por qué primero |
+|---|---|---|---|
+| A | **Una URL por oferta** | [`D-10`](DECISIONES.md#d-10) sólo para la home | El pitch existe en la home y **no tiene URL**: no se puede linkear desde LinkedIn, no puede rankear, no lo puede citar un modelo, no se puede medir |
+| B | **`0 → 5.020` como página propia** | [`D-11`](DECISIONES.md#d-11) | Es la prueba, el contenido rankeable y lo citable por un LLM, **todo en una página**. Hoy está enterrada en el scroll de la home |
+| C | **Decidir si las empresas tradicionales entran** | [`D-12`](DECISIONES.md#d-12) | Define el posicionamiento entero. Todo lo demás se escribe distinto según la respuesta |
+| D | **Prensa, en paralelo** | — | Un competidor directo de Tegu (**Clickie**) está en La Nación con respaldo de Guillermo Rauch. **La prensa compone y no se puede apurar después** |
+
+⚠️ **A y B los escribe Matías, no un agente.** Un agente estructura y publica; la voz
+y la experiencia son suyas. Ver la regla de §3 del [`README`](README.md).
+
+---
+
 ## Bloqueado por una decisión — esto es lo que más cuesta
 
 Nada de esto se toca hasta que Matías cierre la decisión. **Son los ítems de mayor
