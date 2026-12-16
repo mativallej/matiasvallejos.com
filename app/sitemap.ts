@@ -14,6 +14,7 @@ const STATIC_ROUTES: { path: string; changeFrequency: "weekly" | "monthly"; prio
   { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
   { path: "/press", changeFrequency: "monthly", priority: 0.8 },
   { path: "/plan", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/building-in-public", changeFrequency: "weekly", priority: 0.9 },
   { path: "/reflexiones", changeFrequency: "weekly", priority: 0.7 },
 ]
 

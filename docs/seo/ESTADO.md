@@ -46,7 +46,7 @@ que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 | **Reflexiones** | **1** | 0 |
 | **Case studies** | **3** | 0 — y tenían 172 impresiones |
 | Proyectos | 3 | 3 |
-| **Total** | **106** | **25** |
+| **Total** | **107** | **25** |
 
 Los **106 conceptos** que no pasan el umbral se publican con `noindex, follow`:
 **nunca se borran**. `noindex` es reversible y conserva los enlaces internos; un 404
@@ -136,6 +136,38 @@ Ver [`A0bis`](ANTIPATRONES.md#a-llms).
 | ⬜ El resto | D-01, D-02, D-04, D-06, D-09 |
 
 **Lo que bloquea ahora no es técnico: es escritura.** D-10 y D-11 —qué oferta manda y cuánto se cuenta del `0 → 5.020`— necesitan texto de Matías, no código.
+
+## 4bis. `/building-in-public` — nueva, 2026-12-16
+
+La página de progreso, con su URL propia. **Cierra [`D-11`](DECISIONES.md#d-11) en su
+parte estructural**: la prueba, lo rankeable y lo citable por un modelo, en un lugar.
+
+**La regla que la gobierna: todo lo derivable se deriva.** Un tablero que se edita a
+mano decae en público, y ésta es la peor página para que pase.
+
+| Bloque | Fuente | ¿Solo? |
+|---|---|---|
+| Tegu — 168 trabajos, 47 pros, 50 reseñas, último ayer | `api.tegu.ar/public/*` | ✅ |
+| Open source — 207 stars, 60 forks, 32 repos | `/api/github-stats` | ✅ |
+| Escritura — 16 posts, 16.969 palabras, 14 libros, 166 conceptos | el repo | ✅ |
+| Usuarios Tegu, Docta Valley, alcance, Search Console | `src/data/bip.ts` | ✏️ con fecha |
+
+**Cada número manual lleva su `measuredAt` y la página lo muestra.** Pasados 45 días se
+marca `desactualizado` — ya se disparó solo con el dato de alcance, que es de mayo.
+
+**La métrica que abre son los trabajos terminados, no los usuarios registrados.** Un
+registro no prueba nada y nadie lo verifica desde afuera; 168 trabajos con el último de
+ayer salen de un endpoint público. Es el número más chico y el que más vale.
+
+**Y el alcance publica el ratio, no los seguidores** —831 impresiones por seguidor—
+porque la métrica de éxito declarada de la marca es *respeto y oportunidades, no
+followers*, y lo asimétrico de la cuenta no es su tamaño.
+
+> ⚠️ **Pendiente de reconciliar:** `tegu.ar/building-in-public` publica *"3.000+
+> usuarios registrados"* y acá el pitch dice **5.020**. Mismo dato, dos sitios
+> públicos de la misma empresa. `src/data/bip.ts` es ahora el único lugar donde vive
+> el número en este repo, así que ya no puede divergir **dentro** del sitio — pero
+> entre los dos sitios sí, y eso lo resuelve Matías.
 
 ## 5. Qué sigue
 

@@ -39,6 +39,49 @@ vivo —que sirve `main`— y contra los exports de
 
 ---
 
+<a id="b7"></a>
+
+## B7 · Un número real existe pero la máquina lee el placeholder
+
+**Invariante:** el número que está en el HTML servido es el número real, no la
+constante que se usa mientras resuelve un fetch del cliente.
+
+**Cómo se manifiesta.** Un componente arranca con una constante hardcodeada y pide el
+dato de verdad en un `useEffect`. En un navegador se corrige al hidratar y nadie lo
+nota. **Google y un modelo de lenguaje no esperan a la hidratación**, así que la única
+versión que leen es la constante — y las constantes envejecen.
+
+**Estado: `DETECTADO` · S1.** `src/components/dashboard.tsx` (`MakeItCard`) arranca con
+`FALLBACK_GITHUB_STATS` y recién después pide `/api/github-stats`. Medido el
+2026-12-16, el HTML servido de la home decía:
+
+| | Servido | Real |
+|---|---|---|
+| stars | 195 | **207** |
+| forks | 55 | **60** |
+| **repos** | **18** | **32** |
+| followers | 148 | **167** |
+
+```bash
+curl -s https://www.matiasvallejos.com/ \
+  | perl -0777 -pe 's{<script\b[^>]*>.*?</script>}{ }gs; s{<[^>]*>}{ }g' \
+  | grep -oE '[0-9]+ Stars'
+# → 195 Stars        (el real es 207)
+```
+
+**Es exactamente la regla de la casa rota al revés:** *números reales o nada*. No hay
+un número inventado — hay uno real que no llega.
+
+> ✅ **Mitigado el 2026-12-16:** las constantes se actualizaron a los valores reales.
+> **El arreglo de fondo sigue pendiente** y es resolver el dato en el server y pasarlo
+> como prop inicial, que es lo que hace `/building-in-public`. No se hizo en la misma
+> corrida porque toca `hero.tsx`, que estaba en edición.
+
+**Guardia: `ninguna`.** La atajable es un `test` que compare la constante contra la
+API. Mientras no exista, esto vuelve a envejecer solo.
+
+---
+
 <a id="b6"></a>
 
 ## B6 · El posicionamiento vive detrás de un toggle y no llega al HTML servido
