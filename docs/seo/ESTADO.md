@@ -4,7 +4,7 @@
 [`audit/`](audit/README.md) ni una serie como [`measure/`](measure/README.md). Es lo
 que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 
-**Última actualización:** 2026-12-16
+**Última actualización:** 2026-12-16 (segunda del día)
 
 > **Qué es cada cosa, para no buscar dos veces.** [`README`](README.md) es la puerta ·
 > [`POSICIONAMIENTO`](POSICIONAMIENTO.md) es a quién le vende el sitio ·
@@ -113,9 +113,24 @@ cuenta y a 11 de ellas decidió no indexarlas.
 
 Es la página que más naturalmente gana el SERP del nombre, y hoy no dice nada.
 
-## 3bis. Cómo te describen los modelos
+## 3bis. Cómo te describen los modelos — ✅ arreglado, falta deploy
 
-**`public/llms.txt:3` dice "Product Engineer & Co-Founder".** Es el archivo que piden
+**El 2026-12-16 los cuatro lugares quedaron alineados** con el posicionamiento que
+Matías declaró: **emprendedor, founder de Tegu**, y la identidad larga en
+`Person.description`. Verificado contra un build local, en los dos idiomas.
+
+| Dónde | Ahora dice |
+|---|---|
+| `public/llms.txt:3` | Emprendedor, founder de Tegu |
+| `Person.jobTitle` | `Meta.jobTitle` por idioma |
+| `Person.description` | la identidad larga, **ahora en el HTML servido** |
+| `<title>` | `Matias Vallejos — Emprendedor, founder de Tegu` / `Entrepreneur, founder of Tegu` |
+
+**Sigue `DETECTADO` hasta que producción lo sirva.** Hoy producción sirve `main`.
+
+<details><summary>Cómo estaba antes</summary>
+
+**`public/llms.txt:3` decía "Product Engineer & Co-Founder".** Es el archivo que piden
 ChatGPT, Claude y Perplexity antes que nada, y de ahí sale textual la frase con la que
 te describen. Matías declaró ese posicionamiento viejo el 2026-12-16: es **builder,
 emprendedor, creador y escritor** ([`D-05`](DECISIONES.md#d-05)).
@@ -130,8 +145,9 @@ menos pesa para una máquina:
 | `app/[locale]/layout.tsx:28` | Entrepreneur & Founder @ Tegu | el SERP |
 | El hero | **lo correcto** | la persona que ya llegó |
 
-Ver [`A0bis`](ANTIPATRONES.md#a-llms). **Es el arreglo de mayor relación
-impacto/esfuerzo de todo el sistema**: son cuatro líneas en tres archivos.
+Ver [`A0bis`](ANTIPATRONES.md#a-llms).
+
+</details>
 
 ## 4. Las decisiones — 9 abiertas, 2 cerradas
 
@@ -148,13 +164,10 @@ impacto/esfuerzo de todo el sistema**: son cuatro líneas en tres archivos.
 
 Lo ejecutable sin esperar a nadie, en orden — detalle en [`ROADMAP.md`](ROADMAP.md):
 
-0. **Alinear el posicionamiento en los cuatro archivos**, empezando por `llms.txt`.
-   Cuatro líneas, y es lo que cambia cómo te describe un modelo.
 1. **301 de `/products` → `/projects`.** Dos líneas. 33 impresiones en posición 5,94
    yendo a un 404, y un 404 no se recupera republicando.
 2. **Los tres `case-study/` al sitemap.** 172 impresiones sin ofrecer.
-3. **`/es` con su metadata en español.** Hoy sirve el `<title>` en inglés siendo la
-   URL que mejor rankea para el nombre.
+3. ~~`/es` con su metadata en español~~ — **hecho el 2026-12-16**, falta deploy.
 4. **Las 18 descripciones bajo 155.**
 
 Y lo que no es de SEO pero manda: **`/about` escrita**, y **una URL por oferta** — hoy

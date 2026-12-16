@@ -1,6 +1,6 @@
 # Matias Vallejos
 
-> Product Engineer & Co-Founder. Builds lean digital products from Córdoba, Argentina. Co-founder of Tegu (AI-powered home-services marketplace) and Docta Valley (240+ tech-builder community in Córdoba). Writes about product, AI workflows, and indie building in English and Spanish.
+> Emprendedor, founder de Tegu. Builds product from Córdoba, Argentina. Co-founder of Tegu (AI-powered home-services marketplace, 5,020 users) and Docta Valley (300+ tech-builder community in Córdoba). Writes to understand himself — and so it's useful to someone else. In English and Spanish.
 
 ## About
 - [Home](https://www.matiasvallejos.com/): Overview, current focus, products, press

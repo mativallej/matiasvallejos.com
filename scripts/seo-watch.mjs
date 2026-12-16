@@ -94,7 +94,12 @@ async function sitemapUrls() {
     fail("C-sitemap", `sitemap.xml devolvio ${status}`)
     return []
   }
-  return [...body.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+  // El sitemap emite URLs absolutas de produccion. Si se corre con --base contra un
+  // build local, hay que reescribirlas o se termina midiendo produccion y reportando
+  // como rotas las rutas que todavia no se desplegaron.
+  return [...body.matchAll(/<loc>([^<]+)<\/loc>/g)]
+    .map((m) => m[1])
+    .map((u) => u.replace(/^https?:\/\/[^/]+/, BASE))
 }
 
 function prefixOf(url) {

@@ -1,18 +1,105 @@
 {
-  "Locale": {
-    "language": "Language",
-    "english": "English",
-    "spanish": "Spanish"
+  "About": {
+    "label": "About",
+    "title": "Builder, not coder.",
+    "titleAccent": "Product-minded.",
+    "description": "I'm Matias Vallejos, a product builder from Córdoba, Argentina. I create lean digital products that solve real problems, move fast, and ship with purpose. I don't optimize for tech stacks — I optimize for impact.",
+    "downloadCV": "Download CV",
+    "whatIBelieve": "What I believe",
+    "values": {
+      "product": {
+        "title": "Product over code",
+        "description": "I measure success by the problems I solve, not the lines I write. Technology is a means, never the end."
+      },
+      "lean": {
+        "title": "Lean by default",
+        "description": "Every feature earns its place or gets cut. Constraints drive creativity. Small is a superpower."
+      },
+      "craft": {
+        "title": "Craft matters",
+        "description": "Details compound. The border radius, the micro-interaction, the loading state — they all shape how a product feels."
+      },
+      "ship": {
+        "title": "Ship with purpose",
+        "description": "Velocity without direction is just noise. I ship fast but always toward something meaningful."
+      }
+    },
+    "timelineTitle": "Timeline",
+    "timeline": {
+      "y2026": {
+        "title": "Building Tegu",
+        "description": "Focused full-time on product development. Creating lean tools for solo builders and small teams."
+      },
+      "y2025": {
+        "title": "Co-founded Docta Valley",
+        "description": "Co-founded a community connecting tech founders and builders in Córdoba. Creating the space to spread ideas, make connections, and launch startups."
+      },
+      "y2024": {
+        "title": "First indie product",
+        "description": "Launched my first product as a solo founder. Learned that shipping matters more than perfecting."
+      },
+      "y2023": {
+        "title": "Went independent",
+        "description": "Left agency work to build my own things. Córdoba became the base, the world became the market."
+      }
+    },
+    "toolsIUse": "Tools I use",
+    "stack": {
+      "product": "Product",
+      "backend": "Backend",
+      "design": "Design",
+      "workflow": "Workflow"
+    }
   },
-  "Navbar": {
-    "tagline": "Matias Vallejos",
-    "now": "now",
-    "about": "about",
-    "products": "projects",
-    "blog": "blog",
-    "reading": "reading",
-    "plan": "plan",
-    "reflexiones": "reflections"
+  "AboutWIP": {
+    "tag": "About",
+    "title": "We're working on it.",
+    "description": "The full About page is coming soon — currently re-writing it to do justice to the journey. In the meantime: the homepage tells most of the story.",
+    "backHome": "Back home"
+  },
+  "BlogPage": {
+    "label": "Blog",
+    "title": "Thinking out loud.",
+    "titleAccent": "In long form.",
+    "description": "Essays on product building, design craft, and life as an independent maker in Argentina. No filler, no thought leadership — just honest reflections from the work.",
+    "filterAll": "all",
+    "post": "post",
+    "posts": "posts",
+    "statsPosts": "{count, plural, one {article} other {articles}}",
+    "statsWords": "{count, plural, one {word} other {words}}",
+    "statsMinutes": "min read"
+  },
+  "BlogPost": {
+    "backToBlog": "back to blog",
+    "readOnTwitter": "read on twitter",
+    "buyCafecito": "invitame un cafecito"
+  },
+  "Building": {
+    "communityTitle": "Builders in Docta Valley",
+    "communityTag": "Community"
+  },
+  "ConceptPage": {
+    "back": "back to the book",
+    "previous": "previous",
+    "next": "next"
+  },
+  "Contact": {
+    "label": "Let's work together",
+    "statement": "If you're at zero and want to reach your first thousand users, I've already walked that road. I can help you walk it.",
+    "bubble1": "I took Tegu from 0 to 5,020 users. No growth team, no funding, from Córdoba.",
+    "bubble2": "What are you working on?",
+    "placeholder": "I'm building…",
+    "send": "send",
+    "hint": "Write here and I'll open your mail with the message ready.",
+    "sentNote": "I opened your mail with the message. Hit send and I'll get back to you.",
+    "mailSubject": "Hi Mati",
+    "story": "how I did it"
+  },
+  "Footer": {
+    "credit": "Made with 🧡 by Matias Vallejos",
+    "source": "Source",
+    "cafecito": "Cafecito",
+    "followOn": "Follow on {label}"
   },
   "Hero": {
     "greeting": "hi, I'm",
@@ -28,10 +115,6 @@
     "taglineWriting": "I <blog>write</blog> to understand myself — and so it's useful to someone else.",
     "intro": "For technical founders in LatAm who actually want to ship. I'm a entrepreneur — I write code, talk to users, and treat both as one discipline. Building from Córdoba is harder than from SF, and that's the unfair advantage. Currently shipping Tegu (5,020 users), Docta Valley (300+ builders), and open source (118K views on launch).",
     "aboutExtended": "Eight years writing code across startups and product teams taught me one thing: shipping beats planning. I work fast because I write small — tiny PRs, narrow scopes, fewer abstractions. The product is the source of truth, not the diagram. If we end up working together, expect honest feedback, weekly demos, and a bias toward cutting features instead of adding them."
-  },
-  "Building": {
-    "communityTitle": "Builders in Docta Valley",
-    "communityTag": "Community"
   },
   "Impact": {
     "title": "Results",
@@ -146,6 +229,72 @@
     "visit": "Read report",
     "noData": "No data yet for this view"
   },
+  "LatestTweets": {
+    "title": "Latest Tweets",
+    "follow": "follow on X →"
+  },
+  "Library": {
+    "label": "Library",
+    "cta": "see what I read"
+  },
+  "Locale": {
+    "language": "Language",
+    "english": "English",
+    "spanish": "Spanish"
+  },
+  "Meta": {
+    "title": "Matias Vallejos — Entrepreneur, founder of Tegu",
+    "description": "Entrepreneur, founder of Tegu. Building product from Córdoba, Argentina. I write to understand myself — and so it's useful to someone else.",
+    "ogAlt": "Matias Vallejos — Entrepreneur, founder of Tegu",
+    "identity": "I'm someone who learns how to learn, who writes to understand themselves, and who builds from confidence, not from fear. I listen, I take care of the people close to me, and I bring value to others. An identity that doesn't depend on a club, a company or applause.",
+    "jobTitle": "Entrepreneur, founder of Tegu"
+  },
+  "Navbar": {
+    "tagline": "Matias Vallejos",
+    "now": "now",
+    "about": "about",
+    "products": "projects",
+    "blog": "blog",
+    "reading": "reading",
+    "plan": "plan",
+    "reflexiones": "reflections"
+  },
+  "NotePage": {
+    "back": "all notes",
+    "concept": "concept",
+    "concepts": "concepts",
+    "seeInReading": "see it in what I read",
+    "conceptIndex": "Concept index",
+    "conceptsNote": "Each concept is a note of its own. They go up as I publish them."
+  },
+  "NoteShare": {
+    "download": "download all notes (.zip)",
+    "x": "share on X",
+    "text": "My notes on {title}, by {author} —"
+  },
+  "NotesIndex": {
+    "label": "Notes",
+    "wip": "coming soon",
+    "biblioteca": {
+      "note": "Notes from the books I read"
+    },
+    "myPath": {
+      "note": "Engineering, product and technology"
+    },
+    "behavior": {
+      "note": "How and why we do what we do"
+    },
+    "essays": {
+      "note": "Frameworks and long-form thinking"
+    },
+    "conceptsShort": "ideas"
+  },
+  "NotesPage": {
+    "label": "Notes",
+    "title": "What I kept from each book.",
+    "description": "Not reviews — working notes. What the book is for, who wrote it, and the index of concepts I pulled out of it.",
+    "concepts": "concepts"
+  },
   "Now": {
     "title": "Now",
     "updated": "Updated {date}",
@@ -194,26 +343,51 @@
       ]
     }
   },
-  "Products": {
-    "title": "Things I've shipped",
-    "viewAll": "view all →",
-    "also": "Also shipped"
+  "OpenSource": {
+    "title": "Free for builders",
+    "viewAll": "view on GitHub →",
+    "featured": "Featured",
+    "archived": "Archived",
+    "viewMore": "view {count} more",
+    "viewLess": "view less"
   },
-  "Writing": {
-    "title": "Blog",
-    "viewAll": "view all →"
+  "Outro": {
+    "tag": "Thanks for stopping by",
+    "title": "I read every email.",
+    "subtitle": "If something here resonated, hit reply. I respond to every founder email within 48 hours.",
+    "cta": "say hi →",
+    "signature": "Made from Córdoba 🇦🇷 by Matias Vallejos"
   },
-  "WritingCard": {
-    "label": "I write",
-    "blog": "blog",
-    "reflexiones": "reflections",
-    "kindBlog": "Latest article",
-    "kindReflexion": "Latest reflection"
+  "PageHeader": {
+    "backHome": "back home"
   },
-  "Reflexiones": {
-    "label": "Reflections",
-    "more": "see more",
-    "mantra": "I build from confidence, not from fear. Every obstacle shows me who I'm becoming."
+  "Plan": {
+    "label": "Plan",
+    "title": "Where I'm going.",
+    "titleAccent": "Written while it runs.",
+    "description": "One timeline: where I come from, the plan I'm running right now, and the point it converges on. Published while it runs, not once it's done.",
+    "updated": "Updated on {date}",
+    "staleAgo": "{months, plural, one {not updated in # month} other {not updated in # months}}",
+    "outdatedWarning": "This page hasn't been touched in over four months. The content may not reflect the real state of the plan.",
+    "pastLabel": "Where I come from",
+    "pastTitle": "2008 — 2026",
+    "pastIntro": "I don't retell this part here — the articles do. Each milestone links to the piece that tells it in full.",
+    "presentLabel": "Where I am",
+    "presentTitle": "The plan I'm running",
+    "hoursTitle": "The hours",
+    "blocksTitle": "The convergence blocks",
+    "loopTitle": "The 30-day loop",
+    "futureLabel": "Where I'm going",
+    "futureTitle": "The point it converges on",
+    "destinationTitle": "The destination",
+    "principlesTitle": "How I decide what gets in",
+    "metricsTitle": "How I measure it",
+    "caveatTitle": "The open part",
+    "articleCta": "Read the method in full"
+  },
+  "PlanSection": {
+    "label": "The plan",
+    "cta": "see the full plan"
   },
   "Press": {
     "title": "Press",
@@ -223,57 +397,79 @@
     "viewLess": "view less",
     "viewAllPress": "see all press →"
   },
-  "About": {
-    "label": "About",
-    "title": "Builder, not coder.",
-    "titleAccent": "Product-minded.",
-    "description": "I'm Matias Vallejos, a product builder from Córdoba, Argentina. I create lean digital products that solve real problems, move fast, and ship with purpose. I don't optimize for tech stacks — I optimize for impact.",
-    "downloadCV": "Download CV",
-    "whatIBelieve": "What I believe",
-    "values": {
-      "product": {
-        "title": "Product over code",
-        "description": "I measure success by the problems I solve, not the lines I write. Technology is a means, never the end."
-      },
+  "PressPage": {
+    "label": "Press",
+    "title": "In the news.",
+    "titleAccent": "No PR firm involved.",
+    "description": "Press coverage of Tegu and my work as a entrepreneur in Córdoba. Every outlet picked the story up on its own — no agency, no payola.",
+    "filterAll": "all",
+    "item": "story",
+    "items": "stories",
+    "typeArticle": "Article",
+    "typeRadio": "Radio",
+    "typeVideo": "Video",
+    "typePodcast": "Podcast"
+  },
+  "Products": {
+    "title": "Things I've shipped",
+    "viewAll": "view all →",
+    "also": "Also shipped"
+  },
+  "ProjectCard": {
+    "explore": "Explore"
+  },
+  "ProjectCaseStudy": {
+    "title": "We're working on it.",
+    "description": "The full case study for this project is on the roadmap. Want the early version? Reach out and I'll send the deck.",
+    "visitProject": "Visit the live project",
+    "backHome": "Back home"
+  },
+  "ProjectsPage": {
+    "label": "Projects",
+    "title": "Things I've shipped.",
+    "titleAccent": "And what's next.",
+    "description": "Lean digital products that solve real problems. Each one started small, shipped fast, and earned its place by the impact it created — not by the features it had.",
+    "philosophy": "How I build",
+    "pillars": {
       "lean": {
-        "title": "Lean by default",
-        "description": "Every feature earns its place or gets cut. Constraints drive creativity. Small is a superpower."
-      },
-      "craft": {
-        "title": "Craft matters",
-        "description": "Details compound. The border radius, the micro-interaction, the loading state — they all shape how a product feels."
+        "title": "Start lean",
+        "text": "Every product begins with the smallest version that delivers real value. No feature creep."
       },
       "ship": {
-        "title": "Ship with purpose",
-        "description": "Velocity without direction is just noise. I ship fast but always toward something meaningful."
+        "title": "Ship fast",
+        "text": "Velocity matters. I aim for weekly shipping cycles, even if it's small iterations."
+      },
+      "iterate": {
+        "title": "Iterate with purpose",
+        "text": "Feedback drives direction. Every change is a response to something real, not a guess."
       }
-    },
-    "timelineTitle": "Timeline",
-    "timeline": {
-      "y2026": {
-        "title": "Building Tegu",
-        "description": "Focused full-time on product development. Creating lean tools for solo builders and small teams."
-      },
-      "y2025": {
-        "title": "Co-founded Docta Valley",
-        "description": "Co-founded a community connecting tech founders and builders in Córdoba. Creating the space to spread ideas, make connections, and launch startups."
-      },
-      "y2024": {
-        "title": "First indie product",
-        "description": "Launched my first product as a solo founder. Learned that shipping matters more than perfecting."
-      },
-      "y2023": {
-        "title": "Went independent",
-        "description": "Left agency work to build my own things. Córdoba became the base, the world became the market."
-      }
-    },
-    "toolsIUse": "Tools I use",
-    "stack": {
-      "product": "Product",
-      "backend": "Backend",
-      "design": "Design",
-      "workflow": "Workflow"
     }
+  },
+  "ReadingPage": {
+    "back": "back",
+    "title": "What I read",
+    "books": "books",
+    "myScore": "my score",
+    "category": "category",
+    "read": "read",
+    "about": "about",
+    "hideAbout": "hide",
+    "previous": "previous book",
+    "next": "next book",
+    "hint": "swipe · the shelf never ends",
+    "readNotes": "read my notes"
+  },
+  "Reflexiones": {
+    "label": "Reflections",
+    "more": "see more",
+    "mantra": "I build from confidence, not from fear. Every obstacle shows me who I'm becoming."
+  },
+  "ReflexionesPage": {
+    "label": "Reflections",
+    "title": "Reflexiones",
+    "description": "What I'm learning along the way.",
+    "back": "back to reflections",
+    "empty": "No reflections published yet."
   },
   "Ship": {
     "shipped": "shipped",
@@ -328,208 +524,15 @@
       }
     }
   },
-  "PageHeader": {
-    "backHome": "back home"
+  "Writing": {
+    "title": "Blog",
+    "viewAll": "view all →"
   },
-  "BlogPage": {
-    "label": "Blog",
-    "title": "Thinking out loud.",
-    "titleAccent": "In long form.",
-    "description": "Essays on product building, design craft, and life as an independent maker in Argentina. No filler, no thought leadership — just honest reflections from the work.",
-    "filterAll": "all",
-    "post": "post",
-    "posts": "posts",
-    "statsPosts": "{count, plural, one {article} other {articles}}",
-    "statsWords": "{count, plural, one {word} other {words}}",
-    "statsMinutes": "min read"
-  },
-  "ReflexionesPage": {
-    "label": "Reflections",
-    "title": "Reflexiones",
-    "description": "What I'm learning along the way.",
-    "back": "back to reflections",
-    "empty": "No reflections published yet."
-  },
-  "PressPage": {
-    "label": "Press",
-    "title": "In the news.",
-    "titleAccent": "No PR firm involved.",
-    "description": "Press coverage of Tegu and my work as a entrepreneur in Córdoba. Every outlet picked the story up on its own — no agency, no payola.",
-    "filterAll": "all",
-    "item": "story",
-    "items": "stories",
-    "typeArticle": "Article",
-    "typeRadio": "Radio",
-    "typeVideo": "Video",
-    "typePodcast": "Podcast"
-  },
-  "Plan": {
-    "label": "Plan",
-    "title": "Where I'm going.",
-    "titleAccent": "Written while it runs.",
-    "description": "One timeline: where I come from, the plan I'm running right now, and the point it converges on. Published while it runs, not once it's done.",
-    "updated": "Updated on {date}",
-    "staleAgo": "{months, plural, one {not updated in # month} other {not updated in # months}}",
-    "outdatedWarning": "This page hasn't been touched in over four months. The content may not reflect the real state of the plan.",
-    "pastLabel": "Where I come from",
-    "pastTitle": "2008 — 2026",
-    "pastIntro": "I don't retell this part here — the articles do. Each milestone links to the piece that tells it in full.",
-    "presentLabel": "Where I am",
-    "presentTitle": "The plan I'm running",
-    "hoursTitle": "The hours",
-    "blocksTitle": "The convergence blocks",
-    "loopTitle": "The 30-day loop",
-    "futureLabel": "Where I'm going",
-    "futureTitle": "The point it converges on",
-    "destinationTitle": "The destination",
-    "principlesTitle": "How I decide what gets in",
-    "metricsTitle": "How I measure it",
-    "caveatTitle": "The open part",
-    "articleCta": "Read the method in full"
-  },
-  "PlanSection": {
-    "label": "The plan",
-    "cta": "see the full plan"
-  },
-  "Library": {
-    "label": "Library",
-    "cta": "see what I read"
-  },
-  "BlogPost": {
-    "backToBlog": "back to blog",
-    "readOnTwitter": "read on twitter",
-    "buyCafecito": "invitame un cafecito"
-  },
-  "ProjectsPage": {
-    "label": "Projects",
-    "title": "Things I've shipped.",
-    "titleAccent": "And what's next.",
-    "description": "Lean digital products that solve real problems. Each one started small, shipped fast, and earned its place by the impact it created — not by the features it had.",
-    "philosophy": "How I build",
-    "pillars": {
-      "lean": {
-        "title": "Start lean",
-        "text": "Every product begins with the smallest version that delivers real value. No feature creep."
-      },
-      "ship": {
-        "title": "Ship fast",
-        "text": "Velocity matters. I aim for weekly shipping cycles, even if it's small iterations."
-      },
-      "iterate": {
-        "title": "Iterate with purpose",
-        "text": "Feedback drives direction. Every change is a response to something real, not a guess."
-      }
-    }
-  },
-  "ProjectCard": {
-    "explore": "Explore"
-  },
-  "AboutWIP": {
-    "tag": "About",
-    "title": "We're working on it.",
-    "description": "The full About page is coming soon — currently re-writing it to do justice to the journey. In the meantime: the homepage tells most of the story.",
-    "backHome": "Back home"
-  },
-  "ProjectCaseStudy": {
-    "title": "We're working on it.",
-    "description": "The full case study for this project is on the roadmap. Want the early version? Reach out and I'll send the deck.",
-    "visitProject": "Visit the live project",
-    "backHome": "Back home"
-  },
-  "Outro": {
-    "tag": "Thanks for stopping by",
-    "title": "I read every email.",
-    "subtitle": "If something here resonated, hit reply. I respond to every founder email within 48 hours.",
-    "cta": "say hi →",
-    "signature": "Made from Córdoba 🇦🇷 by Matias Vallejos"
-  },
-  "OpenSource": {
-    "title": "Free for builders",
-    "viewAll": "view on GitHub →",
-    "featured": "Featured",
-    "archived": "Archived",
-    "viewMore": "view {count} more",
-    "viewLess": "view less"
-  },
-  "Contact": {
-    "label": "Let's work together",
-    "statement": "If you're at zero and want to reach your first thousand users, I've already walked that road. I can help you walk it.",
-    "bubble1": "I took Tegu from 0 to 5,020 users. No growth team, no funding, from Córdoba.",
-    "bubble2": "What are you working on?",
-    "placeholder": "I'm building…",
-    "send": "send",
-    "hint": "Write here and I'll open your mail with the message ready.",
-    "sentNote": "I opened your mail with the message. Hit send and I'll get back to you.",
-    "mailSubject": "Hi Mati",
-    "story": "how I did it"
-  },
-  "LatestTweets": {
-    "title": "Latest Tweets",
-    "follow": "follow on X →"
-  },
-  "Footer": {
-    "credit": "Made with 🧡 by Matias Vallejos",
-    "source": "Source",
-    "cafecito": "Cafecito",
-    "followOn": "Follow on {label}"
-  },
-  "ReadingPage": {
-    "back": "back",
-    "title": "What I read",
-    "books": "books",
-    "myScore": "my score",
-    "category": "category",
-    "read": "read",
-    "about": "about",
-    "hideAbout": "hide",
-    "previous": "previous book",
-    "next": "next book",
-    "hint": "swipe · the shelf never ends",
-    "readNotes": "read my notes"
-  },
-  "NotesIndex": {
-    "label": "Notes",
-    "wip": "coming soon",
-    "biblioteca": {
-      "note": "Notes from the books I read"
-    },
-    "myPath": {
-      "note": "Engineering, product and technology"
-    },
-    "behavior": {
-      "note": "How and why we do what we do"
-    },
-    "essays": {
-      "note": "Frameworks and long-form thinking"
-    },
-    "conceptsShort": "ideas"
-  },
-  "NotePage": {
-    "back": "all notes",
-    "concept": "concept",
-    "concepts": "concepts",
-    "seeInReading": "see it in what I read",
-    "conceptIndex": "Concept index",
-    "conceptsNote": "Each concept is a note of its own. They go up as I publish them."
-  },
-  "NotesPage": {
-    "label": "Notes",
-    "title": "What I kept from each book.",
-    "description": "Not reviews — working notes. What the book is for, who wrote it, and the index of concepts I pulled out of it.",
-    "concepts": "concepts"
-  },
-  "ConceptPage": {
-    "back": "back to the book",
-    "previous": "previous",
-    "next": "next"
-  },
-  "NoteShare": {
-    "download": "download all notes (.zip)",
-    "x": "share on X",
-    "whatsapp": "whatsapp",
-    "instagram": "instagram",
-    "copyLink": "copy link",
-    "copied": "link copied",
-    "text": "My notes on {title}, by {author} —"
+  "WritingCard": {
+    "label": "I write",
+    "blog": "blog",
+    "reflexiones": "reflections",
+    "kindBlog": "Latest article",
+    "kindReflexion": "Latest reflection"
   }
 }

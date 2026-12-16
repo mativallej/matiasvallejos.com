@@ -39,6 +39,42 @@ vivo —que sirve `main`— y contra los exports de
 
 ---
 
+<a id="b6"></a>
+
+## B6 · El posicionamiento vive detrás de un toggle y no llega al HTML servido
+
+**Invariante:** lo que define la entidad está en el HTML que se sirve, sin que haya que
+interactuar con la página.
+
+**Cómo se manifiesta.** Un texto se pone detrás de un *"ver la versión larga"*. El
+componente lo monta recién al clic, así que no está en el HTML inicial: viaja sólo
+dentro del payload RSC.
+
+**Estado: `DETECTADO` · S1.** El posicionamiento declarado por Matías —*"Soy alguien
+que aprende a aprender…"*— es `Hero.identityLong`, y está detrás del toggle.
+
+```bash
+curl -s https://www.matiasvallejos.com/es \
+  | perl -0777 -pe 's{<script\b[^>]*>.*?</script>}{ }gs' | grep -c "aprende a aprender"
+# → 0     fuera de los <script>
+curl -s https://www.matiasvallejos.com/es | grep -c "aprende a aprender"
+# → 1     sólo dentro del payload RSC
+```
+
+**Por qué importa, y son dos cosas distintas:** Google puede renderizar JS pero
+pondera menos el contenido que exige una interacción; **un modelo de lenguaje que
+busca la página no ejecuta JS y directamente no lo ve.**
+
+> ✅ **Mitigado el 2026-12-16, pendiente de deploy.** El mismo texto ahora va en
+> `Person.description` del JSON-LD, que **sí** está en el HTML servido. El toggle
+> visual queda como está —es una decisión de diseño, no un defecto—; lo que se
+> arregló es que el dato exista para una máquina sin depender del clic.
+
+**Guardia: `trip-wire`** — pendiente. El chequeo es que `Person.description` no esté
+vacío en el HTML servido.
+
+---
+
 <a id="a-llms"></a>
 
 ## A0bis · `llms.txt` sirve un posicionamiento viejo
@@ -67,8 +103,12 @@ grep -c "jobTitle" src/lib/schema.ts   # control positivo: → 1
 devuelve, en la descripción generada, *"Matias Vallejos is a Product Engineer and
 Co-Founder at Tegu"* — la frase sale textual de ese archivo.
 
-**Guardia: `ninguna`.** Es atajable con un `test` barato: que la primera línea de
-`llms.txt` contenga el `jobTitle` de `schema.ts`. **Dos archivos, un solo hecho.**
+> ✅ **Arreglado el 2026-12-16, pendiente de deploy.** `llms.txt:3` ahora abre con
+> *"Emprendedor, founder de Tegu"*, y el `300+` quedó alineado con el sitio.
+
+**Guardia: `ninguna`.** Sigue sin test. El que corresponde es barato: que la primera
+línea de `llms.txt` contenga el `jobTitle` de `Meta`. **Tres archivos, un solo hecho**,
+y hoy sólo lo mantiene alineado que alguien se acuerde.
 
 ---
 
@@ -230,6 +270,13 @@ que lo tocó. **No se inventa una fecha**: si no se puede derivar, se omite el c
 **Cómo se manifiesta.** `generateMetadata` de la ruta devuelve sólo `alternates`, sin
 `title` ni `description`, así que Next hereda los estáticos del layout — que están en
 inglés porque el layout es el del idioma por defecto.
+
+> ✅ **Arreglado el 2026-12-16, pendiente de deploy.** `app/[locale]/layout.tsx` pasó
+> de `export const metadata` estático a `generateMetadata({ params })`, que lee el
+> namespace `Meta` de `messages/<locale>.json`. Verificado contra un build local: `/`
+> sirve *"Matias Vallejos — Entrepreneur, founder of Tegu"* y `/es` sirve
+> *"Matias Vallejos — Emprendedor, founder de Tegu"*, con su `description` y su
+> `og:locale` propios. **Sigue `DETECTADO` hasta que producción lo sirva.**
 
 **Estado: `DETECTADO` · S0.** `app/[locale]/page.tsx:34-41` devuelve únicamente
 `alternates: buildAlternates("/", locale)`. Resultado en producción:

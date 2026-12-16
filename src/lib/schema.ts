@@ -4,6 +4,8 @@ import { press } from "@/data/press"
 import { products, type Product } from "@/data/products"
 import { books, type Book } from "@/data/books"
 
+export type PersonMeta = { jobTitle: string; identity: string }
+
 export const PERSON_ID = `${SITE_URL}/#person`
 export const ORG_ID = `${SITE_URL}/#org`
 export const WEBSITE_ID = `${SITE_URL}/#website`
@@ -17,14 +19,21 @@ const SAME_AS = [
   "https://doctavalley.com.ar",
 ]
 
-export function personSchema() {
+/**
+ * `jobTitle` y `description` son la entidad: es lo que Google muestra debajo del
+ * nombre y lo que un modelo cita al describirlo. Salen de `messages/<locale>.json`
+ * namespace `Meta`, que es la unica fuente — el mismo hecho en un solo lugar.
+ * Ver docs/seo/DECISIONES.md D-05.
+ */
+export function personSchema(meta: PersonMeta) {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Matias Vallejos",
     url: SITE_URL,
     image: absoluteUrl("/images/me.webp"),
-    jobTitle: "Entrepreneur & Founder",
+    jobTitle: meta.jobTitle,
+    description: meta.identity,
     worksFor: { "@id": ORG_ID },
     homeLocation: {
       "@type": "Place",
@@ -75,10 +84,10 @@ export function websiteSchema() {
  * Root graph rendered in the locale layout — single JSON-LD payload with
  * stable `@id`s so other pages can reference Person/Organization/WebSite by id.
  */
-export function rootGraph() {
+export function rootGraph(meta: PersonMeta) {
   return {
     "@context": "https://schema.org",
-    "@graph": [personSchema(), organizationSchema(), websiteSchema()],
+    "@graph": [personSchema(meta), organizationSchema(), websiteSchema()],
   }
 }
 
