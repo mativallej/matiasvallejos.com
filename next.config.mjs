@@ -30,6 +30,12 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  experimental: {
+    // El CSS son 15,6 KB en un <link> que bloquea el render: el navegador no
+    // pinta nada hasta bajarlo. Inline lo mete en el HTML y el primer pintado
+    // deja de depender de un round-trip. Lighthouse lo contaba como 110 ms.
+    inlineCss: true,
+  },
   async headers() {
     return [
       {

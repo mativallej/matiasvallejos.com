@@ -8,8 +8,7 @@ import { Analytics } from "@vercel/analytics/next"
 import { routing, type Locale } from "@/i18n/routing"
 import { SITE_URL, LOCALE_HTML_LANG, LOCALE_OG_LOCALE } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
-import { DraggableFlag } from "@/components/draggable-flag"
-import { CursorDot } from "@/components/cursor-dot"
+import { Decorations } from "@/components/decorations"
 import { rootGraph } from "@/lib/schema"
 import "@/styles/globals.css"
 
@@ -144,8 +143,7 @@ export default async function LocaleLayout({
       <body className="font-sans antialiased bg-[#080706] text-white">
         <JsonLd data={rootGraph({ jobTitle: tMeta("jobTitle"), identity: tMeta("identity") })} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        <DraggableFlag />
-        <CursorDot />
+        <Decorations />
         {process.env.VERCEL && <Analytics />}
       </body>
     </html>

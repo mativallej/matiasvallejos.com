@@ -20,6 +20,26 @@ html {
   }
 }
 
+/* La home monta 15 secciones y ~1.000 nodos. El <h1> no puede pintar hasta que
+   el navegador termina el layout del documento entero, y eso es lo que empuja el
+   LCP: 87% de su tiempo es render delay, no red.
+
+   `content-visibility: auto` saltea layout y pintado de lo que esta lejos del
+   viewport. El HTML no cambia —el texto sigue entero en la respuesta, que es lo
+   que lee Google y lo que esta pagina necesita que lea—; lo unico que cambia es
+   cuando el navegador se toma el trabajo de medirlo.
+
+   `auto` en contain-intrinsic-size hace que cada seccion recuerde su alto real
+   despues de pintarse una vez, asi que la barra de scroll no salta al volver.
+   La primera seccion queda afuera a proposito: es el fold, y es la que tiene que
+   pintar primero. */
+@supports (content-visibility: auto) {
+  main > section:not(:first-of-type) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
+}
+
 @layer components {
   /* Canonical card style — apply to all dashboard / section cards. */
   .card-base {
