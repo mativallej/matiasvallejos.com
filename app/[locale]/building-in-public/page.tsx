@@ -10,7 +10,7 @@ import { buildAlternates, buildBreadcrumbs, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { getAllPosts, getBlogStats } from "@/lib/blog"
 import { getAllReflexiones } from "@/lib/reflexiones"
-import { getAllNotes, getAllConceptParams, getConceptsForNote } from "@/lib/notes"
+import { getAllNotes, getAllConceptParams } from "@/lib/notes"
 import { getGitHubStats } from "@/lib/github"
 import { getTeguMetrics } from "@/lib/tegu"
 import { bip } from "@/data/bip"
@@ -103,7 +103,6 @@ export default async function BuildingInPublicPage({
       />
 
       <div className="mx-auto max-w-[1080px] px-4 pb-24 lg:px-8">
-        {/* El bloque que abre es el que se puede verificar desde afuera. */}
         <Block eyebrow="Tegu" title={t("teguTitle")}>
           <Metric
             value={bip.teguProfessionals.value}
@@ -127,6 +126,19 @@ export default async function BuildingInPublicPage({
 
         {/* La curva del 0 a hoy. Es el unico grafico que prueba el arco entero, y
             sale de la API publica: cualquiera lo puede rehacer. */}
+        {tegu && tegu.cumulative.length > 1 && (
+          <CumulativeArea
+            data={tegu.cumulative}
+            locale={locale}
+            label={t("curveLabel")}
+            projection
+            projectionLabel={t("projectionLabel")}
+            projectionNote={t("projectionNote")}
+            measuredLabel={t("measuredLabel")}
+            replayLabel={t("replayLabel")}
+          />
+        )}
+
         <div className="mt-10">
           <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
             {t("reachSeriesTitle")}
@@ -218,64 +230,29 @@ export default async function BuildingInPublicPage({
           </div>
         )}
 
-        <div className="mt-10">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
-            {t("searchSeriesTitle")}
-          </h3>
-          <BarList
-            locale={locale}
-            note={t("searchSeriesNote")}
-            rows={bip.searchSeries.value.map((m) => ({
-              label: new Intl.DateTimeFormat(isEs ? "es-AR" : "en-US", {
-                month: "long",
-              }).format(new Date(Number(m.month.slice(0, 4)), Number(m.month.slice(5)) - 1)),
-              value: m.impressions,
-              sub: m.partial ? (isEs ? "· parcial" : "· partial") : undefined,
-            }))}
-          />
-        </div>
-
-        <div className="mt-10">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
-            {t("conceptsTitle")}
-          </h3>
-          <BarList
-            locale={locale}
-            note={t("conceptsNote")}
-            rows={notes
-              .map((n) => ({ label: n.title, value: getConceptsForNote(n.slug).length }))
-              .filter((r) => r.value > 0)
-              .sort((a, b) => b.value - a.value)
-              .slice(0, 8)}
-          />
-        </div>
-
         <section className="mt-14">
           <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
             {isEs ? "Lo último" : "Latest"}
           </span>
-          <ul className="mt-4 divide-y divide-[#292524] border-t border-[#292524]">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {latest.map((item) => (
-              <li key={item.slug}>
-                <Link
-                  href={item.slug}
-                  className="group flex items-baseline justify-between gap-6 py-3.5"
-                >
-                  <span className="text-[15px] text-[#FAFAF9] transition-colors group-hover:text-[#FB923C]">
-                    {item.title}
-                  </span>
-                  <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
-                    {fmtDate(item.date)}
-                  </span>
-                </Link>
-              </li>
+              <Link
+                key={item.slug}
+                href={item.slug}
+                className="group flex min-h-[150px] flex-col justify-between overflow-hidden rounded-2xl border border-[#3D3935]/60 p-4 transition-colors duration-300 hover:border-[#57534E]"
+              >
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#A8A29E]">
+                  {fmtDate(item.date)}
+                </span>
+                <p className="mt-3 font-serif text-[18px] leading-[1.2] tracking-tight text-[#FAFAF9] transition-colors line-clamp-4 group-hover:text-[#FB923C]">
+                  {item.title}
+                </p>
+              </Link>
             ))}
-          </ul>
+          </div>
         </section>
 
-        <p className="mt-14 border-t border-[#292524] pt-5 text-[13px] leading-relaxed text-[#78716C]">
-          {t("method")}
-        </p>
+
       </div>
 
       <Footer />

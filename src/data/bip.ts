@@ -91,29 +91,6 @@ export const bip = {
     measuredAt: "2026-12-14",
     source: "Search Console, últimos 12 meses",
   } satisfies Measured<{ clicks: number; impressions: number; namePosition: number }>,
-  /**
-   * La serie mensual del sitio, de `Chart.csv` del export de Search Console.
-   *
-   * Se copia a mano porque no hay API — D-01. **Los dos meses de las puntas son
-   * parciales** (mayo arranca el 14, diciembre corta el 12) y por eso no se comparan
-   * contra meses enteros; el grafico los marca.
-   */
-  searchSeries: {
-    value: [
-      { month: "2026-05", clicks: 7, impressions: 114, partial: true },
-      { month: "2026-06", clicks: 6, impressions: 196, partial: false },
-      { month: "2026-07", clicks: 4, impressions: 203, partial: false },
-      { month: "2026-08", clicks: 14, impressions: 261, partial: false },
-      { month: "2026-09", clicks: 8, impressions: 236, partial: false },
-      { month: "2026-10", clicks: 8, impressions: 248, partial: false },
-      { month: "2026-11", clicks: 5, impressions: 361, partial: false },
-      { month: "2026-12", clicks: 4, impressions: 145, partial: true },
-    ],
-    measuredAt: "2026-12-14",
-    source: "Search Console, Chart.csv",
-  } satisfies Measured<
-    { month: string; clicks: number; impressions: number; partial: boolean }[]
-  >,
 } as const
 
 /** Días desde que se midió — la página lo usa para avisar cuando un número envejece. */

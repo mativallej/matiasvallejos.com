@@ -18,17 +18,19 @@
         "description": "Escribo para entenderme — y para que a otro le sirva. Ensayos, reflexiones y lo que me queda de cada libro.",
         "link": "Lo que escribo"
       }
-    }
+    },
+    "ctaStory": "Leé mi historia",
+    "ctaWriting": "lo que escribo"
   },
   "AboutStory": {
     "label": "La historia",
-    "title": "De los 8 a hoy",
     "intro": "Dieciséis años de fútbol, una carrera que empecé sin saber escribir una línea de código y una empresa que salió online en marzo de 2026. En orden.",
     "chapters": {
       "futbol": {
         "when": "2008 · a los 8",
         "title": "Empiezo a jugar al fútbol",
-        "note": "Inferiores en Atlético de Rafaela y en Belgrano de Córdoba. Defensor, número 4. Doble turno, sin fines de semana, viajando por toda Argentina. Un año éramos 40 en el plantel; al siguiente quedábamos 15."
+        "note": "Inferiores en Atlético de Rafaela y en Belgrano de Córdoba. Defensor, número 4. Doble turno, sin fines de semana, viajando por toda Argentina. Un año éramos 40 en el plantel; al siguiente quedábamos 15.",
+        "link": "el ensayo del fútbol"
       },
       "carrera": {
         "when": "2018",
@@ -43,7 +45,8 @@
       "libre": {
         "when": "2021 · a los 21",
         "title": "Belgrano me deja libre",
-        "note": "Seguí en el Regional: de jugarle a River y a Boca, a las canchas del interior."
+        "note": "Seguí en el Regional: de jugarle a River y a Boca, a las canchas del interior.",
+        "link": "cómo cambié de carrera"
       },
       "dejar": {
         "when": "a los 24",
@@ -63,17 +66,20 @@
       "tegu": {
         "when": "marzo 2026",
         "title": "Tegu sale online en Córdoba",
-        "note": "Empezó siendo una nota de Obsidian. Vino la prensa sin que pagáramos un peso: Canal 10, Continental, Perfil, El Canciller y Cadena 3."
+        "note": "Empezó siendo una nota de Obsidian. Vino la prensa sin que pagáramos un peso: Canal 10, Continental, Perfil, El Canciller y Cadena 3.",
+        "link": "cómo empezó Tegu"
       },
       "telegrama": {
         "when": "31 de marzo 2026",
         "title": "«No podemos seguir contando con vos»",
-        "note": "Un telegrama, del 30 al 31. El despido no empezó Tegu: me sacó el plan B."
+        "note": "Un telegrama, del 30 al 31. El despido no empezó Tegu: me sacó el plan B.",
+        "link": "las piñas del marketplace"
       },
       "hoy": {
         "when": "hoy",
         "title": "Equipo de tres, bootstrap, cero inversores",
-        "note": "Entreno, leo, estudio, hago boxeo. Nadie me obliga a levantarme. No me levanto a perseguir: me levanto a construir."
+        "note": "Entreno, leo, estudio, hago boxeo. Nadie me obliga a levantarme. No me levanto a perseguir: me levanto a construir.",
+        "link": "la guía de 0 a 5.000"
       }
     }
   },
@@ -89,7 +95,6 @@
   "Bip": {
     "title": "Building in public",
     "viewAll": "ver el tablero",
-    "claim": "Publico los números aunque queden chicos. Un trabajo terminado lo verifica cualquiera desde afuera; un registro, no.",
     "note": "Lo que se puede derivar se deriva solo —la API de Tegu, la de GitHub, este repo— y lo que se escribe a mano muestra cuándo se midió. Si un número no se midió, no está.",
     "works": "trabajos terminados",
     "registered": "usuarios registrados",
@@ -125,7 +130,7 @@
     "label": "Building in public",
     "title": "Lo que llevo hecho",
     "description": "Los números de lo que construyo, en vivo donde se puede medir y con su fecha donde se escribe a mano. Tegu, open source, lo que escribo y este mismo sitio.",
-    "teguTitle": "Tegu, medido desde afuera",
+    "teguTitle": "Tegu, hasta hoy",
     "works": "trabajos con ficha pública",
     "pros": "profesionales",
     "withProof": "con prueba",
@@ -150,12 +155,7 @@
     "impressions": "impresiones",
     "namePosition": "posición de mi nombre",
     "namePositionNote": "todavía no soy el primero",
-    "method": "Los bloques marcados «auto» se recalculan solos: Tegu sale de su API pública, el open source de la de GitHub y la escritura de este repo. Los demás los escribo a mano y llevan la fecha en que los medí — si un número envejece, se marca. Ninguno se estima ni se redondea: si no lo medí, no está.",
     "curveLabel": "historial publicado, acumulado",
-    "searchSeriesTitle": "Impresiones por mes",
-    "searchSeriesNote": "Las impresiones suben y los clics no: el sitio aparece para más consultas, peores. Mayo y diciembre son meses parciales y no se comparan contra enteros.",
-    "conceptsTitle": "Conceptos por libro",
-    "conceptsNote": "Los libros de producto y negocio son los que trabajé de verdad; los demás quedaron en citas. Sólo los que tienen lectura propia entran al índice.",
     "projectionLabel": "proyección",
     "projectionNote": "La línea punteada no es un dato: es a qué ritmo vengo. Sale del promedio de lo que se sumó en los últimos 3 meses cerrados, repetido 6 meses hacia adelante. Si el ritmo cambia, la línea cambia — y si no lo cumplo, va a quedar escrito acá.",
     "requests": "pedidos",
@@ -628,24 +628,23 @@
   },
   "WhatIDo": {
     "label": "Lo que hago",
-    "claim": "Escribo código, hablo con usuarios y los trato como una sola disciplina.",
     "viewAll": "ver los proyectos",
     "cards": {
       "product": {
         "title": "Producto",
-        "text": "Del problema al producto: qué conviene construir, para quién es y cómo se vende después."
+        "text": "Del problema al producto: qué construir y para quién."
       },
       "code": {
         "title": "Código",
-        "text": "Lo escribo yo. Primera línea en 2020, en pandemia; hoy Tegu está en producción y lo que puedo abrir vive en GitHub."
+        "text": "Lo escribo yo. Primera línea en 2020, en pandemia."
       },
       "writing": {
         "title": "Escritura",
-        "text": "Ensayos, reflexiones y lo que me queda de cada libro. Escribo para entenderme — y para que a otro le sirva."
+        "text": "Ensayos, reflexiones y lo que me queda de cada libro."
       },
       "community": {
         "title": "Comunidad",
-        "text": "Co-fundé Docta Valley: +300 builders en Córdoba, con eventos presenciales."
+        "text": "Co-fundé Docta Valley: +300 builders en Córdoba."
       }
     }
   },

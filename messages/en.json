@@ -18,17 +18,19 @@
         "description": "I write to understand myself — and so it's useful to someone else. Essays, reflections and what's left of each book.",
         "link": "What I write"
       }
-    }
+    },
+    "ctaStory": "Read my story",
+    "ctaWriting": "what I write"
   },
   "AboutStory": {
     "label": "The story",
-    "title": "From age 8 to today",
     "intro": "Sixteen years of football, a degree I started without knowing how to write a single line of code, and a company that went live in March 2026. In order.",
     "chapters": {
       "futbol": {
         "when": "2008 · age 8",
         "title": "I start playing football",
-        "note": "Youth teams at Atlético de Rafaela and Belgrano de Córdoba. Centre-back, number 4. Two sessions a day, no weekends, travelling all over Argentina. One year we were 40 in the squad; the next there were 15 of us."
+        "note": "Youth teams at Atlético de Rafaela and Belgrano de Córdoba. Centre-back, number 4. Two sessions a day, no weekends, travelling all over Argentina. One year we were 40 in the squad; the next there were 15 of us.",
+        "link": "the football essay"
       },
       "carrera": {
         "when": "2018",
@@ -43,7 +45,8 @@
       "libre": {
         "when": "2021 · age 21",
         "title": "Belgrano lets me go",
-        "note": "I kept playing in the Regional: from facing River and Boca to the pitches of the interior."
+        "note": "I kept playing in the Regional: from facing River and Boca to the pitches of the interior.",
+        "link": "how I changed careers"
       },
       "dejar": {
         "when": "age 24",
@@ -63,17 +66,20 @@
       "tegu": {
         "when": "March 2026",
         "title": "Tegu goes live in Córdoba",
-        "note": "It started as an Obsidian note. The press came without us paying a cent: Canal 10, Continental, Perfil, El Canciller and Cadena 3."
+        "note": "It started as an Obsidian note. The press came without us paying a cent: Canal 10, Continental, Perfil, El Canciller and Cadena 3.",
+        "link": "how Tegu started"
       },
       "telegrama": {
         "when": "31 March 2026",
         "title": "“We can't keep counting on you”",
-        "note": "A telegram, overnight. Losing that job didn't start Tegu: it took away my plan B."
+        "note": "A telegram, overnight. Losing that job didn't start Tegu: it took away my plan B.",
+        "link": "the marketplace punches"
       },
       "hoy": {
         "when": "today",
         "title": "A team of three, bootstrapped, zero investors",
-        "note": "I train, I read, I study, I box. Nobody makes me get up. I don't get up to chase: I get up to build."
+        "note": "I train, I read, I study, I box. Nobody makes me get up. I don't get up to chase: I get up to build.",
+        "link": "the 0 to 5,000 guide"
       }
     }
   },
@@ -89,7 +95,6 @@
   "Bip": {
     "title": "Building in public",
     "viewAll": "see the board",
-    "claim": "I publish the numbers even when they're small. Anyone can verify a finished job from the outside; a sign-up, nobody can.",
     "note": "Whatever can be derived is derived — Tegu's API, GitHub's, this repo — and whatever is written by hand shows when it was measured. If a number wasn't measured, it isn't here.",
     "works": "jobs completed",
     "registered": "registered users",
@@ -125,7 +130,7 @@
     "label": "Building in public",
     "title": "What I've built so far",
     "description": "The numbers behind what I build — live where they can be measured, dated where they're written by hand. Tegu, open source, my writing, and this site itself.",
-    "teguTitle": "Tegu, measured from the outside",
+    "teguTitle": "Tegu, so far",
     "works": "jobs with a public page",
     "pros": "professionals",
     "withProof": "with proof",
@@ -150,12 +155,7 @@
     "impressions": "impressions",
     "namePosition": "rank for my own name",
     "namePositionNote": "not first yet",
-    "method": "Blocks marked “auto” recompute themselves: Tegu comes from its public API, open source from GitHub's, and the writing from this repo. The rest I write by hand and they carry the date I measured them — a number that ages gets flagged. None are estimated or rounded: if I didn't measure it, it isn't here.",
     "curveLabel": "published history, cumulative",
-    "searchSeriesTitle": "Impressions per month",
-    "searchSeriesNote": "Impressions go up and clicks don't: the site shows up for more queries, worse ones. May and December are partial months and aren't compared against full ones.",
-    "conceptsTitle": "Concepts per book",
-    "conceptsNote": "The product and business books are the ones I actually worked through; the rest stayed as quotes. Only those with my own reading make it into the index.",
     "projectionLabel": "projection",
     "projectionNote": "The dashed line isn't data: it's the pace I'm on. It's the average of what was added over the last 3 closed months, repeated 6 months forward. If the pace changes, the line changes — and if I miss it, it'll stay written here.",
     "requests": "requests",
@@ -628,24 +628,23 @@
   },
   "WhatIDo": {
     "label": "What I do",
-    "claim": "I write code, I talk to users, and I treat both as one discipline.",
     "viewAll": "see the projects",
     "cards": {
       "product": {
         "title": "Product",
-        "text": "From problem to product: what's worth building, who it's for, and how it gets sold afterwards."
+        "text": "From problem to product: what to build and who for."
       },
       "code": {
         "title": "Code",
-        "text": "I write it myself. First line in 2020, during the pandemic; today Tegu is in production and whatever I can open lives on GitHub."
+        "text": "I write it myself. First line in 2020, during the pandemic."
       },
       "writing": {
         "title": "Writing",
-        "text": "Essays, reflections and what's left of each book. I write to understand myself — and so it's useful to someone else."
+        "text": "Essays, reflections and what's left of each book."
       },
       "community": {
         "title": "Community",
-        "text": "I co-founded Docta Valley: 300+ builders in Córdoba, with in-person events."
+        "text": "I co-founded Docta Valley: 300+ builders in Córdoba."
       }
     }
   },
