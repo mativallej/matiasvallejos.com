@@ -4,6 +4,7 @@ import { motion, type Variants } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { cn } from "@/lib/utils"
 import { Link } from "@/i18n/navigation"
+import { plan } from "@/data/plan"
 import { useActiveOnScroll } from "@/lib/use-active-on-scroll"
 
 /**
@@ -134,6 +135,27 @@ export function AboutTimeline() {
             )
           })}
         </ol>
+
+        <div className="mt-12 flex flex-wrap items-center gap-3">
+          <Link
+            href="/plan"
+            className="group inline-flex items-center gap-2 rounded-full border border-[#FB923C]/40 bg-[#FB923C]/[0.07] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FB923C] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/[0.12]"
+          >
+            {t("planCta")}
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+              →
+            </span>
+          </Link>
+          <Link
+            href={plan.article.href}
+            className="group inline-flex items-center gap-2 rounded-full border border-[#3D3935]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
+          >
+            {t("methodCta")}
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+              →
+            </span>
+          </Link>
+        </div>
       </div>
     </section>
   )
