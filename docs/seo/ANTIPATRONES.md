@@ -215,8 +215,13 @@ curl -s https://www.matiasvallejos.com/ \
 # → ...“name":"Matias Vallejos","url":...   ← sin alternateName
 ```
 
+> ✅ **Cerrado el 2026-12-16, pendiente de deploy.** `src/lib/schema.ts` declara
+> `alternateName: ["Matías Vallejos", "Matias Vallejo"]`, las dos que Matías confirmó
+> en [`D-06`](DECISIONES.md#d-06-cierre). Verificado contra un build local.
+
 **Guardia: `trip-wire`** — `seo-watch.mjs` reporta si `alternateName` está ausente;
-no puede validar *cuáles* son los correctos. **Bloqueado por [`D-06`](DECISIONES.md#d-06).** Qué cadenas
+**no puede validar cuáles son los correctos**, y esa parte seguirá dependiendo de que
+lo diga Matías. Qué cadenas
 van —con tilde, con segundo nombre— es un dato sobre una persona real que **un agente
 no inventa**: lo confirma Matías.
 
@@ -241,8 +246,12 @@ curl -s https://www.matiasvallejos.com/ | grep -c 'ProfilePage'
 # → 0
 ```
 
-**Guardia: `trip-wire`** — `scripts/seo-watch.mjs`, verificado el 2026-12-14. Relacionado con [`D-04`](DECISIONES.md#d-04): cuál URL lleva el
-`ProfilePage` depende de cuál tiene que ganar el SERP del nombre.
+> ✅ **Cerrado el 2026-12-16, pendiente de deploy.** La home emite `ProfilePage` con
+> `mainEntity` → `Person`, y **sólo el locale por defecto**: dos URLs reclamando ser
+> la página de la persona es la canibalización que [`D-04`](DECISIONES.md#d-04-cierre)
+> viene a cerrar. Verificado: `/` lo trae, `/es` y `/about` no.
+
+**Guardia: `trip-wire`** — `scripts/seo-watch.mjs`, verificado el 2026-12-16.
 
 <a id="a3"></a>
 

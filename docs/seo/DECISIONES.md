@@ -23,12 +23,12 @@ con fecha, con lo que se decidió y con el cambio que la implementó. El histori
 
 | # | Decisión | Bloquea | Estado |
 |---|---|---|---|
-| D-01 | ¿Search Console entra por API o el export sigue a mano? | el loop entero | **Abierta** |
-| D-02 | ¿La canónica del sitio es `www` o el ápex? | `canonical-host` | **Abierta** |
+| D-01 | ¿Search Console entra por API o el export sigue a mano? | el loop entero | **Cerrada 2026-12-16 (Matías)** — API, service account |
+| D-02 | ¿La canónica del sitio es `www` o el ápex? | `canonical-host` | **Cerrada 2026-12-16 (Matías)** — queda `www` |
 | D-03 | ¿El español es traducción del inglés, o contenido propio? | `hreflang-o-separacion` | **Cerrada 2026-12-16 (Matías)** — corte por tipo de página |
-| D-04 | ¿Qué URL tiene que ganar el SERP de "matias vallejos"? | `serp-del-nombre` | **Abierta** |
+| D-04 | ¿Qué URL tiene que ganar el SERP de "matias vallejos"? | `serp-del-nombre` | **Cerrada 2026-12-16 (Matías)** — la home |
 | D-05 | ¿El título de la entidad es *Entrepreneur & Founder* o *Product Engineer*? | `person-entity` | **Decidida 2026-12-16 (Matías)** — ninguno de los dos |
-| D-06 | ¿Qué `alternateName` lleva la `Person`? | `person-entity` | **Abierta — necesita un dato que no está en el repo** |
+| D-06 | ¿Qué `alternateName` lleva la `Person`? | `person-entity` | **Cerrada 2026-12-16 (Matías)** — dos variantes |
 | D-07 | ¿El inglés apunta a US o es sólo el idioma por defecto? | `ingles-para-us` | **Cerrada 2026-12-16 (Matías)** — sí, US es comprador real |
 | D-08 | ¿Se indexan todas las reflexiones o hay umbral? | `umbral-de-indexacion` | **Cerrada 2026-12-16 (Matías)** — 80 palabras propias |
 | D-09 | ¿Qué de AEO se mide, cada cuánto y quién lo llena? | `aeo-panel` | **Abierta** |
@@ -585,3 +585,67 @@ Dos datos empujan a **(a)** o **(b)**, y ninguno la cierra:
 
 **Sigue abierta** porque lo que ese material declara y lo que Matías contestó el
 2026-12-16 no coinciden, y **esa contradicción la resuelve él.**
+
+---
+
+## Cierres del 2026-12-16
+
+Las cuatro las contestó Matías el mismo día. Quedan acá juntas porque se
+implementaron juntas, en `753f75f` y `ea75f9c`.
+
+<a id="d-01-cierre"></a>
+
+### ✅ D-01 — Search Console entra por API
+
+**Opción (a): service account de Google Cloud, de sólo lectura.**
+
+**Lo que desbloquea:** el loop deja de depender de que alguien se acuerde de bajar
+el CSV. Hasta hoy hay **un solo export**, y por eso ninguna lectura puede decir
+*"esto mejoró"* — sólo *"esto está así"*.
+
+**Lo que falta y es de Matías**, porque toca su cuenta de Google y no la puede crear
+un agente:
+
+1. Google Cloud Console → proyecto nuevo → habilitar **Google Search Console API**.
+2. IAM → Service Accounts → crear una → Keys → JSON → bajarlo a
+   `~/.secrets/gsc-sa.json`, **fuera del repo** (`.gitignore` ya lo cubre).
+3. Search Console → la propiedad → Configuración → Usuarios y permisos → agregar el
+   email de la service account con permiso **Restringido**, que alcanza para leer.
+
+Con eso hecho, el script que la consume se escribe en una corrida.
+
+<a id="d-02-cierre"></a>
+
+### ✅ D-02 — queda `www`
+
+Era lo que `src/lib/seo.ts:3` ya tenía y lo que Google indexó. **Un default no es una
+decisión hasta que alguien la toma**, y ahora está tomada: no se migra.
+
+Las tres variantes —`http://`, `http://www` y el ápex— siguen redirigiendo, que es lo
+correcto. Lo único pendiente de esa familia es la cadena de dos saltos desde
+`http://` + ápex ([`C4`](ANTIPATRONES.md#c4)), que se arregla en el host.
+
+<a id="d-04-cierre"></a>
+
+### ✅ D-04 — la home gana el SERP del nombre
+
+Es la que más clics trae: **11 de los 22**. Lleva el `ProfilePage` con `mainEntity`
+apuntando a la `Person`, que es la señal de la que sale un Knowledge Panel.
+
+**Sólo el locale por defecto.** Si `/es` también lo emitiera, dos URLs reclamarían ser
+la página de la persona — justo la canibalización que esta decisión viene a cerrar.
+
+<a id="d-06-cierre"></a>
+
+### ✅ D-06 — dos variantes del nombre
+
+```
+alternateName: ["Matías Vallejos", "Matias Vallejo"]
+```
+
+La forma con tilde, y la que pierde la `s` final. La segunda no es teórica: junta
+**70 impresiones propias en posición 7,31**, cuatro posiciones peor que la canónica.
+
+**Van sólo las dos que Matías confirmó.** El nombre completo quedó afuera porque no lo
+usa en público, y un `alternateName` inventado es una afirmación falsa sobre una
+persona real en el formato que Google lee como verdad declarada.
