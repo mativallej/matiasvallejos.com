@@ -1,9 +1,10 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useRef } from "react"
 import { motion, useScroll, useSpring } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
+import { useActiveOnScroll } from "@/lib/use-active-on-scroll"
 
 export type PlanMilestone = {
   when: string
@@ -14,11 +15,10 @@ export type PlanMilestone = {
 export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
   const t = useTranslations("PlanSection")
   const ref = useRef<HTMLDivElement>(null)
-  const itemRefs = useRef<(HTMLLIElement | null)[]>([])
 
-  // El hito activo: el que está más cerca del centro de la pantalla. Cambia de a
-  // uno mientras se baja, y es lo que agranda y enciende el año.
-  const [active, setActive] = useState(0)
+  // El hito activo es el que queda en el medio de la pantalla: crece el año y se
+  // enciende. El criterio lo comparte con la línea de tiempo de `/plan`.
+  const { setItem, isActive } = useActiveOnScroll(milestones.length)
 
   // La linea arranca a llenarse cuando la lista entra por abajo y termina
   // cuando el ultimo hito pasa por el medio de la pantalla.
@@ -29,42 +29,6 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
 
   // El spring evita que la linea salte con el scroll por rueda.
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 })
-
-  useEffect(() => {
-    if (milestones.length === 0) return
-
-    let frame = 0
-    const pick = () => {
-      frame = 0
-      const mid = window.innerHeight / 2
-      let best = 0
-      let bestDistance = Infinity
-      itemRefs.current.forEach((el, i) => {
-        if (!el) return
-        const rect = el.getBoundingClientRect()
-        const distance = Math.abs(rect.top + rect.height / 2 - mid)
-        if (distance < bestDistance) {
-          bestDistance = distance
-          best = i
-        }
-      })
-      setActive(best)
-    }
-
-    const onScroll = () => {
-      if (frame) return
-      frame = requestAnimationFrame(pick)
-    }
-
-    pick()
-    window.addEventListener("scroll", onScroll, { passive: true })
-    window.addEventListener("resize", onScroll)
-    return () => {
-      if (frame) cancelAnimationFrame(frame)
-      window.removeEventListener("scroll", onScroll)
-      window.removeEventListener("resize", onScroll)
-    }
-  }, [milestones.length])
 
   if (milestones.length === 0) return null
 
@@ -91,13 +55,11 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
 
         <ol className="flex flex-col">
           {milestones.map((m, i) => {
-            const isActive = i === active
+            const active = isActive(i)
             return (
               <motion.li
                 key={`${m.when}-${m.title}`}
-                ref={(el) => {
-                  itemRefs.current[i] = el
-                }}
+                ref={setItem(i)}
                 initial={{ opacity: 0, x: -12 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-80px" }}
@@ -106,7 +68,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
               >
                 <span
                   className={`absolute -left-7 md:-left-10 top-[24px] md:top-[27px] rounded-full ring-4 ring-[#080706] transition-all duration-300 ${
-                    isActive
+                    active
                       ? "h-[11px] w-[11px] -ml-[2px] bg-[#FB923C]"
                       : "h-[7px] w-[7px] bg-[#57534E]"
                   }`}
@@ -116,7 +78,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                   {/* El año es lo que marca el paso: crece y se enciende cuando es el activo. */}
                   <span
                     className={`font-mono tabular-nums shrink-0 leading-none transition-all duration-300 sm:w-[76px] md:w-[88px] ${
-                      isActive
+                      active
                         ? "text-[16px] md:text-[19px] text-[#FB923C]"
                         : "text-[12px] md:text-[13px] text-[#57534E]"
                     }`}
@@ -126,7 +88,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                   <div className="min-w-0 mt-2 sm:mt-0">
                     <p
                       className={`text-body leading-snug transition-colors duration-300 ${
-                        isActive ? "text-[#FAFAF9]" : "text-[#A8A29E]"
+                        active ? "text-[#FAFAF9]" : "text-[#A8A29E]"
                       }`}
                     >
                       {m.title}
@@ -134,7 +96,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                     {m.note && (
                       <p
                         className={`mt-1 text-body-sm leading-relaxed transition-colors duration-300 ${
-                          isActive ? "text-[#A8A29E]" : "text-[#78716C]"
+                          active ? "text-[#A8A29E]" : "text-[#78716C]"
                         }`}
                       >
                         {m.note}

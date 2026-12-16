@@ -9,6 +9,9 @@
     "lint": "eslint ."
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/rapier": "^2.2.0",
     "@types/matter-js": "^0.20.2",
     "@vercel/analytics": "^1.2.2",
     "clsx": "^2.1.1",
@@ -17,6 +20,7 @@
     "framer-motion": "^12.33.0",
     "gray-matter": "^4.0.3",
     "matter-js": "^0.20.0",
+    "meshline": "^3.3.1",
     "next": "16.1.6",
     "next-intl": "^4.12.0",
     "react": "^19",
@@ -30,6 +34,7 @@
     "remark-rehype": "^11.1.2",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
+    "three": "^0.187.0",
     "unified": "^11.0.5"
   },
   "devDependencies": {

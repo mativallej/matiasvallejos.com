@@ -19,15 +19,16 @@ const TINTS = [
 
 const MORE_SIZE = 148
 
-/** La agarradera: proporcional a la burbuja, pero nunca tan chica que haya que apuntar. */
+/** La agarradera: proporcional a la burbuja, chica para no competir con el texto,
+ *  pero nunca por debajo de lo que se puede agarrar con el dedo. */
 function handleSize(bubble: number) {
-  return Math.round(Math.min(52, Math.max(32, bubble * 0.2)))
+  return Math.round(Math.min(34, Math.max(26, bubble * 0.12)))
 }
 
 /** Los seis puntitos de "esto se agarra", que es el ícono que todo el mundo ya leyó mil veces. */
 function GripIcon() {
   return (
-    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="h-[14px] w-[14px]">
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" className="h-[11px] w-[11px]">
       <circle cx="5.5" cy="3.5" r="1.4" />
       <circle cx="10.5" cy="3.5" r="1.4" />
       <circle cx="5.5" cy="8" r="1.4" />
@@ -133,7 +134,7 @@ export function ReflexionBubbles({
       // una burbuja apoyada contra el borde perdería ahí su contorno, su sombra y —
       // sobre todo — la agarradera, que va montada justo en el borde de abajo. El
       // margen da para la mitad de la agarradera más grande y unos píxeles de aire.
-      const FLOOR_INSET = 34
+      const FLOOR_INSET = 24
       const walls = [
         Bodies.rectangle(width / 2, height - FLOOR_INSET + WALL / 2, width * 3, WALL, {
           isStatic: true,

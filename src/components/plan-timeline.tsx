@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 import { plan, type PlanRow, type PlanLink } from "@/data/plan"
+import { useActiveOnScroll } from "@/lib/use-active-on-scroll"
 
 /**
  * Una sola línea de tiempo, tres zonas: de dónde vengo, dónde estoy, a dónde voy.
@@ -44,15 +45,23 @@ function MilestoneLink({ link }: { link: PlanLink }) {
 }
 
 /** El nodo del riel. `accent` marca la zona activa (presente) y la de futuro. */
-function Node({ tone }: { tone: "past" | "present" | "future" }) {
+function Node({
+  tone,
+  active,
+}: {
+  tone: "past" | "present" | "future"
+  /** El hito que está pasando por el centro de la pantalla. */
+  active?: boolean
+}) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "absolute left-0 top-[7px] size-[9px] rounded-full border-2 -translate-x-1/2",
+        "absolute left-0 top-[7px] size-[9px] rounded-full border-2 -translate-x-1/2 transition-all duration-300",
         tone === "past" && "border-[#57534E] bg-[#080706]",
         tone === "present" && "border-[#FB923C] bg-[#FB923C]",
         tone === "future" && "border-[#A3B86C] bg-[#080706]",
+        active && "size-[13px] border-[#FB923C] bg-[#FB923C]",
       )}
     />
   )
@@ -118,6 +127,11 @@ export function PlanTimeline() {
   const t = useTranslations("Plan")
   const { past, present, future, article } = plan
 
+  // El mismo paso que la sección del plan en la home: baja el scroll y el año que
+  // queda en el medio es el que se enciende. El criterio vive en el hook, así que
+  // las dos líneas de tiempo se mueven igual.
+  const { setItem, isActive } = useActiveOnScroll(past.length)
+
   return (
     <section className="px-4 lg:px-8 pb-24 max-w-[1080px] mx-auto">
       {/* El riel es uno y atraviesa las tres zonas. */}
@@ -135,9 +149,12 @@ export function PlanTimeline() {
               {t("pastIntro")}
             </p>
             <ol className="list-none">
-              {past.map((milestone, i) => (
+              {past.map((milestone, i) => {
+                const active = isActive(i)
+                return (
                 <motion.li
                   key={`${milestone.when}-${milestone.title}`}
+                  ref={setItem(i)}
                   custom={i}
                   variants={rowVariants}
                   initial="hidden"
@@ -145,11 +162,27 @@ export function PlanTimeline() {
                   viewport={{ once: true, margin: "0px" }}
                   className="relative pl-6 sm:pl-8 py-4"
                 >
-                  <Node tone="past" />
-                  <span className="font-mono text-caption text-[#FB923C] uppercase tracking-[0.04em]">
+                  <Node tone="past" active={active} />
+                  {/* Acá el scroll sólo mueve el año y su nodo. El título y la nota
+                      quedan siempre al mismo contraste: esta página es un texto que se
+                      lee entero, no una sección que se escanea — apagar lo que no está
+                      en el centro sería pedirle a la página que se comporte como el
+                      resumen de la home.
+
+                      Sin `cn()` a propósito: `text-caption` es un tamaño propio del
+                      theme y tailwind-merge no lo reconoce — lo toma por clase de color
+                      y lo descarta al ver `text-[#57534E]` al lado, con lo que el año
+                      inactivo se quedaba sin tamaño. */}
+                  <span
+                    className={`block font-mono tabular-nums uppercase leading-none transition-all duration-300 ${
+                      active
+                        ? "text-[15px] md:text-[17px] tracking-[0.03em] text-[#FB923C]"
+                        : "text-[12px] tracking-[0.04em] text-[#57534E]"
+                    }`}
+                  >
                     {milestone.when}
                   </span>
-                  <h3 className="text-body text-[#FAFAF9] mt-1 leading-snug">
+                  <h3 className="text-body text-[#FAFAF9] mt-1.5 leading-snug">
                     {milestone.title}
                   </h3>
                   {milestone.note && (
@@ -165,7 +198,8 @@ export function PlanTimeline() {
                     </div>
                   )}
                 </motion.li>
-              ))}
+                )
+              })}
             </ol>
           </>
         )}

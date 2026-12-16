@@ -1,61 +1,90 @@
 {
   "About": {
     "label": "About",
-    "title": "Builder, not coder.",
-    "titleAccent": "Product-minded.",
-    "description": "I'm Matias Vallejos, a product builder from Córdoba, Argentina. I create lean digital products that solve real problems, move fast, and ship with purpose. I don't optimize for tech stacks — I optimize for impact.",
-    "downloadCV": "Download CV",
-    "whatIBelieve": "What I believe",
-    "values": {
-      "product": {
-        "title": "Product over code",
-        "description": "I measure success by the problems I solve, not the lines I write. Technology is a means, never the end."
+    "backHome": "Back home",
+    "foundations": {
+      "builder": {
+        "title": "Builder",
+        "description": "I wrote my first line of code in 2020, during the pandemic: training in the morning, studying at night. I taught myself, and I still build every day.",
+        "link": "What I've built"
       },
-      "lean": {
-        "title": "Lean by default",
-        "description": "Every feature earns its place or gets cut. Constraints drive creativity. Small is a superpower."
+      "founder": {
+        "title": "Entrepreneur",
+        "description": "Founder of Tegu, live in Córdoba since March 2026. A team of three, bootstrapped, zero investors.",
+        "link": "Visit Tegu"
       },
-      "craft": {
-        "title": "Craft matters",
-        "description": "Details compound. The border radius, the micro-interaction, the loading state — they all shape how a product feels."
-      },
-      "ship": {
-        "title": "Ship with purpose",
-        "description": "Velocity without direction is just noise. I ship fast but always toward something meaningful."
+      "writer": {
+        "title": "Writer",
+        "description": "I write to understand myself — and so it's useful to someone else. Essays, reflections and what's left of each book.",
+        "link": "What I write"
       }
-    },
-    "timelineTitle": "Timeline",
-    "timeline": {
-      "y2026": {
-        "title": "Building Tegu",
-        "description": "Focused full-time on product development. Creating lean tools for solo builders and small teams."
-      },
-      "y2025": {
-        "title": "Co-founded Docta Valley",
-        "description": "Co-founded a community connecting tech founders and builders in Córdoba. Creating the space to spread ideas, make connections, and launch startups."
-      },
-      "y2024": {
-        "title": "First indie product",
-        "description": "Launched my first product as a solo founder. Learned that shipping matters more than perfecting."
-      },
-      "y2023": {
-        "title": "Went independent",
-        "description": "Left agency work to build my own things. Córdoba became the base, the world became the market."
-      }
-    },
-    "toolsIUse": "Tools I use",
-    "stack": {
-      "product": "Product",
-      "backend": "Backend",
-      "design": "Design",
-      "workflow": "Workflow"
     }
   },
-  "AboutWIP": {
-    "tag": "About",
-    "title": "We're working on it.",
-    "description": "The full About page is coming soon — currently re-writing it to do justice to the journey. In the meantime: the homepage tells most of the story.",
-    "backHome": "Back home"
+  "AboutStory": {
+    "label": "The story",
+    "title": "From age 8 to today",
+    "intro": "Sixteen years of football, a degree I started without knowing how to write a single line of code, and a company that went live in March 2026. In order.",
+    "chapters": {
+      "futbol": {
+        "when": "2008 · age 8",
+        "title": "I start playing football",
+        "note": "Youth teams at Atlético de Rafaela and Belgrano de Córdoba. Centre-back, number 4. Two sessions a day, no weekends, travelling all over Argentina. One year we were 40 in the squad; the next there were 15 of us."
+      },
+      "carrera": {
+        "when": "2018",
+        "title": "I enrol in a game-development degree",
+        "note": "In a prep course I sit next to a stranger. I still couldn't write a single line of code."
+      },
+      "codigo": {
+        "when": "2020",
+        "title": "My first line of code",
+        "note": "During the pandemic. Belgrano in the morning, the degree at night. Nobody understood either one."
+      },
+      "libre": {
+        "when": "2021 · age 21",
+        "title": "Belgrano lets me go",
+        "note": "I kept playing in the Regional: from facing River and Boca to the pitches of the interior."
+      },
+      "dejar": {
+        "when": "age 24",
+        "title": "I stop playing",
+        "note": "16 years in total. At 21 they let me go; at 24 I was the one who walked away."
+      },
+      "trabajo": {
+        "when": "2024",
+        "title": "First professional job",
+        "note": "A logistics platform: 40,000+ deliveries a month. I proposed a template and project setup went from 15 days to half a day."
+      },
+      "commit": {
+        "when": "January 2026",
+        "title": "My last commit written 100% by hand",
+        "note": "From there on, building changed shape."
+      },
+      "tegu": {
+        "when": "March 2026",
+        "title": "Tegu goes live in Córdoba",
+        "note": "It started as an Obsidian note. The press came without us paying a cent: Canal 10, Continental, Perfil, El Canciller and Cadena 3."
+      },
+      "telegrama": {
+        "when": "31 March 2026",
+        "title": "“We can't keep counting on you”",
+        "note": "A telegram, overnight. Losing that job didn't start Tegu: it took away my plan B."
+      },
+      "hoy": {
+        "when": "today",
+        "title": "A team of three, bootstrapped, zero investors",
+        "note": "I train, I read, I study, I box. Nobody makes me get up. I don't get up to chase: I get up to build."
+      }
+    }
+  },
+  "Badge": {
+    "name": "Matias Vallejos",
+    "place": "Córdoba · Argentina",
+    "site": "matiasvallejos.com",
+    "hint": "drag the badge",
+    "cta": "My story",
+    "credit": "3D badge by Vercel",
+    "nationality": "argentine"
   },
   "BlogPage": {
     "label": "Blog",
@@ -109,6 +138,7 @@
     "identityLong": "I'm someone who learns how to learn, who writes to understand themselves, and who builds from confidence, not from fear. I listen, I take care of the people close to me, and I bring value to others. An identity that doesn't depend on a club, a company or applause.",
     "ctaLong": "the longer version",
     "ctaLongExpanded": "hide",
+    "ctaAbout": "more about me",
     "ctaPrimary": "Discover Tegu",
     "ctaSecondary": "let's talk",
     "tagline": "Founder of <tegu>Tegu</tegu>. Building product from Córdoba, Argentina.",
@@ -350,6 +380,12 @@
     "archived": "Archived",
     "viewMore": "view {count} more",
     "viewLess": "view less"
+  },
+  "OpenSourceAll": {
+    "title": "Everything that's public",
+    "summary": "{repos} repos · {stars} stars · {forks} forks",
+    "filterLabel": "Filter by language",
+    "clear": "show all"
   },
   "Outro": {
     "tag": "Thanks for stopping by",

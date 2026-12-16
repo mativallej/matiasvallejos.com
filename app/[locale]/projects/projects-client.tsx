@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl"
 import { PageHeader } from "@/components/page-header"
 import ProjectCard from "@/components/project-card"
 import { products } from "@/data/products"
+import { OpenSourceAll } from "@/components/open-source-all"
 
 const cardVariants = {
   hidden: { opacity: 0, scale: 0.98 },
@@ -58,6 +59,9 @@ export function ProjectsClient() {
           ))}
         </div>
       </section>
+
+      {/* Debajo de los productos, todo lo que esta publico en GitHub. */}
+      <OpenSourceAll />
     </>
   )
 }

@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl"
 import { repos, githubUrl } from "@/data/opensource"
 
 
-const languageColor: Record<string, string> = {
+export const languageColor: Record<string, string> = {
   TypeScript: "#7CA5C4",
   Python: "#D4A76A",
   "C#": "#A3B86C",
@@ -39,7 +39,7 @@ function ForkIcon() {
   )
 }
 
-function RepoCard({ repo, t, index }: { repo: typeof repos[number]; t: ReturnType<typeof useTranslations>; index: number }) {
+export function RepoCard({ repo, t, index }: { repo: typeof repos[number]; t: ReturnType<typeof useTranslations>; index: number }) {
   return (
     <motion.a
       href={repo.url}

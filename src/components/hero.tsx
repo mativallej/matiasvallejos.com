@@ -130,9 +130,25 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
                   transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
                   className="overflow-hidden"
                 >
-                  <p className="pt-4 text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E] border-l border-[#3D3935] pl-4">
-                    {t('identityLong')}
-                  </p>
+                  <div className="pt-4 border-l border-[#3D3935] pl-4 flex flex-col items-start gap-3">
+                    <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
+                      {t('identityLong')}
+                    </p>
+                    {/* El que abre la versión larga es el que más chances tiene de
+                        querer /about, que es la página que describe a la persona. */}
+                    <Link
+                      href="/about"
+                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] hover:text-[#FAFAF9] transition-colors"
+                    >
+                      {t('ctaAbout')}
+                      <span
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      >
+                        →
+                      </span>
+                    </Link>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
