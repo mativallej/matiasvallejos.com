@@ -102,7 +102,9 @@
     "posts": "posts",
     "statsPosts": "{count, plural, one {artículo} other {artículos}}",
     "statsWords": "{count, plural, one {palabra} other {palabras}}",
-    "statsMinutes": "min de lectura"
+    "statsMinutes": "min de lectura",
+    "reflexionesLink": "Reflexiones",
+    "reflexionesPrefix": "últimas:"
   },
   "BlogPost": {
     "backToBlog": "volver al blog",

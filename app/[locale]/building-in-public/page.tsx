@@ -18,7 +18,7 @@ import { repos } from "@/data/opensource"
 import { Metric, Block } from "./metric"
 import { CumulativeArea } from "./charts"
 import { GitHubStatsBlock } from "@/components/github-card"
-import { Typing } from "./typing"
+import { Typing } from "@/components/typing"
 
 export async function generateMetadata({
   params,
@@ -180,10 +180,12 @@ export default async function BuildingInPublicPage({
           </span>
           {/* Los titulos reales de lo ultimo publicado, tipeandose. El primero sale
               entero en el HTML: sin JS la frase esta igual. */}
-          <Typing
-            items={latest.map((l) => ({ title: l.title, href: l.slug }))}
-            prefix={t("typingPrefix")}
-          />
+          <div className="mt-3">
+            <Typing
+              items={latest.map((l) => ({ title: l.title, href: l.slug }))}
+              prefix={t("typingPrefix")}
+            />
+          </div>
 
           {/* La curva propia de esta seccion. Antes vivia suelta mas abajo y la
               seccion repetia la grilla de Open source, que es lo que la hacia plana. */}

@@ -21,9 +21,9 @@ const ShipStatus = dynamic(() =>
   import("@/components/ship-status").then((m) => m.ShipStatus),
 )
 import { JsonLd } from "@/components/json-ld"
-import { pressItemListSchema } from "@/lib/schema"
+import { pressItemListSchema, profilePageSchema } from "@/lib/schema"
 import { buildAlternates } from "@/lib/seo"
-import { type Locale } from "@/i18n/routing"
+import { routing, type Locale } from "@/i18n/routing"
 import { getFeaturedPosts } from "@/lib/blog"
 import { getLatestReflexiones } from "@/lib/reflexiones"
 import { plan } from "@/data/plan"
@@ -116,6 +116,11 @@ export default async function Page({
   return (
     <main className="min-h-screen bg-[#080706]">
       <JsonLd data={pressItemListSchema()} />
+      {/* La home es la URL que tiene que ganar el SERP del nombre — D-04.
+          Solo el locale por defecto: si tambien lo emitiera /es, dos URLs
+          reclamarian ser la pagina de la persona, que es la canibalizacion que
+          esta decision viene a cerrar. */}
+      {locale === routing.defaultLocale && <JsonLd data={profilePageSchema()} />}
       <Navbar />
       <Hero writing={writing} />
       {/* La credencial cuelga justo debajo de las cards del hero. */}

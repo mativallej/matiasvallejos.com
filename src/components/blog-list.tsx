@@ -97,8 +97,12 @@ export function BlogList({
               >
                 <Link
                   href={`/${post.slug}`}
-                  className="group flex items-start md:items-center justify-between py-5 border-b border-[#3D3935] cursor-pointer gap-4"
+                  className="group relative flex items-start md:items-center justify-between py-5 border-b border-[#3D3935] cursor-pointer gap-4"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#FB923C] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
                   <div className="flex flex-col gap-2 min-w-0 flex-1">
                     <div className="flex items-start md:items-center gap-3 flex-col md:flex-row">
                       <span className="text-body font-semibold text-white group-hover:text-[#FB923C] transition-colors duration-200">
