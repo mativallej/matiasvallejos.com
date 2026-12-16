@@ -181,10 +181,7 @@ export default async function BuildingInPublicPage({
           {/* Los titulos reales de lo ultimo publicado, tipeandose. El primero sale
               entero en el HTML: sin JS la frase esta igual. */}
           <div className="mt-3">
-            <Typing
-              items={latest.map((l) => ({ title: l.title, href: l.slug }))}
-              prefix={t("typingPrefix")}
-            />
+            <Typing items={latest.map((l) => ({ title: l.title, href: l.slug }))} />
           </div>
 
           {/* La curva propia de esta seccion. Antes vivia suelta mas abajo y la

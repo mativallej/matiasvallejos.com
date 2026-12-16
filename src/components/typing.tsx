@@ -18,7 +18,8 @@ export function Typing({
   prefix,
 }: {
   items: { title: string; href: string }[]
-  prefix: string
+  /** Opcional: en /blog da contexto al pill; en una seccion propia sobra. */
+  prefix?: string
 }) {
   const phrases = items.map((i) => i.title)
   const [idx, setIdx] = useState(0)
@@ -61,7 +62,7 @@ export function Typing({
 
   return (
     <p className="min-h-[1.6em] font-mono text-[12px] text-[#78716C] md:text-[13px]">
-      <span className="text-[#57534E]">{prefix} </span>
+      {prefix && <span className="text-[#57534E]">{prefix} </span>}
       {/* El titulo que se esta tipeando es el articulo real, asi que linkea.
           El href sigue al indice activo, no al texto parcial. */}
       <Link
