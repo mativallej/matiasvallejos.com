@@ -16,7 +16,9 @@ import { getTeguMetrics } from "@/lib/tegu"
 import { bip } from "@/data/bip"
 import { repos } from "@/data/opensource"
 import { Metric, Block } from "./metric"
-import { CumulativeArea, OrderedBar, BarList } from "./charts"
+import { CumulativeArea } from "./charts"
+import { GitHubStatsBlock } from "./github-stats"
+import { Typing } from "./typing"
 
 export async function generateMetadata({
   params,
@@ -53,6 +55,15 @@ export default async function BuildingInPublicPage({
   const concepts = getAllConceptParams()
 
   // Lo último que escribí, derivado. No hay curaduría: si la pieza es nueva, está.
+  const allPieces = [
+    ...getAllPosts().map((p) => ({ date: p.date, title: p.title, href: `/${p.slug}` })),
+    ...reflexiones.map((r) => ({
+      date: r.date,
+      title: r.title,
+      href: `/reflexiones/${r.slug}`,
+    })),
+  ].sort((a, b) => (a.date < b.date ? -1 : 1))
+
   const latest = [
     ...getAllPosts().map((p) => ({ slug: `/${p.slug}`, title: p.title, date: p.date })),
     ...reflexiones.map((r) => ({
@@ -103,7 +114,7 @@ export default async function BuildingInPublicPage({
       />
 
       <div className="mx-auto max-w-[1080px] px-4 pb-24 lg:px-8">
-        <Block eyebrow="Tegu" title={t("teguTitle")}>
+        <Block eyebrow="Tegu">
           <Metric
             value={bip.teguProfessionals.value}
             label={t("pros")}
@@ -139,114 +150,117 @@ export default async function BuildingInPublicPage({
           />
         )}
 
-        <div className="mt-10">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
-            {t("reachSeriesTitle")}
-          </h3>
-          {/* Una sola unidad en el eje: personas. Las impresiones por seguidor
-              quedan arriba como número suelto porque son otra cosa. */}
-          <BarList
-            locale={locale}
-            note={t("reachSeriesNote")}
-            rows={[
-              { label: t("reachTegu"), value: bip.teguRegisteredUsers.value },
-              { label: t("reachX"), value: bip.reach.value.followers },
-              { label: t("reachDocta"), value: bip.doctaValleyBuilders.value },
-              { label: t("reachGithub"), value: github.followers },
-            ].sort((a, b) => b.value - a.value)}
-          />
-        </div>
-
-        <Block eyebrow="Open source" title={t("osTitle")} live>
-          <Metric value={github.totalStars} label={t("stars")} locale={locale} />
-          <Metric value={github.totalForks} label={t("forks")} locale={locale} />
-          <Metric value={github.totalRepos} label={t("repos")} locale={locale} />
-        </Block>
-
-        <div className="mt-10">
-          <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
-            {t("osSeriesTitle")}
-          </h3>
-          <OrderedBar
-            locale={locale}
-            segments={Object.entries(
-              repos.reduce<Record<string, number>>((acc, r) => {
-                acc[r.language] = (acc[r.language] ?? 0) + 1
-                return acc
-              }, {}),
-            )
-              .sort((a, b) => b[1] - a[1])
-              .map(([label, value]) => ({ label, value }))}
-          />
-          <p className="mt-3 text-[12px] leading-relaxed text-[#57534E]">
-            {t("osSeriesNote")}
-          </p>
-        </div>
-
-        <Block eyebrow={isEs ? "Escritura" : "Writing"} title={t("writingTitle")} live>
-          <Metric value={blog.posts} label={t("posts")} locale={locale} />
-          <Metric value={blog.words} label={t("words")} locale={locale} />
-          <Metric value={notes.length} label={t("notes")} locale={locale} />
-          <Metric value={concepts.length} label={t("concepts")} locale={locale} />
-        </Block>
-
-        {/* El sitio midiéndose a sí mismo. Son números chicos y van igual: la página
-            pierde el sentido si sólo muestra los que quedan bien. */}
-        <Block eyebrow={isEs ? "Este sitio" : "This site"} title={t("searchTitle")}>
-          <Metric
-            value={bip.search.value.clicks}
-            label={t("clicks")}
-            measuredAt={bip.search.measuredAt}
-            locale={locale}
-          />
-          <Metric
-            value={bip.search.value.impressions}
-            label={t("impressions")}
-            measuredAt={bip.search.measuredAt}
-            locale={locale}
-          />
-          <Metric
-            value={bip.search.value.namePosition.toLocaleString(isEs ? "es-AR" : "en-US")}
-            label={t("namePosition")}
-            note={t("namePositionNote")}
-            measuredAt={bip.search.measuredAt}
-            locale={locale}
-          />
-        </Block>
-
-        {writingSeries.length > 1 && (
-          <div className="mt-10">
-            <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
-              {t("writingSeriesTitle")}
-            </h3>
-            <CumulativeArea
-              data={writingSeries}
-              locale={locale}
-              label={t("writingCurveLabel")}
-            />
-            <p className="mt-3 text-[12px] leading-relaxed text-[#57534E]">
-              {t("writingSeriesNote")}
-            </p>
-          </div>
-        )}
+        {/* Open source no es otra seccion: es un proyecto mas, full width, con sus
+            numeros, sus repos y el CTA. */}
+        <GitHubStatsBlock
+          card
+          eyebrow="Open source"
+          blurb={t("osBlurb")}
+          stars={github.totalStars}
+          forks={github.totalForks}
+          repos={github.totalRepos}
+          followers={github.followers}
+          locale={locale}
+          labels={{
+            stars: t("stars"),
+            forks: t("forks"),
+            repos: t("repos"),
+            followers: t("ghFollowers"),
+          }}
+          items={[...repos]
+            .sort((a, b) => b.stars - a.stars)
+            .map((r) => ({ name: r.name, url: r.url, stars: r.stars }))}
+          cta={t("osCta")}
+          ctaHref="https://github.com/mativallej"
+        />
 
         <section className="mt-14">
           <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
-            {isEs ? "Lo último" : "Latest"}
+            {isEs ? "Escritura" : "Writing"}
           </span>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Los titulos reales de lo ultimo publicado, tipeandose. El primero sale
+              entero en el HTML: sin JS la frase esta igual. */}
+          <Typing
+            items={latest.map((l) => ({ title: l.title, href: l.slug }))}
+            prefix={t("typingPrefix")}
+          />
+
+          {/* La curva propia de esta seccion. Antes vivia suelta mas abajo y la
+              seccion repetia la grilla de Open source, que es lo que la hacia plana. */}
+          {writingSeries.length > 1 && (
+            <div className="mt-8">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+                {t("writingSeriesTitle")}
+              </h3>
+              <CumulativeArea
+                data={writingSeries}
+                locale={locale}
+                label={t("writingCurveLabel")}
+                pieces={allPieces}
+              />
+              <p className="mt-3 text-[12px] leading-relaxed text-[#57534E]">
+                {t("writingSeriesNote")}
+              </p>
+            </div>
+          )}
+
+
+          {/* Los numeros en una linea, no en la grilla de cuatro: la grilla ya es
+              el lenguaje de Open source y repetirla era lo que aplanaba la pagina. */}
+          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#292524] pt-4">
+            {[
+              { v: blog.posts, l: t("posts") },
+              { v: blog.words, l: t("words") },
+              { v: notes.length, l: t("notes") },
+              { v: concepts.length, l: t("concepts") },
+            ].map((it) => (
+              <li key={it.l} className="flex items-baseline gap-2">
+                <span className="font-serif text-[22px] leading-none tabular-nums text-[#FAFAF9]">
+                  {new Intl.NumberFormat(isEs ? "es-AR" : "en-US").format(it.v)}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E]">
+                  {it.l}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="mt-16">
+          <div className="mb-8 flex items-center justify-between">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E]">
+              {isEs ? "Lo último" : "Latest"}
+            </h2>
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#3D3935]/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
+            >
+              {isEs ? "ver todo" : "see all"} →
+            </Link>
+          </div>
+
+          <div className="flex flex-col">
             {latest.map((item) => (
               <Link
                 key={item.slug}
                 href={item.slug}
-                className="group flex min-h-[150px] flex-col justify-between overflow-hidden rounded-2xl border border-[#3D3935]/60 p-4 transition-colors duration-300 hover:border-[#57534E]"
+                className="group relative flex cursor-pointer items-center justify-between gap-4 border-b border-[#3D3935] py-4"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#A8A29E]">
-                  {fmtDate(item.date)}
+                <span
+                  aria-hidden
+                  className="pointer-events-none absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#FB923C] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+                <div className="flex min-w-0 flex-col gap-1">
+                  <span className="truncate font-semibold text-white transition-colors duration-200 group-hover:text-[#FB923C]">
+                    {item.title}
+                  </span>
+                  <span className="font-mono text-[11px] text-[#A8A29E]">
+                    {fmtDate(item.date)}
+                  </span>
+                </div>
+                <span className="ml-4 flex-shrink-0 text-[#A8A29E] transition-transform duration-200 group-hover:translate-x-1">
+                  →
                 </span>
-                <p className="mt-3 font-serif text-[18px] leading-[1.2] tracking-tight text-[#FAFAF9] transition-colors line-clamp-4 group-hover:text-[#FB923C]">
-                  {item.title}
-                </p>
               </Link>
             ))}
           </div>

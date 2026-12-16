@@ -146,19 +146,16 @@
     "projectionLabel": "projection",
     "projectionNote": "The dashed line isn't data: it's the pace I'm on. It's the average of what was added over the last 3 closed months, repeated 6 months forward. If the pace changes, the line changes — and if I miss it, it'll stay written here.",
     "requests": "requests",
-    "reachSeriesTitle": "Where the people are",
-    "reachSeriesNote": "All in the same unit — people — so the bars can be compared. Impressions per follower stays above as a standalone number because it measures something else.",
-    "reachTegu": "Tegu · registered",
-    "reachX": "X · followers",
-    "reachDocta": "Docta Valley · builders",
-    "reachGithub": "GitHub · followers",
     "osSeriesTitle": "What it's written in",
     "osSeriesNote": "One repo per unit. Derived from the repo list itself, not from a separate measurement.",
     "writingSeriesTitle": "Published, month by month",
     "writingCurveLabel": "pieces published",
     "writingSeriesNote": "Essays and reflections, accumulated by the date on each file in the repo.",
     "measuredLabel": "measured",
-    "replayLabel": "▸ replay"
+    "replayLabel": "▸ replay",
+    "typingPrefix": "writing…",
+    "osBlurb": "What I publish in the open: templates, automations and the code of this very site.",
+    "osCta": "view on GitHub"
   },
   "ConceptPage": {
     "back": "back to the book",

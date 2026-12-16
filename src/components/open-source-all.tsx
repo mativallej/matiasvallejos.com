@@ -18,25 +18,21 @@ import { RepoCard, languageColor } from "./open-source"
 export function OpenSourceAll() {
   const t = useTranslations("OpenSource")
   const tAll = useTranslations("OpenSourceAll")
-  const [lang, setLang] = useState<string | null>(null)
 
-  const { languages, stars, forks } = useMemo(() => {
-    const byLang = new Map<string, number>()
+  const { stars, forks } = useMemo(() => {
     let stars = 0
     let forks = 0
     for (const r of repos) {
-      byLang.set(r.language, (byLang.get(r.language) ?? 0) + 1)
       stars += r.stars
       forks += r.forks
     }
     return {
-      languages: [...byLang.entries()].sort((a, b) => b[1] - a[1]),
       stars,
       forks,
     }
   }, [])
 
-  const shown = lang ? repos.filter((r) => r.language === lang) : repos
+  const shown = repos
 
   return (
     <section id="open-source" className="px-4 lg:px-8 py-16 md:py-20 max-w-[1080px] mx-auto">
@@ -66,75 +62,7 @@ export function OpenSourceAll() {
       </div>
 
       {/* La barra de lenguajes, que además filtra. */}
-      <div
-        className="flex h-2 w-full overflow-hidden rounded-full bg-[#1C1917] mb-3"
-        role="group"
-        aria-label={tAll("filterLabel")}
-      >
-        {languages.map(([name, count]) => {
-          const active = lang === name
-          return (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setLang(active ? null : name)}
-              aria-pressed={active}
-              title={`${name} · ${count}`}
-              style={{
-                width: `${(count / repos.length) * 100}%`,
-                backgroundColor: languageColor[name] ?? "#57534E",
-                opacity: lang && !active ? 0.25 : 1,
-              }}
-              className="h-full border-r border-[#080706] last:border-r-0 transition-opacity duration-200 cursor-pointer hover:opacity-80"
-            >
-              <span className="sr-only">{name}</span>
-            </button>
-          )
-        })}
-      </div>
-
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8">
-        {languages.map(([name, count]) => {
-          const active = lang === name
-          return (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setLang(active ? null : name)}
-              aria-pressed={active}
-              className={`group inline-flex items-center gap-1.5 font-mono text-caption transition-colors duration-200 cursor-pointer ${
-                active ? "text-[#FAFAF9]" : "text-[#57534E] hover:text-[#A8A29E]"
-              }`}
-            >
-              <span
-                className="h-2 w-2 rounded-full flex-shrink-0"
-                style={{ backgroundColor: languageColor[name] ?? "#57534E" }}
-                aria-hidden="true"
-              />
-              {name}
-              <span className="tabular-nums text-[#3D3935] group-hover:text-[#57534E]">
-                {count}
-              </span>
-            </button>
-          )
-        })}
-        <AnimatePresence>
-          {lang && (
-            <motion.button
-              key="clear"
-              type="button"
-              initial={{ opacity: 0, x: -6 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -6 }}
-              onClick={() => setLang(null)}
-              className="font-mono text-caption text-[#FB923C] hover:text-[#FAFAF9] transition-colors cursor-pointer"
-            >
-              {tAll("clear")}
-            </motion.button>
-          )}
-        </AnimatePresence>
-      </div>
-
+      
       <motion.div layout className="grid gap-3 md:grid-cols-2">
         <AnimatePresence mode="popLayout">
           {shown.map((repo, i) => (

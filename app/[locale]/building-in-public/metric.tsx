@@ -49,14 +49,19 @@ export function Metric({
   )
 }
 
+/**
+ * Una seccion del tablero.
+ *
+ * **Sin titulo.** El eyebrow alcanza: el h2 repetia la misma palabra debajo
+ * ("Open source / Open source") y no agregaba nada. Lo que la seccion es se infiere
+ * de sus numeros.
+ */
 export function Block({
   eyebrow,
-  title,
   children,
   live,
 }: {
   eyebrow: string
-  title: string
   children: React.ReactNode
   /** Marca el bloque como derivado: se recalcula solo, nadie lo edita. */
   live?: boolean
@@ -73,7 +78,6 @@ export function Block({
           </span>
         )}
       </div>
-      <h2 className="mt-1 font-serif text-[22px] md:text-[26px] text-[#FAFAF9]">{title}</h2>
       <div className="mt-6 grid grid-cols-2 gap-x-6 gap-y-7 md:grid-cols-4">{children}</div>
     </section>
   )

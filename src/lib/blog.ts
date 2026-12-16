@@ -35,6 +35,8 @@ export type BlogPost = {
   title: string
   description: string
   date: string
+  /** Frontmatter `updated`. Ausente = nunca se edito, y entonces no se declara. */
+  updated?: string
   tags: string[]
   category: string
   featured: boolean
@@ -109,6 +111,7 @@ export const getAllPosts = cache((): BlogPost[] => {
       title: data.title,
       description: data.description,
       date: data.date,
+      updated: typeof data.updated === "string" ? data.updated : undefined,
       tags: data.tags || [],
       category: data.category || "general",
       featured: data.featured || false,
@@ -191,6 +194,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPostWithHtm
     title: data.title,
     description: data.description,
     date: data.date,
+    updated: typeof data.updated === "string" ? data.updated : undefined,
     tags: data.tags || [],
     category: data.category || "general",
     featured: data.featured || false,

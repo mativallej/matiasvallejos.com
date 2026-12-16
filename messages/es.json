@@ -146,19 +146,16 @@
     "projectionLabel": "proyección",
     "projectionNote": "La línea punteada no es un dato: es a qué ritmo vengo. Sale del promedio de lo que se sumó en los últimos 3 meses cerrados, repetido 6 meses hacia adelante. Si el ritmo cambia, la línea cambia — y si no lo cumplo, va a quedar escrito acá.",
     "requests": "pedidos",
-    "reachSeriesTitle": "Dónde está la gente",
-    "reachSeriesNote": "Todo en la misma unidad —personas— para que las barras se puedan comparar. Las impresiones por seguidor quedan arriba como número suelto porque miden otra cosa.",
-    "reachTegu": "Tegu · registrados",
-    "reachX": "X · seguidores",
-    "reachDocta": "Docta Valley · builders",
-    "reachGithub": "GitHub · seguidores",
     "osSeriesTitle": "En qué está escrito",
     "osSeriesNote": "Un repo por unidad. Sale de la propia lista de repos, no de una medición aparte.",
     "writingSeriesTitle": "Lo publicado, mes a mes",
     "writingCurveLabel": "piezas publicadas",
     "writingSeriesNote": "Artículos y reflexiones, acumulados por la fecha de cada archivo del repo.",
     "measuredLabel": "medido",
-    "replayLabel": "▸ animar"
+    "replayLabel": "▸ animar",
+    "typingPrefix": "escribiendo…",
+    "osBlurb": "Lo que publico abierto: plantillas, automatizaciones y el código de este mismo sitio.",
+    "osCta": "ver en GitHub"
   },
   "ConceptPage": {
     "back": "volver al libro",
@@ -197,7 +194,7 @@
     "tagline": "Founder de <tegu>Tegu</tegu>. Construyo producto desde Córdoba, Argentina.",
     "taglineWriting": "<blog>Escribo</blog> para entenderme — y para que a otro le sirva.",
     "intro": "Para founders técnicos en LatAm que quieren shippear. Soy emprendedor — escribo código, hablo con usuarios y los trato como una sola disciplina. Construir desde Córdoba es harder que desde SF, y esa es la ventaja injusta. Construyendo Tegu (5.020 usuarios), Docta Valley (+300 builders) y open source (118K vistas en su lanzamiento).",
-    "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: enviar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas."
+    "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: lanzar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas."
   },
   "Impact": {
     "title": "Resultados",
@@ -500,9 +497,9 @@
     "typePodcast": "Podcast"
   },
   "Products": {
-    "title": "Lo que envié",
+    "title": "Lo que lancé",
     "viewAll": "ver todos →",
-    "also": "También envié"
+    "also": "También lancé"
   },
   "ProjectCard": {
     "explore": "Explorar"
@@ -515,9 +512,9 @@
   },
   "ProjectsPage": {
     "label": "Proyectos",
-    "title": "Lo que envié.",
+    "title": "Lo que lancé.",
     "titleAccent": "Y lo que viene.",
-    "description": "Productos digitales lean que resuelven problemas reales. Cada uno empezó chico, se envió rápido, y se ganó su lugar por el impacto que generó — no por los features que tenía.",
+    "description": "Productos digitales lean que resuelven problemas reales. Cada uno empezó chico, se lanzó rápido, y se ganó su lugar por el impacto que generó — no por los features que tenía.",
     "philosophy": "Cómo construyo",
     "pillars": {
       "lean": {
@@ -525,7 +522,7 @@
         "text": "Todo producto empieza con la versión más chica que entregue valor real. Nada de feature creep."
       },
       "ship": {
-        "title": "Enviar rápido",
+        "title": "Lanzar rápido",
         "text": "La velocidad importa. Apunto a ciclos semanales de release, aunque sean iteraciones chicas."
       },
       "iterate": {

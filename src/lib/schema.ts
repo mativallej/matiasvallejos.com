@@ -105,7 +105,15 @@ export function blogPostingSchema(
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    // `dateModified` solo si el post declara `updated` en su frontmatter.
+    //
+    // Antes era `post.date`, o sea: el schema afirmaba que ningun post se toco nunca
+    // desde que salio. Eso es falso en cuanto editas uno, y es la clase A5.
+    //
+    // No se deriva del mtime ni del ultimo commit a proposito: en un deploy limpio
+    // los dos dan la fecha del checkout, que seria otra fecha inventada. Si el dato
+    // no existe, el campo no va — misma regla que el resto del sitio.
+    ...(post.updated ? { dateModified: post.updated } : {}),
     inLanguage: locale === "es" ? "es-AR" : "en-US",
     keywords: post.tags.join(", "),
     author: { "@id": PERSON_ID },

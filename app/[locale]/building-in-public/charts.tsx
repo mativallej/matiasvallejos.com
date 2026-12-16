@@ -46,6 +46,7 @@ export function CumulativeArea({
   projectionNote,
   measuredLabel,
   replayLabel,
+  pieces,
 }: {
   data: { month: string; total: number; added: number }[]
   locale: string
@@ -56,8 +57,16 @@ export function CumulativeArea({
   projectionNote?: string
   measuredLabel?: string
   replayLabel?: string
+  /**
+   * Cada pieza publicada, marcada sobre la curva y clickeable.
+   *
+   * La curva sola dice "subio"; los puntos dicen **que** la hizo subir. Cada uno cae
+   * en el mes de su fecha, a la altura del acumulado que tenia esa pieza.
+   */
+  pieces?: { date: string; title: string; href: string }[]
 }) {
   const [hover, setHover] = useState<number | null>(null)
+  const [piece, setPiece] = useState<number | null>(null)
   // Cambiar la key remonta los <path> y la animacion CSS arranca de nuevo.
   const [run, setRun] = useState(0)
   const gid = useId()
@@ -83,6 +92,26 @@ export function CumulativeArea({
     : ""
   const nf = new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US")
   const active = hover ?? null
+
+  // Un punto por pieza: x en el mes de su fecha, y en el acumulado que le toca.
+  // Varias del mismo mes se reparten dentro del tramo para que no se pisen.
+  const months = data.map((d) => d.month)
+  const marks = (pieces ?? [])
+    .map((p, k) => {
+      const mi = months.indexOf(p.date.slice(0, 7))
+      if (mi < 0) return null
+      const sameMonth = (pieces ?? []).filter((q) => q.date.slice(0, 7) === p.date.slice(0, 7))
+      const within = sameMonth.indexOf(p) / Math.max(1, sameMonth.length)
+      const prev = mi > 0 ? data[mi - 1].total : 0
+      const step = (data[mi].total - prev) / Math.max(1, sameMonth.length)
+      return {
+        ...p,
+        k,
+        cx: x(Math.min(all.length - 1, mi + within)),
+        cy: y(prev + step * (sameMonth.indexOf(p) + 1)),
+      }
+    })
+    .filter(Boolean) as { title: string; href: string; k: number; cx: number; cy: number }[]
 
   return (
     <figure className="mt-6">
@@ -173,6 +202,30 @@ export function CumulativeArea({
           </>
         )}
 
+        {/* Cada pieza publicada, sobre la curva y clickeable. El anillo del color de
+            la superficie evita que el punto se funda con la linea. */}
+        {marks.map((m) => (
+          <a key={m.k} href={m.href} aria-label={m.title}>
+            <circle
+              cx={m.cx}
+              cy={m.cy}
+              r="7"
+              fill="transparent"
+              onMouseEnter={() => setPiece(m.k)}
+              onMouseLeave={() => setPiece(null)}
+            />
+            <circle cx={m.cx} cy={m.cy} r="4" fill={SURFACE} pointerEvents="none" />
+            <circle
+              cx={m.cx}
+              cy={m.cy}
+              r={piece === m.k ? 3.4 : 2.4}
+              fill={piece === m.k ? SERIES : INK.secondary}
+              pointerEvents="none"
+              className="transition-all duration-150"
+            />
+          </a>
+        ))}
+
         {/* Zonas de hover más anchas que la marca. */}
         {all.map((d, i) => (
           <rect
@@ -247,6 +300,14 @@ export function CumulativeArea({
             : nf.format(data[data.length - 1].total)}
         </span>
       </figcaption>
+      {piece !== null && pieces?.[piece] && (
+        <a
+          href={pieces[piece].href}
+          className="mt-2 block text-[13px] text-[#FAFAF9] underline-offset-4 hover:text-[#FB923C] hover:underline"
+        >
+          {pieces[piece].title}
+        </a>
+      )}
       {future && projectionNote && (
         <p className="mt-2 text-[12px] leading-relaxed text-[#57534E]">{projectionNote}</p>
       )}
