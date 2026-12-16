@@ -480,7 +480,155 @@
     "caveatTitle": "La parte abierta",
     "articleCta": "Leer el método en largo",
     "contactCta": "Hablemos",
-    "aboutCta": "Sobre mí"
+    "aboutCta": "Sobre mí",
+    "content": {
+      "past": {
+        "futbol": {
+          "title": "Empiezo a jugar al fútbol, a los 8",
+          "note": "Inferiores en Atlético de Rafaela y en Belgrano de Córdoba. Defensor, número 4.",
+          "links": {
+            "essay": "el ensayo del fútbol"
+          }
+        },
+        "cursillo": {
+          "title": "Cursillo de la facultad. Empieza la carrera",
+          "note": "Todavía no sabía escribir una línea de código."
+        },
+        "codigo": {
+          "title": "Primera línea de código, en pandemia",
+          "note": "Belgrano a la mañana, la carrera a la noche. Nadie entendía ninguna de las dos."
+        },
+        "libre": {
+          "title": "A los 21, Belgrano me deja libre",
+          "note": "Apuntes de HTML y CSS escritos a mano. En noviembre, una ruleta en C# que no vio nadie.",
+          "links": {
+            "essay": "el ensayo del propio camino"
+          }
+        },
+        "dejar": {
+          "title": "A los 24 dejo el fútbol. 16 años en total",
+          "note": "Esta vez no me dejaron libre: lo dejé yo, con una hoja escrita a mano al lado.",
+          "links": {
+            "letter": "la carta de mi yo del futuro"
+          }
+        },
+        "trabajo": {
+          "title": "Primer trabajo profesional",
+          "note": "Una plataforma de logística: +40.000 entregas por mes, OAuth2 + OIDC, un template que llevó el setup de 15 días a medio día."
+        },
+        "cafe": {
+          "title": "Un café en Chacabuco: nace el equipo",
+          "note": "Tres años sin vernos con mi socio y una sobremesa que los vuelve a juntar. Acá nace el equipo, no el producto.",
+          "links": {
+            "team": "cómo empezó Tegu"
+          }
+        },
+        "tegu": {
+          "title": "Nace Tegu",
+          "note": "Online en Córdoba Capital. Prensa nacional sin pagar un peso de pauta.",
+          "links": {
+            "marketplace": "las piñas del marketplace",
+            "press": "la prensa",
+            "site": "tegu.ar"
+          }
+        }
+      },
+      "present": {
+        "title": "Plan de convergencia 2026 – 2027",
+        "convergence": "Construir una carrera sólida en producto, tecnología y estrategia, integrando ejecución técnica, pensamiento de producto, aprendizaje continuo y comunicación profesional en inglés.",
+        "loop": "Cada 30 días reviso métricas, ajusto la rutina y redefino prioridades. El objetivo no es cumplir el plan, sino evolucionar con él."
+      },
+      "hours": {
+        "weekdays": {
+          "label": "Lunes a viernes",
+          "value": "2,5 h",
+          "note": "12,5 h en la semana"
+        },
+        "saturdays": {
+          "label": "Sábados",
+          "value": "4 h",
+          "note": "bloque extendido"
+        },
+        "sundays": {
+          "label": "Domingos",
+          "value": "1 h",
+          "note": "reflexión / journaling"
+        },
+        "weekly": {
+          "label": "Total semanal",
+          "value": "≈ 17,5 h"
+        },
+        "monthly": {
+          "label": "Total mensual",
+          "value": "≈ 70 h",
+          "note": "≈ 60 h de promedio efectivo"
+        }
+      },
+      "blocks": {
+        "deep": {
+          "label": "Deep work",
+          "value": "Aprendizaje activo",
+          "note": "45 a 60 min de estudio intensivo: arquitectura, IA, economía aplicada."
+        },
+        "apply": {
+          "label": "Aplicación práctica",
+          "value": "Implementar o documentar",
+          "note": "Una feature real, un mini-proyecto, un script."
+        },
+        "reflect": {
+          "label": "Reflexión / transferencia",
+          "value": "Enseñar o registrar",
+          "note": "Una nota de Obsidian o una publicación."
+        },
+        "iterate": {
+          "label": "Iteración semanal",
+          "value": "Ajustar dirección",
+          "note": "El loop de convergencia, todos los viernes."
+        }
+      },
+      "future": {
+        "destination": "Pasar de ingeniero que ejecuta a product engineer con visión: construir productos end to end, con criterio técnico y visión de negocio, no ejecutar tickets.",
+        "caveat": "Este plan está en curso y no está cumplido. Estoy a la mitad, hay una apuesta arriba de la mesa y todavía no hay resultado. No sé si va a salir. Lo publico mientras corre, no cuando termine: de un plan cumplido lo único que se puede copiar es el final, y el final no es la parte útil."
+      },
+      "principles": {
+        "convergence": "Convergencia > dispersión",
+        "document": "Documentar es pensar dos veces",
+        "consistency": "Acción consistente > motivación variable",
+        "learn": "Aprender, aplicar, enseñar",
+        "intention": "Menos tiempo, más intención",
+        "direction": "No perseguir cantidad, sino dirección"
+      },
+      "metrics": {
+        "productivity": {
+          "label": "Productividad",
+          "value": "% de tasks completadas",
+          "note": "Semanal"
+        },
+        "learning": {
+          "label": "Aprendizaje",
+          "value": "Nº de notas nuevas",
+          "note": "Semanal"
+        },
+        "retention": {
+          "label": "Retención",
+          "value": "Tarjetas revisadas (spaced repetition)",
+          "note": "Diario"
+        },
+        "output": {
+          "label": "Output público",
+          "value": "1 publicación o reflexión",
+          "note": "Mensual"
+        },
+        "wellbeing": {
+          "label": "Bienestar",
+          "value": "≥ 4 días por semana de descanso mental",
+          "note": "Semanal"
+        }
+      },
+      "article": {
+        "label": "cómo cambié de carrera"
+      }
+    }
   },
   "PlanSection": {
     "label": "El plan",

@@ -4,7 +4,7 @@ import { motion, type Variants } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
-import { plan, type PlanRow, type PlanLink } from "@/data/plan"
+import { plan } from "@/data/plan"
 import { useActiveOnScroll } from "@/lib/use-active-on-scroll"
 
 /**
@@ -25,21 +25,21 @@ const rowVariants: Variants = {
 }
 
 /** Un link de hito: interno con el `Link` del locale, externo con `<a rel="noopener">`. */
-function MilestoneLink({ link }: { link: PlanLink }) {
+function MilestoneLink({ href, label }: { href: string; label: string }) {
   const className =
     "font-mono text-[11px] text-[#A8A29E] border border-[#3D3935]/60 rounded-md px-2 py-1 hover:text-[#FB923C] hover:border-[#57534E] transition-colors duration-200"
 
-  if (link.href.startsWith("/")) {
+  if (href.startsWith("/")) {
     return (
-      <Link href={link.href} className={className}>
-        {link.label}
+      <Link href={href} className={className}>
+        {label}
       </Link>
     )
   }
 
   return (
-    <a href={link.href} target="_blank" rel="noopener noreferrer" className={className}>
-      {link.label} ↗
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {label} ↗
     </a>
   )
 }
@@ -95,8 +95,22 @@ function ZoneHeading({
   )
 }
 
-/** Una tabla de pares etiqueta/valor. Sirve para horas, bloques y métricas. */
-function PlanRows({ rows, title }: { rows: PlanRow[]; title: string }) {
+/**
+ * Una tabla de pares etiqueta/valor. Sirve para horas, bloques y métricas.
+ *
+ * Recibe las claves, no el texto: el orden lo pone `plan.ts` y las tres cadenas de
+ * cada fila salen de `Plan.content.<grupo>.<clave>`.
+ */
+function PlanRows({
+  rows,
+  group,
+  title,
+}: {
+  rows: string[]
+  group: "hours" | "blocks" | "metrics"
+  title: string
+}) {
+  const t = useTranslations("Plan")
   if (rows.length === 0) return null
   return (
     <div className="mt-8">
@@ -104,16 +118,21 @@ function PlanRows({ rows, title }: { rows: PlanRow[]; title: string }) {
       <dl className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] divide-y divide-[#3D3935]/60">
         {rows.map((row) => (
           <div
-            key={row.label}
+            key={row}
             className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 px-4 py-3"
           >
             <dt className="font-mono text-[12px] text-[#A8A29E] uppercase tracking-[0.04em] sm:w-[180px] sm:flex-shrink-0">
-              {row.label}
+              {t(`content.${group}.${row}.label`)}
             </dt>
             <dd className="min-w-0 flex-1">
-              <span className="text-body-sm text-[#FAFAF9]">{row.value}</span>
-              {row.note && (
-                <span className="block text-body-sm text-[#78716C] mt-0.5">{row.note}</span>
+              <span className="text-body-sm text-[#FAFAF9]">
+                {t(`content.${group}.${row}.value`)}
+              </span>
+              {/* La nota es opcional: "Total semanal" no lleva. */}
+              {t.has(`content.${group}.${row}.note`) && (
+                <span className="block text-body-sm text-[#78716C] mt-0.5">
+                  {t(`content.${group}.${row}.note`)}
+                </span>
               )}
             </dd>
           </div>
@@ -153,7 +172,7 @@ export function PlanTimeline() {
                 const active = isActive(i)
                 return (
                 <motion.li
-                  key={`${milestone.when}-${milestone.title}`}
+                  key={milestone.key}
                   ref={setItem(i)}
                   custom={i}
                   variants={rowVariants}
@@ -183,17 +202,21 @@ export function PlanTimeline() {
                     {milestone.when}
                   </span>
                   <h3 className="text-body text-[#FAFAF9] mt-1.5 leading-snug">
-                    {milestone.title}
+                    {t(`content.past.${milestone.key}.title`)}
                   </h3>
-                  {milestone.note && (
+                  {t.has(`content.past.${milestone.key}.note`) && (
                     <p className="text-body-sm text-[#A8A29E] leading-relaxed mt-1 max-w-[560px]">
-                      {milestone.note}
+                      {t(`content.past.${milestone.key}.note`)}
                     </p>
                   )}
                   {milestone.links && milestone.links.length > 0 && (
                     <div className="flex flex-wrap gap-2 mt-3">
                       {milestone.links.map((link) => (
-                        <MilestoneLink key={link.href} link={link} />
+                        <MilestoneLink
+                          key={link.href}
+                          href={link.href}
+                          label={t(`content.past.${milestone.key}.links.${link.key}`)}
+                        />
                       ))}
                     </div>
                   )}
@@ -213,21 +236,21 @@ export function PlanTimeline() {
         />
         <div className="relative pl-6 sm:pl-8 pb-4">
           <span className="font-mono text-caption text-[#FB923C] uppercase tracking-[0.04em]">
-            {present.title}
+            {t("content.present.title")}
           </span>
           <p className="text-body text-[#FAFAF9] leading-relaxed mt-2 max-w-[600px]">
-            {present.convergence}
+            {t("content.present.convergence")}
           </p>
 
-          <PlanRows rows={present.hours} title={t("hoursTitle")} />
-          <PlanRows rows={present.blocks} title={t("blocksTitle")} />
+          <PlanRows rows={present.hours} group="hours" title={t("hoursTitle")} />
+          <PlanRows rows={present.blocks} group="blocks" title={t("blocksTitle")} />
 
           <div className="mt-8">
             <h3 className="font-serif italic text-caption text-[#A8A29E] mb-3">
               {t("loopTitle")}
             </h3>
             <p className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] px-4 py-4 text-body-sm text-[#FAFAF9] leading-relaxed">
-              {present.loop}
+              {t("content.present.loop")}
             </p>
           </div>
         </div>
@@ -244,7 +267,7 @@ export function PlanTimeline() {
             {t("destinationTitle")}
           </h3>
           <p className="font-serif text-[20px] sm:text-[22px] leading-[1.35] text-white max-w-[600px]">
-            {future.destination}
+            {t("content.future.destination")}
           </p>
 
           <div className="mt-8">
@@ -260,19 +283,21 @@ export function PlanTimeline() {
                   <span aria-hidden="true" className="font-mono text-[#A3B86C] flex-shrink-0">
                     →
                   </span>
-                  <span className="min-w-0">{principle}</span>
+                  <span className="min-w-0">{t(`content.principles.${principle}`)}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <PlanRows rows={future.metrics} title={t("metricsTitle")} />
+          <PlanRows rows={future.metrics} group="metrics" title={t("metricsTitle")} />
 
           <div className="mt-8 rounded-2xl border border-[#3D3935]/60 bg-[#12100E] px-4 py-4">
             <h3 className="font-mono text-caption text-[#A8A29E] uppercase tracking-[0.08em] mb-2">
               {t("caveatTitle")}
             </h3>
-            <p className="text-body-sm text-[#A8A29E] leading-relaxed">{future.caveat}</p>
+            <p className="text-body-sm text-[#A8A29E] leading-relaxed">
+              {t("content.future.caveat")}
+            </p>
           </div>
 
           {/* La vuelta al artículo que cuenta el método en largo. */}
@@ -286,7 +311,9 @@ export function PlanTimeline() {
                 →
               </span>
             </Link>
-            <p className="font-mono text-caption text-[#57534E] mt-2">{article.label}</p>
+            <p className="font-mono text-caption text-[#57534E] mt-2">
+              {t("content.article.label")}
+            </p>
           </div>
         </div>
       </div>

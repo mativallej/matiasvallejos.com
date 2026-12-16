@@ -480,7 +480,155 @@
     "caveatTitle": "The open part",
     "articleCta": "Read the method in full",
     "contactCta": "Let's talk",
-    "aboutCta": "About me"
+    "aboutCta": "About me",
+    "content": {
+      "past": {
+        "futbol": {
+          "title": "I start playing football, at 8",
+          "note": "Youth teams at Atlético de Rafaela and Belgrano de Córdoba. Defender, number 4.",
+          "links": {
+            "essay": "the football essay"
+          }
+        },
+        "cursillo": {
+          "title": "Entrance course at university. The degree starts",
+          "note": "I couldn't write a line of code yet."
+        },
+        "codigo": {
+          "title": "First line of code, during the pandemic",
+          "note": "Belgrano in the morning, the degree at night. Nobody understood either one."
+        },
+        "libre": {
+          "title": "At 21, Belgrano lets me go",
+          "note": "HTML and CSS notes written by hand. In November, a roulette in C# that nobody saw.",
+          "links": {
+            "essay": "the essay on your own path"
+          }
+        },
+        "dejar": {
+          "title": "At 24 I leave football. 16 years in all",
+          "note": "This time nobody let me go: I left, with a handwritten page next to me.",
+          "links": {
+            "letter": "the letter from my future self"
+          }
+        },
+        "trabajo": {
+          "title": "First professional job",
+          "note": "A logistics platform: +40,000 deliveries a month, OAuth2 + OIDC, a template that took setup from 15 days to half a day."
+        },
+        "cafe": {
+          "title": "A coffee in Chacabuco: the team is born",
+          "note": "Three years without seeing my partner and one long talk after lunch that brings the two of us back together. This is where the team is born, not the product.",
+          "links": {
+            "team": "how Tegu started"
+          }
+        },
+        "tegu": {
+          "title": "Tegu is born",
+          "note": "Live in Córdoba Capital. National press without paying a peso for ads.",
+          "links": {
+            "marketplace": "the marketplace punches",
+            "press": "the press",
+            "site": "tegu.ar"
+          }
+        }
+      },
+      "present": {
+        "title": "Convergence plan 2026 – 2027",
+        "convergence": "Build a solid career in product, technology and strategy, bringing together technical execution, product thinking, continuous learning and professional communication in English.",
+        "loop": "Every 30 days I review metrics, adjust the routine and redefine priorities. The goal isn't to complete the plan, it's to evolve with it."
+      },
+      "hours": {
+        "weekdays": {
+          "label": "Monday to Friday",
+          "value": "2.5 h",
+          "note": "12.5 h a week"
+        },
+        "saturdays": {
+          "label": "Saturdays",
+          "value": "4 h",
+          "note": "extended block"
+        },
+        "sundays": {
+          "label": "Sundays",
+          "value": "1 h",
+          "note": "reflection / journaling"
+        },
+        "weekly": {
+          "label": "Weekly total",
+          "value": "≈ 17.5 h"
+        },
+        "monthly": {
+          "label": "Monthly total",
+          "value": "≈ 70 h",
+          "note": "≈ 60 h effective average"
+        }
+      },
+      "blocks": {
+        "deep": {
+          "label": "Deep work",
+          "value": "Active learning",
+          "note": "45 to 60 min of intensive study: architecture, AI, applied economics."
+        },
+        "apply": {
+          "label": "Practical application",
+          "value": "Implement or document",
+          "note": "A real feature, a mini-project, a script."
+        },
+        "reflect": {
+          "label": "Reflection / transfer",
+          "value": "Teach or record",
+          "note": "An Obsidian note or a post."
+        },
+        "iterate": {
+          "label": "Weekly iteration",
+          "value": "Adjust direction",
+          "note": "The convergence loop, every Friday."
+        }
+      },
+      "future": {
+        "destination": "Go from an engineer who executes to a product engineer with vision: build products end to end, with technical judgment and business sense, not run tickets.",
+        "caveat": "This plan is running and it isn't done. I'm halfway, there's a bet on the table and there's no result yet. I don't know if it will work out. I publish it while it runs, not when it's over: from a finished plan the only thing you can copy is the ending, and the ending isn't the useful part."
+      },
+      "principles": {
+        "convergence": "Convergence > dispersion",
+        "document": "Documenting is thinking twice",
+        "consistency": "Consistent action > variable motivation",
+        "learn": "Learn, apply, teach",
+        "intention": "Less time, more intention",
+        "direction": "Don't chase quantity, chase direction"
+      },
+      "metrics": {
+        "productivity": {
+          "label": "Productivity",
+          "value": "% of tasks completed",
+          "note": "Weekly"
+        },
+        "learning": {
+          "label": "Learning",
+          "value": "No. of new notes",
+          "note": "Weekly"
+        },
+        "retention": {
+          "label": "Retention",
+          "value": "Cards reviewed (spaced repetition)",
+          "note": "Daily"
+        },
+        "output": {
+          "label": "Public output",
+          "value": "1 post or reflection",
+          "note": "Monthly"
+        },
+        "wellbeing": {
+          "label": "Wellbeing",
+          "value": "≥ 4 days a week of mental rest",
+          "note": "Weekly"
+        }
+      },
+      "article": {
+        "label": "how I changed careers"
+      }
+    }
   },
   "PlanSection": {
     "label": "The plan",

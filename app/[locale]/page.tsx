@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import dynamic from "next/dynamic"
-import { setRequestLocale } from "next-intl/server"
+import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
 import { BadgeSection } from "@/components/badge-section"
@@ -51,10 +51,15 @@ export default async function Page({
   const { locale } = await params
   setRequestLocale(locale)
 
+  // El texto de los hitos vive en `Plan.content.past`; `plan.ts` pone el orden y el
+  // año. PlanSection los recibe ya resueltos y no necesita saber de claves.
+  const tPlan = await getTranslations("Plan")
   const milestones = plan.past.map((m) => ({
     when: m.when,
-    title: m.title,
-    note: m.note,
+    title: tPlan(`content.past.${m.key}.title`),
+    note: tPlan.has(`content.past.${m.key}.note`)
+      ? tPlan(`content.past.${m.key}.note`)
+      : undefined,
   }))
 
   const notes = getAllNotes()
