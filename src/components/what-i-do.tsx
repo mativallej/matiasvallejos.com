@@ -45,7 +45,7 @@ function Curve({ from, to }: { from: string; to: string }) {
           transition={{ duration: 0.3, delay: 1 }}
         />
       </svg>
-      <div className="flex justify-between font-mono text-[10px] text-[#57534E] mt-2">
+      <div className="flex justify-between font-mono text-[10px] text-[#8A857F] mt-2">
         <span>{from}</span>
         <span>{to}</span>
       </div>
@@ -57,11 +57,11 @@ function Curve({ from, to }: { from: string; to: string }) {
 function Terminal() {
   const lines = [
     <>
-      <span className="text-[#57534E]">$</span> git push
+      <span className="text-[#8A857F]">$</span> git push
     </>,
     <>
       <span className="text-[#E8742A]">✓</span> tegu.ar{" "}
-      <span className="text-[#57534E]">online</span>
+      <span className="text-[#8A857F]">online</span>
     </>,
   ]
   return (
@@ -77,7 +77,7 @@ function Terminal() {
           {line}
         </motion.p>
       ))}
-      <p className="text-[#57534E] flex items-center gap-1">
+      <p className="text-[#8A857F] flex items-center gap-1">
         $
         <motion.span
           animate={{ opacity: [1, 1, 0, 0] }}
@@ -147,7 +147,7 @@ function Dots() {
           )
         })}
       </div>
-      <p className="font-mono text-[10px] text-[#57534E] mt-2">+300</p>
+      <p className="font-mono text-[10px] text-[#8A857F] mt-2">+300</p>
     </div>
   )
 }
@@ -198,7 +198,7 @@ export function WhatIDo() {
                 <h3 className="font-serif text-[20px] leading-[1.15] text-[#FAFAF9] flex items-center gap-2">
                   {t(`cards.${card.key}.title`)}
                   <span
-                    className="font-mono text-[12px] text-[#57534E] group-hover:text-[#A8A29E] group-hover:translate-x-0.5 transition-all duration-200"
+                    className="font-mono text-[12px] text-[#8A857F] group-hover:text-[#A8A29E] group-hover:translate-x-0.5 transition-all duration-200"
                     aria-hidden="true"
                   >
                     →

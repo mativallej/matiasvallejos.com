@@ -61,8 +61,8 @@ export function Typing({
   }, [phrases])
 
   return (
-    <p className="min-h-[1.6em] font-mono text-[12px] text-[#78716C] md:text-[13px]">
-      {prefix && <span className="text-[#57534E]">{prefix} </span>}
+    <p className="min-h-[1.6em] font-mono text-[12px] text-[#99938D] md:text-[13px]">
+      {prefix && <span className="text-[#8A857F]">{prefix} </span>}
       {/* El titulo que se esta tipeando es el articulo real, asi que linkea.
           El href sigue al indice activo, no al texto parcial. */}
       <Link

@@ -90,7 +90,7 @@ export function Products() {
           transition={{ duration: 0.5 }}
           className="mt-8"
         >
-          <h3 className="font-mono text-caption text-[#57534E] uppercase mb-3">
+          <h3 className="font-mono text-caption text-[#8A857F] uppercase mb-3">
             {t("also")}
           </h3>
           <div className="flex flex-col">
@@ -108,12 +108,12 @@ export function Products() {
                 />
                 <span className="text-body font-semibold text-white truncate">{p.title}</span>
                 {p.subtitle && (
-                  <span className="hidden sm:block font-mono text-[11px] text-[#57534E] truncate">
+                  <span className="hidden sm:block font-mono text-[11px] text-[#8A857F] truncate">
                     {p.subtitle}
                   </span>
                 )}
                 <svg
-                  className="ml-auto flex-shrink-0 text-[#57534E] group-hover:text-white transition-colors"
+                  className="ml-auto flex-shrink-0 text-[#8A857F] group-hover:text-white transition-colors"
                   width="12"
                   height="12"
                   viewBox="0 0 24 24"

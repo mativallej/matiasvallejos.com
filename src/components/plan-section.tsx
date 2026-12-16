@@ -35,10 +35,10 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
   return (
     <section id="plan" className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto">
       <div className="flex items-baseline justify-between gap-4 mb-10 md:mb-14">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
           {t("label")}
         </span>
-        <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
+        <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
           {milestones[0]?.when} — {milestones[milestones.length - 1]?.when}
         </span>
       </div>
@@ -80,7 +80,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                     className={`font-mono tabular-nums shrink-0 leading-none transition-all duration-300 sm:w-[76px] md:w-[88px] ${
                       active
                         ? "text-[16px] md:text-[19px] text-[#FB923C]"
-                        : "text-[12px] md:text-[13px] text-[#57534E]"
+                        : "text-[12px] md:text-[13px] text-[#8A857F]"
                     }`}
                   >
                     {m.when}
@@ -96,7 +96,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                     {m.note && (
                       <p
                         className={`mt-1 text-body-sm leading-relaxed transition-colors duration-300 ${
-                          active ? "text-[#A8A29E]" : "text-[#78716C]"
+                          active ? "text-[#A8A29E]" : "text-[#99938D]"
                         }`}
                       >
                         {m.note}

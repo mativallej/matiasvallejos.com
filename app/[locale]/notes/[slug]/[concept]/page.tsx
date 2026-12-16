@@ -111,7 +111,7 @@ export default async function ConceptPage({
         </Link>
 
         {found.group && (
-          <span className="mt-8 block font-mono text-[10px] uppercase tracking-[0.1em] text-[#57534E]">
+          <span className="mt-8 block font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
             {found.group}
           </span>
         )}
@@ -132,7 +132,7 @@ export default async function ConceptPage({
                 href={`/notes/${slug}/${prev.slug}`}
                 className="group flex max-w-[48%] flex-col gap-1 text-left"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#57534E]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8A857F]">
                   {t("previous")}
                 </span>
                 <span className="line-clamp-2 text-body-sm text-[#A8A29E] transition-colors group-hover:text-[#FAFAF9]">
@@ -147,7 +147,7 @@ export default async function ConceptPage({
                 href={`/notes/${slug}/${next.slug}`}
                 className="group flex max-w-[48%] flex-col gap-1 text-right"
               >
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#57534E]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8A857F]">
                   {t("next")}
                 </span>
                 <span className="line-clamp-2 text-body-sm text-[#A8A29E] transition-colors group-hover:text-[#FAFAF9]">

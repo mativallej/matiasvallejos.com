@@ -86,7 +86,7 @@ export function ReflexionBubbles({
                   {more.label}
                 </span>
                 <span
-                  className="font-mono text-[11px] text-[#57534E] group-hover:text-[#FB923C] transition-colors duration-200"
+                  className="font-mono text-[11px] text-[#8A857F] group-hover:text-[#FB923C] transition-colors duration-200"
                   aria-hidden="true"
                 >
                   →
@@ -380,7 +380,7 @@ export function ReflexionBubbles({
               left: "50%",
               top: "100%",
             }}
-            className="absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab select-none items-center justify-center rounded-full border border-[#3D3935] bg-[#12100E] text-[#57534E] shadow-lg shadow-black/50 transition-colors duration-200 hover:border-[#FB923C]/70 hover:text-[#FB923C] active:cursor-grabbing"
+            className="absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab select-none items-center justify-center rounded-full border border-[#3D3935] bg-[#12100E] text-[#8A857F] shadow-lg shadow-black/50 transition-colors duration-200 hover:border-[#FB923C]/70 hover:text-[#FB923C] active:cursor-grabbing"
           >
             <GripIcon />
           </span>

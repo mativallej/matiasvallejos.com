@@ -49,7 +49,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
             </p>
           </div>
 
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+          <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
             <span className="h-1.5 w-1.5 rounded-full bg-[#A3B86C]" aria-hidden="true" />
             {t('status')}
           </span>
@@ -59,7 +59,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
         <div className="flex flex-col gap-4">
           <h1 className="font-serif text-[28px] sm:text-[38px] md:text-[48px] font-normal leading-[1.14] tracking-[-0.03em] text-balance">
             <span className="text-[#FAFAF9]">{t('identityShort')}</span>{' '}
-            <span className="text-[#57534E]">{t('identityShortTail')}</span>
+            <span className="text-[#8A857F]">{t('identityShortTail')}</span>
           </h1>
 
           <div>
@@ -100,7 +100,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
                         querer /about, que es la página que describe a la persona. */}
                     <Link
                       href="/about"
-                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] hover:text-[#FAFAF9] transition-colors"
+                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F] hover:text-[#FAFAF9] transition-colors"
                     >
                       {t('ctaAbout')}
                       <span
@@ -126,7 +126,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
                   href="https://tegu.ar"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#FAFAF9] hover:text-[#FB923C] transition-colors"
+                  className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
                 >
                   {chunks}
                 </a>
@@ -138,7 +138,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
               blog: (chunks) => (
                 <Link
                   href="/blog"
-                  className="text-[#FAFAF9] hover:text-[#FB923C] transition-colors"
+                  className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
                 >
                   {chunks}
                 </Link>

@@ -676,7 +676,7 @@ export function ResultsCard() {
                                 onClick={() => setPageIndex((i) => Math.max(0, i - 1))}
                                 disabled={safePage === 0}
                                 aria-label="Previous page"
-                                className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] px-2 py-1 rounded text-[#A8A29E] hover:text-white disabled:text-[#3D3935] disabled:cursor-not-allowed transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] px-2 py-1 rounded text-[#A8A29E] hover:text-white disabled:text-[#8A857F] disabled:cursor-not-allowed transition-colors cursor-pointer"
                               >
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <polyline points="15 18 9 12 15 6" />
@@ -713,7 +713,7 @@ export function ResultsCard() {
                                 onClick={() => setPageIndex((i) => Math.min(totalPages - 1, i + 1))}
                                 disabled={safePage === totalPages - 1}
                                 aria-label="Next page"
-                                className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] px-2 py-1 rounded text-[#A8A29E] hover:text-white disabled:text-[#3D3935] disabled:cursor-not-allowed transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.08em] px-2 py-1 rounded text-[#A8A29E] hover:text-white disabled:text-[#8A857F] disabled:cursor-not-allowed transition-colors cursor-pointer"
                               >
                                 next
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

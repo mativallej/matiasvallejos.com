@@ -175,7 +175,7 @@ export default async function BuildingInPublicPage({
         />
 
         <section className="mt-14">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
             {isEs ? "Escritura" : "Writing"}
           </span>
           {/* Los titulos reales de lo ultimo publicado, tipeandose. El primero sale
@@ -188,7 +188,7 @@ export default async function BuildingInPublicPage({
               seccion repetia la grilla de Open source, que es lo que la hacia plana. */}
           {writingSeries.length > 1 && (
             <div className="mt-8">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
                 {t("writingSeriesTitle")}
               </h3>
               <CumulativeArea
@@ -197,7 +197,7 @@ export default async function BuildingInPublicPage({
                 label={t("writingCurveLabel")}
                 pieces={allPieces}
               />
-              <p className="mt-3 text-[12px] leading-relaxed text-[#57534E]">
+              <p className="mt-3 text-[12px] leading-relaxed text-[#8A857F]">
                 {t("writingSeriesNote")}
               </p>
             </div>

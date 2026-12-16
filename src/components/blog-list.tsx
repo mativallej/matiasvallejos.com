@@ -70,7 +70,7 @@ export function BlogList({
               {tag}
             </button>
           ))}
-          <span className="font-mono text-caption text-[#3D3935] ml-auto">
+          <span className="font-mono text-caption text-[#8A857F] ml-auto">
             {filtered.length} {filtered.length === 1 ? t("post") : t("posts")}
           </span>
         </div>
@@ -116,9 +116,9 @@ export function BlogList({
                       <span className="text-[#A8A29E]">
                         {format(parseISO(post.date), "MMM yyyy")}
                       </span>
-                      <span className="text-[#3D3935]">{"/"}</span>
+                      <span className="text-[#8A857F]">{"/"}</span>
                       <span className="text-[#A8A29E]">{post.readTime}</span>
-                      <span className="text-[#3D3935]">{"/"}</span>
+                      <span className="text-[#8A857F]">{"/"}</span>
                       {post.tags.map((tag) => (
                         <span key={tag} className="text-[#FB923C]">
                           {tag}

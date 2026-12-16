@@ -49,10 +49,10 @@ export function NotesIndex({ notes }: { notes: NoteEntry[] }) {
       {/* El mismo encabezado que el resto de las secciones: la etiqueta en mono a
           la izquierda y el número a la derecha. */}
       <div className="flex items-baseline justify-between gap-4 mb-10">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
           {t("label")}
         </span>
-        <span className="font-mono text-[11px] text-[#57534E] tabular-nums">{notes.length}</span>
+        <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">{notes.length}</span>
       </div>
 
       <div className="flex flex-col gap-8">
@@ -69,17 +69,17 @@ export function NotesIndex({ notes }: { notes: NoteEntry[] }) {
               <span className="font-mono text-[14px] md:text-[15px] text-[#FB923C]">
                 {group.path}
               </span>
-              <span aria-hidden="true" className="text-[#3D3935]">
+              <span aria-hidden="true" className="text-[#8A857F]">
                 ·
               </span>
-              <span className="text-body-sm text-[#78716C]">{t(`${group.key}.note`)}</span>
+              <span className="text-body-sm text-[#99938D]">{t(`${group.key}.note`)}</span>
 
               {group.wip ? (
                 <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.08em] text-[#A3B86C] border border-dashed border-[#A3B86C]/50 rounded px-1.5 py-0.5">
                   {t("wip")}
                 </span>
               ) : (
-                <span className="ml-auto font-mono text-[11px] text-[#57534E] tabular-nums">
+                <span className="ml-auto font-mono text-[11px] text-[#8A857F] tabular-nums">
                   {String(group.entries.length).padStart(2, "0")}
                 </span>
               )}
@@ -101,7 +101,7 @@ export function NotesIndex({ notes }: { notes: NoteEntry[] }) {
                       <span className="flex min-w-0 items-baseline gap-2">
                         <span
                           aria-hidden="true"
-                          className="font-mono text-[12px] text-[#3D3935] transition-colors duration-200 group-hover:text-[#FB923C]"
+                          className="font-mono text-[12px] text-[#8A857F] transition-colors duration-200 group-hover:text-[#FB923C]"
                         >
                           ↳
                         </span>
@@ -109,10 +109,10 @@ export function NotesIndex({ notes }: { notes: NoteEntry[] }) {
                           {entry.title}
                         </span>
                       </span>
-                      <span className="flex shrink-0 items-baseline gap-3 font-mono text-[11px] text-[#57534E]">
+                      <span className="flex shrink-0 items-baseline gap-3 font-mono text-[11px] text-[#8A857F]">
                         <span className="hidden sm:inline">{entry.author}</span>
                         {entry.concepts > 0 && (
-                          <span className="tabular-nums text-[#3D3935]">
+                          <span className="tabular-nums text-[#8A857F]">
                             {entry.concepts} {t("conceptsShort")}
                           </span>
                         )}

@@ -58,7 +58,7 @@ export function SocialLinks({ delay = 0.2 }: { delay?: number }) {
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: 'easeOut', delay: delay + i * 0.06 }}
-          className="flex items-center justify-center text-[#57534E] hover:text-[#FAFAF9] transition-colors duration-200"
+          className="flex items-center justify-center text-[#8A857F] hover:text-[#FAFAF9] transition-colors duration-200"
         >
           {social.icon}
         </motion.a>

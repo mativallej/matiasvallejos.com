@@ -19,7 +19,7 @@ function BadgeStatic({ copy }: { copy: BadgeCopy }) {
   return (
     <div className="mx-auto w-[240px] rounded-2xl border border-[#3D3935] bg-[#0C0A09] p-4 flex flex-col gap-3">
       <div className="flex items-center justify-between font-mono text-micro uppercase">
-        <span className="text-[#57534E]">{copy.site}</span>
+        <span className="text-[#8A857F]">{copy.site}</span>
         <span className="text-[#E8742A]">{copy.nationality}</span>
       </div>
       <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl border border-[#3D3935]/60 bg-[#12100E]">
@@ -30,7 +30,7 @@ function BadgeStatic({ copy }: { copy: BadgeCopy }) {
         <p className="font-mono text-micro text-[#A8A29E] mt-1">{copy.jobTitle}</p>
       </div>
       <div className="border-t border-[#3D3935]/60 pt-3">
-        <p className="font-mono text-micro uppercase text-[#57534E]">{copy.place}</p>
+        <p className="font-mono text-micro uppercase text-[#8A857F]">{copy.place}</p>
         <div className="mt-2 flex items-end gap-[3px]" aria-hidden="true">
           {Array.from({ length: years }).map((_, i) => (
             <span
@@ -44,7 +44,7 @@ function BadgeStatic({ copy }: { copy: BadgeCopy }) {
           ))}
         </div>
         <div className="flex justify-between font-mono text-[10px] mt-1">
-          <span className="text-[#57534E]">{copy.from}</span>
+          <span className="text-[#8A857F]">{copy.from}</span>
           <span className="text-[#E8742A]">{copy.to}</span>
         </div>
       </div>
@@ -129,7 +129,7 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
 
       <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         {mode !== "static" && (
-          <span className="font-mono text-micro uppercase text-[#57534E]">
+          <span className="font-mono text-micro uppercase text-[#8A857F]">
             {t("hint")}
           </span>
         )}
@@ -137,7 +137,7 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
           href="https://vercel.com/blog/building-an-interactive-3d-event-badge-with-react-three-fiber"
           target="_blank"
           rel="noopener noreferrer"
-          className="font-mono text-micro uppercase text-[#3D3935] hover:text-[#A8A29E] transition-colors"
+          className="font-mono text-micro uppercase text-[#8A857F] hover:text-[#A8A29E] transition-colors"
         >
           {t("credit")}
         </a>

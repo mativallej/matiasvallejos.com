@@ -34,11 +34,11 @@ export function Metric({
       <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E]">
         {label}
       </div>
-      {note && <p className="mt-1 text-[13px] leading-snug text-[#78716C]">{note}</p>}
+      {note && <p className="mt-1 text-[13px] leading-snug text-[#99938D]">{note}</p>}
       {measuredAt && (
         <p
           className={`mt-1 font-mono text-[10px] uppercase tracking-[0.08em] ${
-            stale ? "text-[#B45309]" : "text-[#57534E]"
+            stale ? "text-[#B45309]" : "text-[#8A857F]"
           }`}
         >
           {locale === "es" ? "medido" : "measured"} {measuredAt}
@@ -69,7 +69,7 @@ export function Block({
   return (
     <section className="mt-14 first:mt-0">
       <div className="flex items-baseline gap-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
           {eyebrow}
         </span>
         {live && (

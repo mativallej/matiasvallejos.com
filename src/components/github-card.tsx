@@ -171,7 +171,7 @@ export function GitHubStatsBlock({
               </span>
             )}
             {blurb && (
-              <p className="mt-1.5 max-w-[46ch] text-[13px] leading-snug text-[#78716C]">
+              <p className="mt-1.5 max-w-[46ch] text-[13px] leading-snug text-[#99938D]">
                 {blurb}
               </p>
             )}
@@ -206,7 +206,7 @@ export function GitHubStatsBlock({
                   className="inline-flex items-center gap-1.5 rounded-full border border-[#3D3935]/60 px-2.5 py-1 font-mono text-[11px] text-[#A8A29E] transition-colors hover:border-[#57534E] hover:text-[#FAFAF9]"
                 >
                   {r.name}
-                  <span className="inline-flex items-center gap-0.5 text-[#57534E]">
+                  <span className="inline-flex items-center gap-0.5 text-[#8A857F]">
                     <svg viewBox="0 0 16 16" width="9" height="9" aria-hidden className="fill-current">
                       <path d={Icon.star} />
                     </svg>

@@ -76,7 +76,7 @@ export function AboutTimeline() {
         <h2 className="font-mono text-caption text-[#A8A29E] uppercase tracking-[0.08em]">
           {t("label")}
         </h2>
-        <p className="text-body-sm text-[#78716C] leading-relaxed mt-2">
+        <p className="text-body-sm text-[#99938D] leading-relaxed mt-2">
           {t("intro")}
         </p>
       </div>
@@ -106,7 +106,7 @@ export function AboutTimeline() {
                   className={`block font-mono tabular-nums uppercase leading-none transition-all duration-300 ${
                     active
                       ? `text-[15px] md:text-[17px] tracking-[0.03em] ${present ? "text-[#A3B86C]" : "text-[#FB923C]"}`
-                      : "text-[12px] tracking-[0.04em] text-[#57534E]"
+                      : "text-[12px] tracking-[0.04em] text-[#8A857F]"
                   }`}
                 >
                   {t(`chapters.${key}.when`)}

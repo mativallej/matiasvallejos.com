@@ -40,10 +40,10 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
   return (
     <section id="library" className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto">
       <div className="flex items-baseline justify-between gap-4 mb-10">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
           {t("label")}
         </span>
-        <span className="font-mono text-[11px] text-[#57534E] tabular-nums">{total}</span>
+        <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">{total}</span>
       </div>
 
       {/* El estante: los lomos apoyados sobre una línea */}
@@ -110,7 +110,7 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
                   </span>
 
                   <span
-                    className="font-mono text-[8px] uppercase tracking-[0.08em] text-[#57534E] transition-opacity duration-200 group-hover:opacity-0 overflow-hidden text-ellipsis whitespace-nowrap"
+                    className="font-mono text-[8px] uppercase tracking-[0.08em] text-[#8A857F] transition-opacity duration-200 group-hover:opacity-0 overflow-hidden text-ellipsis whitespace-nowrap"
                     style={{ writingMode: "vertical-rl", maxHeight: 70 }}
                   >
                     {book.author}

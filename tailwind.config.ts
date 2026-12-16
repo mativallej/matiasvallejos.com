@@ -50,8 +50,11 @@ const config: Config = {
         "neutral-400": "#3D3935",
         "neutral-900": "#080706",
         "text-body": "#A8A29E",
-        "text-secondary": "#78716C",
-        "text-muted": "#57534E",
+        // Subidos el 2026-12-16 para pasar WCAG AA (4.5:1) sobre #080706 y sobre
+        // la mas clara de las cards, #1C1917. Los valores viejos —#78716C (4.20)
+        // y #57534E (2.64)— no pasaban en ningun fondo del sitio.
+        "text-secondary": "#99938D",
+        "text-muted": "#8A857F",
         "brand-orange": "#E8742A",
         "brand-hover": "#D4622A",
         "accent-text": "#FB923C",

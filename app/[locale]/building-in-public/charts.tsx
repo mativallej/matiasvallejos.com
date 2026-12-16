@@ -360,7 +360,7 @@ export function CumulativeArea({
         </span>
       </figcaption>
       {future && projectionNote && (
-        <p className="mt-2 text-[12px] leading-relaxed text-[#57534E]">{projectionNote}</p>
+        <p className="mt-2 text-[12px] leading-relaxed text-[#8A857F]">{projectionNote}</p>
       )}
     </figure>
   )
@@ -440,7 +440,7 @@ export function BarList({
                 <span className="truncate text-[13px] text-[#D6D3D1]">{r.label}</span>
                 <span className="font-mono text-[11px] tabular-nums text-[#A8A29E]">
                   {nf.format(r.value)}
-                  {r.sub && <span className="text-[#57534E]"> {r.sub}</span>}
+                  {r.sub && <span className="text-[#8A857F]"> {r.sub}</span>}
                 </span>
               </div>
               <div
@@ -451,7 +451,7 @@ export function BarList({
           </li>
         ))}
       </ul>
-      {note && <figcaption className="mt-3 text-[12px] text-[#57534E]">{note}</figcaption>}
+      {note && <figcaption className="mt-3 text-[12px] text-[#8A857F]">{note}</figcaption>}
     </figure>
   )
 }

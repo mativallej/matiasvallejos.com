@@ -86,7 +86,7 @@ export default async function ProjectCaseStudyPage({
               {project.emoji}
             </span>
           ) : null}
-          <span className="font-mono text-caption text-[#57534E] uppercase tracking-[0.12em]">
+          <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.12em]">
             {/* Si el proyecto no declara `subtitle`, cae en una etiqueta neutra.
                 Antes caia en "Estamos trabajando en esto", que es un placeholder y
                 estaba a la vista en las tres paginas de proyecto, con 61 impresiones
@@ -176,7 +176,7 @@ export default async function ProjectCaseStudyPage({
       <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full pb-24 border-t border-[#3D3935]/40 pt-8">
         <Link
           href="/"
-          className="font-mono text-caption text-[#57534E] hover:text-white transition-colors duration-200"
+          className="font-mono text-caption text-[#8A857F] hover:text-white transition-colors duration-200"
         >
           ← {t("backHome")}
         </Link>

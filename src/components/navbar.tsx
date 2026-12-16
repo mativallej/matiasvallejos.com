@@ -178,7 +178,7 @@ export function Navbar() {
                         {t(link.key)}
                       </span>
                       <span
-                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#3D3935] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
+                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#8A857F] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
                       >
                         →
                       </span>
@@ -195,7 +195,7 @@ export function Navbar() {
                         {t(link.key)}
                       </span>
                       <span
-                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#3D3935] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
+                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#8A857F] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
                       >
                         →
                       </span>

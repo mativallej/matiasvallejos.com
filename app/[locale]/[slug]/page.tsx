@@ -101,18 +101,18 @@ export default async function BlogPostPage({
           href="/blog"
           className="inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200 mb-8"
         >
-          <span className="text-[#57534E]">←</span>
+          <span className="text-[#8A857F]">←</span>
           <span>{t("backToBlog")}</span>
         </Link>
 
         {/* Post header */}
         <header className="flex flex-col gap-4 mb-12">
           <div className="flex items-center gap-3 font-mono text-caption">
-            <span className="text-[#57534E]">
+            <span className="text-[#8A857F]">
               {format(parseISO(post.date), "MMMM d, yyyy")}
             </span>
-            <span className="text-[#3D3935]">{"/"}</span>
-            <span className="text-[#57534E]">{post.readTime}</span>
+            <span className="text-[#8A857F]">{"/"}</span>
+            <span className="text-[#8A857F]">{post.readTime}</span>
           </div>
           <h1 className="font-serif text-[36px] sm:text-[44px] md:text-[56px] leading-[1.05] tracking-[-0.02em] font-bold text-white">
             {post.title}
@@ -134,7 +134,7 @@ export default async function BlogPostPage({
                 href={post.twitterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-caption text-[#57534E] hover:text-[#A8A29E] transition-colors duration-200 ml-2"
+                className="font-mono text-caption text-[#8A857F] hover:text-[#A8A29E] transition-colors duration-200 ml-2"
               >
                 {t("readOnTwitter")} →
               </a>
@@ -158,7 +158,7 @@ export default async function BlogPostPage({
               className="w-full h-auto rounded-lg border border-[#3D3935]/60"
             />
             {post.cover.caption && (
-              <figcaption className="mt-3 font-mono text-caption text-[#57534E]">
+              <figcaption className="mt-3 font-mono text-caption text-[#8A857F]">
                 {post.cover.caption}
               </figcaption>
             )}
@@ -182,7 +182,7 @@ export default async function BlogPostPage({
             href="https://cafecito.app/mativallej"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption text-[#78716C] hover:text-[#FB923C] transition-colors duration-200"
+            className="inline-flex items-center gap-2 font-mono text-caption text-[#99938D] hover:text-[#FB923C] transition-colors duration-200"
           >
             <svg
               width="16"

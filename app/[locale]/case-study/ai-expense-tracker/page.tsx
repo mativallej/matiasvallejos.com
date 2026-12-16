@@ -109,7 +109,7 @@ export default async function AiExpenseTrackerCaseStudyPage({
           >
             💸
           </span>
-          <span className="font-mono text-caption text-[#57534E] uppercase tracking-[0.12em]">{c.label}</span>
+          <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.12em]">{c.label}</span>
         </div>
         <div className="flex flex-col gap-4 max-w-[760px]">
           <h1 className="font-serif text-[44px] sm:text-[60px] md:text-[72px] leading-[0.98] tracking-tight">AI Expense Tracker</h1>
@@ -128,7 +128,7 @@ export default async function AiExpenseTrackerCaseStudyPage({
             [c.meta.catL, c.meta.cat],
           ].map(([label, value]) => (
             <div key={label} className="flex flex-col gap-1">
-              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#57534E]">{label}</span>
+              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#8A857F]">{label}</span>
               <span className="text-body-sm text-[#FAFAF9] leading-snug">{value}</span>
             </div>
           ))}
@@ -149,7 +149,7 @@ export default async function AiExpenseTrackerCaseStudyPage({
           <h2 className="font-mono text-caption uppercase tracking-[0.08em] text-[#A8A29E] group-hover:text-white transition-colors">
             {c.bodyHeading}
           </h2>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-[#57534E] group-hover:text-white group-hover:translate-x-0.5 transition-all">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-[#8A857F] group-hover:text-white group-hover:translate-x-0.5 transition-all">
             <line x1="7" y1="17" x2="17" y2="7" />
             <polyline points="7 7 17 7 17 17" />
           </svg>
@@ -196,7 +196,7 @@ export default async function AiExpenseTrackerCaseStudyPage({
           >
             {c.cta.x} →
           </a>
-          <Link href="/" className="font-mono text-caption text-[#57534E] hover:text-white transition-colors duration-200 ml-auto">
+          <Link href="/" className="font-mono text-caption text-[#8A857F] hover:text-white transition-colors duration-200 ml-auto">
             ← {c.cta.back}
           </Link>
         </div>

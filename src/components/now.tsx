@@ -211,7 +211,7 @@ export function Now() {
               placeholder={t("consolePlaceholder")}
               spellCheck={false}
               autoComplete="off"
-              className="flex-1 bg-transparent border-none outline-none text-[#FAFAF9] font-mono placeholder:text-[#3D3935] caret-[#A3B86C]"
+              className="flex-1 bg-transparent border-none outline-none text-[#FAFAF9] font-mono placeholder:text-[#8A857F] caret-[#A3B86C]"
             />
           </form>
         </div>

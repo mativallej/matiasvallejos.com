@@ -82,7 +82,7 @@ function ZoneHeading({
   return (
     <div className="relative pl-6 sm:pl-8 pt-12 first:pt-0 pb-6">
       <Node tone={tone} />
-      <span className="font-mono text-caption text-[#57534E] uppercase tracking-[0.08em]">
+      <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.08em]">
         {index}
       </span>
       <h2 className="font-serif text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.01em] font-bold text-white mt-1">
@@ -130,7 +130,7 @@ function PlanRows({
               </span>
               {/* La nota es opcional: "Total semanal" no lleva. */}
               {t.has(`content.${group}.${row}.note`) && (
-                <span className="block text-body-sm text-[#78716C] mt-0.5">
+                <span className="block text-body-sm text-[#99938D] mt-0.5">
                   {t(`content.${group}.${row}.note`)}
                 </span>
               )}
@@ -164,7 +164,7 @@ export function PlanTimeline() {
               label={t("pastLabel")}
               title={t("pastTitle")}
             />
-            <p className="pl-6 sm:pl-8 text-body-sm text-[#78716C] leading-relaxed max-w-[560px] -mt-2 mb-2">
+            <p className="pl-6 sm:pl-8 text-body-sm text-[#99938D] leading-relaxed max-w-[560px] -mt-2 mb-2">
               {t("pastIntro")}
             </p>
             <ol className="list-none">
@@ -190,13 +190,13 @@ export function PlanTimeline() {
 
                       Sin `cn()` a propósito: `text-caption` es un tamaño propio del
                       theme y tailwind-merge no lo reconoce — lo toma por clase de color
-                      y lo descarta al ver `text-[#57534E]` al lado, con lo que el año
+                      y lo descarta al ver `text-[#8A857F]` al lado, con lo que el año
                       inactivo se quedaba sin tamaño. */}
                   <span
                     className={`block font-mono tabular-nums uppercase leading-none transition-all duration-300 ${
                       active
                         ? "text-[15px] md:text-[17px] tracking-[0.03em] text-[#FB923C]"
-                        : "text-[12px] tracking-[0.04em] text-[#57534E]"
+                        : "text-[12px] tracking-[0.04em] text-[#8A857F]"
                     }`}
                   >
                     {milestone.when}
@@ -311,7 +311,7 @@ export function PlanTimeline() {
                 →
               </span>
             </Link>
-            <p className="font-mono text-caption text-[#57534E] mt-2">
+            <p className="font-mono text-caption text-[#8A857F] mt-2">
               {t("content.article.label")}
             </p>
           </div>

@@ -80,8 +80,8 @@ export function PostAudio({ audio, locale }: Props) {
     >
       <div className="flex items-center gap-2 mb-4 font-mono text-caption uppercase tracking-[0.08em]">
         <span className="text-[#A3B86C]">{isEs ? "Escuchar" : "Listen"}</span>
-        <span className="text-[#3D3935]">{"/"}</span>
-        <span className="text-[#57534E]">{readout}</span>
+        <span className="text-[#8A857F]">{"/"}</span>
+        <span className="text-[#8A857F]">{readout}</span>
       </div>
 
       <div className="flex items-center gap-4">
@@ -127,7 +127,7 @@ export function PostAudio({ audio, locale }: Props) {
               aria-label={isEs ? "Progreso del audio" : "Audio progress"}
               className="h-1 w-full cursor-pointer appearance-none rounded-full bg-[#3D3935] accent-[#FB923C] disabled:cursor-default"
             />
-            <span className="flex-shrink-0 font-mono text-caption text-[#57534E] tabular-nums">
+            <span className="flex-shrink-0 font-mono text-caption text-[#8A857F] tabular-nums">
               {formatTime(current)}
             </span>
           </div>
@@ -135,7 +135,7 @@ export function PostAudio({ audio, locale }: Props) {
       </div>
 
       {(audio.note || audio.sourceUrl) && (
-        <p className="mt-4 text-body-sm text-[#78716C] leading-relaxed">
+        <p className="mt-4 text-body-sm text-[#99938D] leading-relaxed">
           {audio.note}
           {audio.sourceUrl && (
             <>

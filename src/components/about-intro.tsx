@@ -56,7 +56,7 @@ export function AboutIntro() {
               </p>
             </div>
 
-            <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.08em] text-[#78716C]">
+            <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#A3B86C]" aria-hidden="true" />
               {tHero("status")}
             </span>
@@ -73,7 +73,7 @@ export function AboutIntro() {
               className="font-serif text-[28px] sm:text-[36px] md:text-[44px] font-normal leading-[1.14] tracking-[-0.03em] text-balance"
             >
               <span className="text-[#FAFAF9]">{tHero("identityShort")}</span>{" "}
-              <span className="text-[#57534E]">{tHero("identityShortTail")}</span>
+              <span className="text-[#8A857F]">{tHero("identityShortTail")}</span>
             </motion.h1>
 
             <div>

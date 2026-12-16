@@ -54,10 +54,10 @@ export default async function NotesPage({
 
       <div className="mx-auto max-w-[1080px] px-4 py-10 md:py-16 lg:px-8">
         <div className="flex items-baseline justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
             {t("label")}
           </span>
-          <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
+          <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
             {notes.length}
           </span>
         </div>
@@ -65,7 +65,7 @@ export default async function NotesPage({
         <h1 className="mt-6 max-w-[18ch] font-serif text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-white md:text-[44px]">
           {t("title")}
         </h1>
-        <p className="mt-4 max-w-[58ch] text-body-sm leading-relaxed text-[#78716C]">
+        <p className="mt-4 max-w-[58ch] text-body-sm leading-relaxed text-[#99938D]">
           {t("description")}
         </p>
 
@@ -103,17 +103,17 @@ export default async function NotesPage({
                           <span className="text-body-sm font-semibold leading-snug text-[#E7E5E4] transition-colors duration-200 group-hover:text-white">
                             {note.title}
                           </span>
-                          <span className="mt-1 font-mono text-[11px] text-[#57534E]">
+                          <span className="mt-1 font-mono text-[11px] text-[#8A857F]">
                             {note.author}
                           </span>
-                          <span className="mt-auto flex items-center gap-3 pt-2 font-mono text-[11px] text-[#3D3935]">
+                          <span className="mt-auto flex items-center gap-3 pt-2 font-mono text-[11px] text-[#8A857F]">
                             {note.rate > 0 && (
                               <span
                                 className="text-[22px] leading-none tracking-[0.08em] text-[#FB923C]"
                                 aria-label={`${note.rate} de 5`}
                               >
                                 {"★".repeat(note.rate)}
-                                <span className="text-[#57534E]">{"☆".repeat(5 - note.rate)}</span>
+                                <span className="text-[#8A857F]">{"☆".repeat(5 - note.rate)}</span>
                               </span>
                             )}
                             <span className="tabular-nums">

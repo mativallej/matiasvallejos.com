@@ -29,7 +29,7 @@ export function CaseMetrics({
           </div>
         ))}
       </div>
-      {note && <p className="font-mono text-micro text-[#57534E] mt-3">{note}</p>}
+      {note && <p className="font-mono text-micro text-[#8A857F] mt-3">{note}</p>}
     </section>
   )
 }

@@ -89,7 +89,7 @@ export default async function NotePage({
           )}
 
           <div className="min-w-0">
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#57534E]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
               {note.category}
             </span>
             <h1 className="mt-2 font-serif text-[30px] md:text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-white">
@@ -97,14 +97,14 @@ export default async function NotePage({
             </h1>
             <p className="mt-2 text-[16px] text-[#A8A29E]">{note.author}</p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#57534E]">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#8A857F]">
               {note.rate > 0 && (
                 <span
                   className="text-[26px] leading-none tracking-[0.08em] text-[#FB923C]"
                   aria-label={`${note.rate} de 5`}
                 >
                   {"★".repeat(note.rate)}
-                  <span className="text-[#57534E]">{"☆".repeat(5 - note.rate)}</span>
+                  <span className="text-[#8A857F]">{"☆".repeat(5 - note.rate)}</span>
                 </span>
               )}
               <span className="tabular-nums">
@@ -147,7 +147,7 @@ export default async function NotePage({
             publicaron se abren; las que quedaron fuera se leen como texto. */}
         {note.sections.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
               {t("conceptIndex")}
             </h2>
 
@@ -165,7 +165,7 @@ export default async function NotePage({
                         key={`${item.label}-${j}`}
                         className="flex items-baseline gap-2.5 text-body-sm leading-relaxed"
                       >
-                        <span aria-hidden="true" className="font-mono text-[11px] text-[#3D3935]">
+                        <span aria-hidden="true" className="font-mono text-[11px] text-[#8A857F]">
                           ↳
                         </span>
                         {/* El que tiene nota escrita se abre; el que no, se lee y ya. */}
@@ -177,7 +177,7 @@ export default async function NotePage({
                             {item.label}
                           </Link>
                         ) : (
-                          <span className="min-w-0 text-[#78716C]">{item.label}</span>
+                          <span className="min-w-0 text-[#99938D]">{item.label}</span>
                         )}
                       </li>
                     ))}
@@ -186,7 +186,7 @@ export default async function NotePage({
               ))}
             </div>
 
-            <p className="mt-8 font-mono text-[11px] text-[#3D3935]">{t("conceptsNote")}</p>
+            <p className="mt-8 font-mono text-[11px] text-[#8A857F]">{t("conceptsNote")}</p>
           </section>
         )}
       </article>

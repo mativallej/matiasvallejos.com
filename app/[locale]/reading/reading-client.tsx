@@ -275,7 +275,7 @@ export function ReadingClient({
             </span>
             {t("back")}
           </Link>
-          <span aria-hidden="true" className="text-[#3D3935]">
+          <span aria-hidden="true" className="text-[#8A857F]">
             ·
           </span>
           <h1 className="truncate font-serif text-[16px] tracking-tight text-[#FAFAF9] sm:text-[17px] md:text-[19px]">
@@ -283,11 +283,11 @@ export function ReadingClient({
           </h1>
         </div>
 
-        <p className="min-w-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#57534E] tabular-nums sm:text-[11px]">
+        <p className="min-w-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8A857F] tabular-nums sm:text-[11px]">
           {total} {t("books")}
           {/* En pantallas angostas no entra, y el dato no vale una segunda línea. */}
           <span className="hidden sm:inline">
-            <span aria-hidden="true" className="mx-2 text-[#3D3935]">
+            <span aria-hidden="true" className="mx-2 text-[#8A857F]">
               ·
             </span>
             <span className="text-[#FB923C]">
@@ -309,7 +309,7 @@ export function ReadingClient({
               transition={{ duration: 0.28, ease: "easeOut" as const }}
             >
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] text-[#57534E] tabular-nums">
+                <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span aria-hidden="true" className="h-px w-8 bg-[#3D3935]" />
@@ -330,16 +330,16 @@ export function ReadingClient({
 
               <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 sm:gap-x-10 md:mt-7 md:gap-y-4">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#57534E]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
                     {t("myScore")}
                   </dt>
                   <dd className="mt-1 font-mono text-[16px] text-[#FAFAF9] tabular-nums md:mt-1.5 md:text-[17px]">
                     {current.rating}
-                    <span className="text-[#57534E]">/5</span>
+                    <span className="text-[#8A857F]">/5</span>
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#57534E]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
                     {t("category")}
                   </dt>
                   <dd
@@ -350,7 +350,7 @@ export function ReadingClient({
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#57534E]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
                     {t("read")}
                   </dt>
                   <dd className="mt-1 font-mono text-[16px] text-[#FAFAF9] tabular-nums md:mt-1.5 md:text-[17px]">
@@ -476,7 +476,7 @@ export function ReadingClient({
             {/* La pista se desvanece en cuanto se empuja el reel por primera vez. */}
             <p
               aria-hidden="true"
-              className={`pointer-events-none absolute -bottom-6 left-1/2 w-max -translate-x-1/2 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#3D3935] transition-opacity duration-500 ${
+              className={`pointer-events-none absolute -bottom-6 left-1/2 w-max -translate-x-1/2 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A857F] transition-opacity duration-500 ${
                 touched ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -530,7 +530,7 @@ export function ReadingClient({
           )}
         </div>
 
-        <span className="shrink-0 font-mono text-[10px] text-[#57534E] tabular-nums sm:text-[11px]">
+        <span className="shrink-0 font-mono text-[10px] text-[#8A857F] tabular-nums sm:text-[11px]">
           {index + 1} / {total}
         </span>
 

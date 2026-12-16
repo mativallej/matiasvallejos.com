@@ -22,7 +22,7 @@ export function BlogStats({ stats, labels, locale }: BlogStatsProps) {
       {items.map((item, i) => (
         <span key={item.label} className="flex items-center gap-x-2.5">
           {i > 0 && (
-            <span className="text-[#57534E]" aria-hidden="true">
+            <span className="text-[#8A857F]" aria-hidden="true">
               ·
             </span>
           )}

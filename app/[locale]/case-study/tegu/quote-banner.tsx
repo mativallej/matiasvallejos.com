@@ -52,7 +52,7 @@ export function QuoteBanner({
           <div className="relative flex-1">
             <svg
               aria-hidden
-              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#57534E]"
+              className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[#8A857F]"
               width="16"
               height="16"
               viewBox="0 0 24 24"
@@ -70,7 +70,7 @@ export function QuoteBanner({
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={placeholder}
-              className="w-full bg-[#080706] border border-[#3D3935] rounded-full pl-11 pr-4 py-3.5 text-body text-[#FAFAF9] placeholder:text-[#57534E] outline-none focus:border-[#57534E] transition-colors"
+              className="w-full bg-[#080706] border border-[#3D3935] rounded-full pl-11 pr-4 py-3.5 text-body text-[#FAFAF9] placeholder:text-[#8A857F] outline-none focus:border-[#57534E] transition-colors"
             />
           </div>
           <button
@@ -81,7 +81,7 @@ export function QuoteBanner({
           </button>
         </form>
 
-        <p className="relative mt-3 font-mono text-micro text-[#57534E]">{note}</p>
+        <p className="relative mt-3 font-mono text-micro text-[#8A857F]">{note}</p>
       </div>
     </section>
   )
