@@ -17,6 +17,16 @@ un build de producción local, tres páginas. **No** mide campo: ver
 |---|---|---|---|---|---|
 | Home | 90 → **90** | 92 → **100** | 100 | 92 → **100** | perf sin cambio |
 | Post (`/la-marca-es-producto`) | 74 → **92** | 92 → **100** | 100 | 92 → **100** | **+18** |
+| **`/about`** | **66** | **96** | **96** | 100 | **sin diagnosticar** |
+
+> ⚠️ **`/about` entró tarde y no se diagnosticó.** La corrida del script —que mide
+> tres páginas, no dos— la agregó al final del día: **1.535 KB, de los cuales 1.346
+> son JavaScript**, casi cinco veces la home. Es además la única página que baja de
+> 100 en accesibilidad y en best practices, y **no se miró qué audita mal**. La
+> sospecha es el `<Lanyard>` de `badge-section.tsx` en `variant="page"` —three.js +
+> rapier + drei—, pero es sospecha, no medición. Queda abierto en
+> [`NEXT.md §1bis`](../NEXT.md), y es la página que `ESTADO.md §3` marca como la que
+> más naturalmente gana el SERP del nombre.
 
 **Lo que se movió y por qué:**
 
@@ -90,6 +100,7 @@ veces y se queda con la mediana.
 
 | | Qué | Dónde |
 |---|---|---|
+| 0 | **`/about`: 1.346 KB de JS, perf 66, a11y 96, BP 96 — sin diagnosticar** | [`NEXT.md §1bis`](../NEXT.md) |
 | 1 | **Core Web Vitals de campo sin medir.** Es lo que Google usa; esto es laboratorio. PSI sin key da 429 | [`E1`](../ANTIPATRONES.md#e1) |
 | 2 | **299 KB de JS en la home.** Bajarlo de verdad es pasar las secciones a server components. Techo estimado: ~95 | §2 |
 | 3 | **36 KB de prefetch de `/blog`** en seis pedidos distintos dentro de la ventana de LCP | — |

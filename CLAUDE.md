@@ -62,6 +62,11 @@ mide y qué se puede tocar.
 
 ### Build/runtime notes
 
-- `images.unoptimized: true` — the Next.js image optimizer is disabled, so `<Image>` src files are served as-is from `public/`.
+- **The Next.js image optimizer is on.** `next.config.mjs` no longer sets
+  `images.unoptimized`, so `<Image>` is served through `/_next/image`. Markdown
+  images don't go through `<Image>`, so `src/lib/rehype-images.ts` rewrites them to
+  the optimizer and adds `loading="lazy"`; it's wired into all three Markdown
+  pipelines (`blog.ts`, `notes.ts`, `reflexiones.ts`). Without it a single post
+  shipped 914 KB of raw images — `docs/seo/ANTIPATRONES.md` E3.
 - TypeScript build errors are ignored at `next build`; rely on the editor / `tsc --noEmit` for type safety.
 - `@vercel/analytics` is wired in; production deploys are on Vercel.

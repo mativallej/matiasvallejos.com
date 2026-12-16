@@ -41,6 +41,35 @@ Lo que no puede descartar: que algo se vea mal. **Eso no lo reemplaza un `grep`.
 
 ---
 
+## 1bis · `/about` sirve 1.346 KB de JavaScript
+
+**Medido el 2026-12-16**, mediana de 5 corridas
+([`measure/lighthouse.md`](measure/lighthouse.md)):
+
+| Página | Perf | A11y | BP | KB | **KB de JS** |
+|---|---|---|---|---|---|
+| home | 88 | 100 | 100 | 659 | 287 |
+| post | 89 | 100 | 100 | 485 | 224 |
+| **`/about`** | **66** | **96** | **96** | **1.535** | **1.346** |
+
+`/about` sirve **casi cinco veces** el JavaScript de la home. La sospecha es el
+`<Lanyard>` de `badge-section.tsx` —three.js + rapier + drei— que ahí monta en
+`variant="page"`. **Es sospecha, no medición:** falta abrir el reporte y confirmar qué
+chunk es.
+
+Y es la página que [`ESTADO.md §3`](ESTADO.md) marca como **la que más naturalmente
+gana el SERP del nombre**. Hoy pesa más que cualquier otra y además es la única que
+baja de 100 en accesibilidad y en best practices — tampoco se miró **qué** audita mal.
+
+**Lo primero es medir, no arreglar:**
+
+```bash
+npm run build && PORT=3123 npm run start &
+npx lighthouse http://localhost:3123/about --view
+```
+
+---
+
 ## 2 · La service account de Search Console
 
 [`D-01`](DECISIONES.md#d-01-cierre) está cerrada con un **sí**, pero el setup es en la
@@ -110,3 +139,7 @@ comercial, y por eso están últimas en esta lista y primeras en importancia.
 | `tegu.ar` publica "3.000+ usuarios" y acá el pitch dice **5.020** | Mismo dato, dos sitios públicos |
 | La cadena de 2 saltos desde `http://` + ápex | [`C4`](ANTIPATRONES.md#c4) — se arregla en el host, no en el repo |
 | El informe de apariencia en búsqueda está vacío | [`A4`](ANTIPATRONES.md#a4) — verificar con la Rich Results Test antes de tocar markup |
+| **Core Web Vitals de campo sin medir** — es lo que Google usa; lo del 2026-12-16 es laboratorio. PSI sin key da 429 | [`E1`](ANTIPATRONES.md#e1) |
+| `seo-watch.mjs` **no mira headers HTTP**. Es lo que dejó pasar [`C11`](ANTIPATRONES.md#c11) un audit entero | [`C11`](ANTIPATRONES.md#c11) |
+| La home pide `/blog` **seis veces** en prefetch (36 KB) dentro de la ventana de LCP | `src/components/` — `<Link href="/blog">` ×5 |
+| Los grises apagados se subieron a `#8A857F` / `#99938D` para pasar AA. **Los hex exactos los elige Matías** | `0ee8c15` |
