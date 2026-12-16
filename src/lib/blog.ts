@@ -26,6 +26,8 @@ export type PostCover = {
   src: string
   alt: string
   caption?: string
+  width: number
+  height: number
 }
 
 export type BlogPost = {
@@ -67,10 +69,19 @@ function parseAudio(raw: unknown): PostAudio | null {
 // so it is treated as no cover at all.
 function parseCover(raw: unknown): PostCover | null {
   if (!raw || typeof raw !== "object") return null
-  const { src, alt, caption } = raw as Record<string, unknown>
+  const { src, alt, caption, width, height } = raw as Record<string, unknown>
   if (typeof src !== "string" || src.length === 0) return null
   if (typeof alt !== "string" || alt.length === 0) return null
-  return { src, alt, caption: typeof caption === "string" ? caption : undefined }
+  // 1200x630 es el default porque es la relacion de la tarjeta de OG, pero una portada
+  // puede venir en otra: la del articulo del marketplace es 5:2, la de la tarjeta de X.
+  // Sin las medidas reales el navegador reserva el alto equivocado y la pagina salta.
+  return {
+    src,
+    alt,
+    caption: typeof caption === "string" ? caption : undefined,
+    width: typeof width === "number" ? width : 1200,
+    height: typeof height === "number" ? height : 630,
+  }
 }
 
 function calculateReadTime(content: string): string {
