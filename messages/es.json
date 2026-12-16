@@ -155,7 +155,6 @@
     "writingSeriesNote": "Artículos y reflexiones, acumulados por la fecha de cada archivo del repo.",
     "measuredLabel": "medido",
     "replayLabel": "▸ animar",
-    "typingPrefix": "escribiendo…",
     "osBlurb": "Lo que publico abierto: plantillas, automatizaciones y el código de este mismo sitio.",
     "osCta": "ver en GitHub"
   },
@@ -638,6 +637,10 @@
         "title": "Comunidad",
         "text": "Co-fundé Docta Valley: +300 builders en Córdoba."
       }
+    },
+    "curve": {
+      "from": "Problema",
+      "to": "Venta"
     }
   },
   "Writing": {

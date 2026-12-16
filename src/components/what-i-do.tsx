@@ -18,7 +18,7 @@ import { Link } from "@/i18n/navigation"
 const inView = { once: true, margin: "-60px" } as const
 
 /** Problema → producto → venta: la curva se dibuja sola. */
-function Curve() {
+function Curve({ from, to }: { from: string; to: string }) {
   return (
     <div className="w-full">
       <svg viewBox="0 0 200 56" className="w-full h-[56px]" aria-hidden="true">
@@ -46,8 +46,8 @@ function Curve() {
         />
       </svg>
       <div className="flex justify-between font-mono text-[10px] text-[#57534E] mt-2">
-        <span>Problema</span>
-        <span>Venta</span>
+        <span>{from}</span>
+        <span>{to}</span>
       </div>
     </div>
   )
@@ -126,7 +126,10 @@ function Dots() {
   let lit = -1
   return (
     <div>
-      <div className="grid grid-cols-[repeat(15,1fr)] gap-[3px]" aria-hidden="true">
+      <div
+        className="grid grid-cols-[repeat(25,1fr)] lg:grid-cols-[repeat(15,1fr)] gap-[3px]"
+        aria-hidden="true"
+      >
         {Array.from({ length: TOTAL }).map((_, i) => {
           const isLit = i % 13 === 0
           if (isLit) lit += 1
@@ -150,7 +153,7 @@ function Dots() {
 }
 
 const CARDS = [
-  { key: "product", accent: "#A3B86C", href: "/projects", external: false, visual: <Curve /> },
+  { key: "product", accent: "#A3B86C", href: "/projects", external: false, visual: null },
   { key: "code", accent: "#E8742A", href: "https://github.com/mativallej", external: true, visual: <Terminal /> },
   { key: "writing", accent: "#7CA5C4", href: "/blog", external: false, visual: <Specimen /> },
   { key: "community", accent: "#D4A76A", href: "https://doctavalley.com.ar", external: true, visual: <Dots /> },
@@ -158,6 +161,8 @@ const CARDS = [
 
 export function WhatIDo() {
   const t = useTranslations("WhatIDo")
+  // La curva es la unica pieza con texto propio, y va traducida como el resto.
+  const curve = <Curve from={t("curve.from")} to={t("curve.to")} />
 
   return (
     <section className="px-4 lg:px-8 py-20 max-w-[1080px] mx-auto">
@@ -203,7 +208,7 @@ export function WhatIDo() {
                   {t(`cards.${card.key}.text`)}
                 </p>
               </div>
-              <div className="mt-auto pt-6">{card.visual}</div>
+              <div className="mt-auto pt-6">{card.visual ?? curve}</div>
             </>
           )
           const className =

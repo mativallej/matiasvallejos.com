@@ -155,7 +155,6 @@
     "writingSeriesNote": "Essays and reflections, accumulated by the date on each file in the repo.",
     "measuredLabel": "measured",
     "replayLabel": "▸ replay",
-    "typingPrefix": "writing…",
     "osBlurb": "What I publish in the open: templates, automations and the code of this very site.",
     "osCta": "view on GitHub"
   },
@@ -638,6 +637,10 @@
         "title": "Community",
         "text": "I co-founded Docta Valley: 300+ builders in Córdoba."
       }
+    },
+    "curve": {
+      "from": "Problem",
+      "to": "Sale"
     }
   },
   "Writing": {
