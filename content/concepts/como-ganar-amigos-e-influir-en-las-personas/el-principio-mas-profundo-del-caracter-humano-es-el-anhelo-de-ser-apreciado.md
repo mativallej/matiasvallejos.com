@@ -2,7 +2,7 @@
 title: "El principio mas profundo del caracter humano es el anhelo de ser apreciado"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > El principio mas profundo del caracter humano es el anhelo de ser apreciado

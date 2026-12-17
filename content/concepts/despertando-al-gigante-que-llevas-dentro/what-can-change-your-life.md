@@ -2,7 +2,7 @@
 title: "What can change your life"
 book: "despertando-al-gigante-que-llevas-dentro"
 group: "Despertando al gigante que llevas dentro"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > What can change your life? Many things: a moment of deep thought and a few decisions as you complete this book could change everything.

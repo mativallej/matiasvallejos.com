@@ -2,7 +2,7 @@
 title: "Betting is a tool used to measure the confidence one has in their mental models and their ability to predict reality."
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Betting is a tool used to measure the confidence one has in their mental models and their ability to predict reality.

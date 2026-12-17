@@ -2,7 +2,7 @@
 title: "How Netflix defines an strategy?"
 book: "escaping-the-build-trap"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > “Delight customers, in margin-enhancing, hard-to-copy ways.”

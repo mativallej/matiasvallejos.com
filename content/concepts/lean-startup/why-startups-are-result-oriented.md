@@ -2,7 +2,7 @@
 title: "Why startups are result oriented?"
 book: "lean-startup"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > En una startup, los resultados sin aprendizaje no significan progreso real.

@@ -98,6 +98,28 @@ const slugify = (s) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
 
+/**
+ * El tope de un segmento de URL — y acá no es una preferencia de estilo.
+ *
+ * Un concepto se llama como la cita que guarda, y una cita puede tener 240
+ * caracteres. Vercel escribe un archivo por ruta prerenderizada y le pega sufijos
+ * (`.prerender-fallback.html`, 24 caracteres), así que un segmento largo pasa el
+ * límite de 255 bytes por nombre de archivo del filesystem y **el build entero
+ * falla** con ENAMETOOLONG, no esa página sola. El techo real es 231; 120 deja
+ * margen para cualquier sufijo nuevo y para un title que se pueda leer.
+ * docs/seo/ANTIPATRONES.md#c12
+ */
+const MAX_SLUG = 120
+
+/** El slug de un concepto: el del título, recortado en el último guión que entra. */
+const conceptSlug = (title) => {
+  const full = slugify(title)
+  if (full.length <= MAX_SLUG) return full
+  const cut = full.slice(0, MAX_SLUG)
+  const at = cut.lastIndexOf("-")
+  return at > MAX_SLUG * 0.6 ? cut.slice(0, at) : cut
+}
+
 const normalize = (s) =>
   s
     .normalize("NFD")
@@ -434,9 +456,37 @@ function main() {
           skipped.push({ rel, why })
           continue
         }
-        concepts.push({ book: note.slug, title, slug: slugify(title), body, group: path.basename(path.dirname(file)) })
+        concepts.push({ book: note.slug, title, slug: conceptSlug(title), body, group: path.basename(path.dirname(file)) })
       }
     }
+  }
+
+  // Dos extractos del vault pueden ser la misma cita escrita dos veces —"...camino"
+  // y "...camino."—. Eso no son dos conceptos: es uno duplicado, y publicarlo dos
+  // veces sería contenido duplicado con dos URLs. Se queda el primero.
+  const seen = new Set()
+  const unique = []
+  for (const c of concepts) {
+    const key = `${c.book}/${normalize(c.title)}`
+    if (seen.has(key)) {
+      console.log(`  (duplicado en el vault, no se publica dos veces: ${c.title})`)
+      continue
+    }
+    seen.add(key)
+    unique.push(c)
+  }
+  concepts.length = 0
+  concepts.push(...unique)
+
+  // Y dos citas distintas que empiezan igual pueden recortarse al mismo slug. Ahí sí
+  // hay dos conceptos: el desempate va al final y es estable mientras el vault no
+  // cambie el orden de los archivos.
+  const taken = new Set()
+  for (const c of concepts) {
+    let key = `${c.book}/${c.slug}`
+    for (let n = 2; taken.has(key); n++) key = `${c.book}/${c.slug}-${n}`
+    taken.add(key)
+    c.slug = key.slice(c.book.length + 1)
   }
 
   // Un concepto publicado se puede enlazar; uno omitido queda como texto.

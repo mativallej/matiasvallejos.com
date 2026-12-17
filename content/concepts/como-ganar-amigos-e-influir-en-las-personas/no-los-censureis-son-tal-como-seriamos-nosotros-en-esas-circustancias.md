@@ -2,7 +2,7 @@
 title: "No los censureis son tal como seriamos nosotros en esas circustancias"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > No los censureis son tal como seriamos nosotros en esas circustancias

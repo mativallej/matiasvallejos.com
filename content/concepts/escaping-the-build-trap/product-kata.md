@@ -2,7 +2,7 @@
 title: "Product Kata"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > The Product Kata is a framework that helps product managers and their teams systematically figure out the right thing to build through continuous learning. It's based on the scientific method, helping us to keep an open and curious mind as we approach our work.

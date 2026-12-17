@@ -7,7 +7,7 @@ focused: "Enfoque en fuerza interior y estoicismo orientado a superar obstaculos
 bookId: 3
 cover: "/images/books/3-el-obstaculo-es-el-camino.jpg"
 source: "Personal Development/El obstaculo es el camino - Ryan Holiday/El obstaculo es el camino - Ryan Holiday.md"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 sections:
   - heading: ""
     items:

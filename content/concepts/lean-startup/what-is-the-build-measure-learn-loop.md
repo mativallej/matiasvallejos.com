@@ -2,7 +2,7 @@
 title: "What is the Build-Measure-Learn Loop?"
 book: "lean-startup"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Speed through the Build-Measure-Learn loop—not raw output—determines startup success.

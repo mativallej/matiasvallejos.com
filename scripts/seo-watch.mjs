@@ -16,7 +16,7 @@
 // Sale con codigo 1 si se dispara cualquier invariante. Las clases que vigila estan
 // en docs/seo/ANTIPATRONES.md y la columna "Guardia: trip-wire" apunta aca.
 
-import { readFile, writeFile } from "node:fs/promises"
+import { readdir, readFile, writeFile } from "node:fs/promises"
 import { argv, exit } from "node:process"
 
 const args = argv.slice(2)
@@ -33,6 +33,14 @@ const WATCH_FILE = "docs/seo/measure/weekly-seo-watch.md"
 // title incluye el sufijo " · Matias Vallejos" que el template del layout agrega.
 const MAX_TITLE = 60
 const MAX_DESCRIPTION = 155
+
+// El tope de un segmento de URL, que tampoco es opinion: Vercel escribe un archivo
+// por ruta prerenderizada y le pega sufijos de hasta 24 caracteres, contra un limite
+// de 255 bytes por nombre de archivo. Un slug largo no rompe su pagina — rompe el
+// build entero, y un build que falla no deja nada en produccion que medir.
+// ANTIPATRONES.md C12. El generador recorta en el mismo numero (sync-notes.mjs).
+const MAX_SLUG = 120
+const CONTENT_DIRS = ["content/blog", "content/notes", "content/reflexiones", "content/concepts"]
 
 // Canarios: una URL fija por tipo de pagina. Fijas a proposito — un canario elegido
 // de nuevo cada semana no puede detectar que el de la semana pasada desaparecio.
@@ -196,6 +204,26 @@ async function entity() {
   return result
 }
 
+/**
+ * La unica invariante que no se mide contra la red, a proposito: cuando se rompe,
+ * no hay deploy. Se mide sobre el repo, que es donde todavia se puede arreglar.
+ */
+async function slugs() {
+  const files = []
+  for (const dir of CONTENT_DIRS) {
+    const entries = await readdir(dir, { recursive: true }).catch(() => [])
+    for (const entry of entries) {
+      if (entry.endsWith(".md")) files.push(`${dir}/${entry}`)
+    }
+  }
+  const long = files.filter((f) => f.split("/").pop().replace(/\.md$/, "").length > MAX_SLUG)
+  for (const f of long) {
+    const slug = f.split("/").pop().replace(/\.md$/, "")
+    fail("C12", `${f} — slug de ${slug.length} caracteres, el tope es ${MAX_SLUG}`)
+  }
+  return { checked: files.length, long: long.length, worst: Math.max(0, ...files.map((f) => f.split("/").pop().replace(/\.md$/, "").length)) }
+}
+
 async function run() {
   const urls = await sitemapUrls()
   const pages = []
@@ -255,6 +283,7 @@ async function run() {
     },
     canaries,
     notFound,
+    slugs: await slugs(),
     robots: await robots(),
     entity: await entity(),
     failures,
@@ -293,6 +322,7 @@ async function main() {
     console.log(`Metadata      ${r.metadata.checked} revisadas · ${r.metadata.longTitles} titles >${MAX_TITLE} · ${r.metadata.longDescriptions} descriptions >${MAX_DESCRIPTION} · ${r.metadata.duplicateTitles} titles repetidos`)
     console.log(`Canarios      ${r.canaries.filter((c) => c.status === 200).length}/${r.canaries.length} en 200`)
     console.log(`404           ${r.notFound.filter((c) => c.status === 404).length}/${r.notFound.length} correctos`)
+    console.log(`Slugs         ${r.slugs.checked} archivos · el mas largo ${r.slugs.worst} de ${MAX_SLUG}`)
     console.log(`robots.txt    ${r.robots.groups} grupos · ${r.robots.misaligned.length} desalineados`)
     if (r.entity) {
       console.log(`Entidad       ProfilePage ${yes(r.entity.profilePage)} · alternateName ${yes(r.entity.alternateName)} · sameAs ${r.entity.sameAsCount}`)

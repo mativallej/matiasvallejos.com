@@ -2,7 +2,7 @@
 title: "Centrarse en los valores no simplifica la vida, sino que da significado y dirección; pero también mucha más complejidad"
 book: "organizate-con-eficacia"
 group: "Organizate con eficacia - David Allen"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Centrarse en los valores no simplifica la vida, sino que da significado y dirección; pero también mucha más complejidad

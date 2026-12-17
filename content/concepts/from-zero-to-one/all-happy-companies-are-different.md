@@ -2,7 +2,7 @@
 title: "All happy companies are different"
 book: "from-zero-to-one"
 group: "From Zero to One - Peter Thiel"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > “All happy companies are different: each one earns a monopoly by solving a unique

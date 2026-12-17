@@ -2,7 +2,7 @@
 title: "Autonomous Teams"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Good strategy framework that enables action. When teams are not aligned with a clear direction and goals, they cannot effectively make decisions.

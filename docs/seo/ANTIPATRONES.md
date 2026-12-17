@@ -39,6 +39,51 @@ vivo —que sirve `main`— y contra los exports de
 
 ---
 
+<a id="c12"></a>
+
+## C12 · Un slug largo no rompe su página: rompe el build entero
+
+**Invariante:** ningún segmento de URL pasa los **120 caracteres**.
+
+**Cómo se manifiesta.** El título de un concepto *es* la cita que guarda, y una cita
+puede tener 240 caracteres. El slug sale del título, Vercel escribe **un archivo por
+ruta prerenderizada** y le pega sufijos —`.prerender-fallback.html`, 24 caracteres—,
+y el filesystem corta en **255 bytes por nombre de archivo**. 240 + 24 = 264.
+
+No falla esa página: falla `vercel build`, y con él **el deploy completo**. Las otras
+105 URLs tampoco salen. Por eso esta clase es S0 y no S2 aunque el arreglo sea un
+`slice`: el radio de daño no es la página mal nombrada, es todo lo demás.
+
+**Estado: `ARREGLADO` 2026-12-17.** El build del merge de `main` murió con:
+
+```
+ENAMETOOLONG: name too long, open '/vercel/output/functions/en/notes/
+como-ganar-amigos-e-influir-en-las-personas/la-diferencia-entre-la-apreciacion-y-
+adulacion-es-sencilla-...-universalmente-condenada.prerender-fallback.html'
+```
+
+```bash
+find content -name '*.md' -exec basename {} \; | awk '{print length($0), $0}' | sort -rn | head -3
+# Antes → 245, 244, 221 caracteres
+# Después → 122, 122, 122   (119 de slug + ".md")
+```
+
+**El arreglo:** `scripts/sync-notes.mjs` recorta el slug del concepto en el último
+guión que entra en 120. El título **no** se toca: sigue entero en el `<h1>`, en la
+`description` y en el índice del libro. El techo real es 231 (255 − 24); 120 deja
+margen para un sufijo nuevo y para una URL que se pueda leer.
+
+> **De paso apareció otra cosa.** Dos extractos del vault eran la misma cita —uno con
+> punto final y otro sin—, así que slugificaban igual y **uno pisaba al otro en
+> silencio** desde siempre. Ahora el duplicado se saltea y se avisa, en vez de
+> publicarse como una segunda URL con el mismo texto.
+
+**Guardia: `trip-wire`** — `scripts/seo-watch.mjs`, la única invariante que se mide
+sobre el repo y no contra la red: cuando esta se rompe no hay deploy, así que no hay
+nada en producción que medir.
+
+---
+
 <a id="b7"></a>
 
 ## B7 · Un número real existe pero la máquina lee el placeholder

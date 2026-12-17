@@ -2,7 +2,7 @@
 title: "La criticia es inutil porque pone a la otra persona a la defensiva y por lo comun hace se trate de justificarse."
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > La criticia es inutil porque pone a la otra persona a la defensiva y por lo comun hace se trate de justificarse. La critica es peligrosa porque lastima el orgullo tan preciosos de la otra persona hiere su sentido de importancia y despierta su resentimiento.

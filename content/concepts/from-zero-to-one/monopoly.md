@@ -2,7 +2,7 @@
 title: "Monopoly"
 book: "from-zero-to-one"
 group: "From Zero to One - Peter Thiel"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Un monopolio se gana con tecnología propietaria, efectos de red,

@@ -1,7 +1,7 @@
 # Biblioteca — notas de libros
 
 Las notas de los 14 libros que leí, exportadas de mi vault de Obsidian.
-Actualizado el 2026-12-16 · matiasvallejos.com
+Actualizado el 2026-12-17 · matiasvallejos.com
 
 ---
 

@@ -2,7 +2,7 @@
 title: "Strategy deployment vs Strategy creation"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > The unconstrained team is the most frightened and scared to act in the organization. They feel like they cannot make a decision because there are too many options. Appropriately constrained teams, ones who have a direction set to the right level for them, feel safe to make decisions because they can see how their stories align to the goals and structure of the organization.

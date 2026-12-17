@@ -2,7 +2,7 @@
 title: "What's an startup?"
 book: "lean-startup"
 group: "Vision"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Una startup es una institución humana diseñada para crear productos bajo condiciones de extrema incertidumbre.

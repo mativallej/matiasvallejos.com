@@ -2,7 +2,7 @@
 title: "Los 5 pasos del flujo"
 book: "organizate-con-eficacia"
 group: "Organizate con eficacia - David Allen"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Capturar → Clarificar → Organizar → Reflexionar → Comprometerse.

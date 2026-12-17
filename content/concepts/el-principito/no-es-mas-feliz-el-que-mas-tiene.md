@@ -2,7 +2,7 @@
 title: "No es mas feliz el que mas tiene"
 book: "el-principito"
 group: "El Principito - Antoine de Saint Exupery"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > "No es mas feliz el que mas tiene." Antoine Saint de Exupery

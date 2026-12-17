@@ -2,7 +2,7 @@
 title: "What is the difference between Leap of Faith, Assumptions and Hypotheses?"
 book: "lean-startup"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Assumptions son creencias, hypotheses son assumptions testeables, leap of faith es apostar recursos para probarlas.

@@ -7,7 +7,7 @@ focused: "shifting from output-driven delivery to outcome-driven product managem
 bookId: 37
 cover: "/images/books/37-escaping-the-build-trap.jpg"
 source: "Startup/Escaping the Build Trap.md"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 sections:
   - heading: "Short term — caps. 13–14 (strategy + Product Kata)"
     items:
