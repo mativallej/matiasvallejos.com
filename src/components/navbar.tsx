@@ -12,7 +12,7 @@ const navLinks = [
   { key: "products", href: "/projects", scroll: false },
   { key: "blog", href: "/blog", scroll: false },
   { key: "reflexiones", href: "/reflexiones", scroll: false },
-  { key: "books", href: "/books", scroll: false },
+  { key: "reading", href: "/reading", scroll: false },
   { key: "plan", href: "/plan", scroll: false },
 ] as const
 
@@ -144,7 +144,7 @@ export function Navbar() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.18, ease: "easeOut" }}
+            transition={{ duration: 0.18, ease: "easeOut" as const }}
             className="md:hidden fixed inset-0 top-12 z-40 bg-[#080706]/95 backdrop-blur-md flex flex-col"
             onClick={() => setMenuOpen(false)}
           >
@@ -152,7 +152,7 @@ export function Navbar() {
               initial={{ y: -6, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -6, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut", delay: 0.04 }}
+              transition={{ duration: 0.2, ease: "easeOut" as const, delay: 0.04 }}
               className="flex flex-col px-4 pt-6"
               onClick={(e) => e.stopPropagation()}
             >
@@ -178,7 +178,7 @@ export function Navbar() {
                         {t(link.key)}
                       </span>
                       <span
-                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#3D3935] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
+                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#8A857F] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
                       >
                         →
                       </span>
@@ -195,7 +195,7 @@ export function Navbar() {
                         {t(link.key)}
                       </span>
                       <span
-                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#3D3935] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
+                        className={`text-body transition-all duration-200 ${active ? "text-[#FB923C]" : "text-[#8A857F] group-hover:text-[#A8A29E] group-hover:translate-x-0.5"}`}
                       >
                         →
                       </span>

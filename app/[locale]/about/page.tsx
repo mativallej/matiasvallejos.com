@@ -1,8 +1,12 @@
 import type { Metadata } from "next"
-import { setRequestLocale, getTranslations } from "next-intl/server"
+import { setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { Link } from "@/i18n/navigation"
+import { Mantra } from "@/components/mantra"
+import { AboutIntro } from "@/components/about-intro"
+import { AboutTimeline } from "@/components/about-timeline"
+import { WhatIDo } from "@/components/what-i-do"
+import { Contact } from "@/components/contact"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/schema"
 import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
@@ -16,10 +20,19 @@ export async function generateMetadata({
   const { locale } = await params
   const isEs = locale === "es"
   return {
-    title: isEs ? "Sobre mí" : "About",
+    // `absolute` saltea el template del layout, que agregaria " · Matias Vallejos"
+    // y dejaria el nombre dos veces. Va primero el nombre porque esta es la pagina
+    // de la entidad: media con 157 impresiones y 0,64% de CTR con el title anterior
+    // ("About · Matias Vallejos"), que enterraba el nombre al final.
+    // docs/seo/ANTIPATRONES.md#b5
+    title: {
+      absolute: isEs
+        ? "Matias Vallejos — quién soy y cómo trabajo"
+        : "Matias Vallejos — who I am and how I work",
+    },
     description: isEs
-      ? "Matías Vallejos — Emprendedor y Founder de Tegu. Construyo productos digitales desde Córdoba, Argentina."
-      : "Matias Vallejos — Entrepreneur & Founder @ Tegu. Building lean digital products from Córdoba, Argentina.",
+      ? "Matías Vallejos — Founder de Tegu y co-founder de Docta Valley. Builder, emprendedor y escritor desde Córdoba, Argentina."
+      : "Matias Vallejos — Founder of Tegu and co-founder of Docta Valley. Builder, entrepreneur and writer from Córdoba, Argentina.",
     alternates: buildAlternates("/about", locale as Locale),
   }
 }
@@ -31,36 +44,22 @@ export default async function AboutPage({
 }) {
   const { locale } = await params
   setRequestLocale(locale)
-  const t = await getTranslations("AboutWIP")
   const breadcrumbs = breadcrumbSchema(
     buildBreadcrumbs(locale as Locale, [{ key: "about", path: "/about" }]),
   )
 
+  // Sin `flex` en el <main>: en un contenedor flex, una <section> con `mx-auto` deja
+  // de estirarse y se achica al ancho de su contenido — las secciones quedaban de
+  // anchos distintos y como centradas. Cada una se centra sola con su max-width.
   return (
-    <main className="min-h-screen bg-[#080706] flex flex-col">
+    <main className="min-h-screen bg-[#080706]">
       <JsonLd data={breadcrumbs} />
       <Navbar />
-
-      <section className="flex-1 flex items-center justify-center px-4 lg:px-8 py-24 max-w-[720px] mx-auto w-full">
-        <div className="flex flex-col items-center text-center gap-6">
-          <span className="font-mono text-caption text-[#FB923C] uppercase tracking-[0.08em]">
-            {t("tag")}
-          </span>
-          <h1 className="font-serif text-[32px] sm:text-[40px] md:text-[56px] leading-[1.05] tracking-tight text-white">
-            {t("title")}
-          </h1>
-          <p className="text-body text-[#A8A29E] leading-relaxed max-w-[460px]">
-            {t("description")}
-          </p>
-          <Link
-            href="/"
-            className="font-mono text-caption text-[#57534E] hover:text-white transition-colors duration-200 mt-4"
-          >
-            ← {t("backHome")}
-          </Link>
-        </div>
-      </section>
-
+      <AboutIntro />
+      <WhatIDo />
+      <AboutTimeline />
+      <Contact />
+      <Mantra />
       <Footer />
     </main>
   )

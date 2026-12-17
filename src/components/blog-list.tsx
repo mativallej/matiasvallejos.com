@@ -20,7 +20,7 @@ const rowVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut", delay: i * 0.06 },
+    transition: { duration: 0.4, ease: "easeOut" as const, delay: i * 0.06 },
   }),
   exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
 }
@@ -70,7 +70,7 @@ export function BlogList({
               {tag}
             </button>
           ))}
-          <span className="font-mono text-caption text-[#3D3935] ml-auto">
+          <span className="font-mono text-caption text-[#8A857F] ml-auto">
             {filtered.length} {filtered.length === 1 ? t("post") : t("posts")}
           </span>
         </div>
@@ -97,8 +97,12 @@ export function BlogList({
               >
                 <Link
                   href={`/${post.slug}`}
-                  className="group flex items-start md:items-center justify-between py-5 border-b border-[#3D3935] cursor-pointer gap-4"
+                  className="group relative flex items-start md:items-center justify-between py-5 border-b border-[#3D3935] cursor-pointer gap-4"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#FB923C] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  />
                   <div className="flex flex-col gap-2 min-w-0 flex-1">
                     <div className="flex items-start md:items-center gap-3 flex-col md:flex-row">
                       <span className="text-body font-semibold text-white group-hover:text-[#FB923C] transition-colors duration-200">
@@ -112,9 +116,9 @@ export function BlogList({
                       <span className="text-[#A8A29E]">
                         {format(parseISO(post.date), "MMM yyyy")}
                       </span>
-                      <span className="text-[#3D3935]">{"/"}</span>
+                      <span className="text-[#8A857F]">{"/"}</span>
                       <span className="text-[#A8A29E]">{post.readTime}</span>
-                      <span className="text-[#3D3935]">{"/"}</span>
+                      <span className="text-[#8A857F]">{"/"}</span>
                       {post.tags.map((tag) => (
                         <span key={tag} className="text-[#FB923C]">
                           {tag}

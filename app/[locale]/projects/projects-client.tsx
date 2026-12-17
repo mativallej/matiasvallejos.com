@@ -13,7 +13,7 @@ const cardVariants = {
     scale: 1,
     transition: {
       duration: 0.4,
-      ease: "easeOut",
+      ease: "easeOut" as const,
       delay: i * 0.08,
     },
   }),
@@ -57,7 +57,11 @@ export function ProjectsClient() {
             </motion.div>
           ))}
         </div>
+
       </section>
+
+      {/* Debajo de los productos, todo lo que esta publico en GitHub. */}
+
     </>
   )
 }

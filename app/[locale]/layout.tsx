@@ -3,13 +3,12 @@ import type { Metadata, Viewport } from "next"
 import { STIX_Two_Text, JetBrains_Mono } from "next/font/google"
 import { notFound } from "next/navigation"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
-import { setRequestLocale } from "next-intl/server"
+import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Analytics } from "@vercel/analytics/next"
 import { routing, type Locale } from "@/i18n/routing"
-import { SITE_URL, LOCALE_HTML_LANG } from "@/lib/seo"
+import { SITE_URL, LOCALE_HTML_LANG, LOCALE_OG_LOCALE } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
-import { DraggableFlag } from "@/components/draggable-flag"
-import { CursorDot } from "@/components/cursor-dot"
+import { Decorations } from "@/components/decorations"
 import { rootGraph } from "@/lib/schema"
 import "@/styles/globals.css"
 
@@ -25,12 +24,22 @@ const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 })
 
-const SITE_TITLE = "Matias Vallejos — Entrepreneur & Founder @ Tegu"
-const SITE_DESCRIPTION =
-  "Entrepreneur in LatAm. Building Tegu (5,020 users), co-founded Docta Valley (300+ builders), shipping open source. I treat product and engineering as one discipline."
 const SITE_OG_IMAGE = `${SITE_URL}/og-1200x630.jpg`
 
-export const metadata: Metadata = {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  // La metadata sale de messages/<locale>.json. Antes era un objeto estatico en
+  // ingles, asi que /es servia el title y la description en ingles siendo la URL
+  // que mejor rankea para el nombre. Ver docs/seo/ANTIPATRONES.md B1.
+  const t = await getTranslations({ locale, namespace: "Meta" })
+  const SITE_TITLE = t("title")
+  const SITE_DESCRIPTION = t("description")
+
+  return {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
@@ -73,14 +82,14 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     siteName: "Matias Vallejos",
-    locale: "en_US",
-    alternateLocale: ["es_AR"],
+    locale: LOCALE_OG_LOCALE[locale as Locale],
+    alternateLocale: [LOCALE_OG_LOCALE[locale === "es" ? "en" : "es"]],
     images: [
       {
         url: SITE_OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: "Matias Vallejos — Founder @ Tegu, Entrepreneur",
+        alt: t("ogAlt"),
       },
     ],
   },
@@ -101,6 +110,7 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
+  }
 }
 
 export const viewport: Viewport = {
@@ -125,15 +135,15 @@ export default async function LocaleLayout({
 
   setRequestLocale(locale)
 
+  const tMeta = await getTranslations({ locale, namespace: "Meta" })
   const htmlLang = LOCALE_HTML_LANG[locale as Locale]
 
   return (
     <html lang={htmlLang} className={`dark ${stixTwoText.variable} ${jetBrainsMono.variable}`}>
       <body className="font-sans antialiased bg-[#080706] text-white">
-        <JsonLd data={rootGraph()} />
+        <JsonLd data={rootGraph({ jobTitle: tMeta("jobTitle"), identity: tMeta("identity") })} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
-        <DraggableFlag />
-        <CursorDot />
+        <Decorations />
         {process.env.VERCEL && <Analytics />}
       </body>
     </html>

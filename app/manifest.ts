@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Matias Vallejos",
     short_name: "Matias",
     description:
-      "Entrepreneur & Founder @ Tegu. Building lean products from Córdoba, Argentina.",
+      "Founder of Tegu and co-founder of Docta Valley. Building product from Córdoba, Argentina.",
     start_url: "/",
     display: "standalone",
     background_color: "#080706",
@@ -25,7 +25,12 @@ export default function manifest(): MetadataRoute.Manifest {
         src: "/images/emoji-512.webp",
         sizes: "512x512",
         type: "image/webp",
-        purpose: "any maskable",
+        // `any`, no `maskable`. Un icono maskable necesita zona segura —el contenido
+        // dentro del 80% central— porque Android lo recorta a circulo o squircle.
+        // No hay un asset con ese padding: declararlo igual significa publicar un
+        // icono que se va a ver cortado. Si alguna vez se genera uno, va como una
+        // entrada aparte con `purpose: "maskable"`.
+        purpose: "any",
       },
     ],
   }

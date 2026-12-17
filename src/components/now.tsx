@@ -44,7 +44,7 @@ const rowVariants = {
     y: 0,
     transition: {
       duration: 0.4,
-      ease: "easeOut",
+      ease: "easeOut" as const,
       delay: i * 0.06,
     },
   }),
@@ -140,7 +140,7 @@ export function Now() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "0px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-mono text-caption text-[#A8A29E] uppercase">
@@ -211,7 +211,7 @@ export function Now() {
               placeholder={t("consolePlaceholder")}
               spellCheck={false}
               autoComplete="off"
-              className="flex-1 bg-transparent border-none outline-none text-[#FAFAF9] font-mono placeholder:text-[#3D3935] caret-[#A3B86C]"
+              className="flex-1 bg-transparent border-none outline-none text-[#FAFAF9] font-mono placeholder:text-[#8A857F] caret-[#A3B86C]"
             />
           </form>
         </div>

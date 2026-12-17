@@ -1,32 +1,44 @@
+# Todo grupo nombrado repite los Disallow del grupo *: un robot que encuentra su
+# propio nombre ignora el grupo * por completo, asi que un grupo nombrado sin ellos
+# es un permiso que nadie otorgo. docs/seo/ANTIPATRONES.md#c5
 User-agent: *
 Allow: /
 Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
 
 User-agent: anthropic-ai
 Allow: /
+Disallow: /api/
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /api/
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /api/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /api/
 
 Sitemap: https://www.matiasvallejos.com/sitemap.xml

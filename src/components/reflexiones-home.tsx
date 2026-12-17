@@ -18,7 +18,7 @@ export function ReflexionesHome({ reflexiones }: ReflexionesHomeProps) {
 
   return (
     <section id="reflexiones" className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto">
-      <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+      <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
         {t("label")}
       </span>
 

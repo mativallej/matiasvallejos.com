@@ -10,7 +10,7 @@ const rowVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut", delay: i * 0.06 },
+    transition: { duration: 0.4, ease: "easeOut" as const, delay: i * 0.06 },
   }),
   exit: { opacity: 0, y: -10, transition: { duration: 0.2 } },
 }
@@ -72,7 +72,7 @@ export function PressList({ items }: { items: PressItem[] }) {
               {typeLabel[type]}
             </button>
           ))}
-          <span className="font-mono text-caption text-[#3D3935] ml-auto">
+          <span className="font-mono text-caption text-[#8A857F] ml-auto">
             {filtered.length} {filtered.length === 1 ? t("item") : t("items")}
           </span>
         </div>
@@ -116,15 +116,15 @@ export function PressList({ items }: { items: PressItem[] }) {
                     )}
                     <div className="flex flex-wrap items-center gap-3 font-mono text-caption">
                       <span className="text-[#FB923C]">{typeLabel[item.type]}</span>
-                      <span className="text-[#3D3935]">{"/"}</span>
+                      <span className="text-[#8A857F]">{"/"}</span>
                       <span className="text-[#A8A29E]">{item.outlet}</span>
                       {item.program && (
                         <>
-                          <span className="text-[#3D3935]">{"/"}</span>
+                          <span className="text-[#8A857F]">{"/"}</span>
                           <span className="text-[#A8A29E]">{item.program}</span>
                         </>
                       )}
-                      <span className="text-[#3D3935]">{"/"}</span>
+                      <span className="text-[#8A857F]">{"/"}</span>
                       <span className="text-[#A8A29E]">
                         {formatMonthYear(item.date, locale)}
                       </span>

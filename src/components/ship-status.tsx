@@ -192,7 +192,7 @@ export function ShipStatus() {
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: 6 }}
-                  transition={{ duration: 0.2, ease: "easeOut" }}
+                  transition={{ duration: 0.2, ease: "easeOut" as const }}
                   className="mt-auto pt-2 border-t border-[#3D3935]/60"
                 >
                   <span className="font-mono text-[10px] tracking-tight whitespace-nowrap">

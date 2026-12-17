@@ -10,7 +10,7 @@ import { PostAudio } from "@/components/post-audio"
 import { JsonLd } from "@/components/json-ld"
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog"
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema"
-import { buildAlternates, absoluteUrl, SITE_URL, buildBreadcrumbs } from "@/lib/seo"
+import { buildAlternates, metaDescription, absoluteUrl, SITE_URL, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
 export async function generateStaticParams() {
@@ -34,23 +34,30 @@ export async function generateMetadata({
       : `${SITE_URL}/og-1200x630.jpg`
     return {
       title: post.title,
-      description: post.description,
+      description: metaDescription(post.description),
       authors: [{ name: "Matias Vallejos", url: SITE_URL }],
-      alternates: buildAlternates(`/${slug}`, locale as Locale),
+      alternates: buildAlternates(`/${slug}`, locale as Locale, { singleLanguage: true }),
       openGraph: {
         title: post.title,
-        description: post.description,
+        description: metaDescription(post.description),
         url,
         type: "article",
         publishedTime: post.date,
         tags: post.tags,
         authors: ["Matias Vallejos"],
-        images: [{ url: ogImage, width: 1200, height: 630, alt: post.cover?.alt ?? post.title }],
+        images: [
+          {
+            url: ogImage,
+            width: post.cover?.width ?? 1200,
+            height: post.cover?.height ?? 630,
+            alt: post.cover?.alt ?? post.title,
+          },
+        ],
       },
       twitter: {
         card: "summary_large_image",
         title: post.title,
-        description: post.description,
+        description: metaDescription(post.description),
         images: [ogImage],
       },
     }
@@ -94,18 +101,18 @@ export default async function BlogPostPage({
           href="/blog"
           className="inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200 mb-8"
         >
-          <span className="text-[#57534E]">←</span>
+          <span className="text-[#8A857F]">←</span>
           <span>{t("backToBlog")}</span>
         </Link>
 
         {/* Post header */}
         <header className="flex flex-col gap-4 mb-12">
           <div className="flex items-center gap-3 font-mono text-caption">
-            <span className="text-[#57534E]">
+            <span className="text-[#8A857F]">
               {format(parseISO(post.date), "MMMM d, yyyy")}
             </span>
-            <span className="text-[#3D3935]">{"/"}</span>
-            <span className="text-[#57534E]">{post.readTime}</span>
+            <span className="text-[#8A857F]">{"/"}</span>
+            <span className="text-[#8A857F]">{post.readTime}</span>
           </div>
           <h1 className="font-serif text-[36px] sm:text-[44px] md:text-[56px] leading-[1.05] tracking-[-0.02em] font-bold text-white">
             {post.title}
@@ -127,7 +134,7 @@ export default async function BlogPostPage({
                 href={post.twitterUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono text-caption text-[#57534E] hover:text-[#A8A29E] transition-colors duration-200 ml-2"
+                className="font-mono text-caption text-[#8A857F] hover:text-[#A8A29E] transition-colors duration-200 ml-2"
               >
                 {t("readOnTwitter")} →
               </a>
@@ -146,12 +153,12 @@ export default async function BlogPostPage({
             <img
               src={post.cover.src}
               alt={post.cover.alt}
-              width={1200}
-              height={630}
+              width={post.cover.width}
+              height={post.cover.height}
               className="w-full h-auto rounded-lg border border-[#3D3935]/60"
             />
             {post.cover.caption && (
-              <figcaption className="mt-3 font-mono text-caption text-[#57534E]">
+              <figcaption className="mt-3 font-mono text-caption text-[#8A857F]">
                 {post.cover.caption}
               </figcaption>
             )}
@@ -175,7 +182,7 @@ export default async function BlogPostPage({
             href="https://cafecito.app/mativallej"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption text-[#78716C] hover:text-[#FB923C] transition-colors duration-200"
+            className="inline-flex items-center gap-2 font-mono text-caption text-[#99938D] hover:text-[#FB923C] transition-colors duration-200"
           >
             <svg
               width="16"

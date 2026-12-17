@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   return {
     title: reflexion.title,
-    alternates: buildAlternates(`/reflexiones/${slug}`, locale as Locale),
+    alternates: buildAlternates(`/reflexiones/${slug}`, locale as Locale, { singleLanguage: true }),
     openGraph: {
       title: reflexion.title,
       type: "article",
@@ -65,12 +65,12 @@ export default async function ReflexionPage({
           href="/reflexiones"
           className="inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200 mb-12"
         >
-          <span className="text-[#57534E]">←</span>
+          <span className="text-[#8A857F]">←</span>
           <span>{t("back")}</span>
         </Link>
 
         <header className="flex flex-col gap-3 mb-10">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
             {format(parseISO(reflexion.date), "dd.MM.yyyy")}
           </span>
           <h1 className="font-serif text-[28px] md:text-[34px] leading-[1.2] tracking-[-0.02em] text-[#FAFAF9] text-balance">
@@ -99,7 +99,7 @@ export default async function ReflexionPage({
           <span className="font-serif italic text-[30px] md:text-[38px] leading-none text-[#FAFAF9] mt-6 -rotate-[3deg] origin-left">
             Matias Vallejos
           </span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] mt-6">
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F] mt-6">
             Córdoba, Argentina · {format(parseISO(reflexion.date), "dd.MM.yyyy")}
           </span>
         </footer>

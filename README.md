@@ -7,7 +7,7 @@
 ![Stars](https://img.shields.io/github/stars/mativallej/matiasvallejos.com.svg)
 ![Watchers](https://img.shields.io/github/watchers/mativallej/matiasvallejos.com.svg)
 
-> Personal brand and portfolio site for Matías Vallejos — Entrepreneur, Co-Founder @ Tegu. Built with Next.js 16, React 19, Tailwind, and next-intl. Multilingual (EN/ES) by design.
+> Personal brand and portfolio site for Matías Vallejos — Founder of Tegu and co-founder of Docta Valley. Built with Next.js 16, React 19, Tailwind, and next-intl. Multilingual (EN/ES) by design.
 
 Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 
@@ -107,7 +107,7 @@ Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 │   └── [locale]/              # All user-facing routes (locale-scoped)
 │       ├── layout.tsx         # Root layout (loads CursorDot, DraggableFlag, Analytics)
 │       ├── page.tsx
-│       ├── about/, blog/, books/, products/, writing/, design-system/, [slug]/
+│       ├── about/, blog/, reading/, products/, writing/, design-system/, [slug]/
 │       └── ...
 ├── content/
 │   └── blog/                  # Markdown blog posts

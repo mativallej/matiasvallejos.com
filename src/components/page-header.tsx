@@ -20,7 +20,7 @@ export function PageHeader({ label, title, titleAccent, description, meta }: Pag
     <motion.header
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
+      transition={{ duration: 0.6, ease: "easeOut" as const }}
       className="px-4 lg:px-8 pt-6 pb-6 md:pt-12 md:pb-10 max-w-[1080px] mx-auto"
     >
       <Link

@@ -10,11 +10,22 @@ const REVALIDATE_SECONDS = 60 * 60 * 24 * 7 // 7 days
 // Fallback values — kept in sync with the last manual verification.
 // Updated automatically every 7 days by the API route, but used immediately
 // on the client until the live fetch resolves (no flash of zeros).
+/**
+ * Lo que se sirve en el HTML antes de que resuelva el fetch del cliente — y por lo
+ * tanto **lo unico que leen Google y un modelo de lenguaje**, que no esperan a la
+ * hidratacion.
+ *
+ * Por eso no es un placeholder cualquiera: si queda viejo, el sitio publica un
+ * numero falso a toda maquina que lo visite. Medido contra la API el 2026-12-16.
+ *
+ * ⚠️ El arreglo de fondo es resolverlo en el server y pasarlo como prop inicial.
+ * Ver docs/seo/ANTIPATRONES.md#b7.
+ */
 export const FALLBACK_GITHUB_STATS = {
-  totalStars: 195,
-  totalForks: 55,
-  totalRepos: 18,
-  followers: 148,
+  totalStars: 207,
+  totalForks: 60,
+  totalRepos: 32,
+  followers: 167,
 }
 
 export type GitHubStats = typeof FALLBACK_GITHUB_STATS

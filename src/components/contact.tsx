@@ -20,7 +20,10 @@ function Word({
   range: [number, number]
   progress: MotionValue<number>
 }) {
-  const opacity = useTransform(progress, range, [0.16, 1])
+  // 0.35 es el piso de opacidad que deja el texto en 3:1 sobre #080706, que es
+  // lo que pide WCAG AA para texto grande. Abajo de eso el enunciado en reposo
+  // es ilegible, y es la frase que mas pesa de la pagina.
+  const opacity = useTransform(progress, range, [0.35, 1])
   return (
     <motion.span style={{ opacity }} className="inline-block">
       {children}
@@ -71,7 +74,7 @@ export function Contact() {
       id="contact"
       className="px-4 lg:px-8 pt-16 pb-32 md:pt-24 md:pb-40 max-w-[1080px] mx-auto"
     >
-      <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] mb-8 md:mb-10">
+      <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F] mb-8 md:mb-10">
         {t("label")}
       </span>
 
@@ -99,7 +102,7 @@ export function Contact() {
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.45, ease: "easeOut", delay: i * 0.14 }}
+            transition={{ duration: 0.45, ease: "easeOut" as const, delay: i * 0.14 }}
             className="relative self-start max-w-[92%]"
           >
             <div className={`bg-[#1C1917] px-5 py-3.5 rounded-[20px] ${i === 1 ? "rounded-bl-[6px]" : ""}`}>
@@ -125,7 +128,7 @@ export function Contact() {
             <motion.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
+              transition={{ duration: 0.35, ease: "easeOut" as const }}
               className="relative self-end max-w-[92%] mt-2"
             >
               <div className="bg-[#FB923C] px-5 py-3.5 rounded-[20px] rounded-br-[6px]">
@@ -168,13 +171,13 @@ export function Contact() {
               }
             }}
             placeholder={t("placeholder")}
-            className="flex-1 bg-transparent resize-none py-2.5 text-[15px] md:text-[17px] leading-[1.45] text-[#E7E5E4] placeholder:text-[#57534E] outline-none max-h-40 overflow-y-auto"
+            className="flex-1 bg-transparent resize-none py-2.5 text-[15px] md:text-[17px] leading-[1.45] text-[#E7E5E4] placeholder:text-[#8A857F] outline-none max-h-40 overflow-y-auto"
           />
           <button
             type="button"
             onClick={send}
             disabled={!draft.trim()}
-            className="group shrink-0 inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-4 py-2.5 rounded-[14px] hover:bg-[#E8742A] disabled:bg-[#1C1917] disabled:text-[#57534E] disabled:cursor-not-allowed transition-colors duration-200"
+            className="group shrink-0 inline-flex items-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-4 py-2.5 rounded-[14px] hover:bg-[#E8742A] disabled:bg-[#1C1917] disabled:text-[#8A857F] disabled:cursor-not-allowed transition-colors duration-200"
           >
             {t("send")}
             <span
@@ -187,7 +190,7 @@ export function Contact() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 mt-3 px-1">
-          <p className="font-mono text-[11px] text-[#57534E] leading-relaxed">
+          <p className="font-mono text-[11px] text-[#8A857F] leading-relaxed">
             {sent ? t("sentNote") : t("hint")}
           </p>
           <Link

@@ -4,7 +4,7 @@ import { setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Link } from "@/i18n/navigation"
-import { buildAlternates } from "@/lib/seo"
+import { buildAlternates, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { teguCase, caseImages, type CaseLocale } from "@/data/tegu-case-study"
 import { QuoteBanner } from "./quote-banner"
@@ -21,11 +21,11 @@ export async function generateMetadata({
   const title = `Tegu — ${c.label}`
   return {
     title,
-    description: c.intro,
+    description: metaDescription(c.intro),
     alternates: buildAlternates("/case-study/tegu", locale as Locale),
     openGraph: {
       title,
-      description: c.intro,
+      description: metaDescription(c.intro),
       type: "article",
       url: "https://www.matiasvallejos.com/case-study/tegu",
       images: ["https://www.matiasvallejos.com/images/case-study/tegu/recap.jpg"],
@@ -55,7 +55,7 @@ export default async function TeguCaseStudyPage({
           <span className="flex items-center justify-center w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-[#3D3935]/60" style={{ backgroundColor: GREEN }}>
             <Image src="/images/projects/tegu/logo-green.webp" alt="Tegu" width={40} height={40} className="w-full h-full object-cover" />
           </span>
-          <span className="font-mono text-caption text-[#57534E] uppercase tracking-[0.12em]">{c.label}</span>
+          <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.12em]">{c.label}</span>
         </div>
         <div className="flex flex-col gap-4 max-w-[760px]">
           <h1 className="font-serif text-[48px] sm:text-[68px] md:text-[84px] leading-[0.95] tracking-tight">Tegu</h1>
@@ -76,7 +76,7 @@ export default async function TeguCaseStudyPage({
             [c.meta.categoryLabel, c.meta.category],
           ].map(([label, value]) => (
             <div key={label} className="flex flex-col gap-1">
-              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#57534E]">{label}</span>
+              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#8A857F]">{label}</span>
               <span className="text-body-sm text-[#FAFAF9] leading-snug">{value}</span>
             </div>
           ))}
@@ -126,7 +126,7 @@ export default async function TeguCaseStudyPage({
           {c.approach.rules.map((r) => (
             <div key={r.title} className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] p-5">
               <h3 className="text-body font-semibold text-white mb-1.5">{r.title}</h3>
-              <p className="text-body-sm text-[#78716C] leading-relaxed">{r.text}</p>
+              <p className="text-body-sm text-[#99938D] leading-relaxed">{r.text}</p>
             </div>
           ))}
         </div>
@@ -160,7 +160,7 @@ export default async function TeguCaseStudyPage({
           })}
         </div>
         {/* VIDEO SLOT — see docs/tegu-case-study-TODO.md to embed the demo video */}
-        <p className="font-mono text-micro text-[#57534E] mt-8">{c.product.videoNote}</p>
+        <p className="font-mono text-micro text-[#8A857F] mt-8">{c.product.videoNote}</p>
       </Section>
 
       {/* Identity */}
@@ -179,7 +179,7 @@ export default async function TeguCaseStudyPage({
               <div className="relative aspect-square rounded-2xl overflow-hidden border border-[#3D3935]/60 bg-[#0C0A09]">
                 <Image src={it.img} alt={it.label} fill sizes="(max-width: 768px) 50vw, 300px" className="object-contain p-4" />
               </div>
-              <figcaption className="font-mono text-micro text-[#57534E]">{it.label}</figcaption>
+              <figcaption className="font-mono text-micro text-[#8A857F]">{it.label}</figcaption>
             </figure>
           ))}
         </div>
@@ -189,7 +189,7 @@ export default async function TeguCaseStudyPage({
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden border border-[#3D3935]/60 bg-[#0C0A09]">
                 <Image src={caseImages.identityGallery[i]} alt={cap} fill sizes="(max-width: 768px) 50vw, 240px" className="object-contain" />
               </div>
-              <figcaption className="font-mono text-micro text-[#57534E]">{cap}</figcaption>
+              <figcaption className="font-mono text-micro text-[#8A857F]">{cap}</figcaption>
             </figure>
           ))}
         </div>
@@ -200,7 +200,7 @@ export default async function TeguCaseStudyPage({
         <div className="flex flex-col">
           {c.timeline.items.map((it, i) => (
             <div key={i} className="grid grid-cols-[100px_1fr] sm:grid-cols-[160px_1fr] gap-4 py-5 border-t border-[#3D3935]/40 first:border-t-0">
-              <span className="font-mono text-caption uppercase tracking-[0.06em] text-[#57534E] pt-1">{it.period}</span>
+              <span className="font-mono text-caption uppercase tracking-[0.06em] text-[#8A857F] pt-1">{it.period}</span>
               <div className="flex flex-col gap-1">
                 <h3 className="text-body font-semibold text-white">{it.title}</h3>
                 <p className="text-body-sm text-[#A8A29E] leading-relaxed">{it.text}</p>
@@ -216,9 +216,9 @@ export default async function TeguCaseStudyPage({
         <div className="grid sm:grid-cols-2 gap-4">
           {c.model.rows.map((row) => (
             <div key={row.label} className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] p-5 flex flex-col gap-1">
-              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#57534E]">{row.label}</span>
+              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#8A857F]">{row.label}</span>
               <span className="font-serif text-[32px] leading-none tracking-tight text-white">{row.value}</span>
-              <p className="text-body-sm text-[#78716C] leading-relaxed mt-1">{row.detail}</p>
+              <p className="text-body-sm text-[#99938D] leading-relaxed mt-1">{row.detail}</p>
             </div>
           ))}
         </div>
@@ -237,7 +237,7 @@ export default async function TeguCaseStudyPage({
               className="group relative z-0 flex items-center gap-4 px-4 py-4 bg-[#0C0A09] border border-[#3D3935]/60 -mt-px first:mt-0 first:rounded-t-xl last:rounded-b-xl hover:z-10 hover:border-[#57534E] hover:bg-[#12100E] transition-colors"
             >
               <span className="text-body font-semibold text-white w-[120px] flex-shrink-0">{it.label}</span>
-              <span className="hidden sm:block text-body-sm text-[#78716C] leading-snug flex-1 min-w-0">{it.description}</span>
+              <span className="hidden sm:block text-body-sm text-[#99938D] leading-snug flex-1 min-w-0">{it.description}</span>
               <svg
                 width="13"
                 height="13"
@@ -248,7 +248,7 @@ export default async function TeguCaseStudyPage({
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="ml-auto flex-shrink-0 text-[#57534E] group-hover:text-white group-hover:translate-x-0.5 transition-all"
+                className="ml-auto flex-shrink-0 text-[#8A857F] group-hover:text-white group-hover:translate-x-0.5 transition-all"
               >
                 <line x1="7" y1="17" x2="17" y2="7" />
                 <polyline points="7 7 17 7 17 17" />
@@ -268,7 +268,7 @@ export default async function TeguCaseStudyPage({
             <div className="relative w-full aspect-[3/4] rounded-2xl overflow-hidden border border-[#3D3935]/60">
               <Image src={caseImages.teamGroup} alt={c.team.groupCaption} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
             </div>
-            <figcaption className="font-mono text-micro text-[#57534E]">{c.team.groupCaption}</figcaption>
+            <figcaption className="font-mono text-micro text-[#8A857F]">{c.team.groupCaption}</figcaption>
           </figure>
           <div className="flex flex-col gap-4">
             {caseImages.team.map((m, i) => (
@@ -279,7 +279,7 @@ export default async function TeguCaseStudyPage({
                 <div className="flex flex-col gap-1 min-w-0">
                   <span className="text-body font-semibold text-white">{m.name}</span>
                   <span className="font-mono text-micro uppercase tracking-[0.06em] text-[#E8742A]">{m.role}</span>
-                  <p className="text-body-sm text-[#78716C] leading-relaxed mt-1">{c.team.bios[i]}</p>
+                  <p className="text-body-sm text-[#99938D] leading-relaxed mt-1">{c.team.bios[i]}</p>
                 </div>
               </div>
             ))}
@@ -293,7 +293,7 @@ export default async function TeguCaseStudyPage({
           {c.next.items.map((it) => (
             <div key={it.title} className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] p-5">
               <h3 className="text-body font-semibold text-white mb-1.5">{it.title}</h3>
-              <p className="text-body-sm text-[#78716C] leading-relaxed">{it.text}</p>
+              <p className="text-body-sm text-[#99938D] leading-relaxed">{it.text}</p>
             </div>
           ))}
         </div>
@@ -306,7 +306,7 @@ export default async function TeguCaseStudyPage({
             “{c.quote.text}”
           </p>
           <footer className="mt-4 font-mono text-caption text-[#A8A29E]">
-            {c.quote.author} · <span className="text-[#57534E]">{c.quote.role}</span>
+            {c.quote.author} · <span className="text-[#8A857F]">{c.quote.role}</span>
           </footer>
         </blockquote>
       </section>
@@ -332,7 +332,7 @@ export default async function TeguCaseStudyPage({
           </a>
           <Link
             href="/"
-            className="font-mono text-caption text-[#57534E] hover:text-white transition-colors duration-200 ml-auto"
+            className="font-mono text-caption text-[#8A857F] hover:text-white transition-colors duration-200 ml-auto"
           >
             ← {c.cta.back}
           </Link>
@@ -367,7 +367,7 @@ function Section({ heading, href, children }: { heading: string; href?: string; 
             strokeLinecap="round"
             strokeLinejoin="round"
             aria-hidden="true"
-            className="text-[#57534E] group-hover:text-white group-hover:translate-x-0.5 transition-all"
+            className="text-[#8A857F] group-hover:text-white group-hover:translate-x-0.5 transition-all"
           >
             <line x1="7" y1="17" x2="17" y2="7" />
             <polyline points="7 7 17 7 17 17" />

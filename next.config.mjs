@@ -30,12 +30,30 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  experimental: {
+    // El CSS son 15,6 KB en un <link> que bloquea el render: el navegador no
+    // pinta nada hasta bajarlo. Inline lo mete en el HTML y el primer pintado
+    // deja de depender de un round-trip. Lighthouse lo contaba como 110 ms.
+    inlineCss: true,
+  },
   async headers() {
     return [
       {
         source: "/:path*",
         headers: securityHeaders,
       },
+    ]
+  },
+  // /books fue la url publica hasta diciembre 2026; esta en el sitemap viejo
+  // y en links externos, asi que se redirige en vez de romperse.
+  async redirects() {
+    return [
+      { source: "/books", destination: "/reading", permanent: true },
+      { source: "/es/books", destination: "/es/reading", permanent: true },
+      // /products fue la url de proyectos y hoy devuelve 404 con 33 impresiones en
+      // posicion 5,94. Un 404 tira la posicion y no vuelve cuando republicas.
+      { source: "/products", destination: "/projects", permanent: true },
+      { source: "/es/products", destination: "/es/projects", permanent: true },
     ]
   },
 }

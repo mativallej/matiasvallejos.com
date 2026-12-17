@@ -108,3 +108,12 @@
   object-fit: cover;
   border-radius: 6px;
 }
+
+/* Una imagen sola se centra en la columna. Las capturas de tweets vienen verticales
+   y más angostas que los 720px del cuerpo, así que sin esto quedan contra el margen
+   izquierdo y la lectura se desalinea. La grilla de arriba se encarga de las demás. */
+.prose-custom :where(p:not(:has(> img + img)) > img:only-child) {
+  display: block;
+  margin-inline: auto;
+  border-radius: 6px;
+}

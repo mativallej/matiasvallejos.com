@@ -41,7 +41,7 @@ export function TractionGallery({ items }: { items: Item[] }) {
                 className="object-cover group-hover:opacity-90 transition-opacity"
               />
             </button>
-            <figcaption className="font-mono text-micro text-[#57534E]">{it.caption}</figcaption>
+            <figcaption className="font-mono text-micro text-[#8A857F]">{it.caption}</figcaption>
           </figure>
         ))}
       </div>

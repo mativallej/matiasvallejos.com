@@ -9,6 +9,7 @@ import remarkRehype from "remark-rehype"
 import rehypeSlug from "rehype-slug"
 import rehypeAutolinkHeadings from "rehype-autolink-headings"
 import rehypeStringify from "rehype-stringify"
+import { rehypeOptimizeImages } from "./rehype-images"
 
 const BLOG_DIR = path.join(process.cwd(), "content/blog")
 const WORDS_PER_MINUTE = 200
@@ -26,6 +27,8 @@ export type PostCover = {
   src: string
   alt: string
   caption?: string
+  width: number
+  height: number
 }
 
 export type BlogPost = {
@@ -33,6 +36,8 @@ export type BlogPost = {
   title: string
   description: string
   date: string
+  /** Frontmatter `updated`. Ausente = nunca se edito, y entonces no se declara. */
+  updated?: string
   tags: string[]
   category: string
   featured: boolean
@@ -67,10 +72,19 @@ function parseAudio(raw: unknown): PostAudio | null {
 // so it is treated as no cover at all.
 function parseCover(raw: unknown): PostCover | null {
   if (!raw || typeof raw !== "object") return null
-  const { src, alt, caption } = raw as Record<string, unknown>
+  const { src, alt, caption, width, height } = raw as Record<string, unknown>
   if (typeof src !== "string" || src.length === 0) return null
   if (typeof alt !== "string" || alt.length === 0) return null
-  return { src, alt, caption: typeof caption === "string" ? caption : undefined }
+  // 1200x630 es el default porque es la relacion de la tarjeta de OG, pero una portada
+  // puede venir en otra: la del articulo del marketplace es 5:2, la de la tarjeta de X.
+  // Sin las medidas reales el navegador reserva el alto equivocado y la pagina salta.
+  return {
+    src,
+    alt,
+    caption: typeof caption === "string" ? caption : undefined,
+    width: typeof width === "number" ? width : 1200,
+    height: typeof height === "number" ? height : 630,
+  }
 }
 
 function calculateReadTime(content: string): string {
@@ -98,6 +112,7 @@ export const getAllPosts = cache((): BlogPost[] => {
       title: data.title,
       description: data.description,
       date: data.date,
+      updated: typeof data.updated === "string" ? data.updated : undefined,
       tags: data.tags || [],
       category: data.category || "general",
       featured: data.featured || false,
@@ -172,6 +187,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPostWithHtm
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeSlug)
     .use(rehypeAutolinkHeadings, { behavior: "wrap" })
+    .use(rehypeOptimizeImages)
     .use(rehypeStringify, { allowDangerousHtml: true })
     .process(content)
 
@@ -180,6 +196,7 @@ export const getPostBySlug = cache(async (slug: string): Promise<BlogPostWithHtm
     title: data.title,
     description: data.description,
     date: data.date,
+    updated: typeof data.updated === "string" ? data.updated : undefined,
     tags: data.tags || [],
     category: data.category || "general",
     featured: data.featured || false,

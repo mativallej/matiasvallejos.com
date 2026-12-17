@@ -25,7 +25,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: buildAlternates("/reflexiones", locale as Locale),
+    alternates: buildAlternates("/reflexiones", locale as Locale, { singleLanguage: true }),
     openGraph: { title, description, type: "website" },
   }
 }
@@ -58,7 +58,7 @@ export default async function ReflexionesPage({
       {/* Sin filtros, sin tags, sin tiempo de lectura: título y fecha. */}
       <section className="px-4 lg:px-8 pb-24 max-w-[1080px] mx-auto">
         {reflexiones.length === 0 ? (
-          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#57534E] py-6 border-t border-[#3D3935]/60">
+          <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#8A857F] py-6 border-t border-[#3D3935]/60">
             {t("empty")}
           </p>
         ) : (

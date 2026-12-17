@@ -18,7 +18,7 @@ const cardVariants = {
     scale: 1,
     transition: {
       duration: 0.4,
-      ease: "easeOut",
+      ease: "easeOut" as const,
       delay: i * 0.08,
     },
   }),
@@ -32,7 +32,7 @@ export function Products() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-mono text-caption text-[#A8A29E] uppercase">
@@ -90,7 +90,7 @@ export function Products() {
           transition={{ duration: 0.5 }}
           className="mt-8"
         >
-          <h3 className="font-mono text-caption text-[#57534E] uppercase mb-3">
+          <h3 className="font-mono text-caption text-[#8A857F] uppercase mb-3">
             {t("also")}
           </h3>
           <div className="flex flex-col">
@@ -108,12 +108,12 @@ export function Products() {
                 />
                 <span className="text-body font-semibold text-white truncate">{p.title}</span>
                 {p.subtitle && (
-                  <span className="hidden sm:block font-mono text-[11px] text-[#57534E] truncate">
+                  <span className="hidden sm:block font-mono text-[11px] text-[#8A857F] truncate">
                     {p.subtitle}
                   </span>
                 )}
                 <svg
-                  className="ml-auto flex-shrink-0 text-[#57534E] group-hover:text-white transition-colors"
+                  className="ml-auto flex-shrink-0 text-[#8A857F] group-hover:text-white transition-colors"
                   width="12"
                   height="12"
                   viewBox="0 0 24 24"

@@ -94,7 +94,7 @@ export default function NotFound() {
           </div>
 
           {/* Mono signature */}
-          <div className="mt-12 font-mono text-[10px] uppercase tracking-[0.12em] text-[#57534E]">
+          <div className="mt-12 font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A857F]">
             <span>error_code: ROUTE_NOT_FOUND</span>
           </div>
         </div>

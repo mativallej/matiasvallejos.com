@@ -28,19 +28,41 @@ function joinPath(base: string, path: string): string {
 }
 
 /**
- * Build canonical + hreflang alternates for a route.
+ * Canonica + hreflang de una ruta.
  *
- * Pass the locale-stripped pathname (e.g. "/", "/about", "/blog/foo").
- * Returns canonical for the current locale plus en-US, es-AR, x-default.
+ * Pasale el pathname sin prefijo de locale ("/", "/about", "/blog/foo").
+ *
+ * Por defecto devuelve la canonica del locale actual mas el par en-US / es-AR /
+ * x-default. Con `{ singleLanguage: true }` devuelve **una sola canonica, la sin
+ * prefijo, para los dos locales, y ningun hreflang**.
+ *
+ * El corte entre los dos modos es por **tipo de pagina, no por idioma**, y lo
+ * cerro Matias el 2026-12-16 — docs/seo/DECISIONES.md#d-03:
+ *
+ * - **Bilingue de verdad**: home, about, projects, press, plan, los indices y los
+ *   case studies. El chrome y el copy estan traducidos, asi que el par existe.
+ * - **`singleLanguage`**: blog, reflexiones, notas y conceptos. El texto esta
+ *   escrito en espanol y se servia identico en las dos rutas, asi que para Google
+ *   no eran un par de idiomas sino el mismo texto duplicado: desindexo 3 y le
+ *   cambio la canonica a 2 (coverage-*-2026-12-14).
+ *
+ * La canonica es la **sin prefijo** y no la `/es/` a proposito: es la que tiene
+ * las impresiones y el historial —28 contra 1 en `/la-marca-es-producto`— y es la
+ * que Google ya venia eligiendo por su cuenta. Canonicalizar al reves tiraba eso.
  */
 export function buildAlternates(
   pathname: string,
   currentLocale: Locale,
+  options: { singleLanguage?: boolean } = {},
 ): {
   canonical: string
-  languages: Record<string, string>
+  languages?: Record<string, string>
 } {
   const cleanPath = stripLocalePrefix(pathname)
+
+  if (options.singleLanguage) {
+    return { canonical: joinPath(SITE_URL, cleanPath) }
+  }
 
   const enPath = cleanPath
   const esPath = cleanPath === "/" ? "/es" : `/es${cleanPath}`
@@ -57,6 +79,25 @@ export function buildAlternates(
   }
 }
 
+/**
+ * Recorta una description al corte de ~155 caracteres, en el ultimo limite de
+ * palabra, para la etiqueta `<meta>` **y solo para ella**.
+ *
+ * El texto completo se sigue mostrando en la pagina: el frontmatter de un post es
+ * de Matias y no se edita. Lo unico que se arregla aca es que Google deje de
+ * cortarlo donde quiera y elegir el solo que fragmento mostrar — 18 de 25 URLs
+ * pasaban el corte, la peor con 311 caracteres. docs/seo/ANTIPATRONES.md#b2
+ *
+ * Es un parche mecanico y reversible: la forma buena es reescribirlas mas cortas,
+ * y eso lo hace Matias cuando quiera.
+ */
+export function metaDescription(text: string, max = 155): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  const at = cut.lastIndexOf(" ")
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).trimEnd()}…`
+}
+
 export function absoluteUrl(path: string): string {
   return joinPath(SITE_URL, path)
 }
@@ -66,7 +107,8 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
     home: "Home",
     about: "About",
     projects: "Projects",
-    books: "Books",
+    reading: "What I read",
+    notes: "Notes",
     blog: "Blog",
     press: "Press",
     plan: "Plan",
@@ -76,7 +118,8 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
     home: "Inicio",
     about: "Sobre mí",
     projects: "Proyectos",
-    books: "Libros",
+    reading: "Lo que leo",
+    notes: "Notas",
     blog: "Blog",
     press: "Prensa",
     plan: "Plan",
@@ -91,7 +134,7 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
  */
 export function buildBreadcrumbs(
   locale: Locale,
-  segments: { key: "about" | "projects" | "books" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
+  segments: { key: "about" | "projects" | "reading" | "notes" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
 ): { name: string; url: string }[] {
   const labels = BREADCRUMB_LABELS[locale]
   const localePrefix = locale === "es" ? "/es" : ""

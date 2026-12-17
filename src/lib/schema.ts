@@ -4,6 +4,8 @@ import { press } from "@/data/press"
 import { products, type Product } from "@/data/products"
 import { books, type Book } from "@/data/books"
 
+export type PersonMeta = { jobTitle: string; identity: string }
+
 export const PERSON_ID = `${SITE_URL}/#person`
 export const ORG_ID = `${SITE_URL}/#org`
 export const WEBSITE_ID = `${SITE_URL}/#website`
@@ -17,14 +19,33 @@ const SAME_AS = [
   "https://doctavalley.com.ar",
 ]
 
-export function personSchema() {
+/**
+ * `jobTitle` y `description` son la entidad: es lo que Google muestra debajo del
+ * nombre y lo que un modelo cita al describirlo. Salen de `messages/<locale>.json`
+ * namespace `Meta`, que es la unica fuente — el mismo hecho en un solo lugar.
+ * Ver docs/seo/DECISIONES.md D-05.
+ */
+export function personSchema(meta: PersonMeta) {
   return {
     "@type": "Person",
     "@id": PERSON_ID,
     name: "Matias Vallejos",
+    /**
+     * Las variantes con las que se lo busca — D-06, cerrada el 2026-12-16.
+     *
+     * No son decorativas: `matias vallejo`, sin la s final, junta **70 impresiones
+     * propias en posicion 7,31**, cuatro posiciones peor que la forma canonica, y
+     * sin esto Google no tiene como saber que son la misma persona.
+     *
+     * **Solo van las que Matias confirmo.** Un `alternateName` inventado es una
+     * afirmacion falsa sobre una persona real, en el formato que Google lee como
+     * verdad declarada.
+     */
+    alternateName: ["Matías Vallejos", "Matias Vallejo"],
     url: SITE_URL,
     image: absoluteUrl("/images/me.webp"),
-    jobTitle: "Entrepreneur & Founder",
+    jobTitle: meta.jobTitle,
+    description: meta.identity,
     worksFor: { "@id": ORG_ID },
     homeLocation: {
       "@type": "Place",
@@ -75,10 +96,33 @@ export function websiteSchema() {
  * Root graph rendered in the locale layout — single JSON-LD payload with
  * stable `@id`s so other pages can reference Person/Organization/WebSite by id.
  */
-export function rootGraph() {
+export function rootGraph(meta: PersonMeta) {
   return {
     "@context": "https://schema.org",
-    "@graph": [personSchema(), organizationSchema(), websiteSchema()],
+    "@graph": [personSchema(meta), organizationSchema(), websiteSchema()],
+  }
+}
+
+export const PROFILE_PAGE_ID = `${SITE_URL}/#profilepage`
+
+/**
+ * `ProfilePage` con `mainEntity` apuntando a la `Person`.
+ *
+ * Es la diferencia entre *"esta pagina menciona a alguien"* y *"esta pagina **es**
+ * la pagina de esta persona"*, que es la senal de la que sale un Knowledge Panel.
+ *
+ * **Va solo en la home**, no en el layout: D-04, cerrada por Matias el 2026-12-16.
+ * Si viajara a todas las rutas, las diez URLs que hoy se pelean el SERP del nombre
+ * dirian las diez lo mismo, que es justo el problema que esto viene a resolver.
+ */
+export function profilePageSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": PROFILE_PAGE_ID,
+    url: SITE_URL,
+    mainEntity: { "@id": PERSON_ID },
+    isPartOf: { "@id": WEBSITE_ID },
   }
 }
 
@@ -96,7 +140,15 @@ export function blogPostingSchema(
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    // `dateModified` solo si el post declara `updated` en su frontmatter.
+    //
+    // Antes era `post.date`, o sea: el schema afirmaba que ningun post se toco nunca
+    // desde que salio. Eso es falso en cuanto editas uno, y es la clase A5.
+    //
+    // No se deriva del mtime ni del ultimo commit a proposito: en un deploy limpio
+    // los dos dan la fecha del checkout, que seria otra fecha inventada. Si el dato
+    // no existe, el campo no va — misma regla que el resto del sitio.
+    ...(post.updated ? { dateModified: post.updated } : {}),
     inLanguage: locale === "es" ? "es-AR" : "en-US",
     keywords: post.tags.join(", "),
     author: { "@id": PERSON_ID },

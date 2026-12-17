@@ -46,3 +46,10 @@ not/
 
 # Original sprite PNG backups (replaced by WebP in public/ch/)
 public/ch/_originals/
+
+# Credenciales de medición — nunca en el repo.
+# Los exports de GSC sí se commitean (docs/analytics/data/): no tienen PII y son
+# la única copia que va a existir — Search Console guarda 16 meses y después borra.
+.secrets/
+gsc-sa.json
+*-service-account.json

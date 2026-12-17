@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl"
 import { repos, githubUrl } from "@/data/opensource"
 
 
-const languageColor: Record<string, string> = {
+export const languageColor: Record<string, string> = {
   TypeScript: "#7CA5C4",
   Python: "#D4A76A",
   "C#": "#A3B86C",
@@ -19,7 +19,7 @@ const cardVariants = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.4, ease: "easeOut", delay: i * 0.06 },
+    transition: { duration: 0.4, ease: "easeOut" as const, delay: i * 0.06 },
   }),
 }
 
@@ -39,7 +39,7 @@ function ForkIcon() {
   )
 }
 
-function RepoCard({ repo, t, index }: { repo: typeof repos[number]; t: ReturnType<typeof useTranslations>; index: number }) {
+export function RepoCard({ repo, t, index }: { repo: typeof repos[number]; t: ReturnType<typeof useTranslations>; index: number }) {
   return (
     <motion.a
       href={repo.url}
@@ -132,7 +132,7 @@ export function OpenSource() {
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
+        transition={{ duration: 0.6, ease: "easeOut" as const }}
       >
         <div className="flex items-center justify-between mb-8">
           <h2 className="font-mono text-caption text-[#A8A29E] uppercase">
@@ -167,7 +167,7 @@ export function OpenSource() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut", delay: i * 0.04 }}
+              transition={{ duration: 0.25, ease: "easeOut" as const, delay: i * 0.04 }}
               className="overflow-hidden"
             >
               <RepoCard repo={repo} t={t} index={shown.length + i} />
