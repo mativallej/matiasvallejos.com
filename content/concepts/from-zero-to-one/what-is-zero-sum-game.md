@@ -2,7 +2,7 @@
 title: "What is zero sum game?"
 book: "from-zero-to-one"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > What is zero sum game?

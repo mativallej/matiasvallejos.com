@@ -2,7 +2,7 @@
 title: "Un gran hombre demuestra su grandeza por la forma en que trata a los pequeños"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Un gran hombre demuestra su grandeza por la forma en que trata a los pequeños

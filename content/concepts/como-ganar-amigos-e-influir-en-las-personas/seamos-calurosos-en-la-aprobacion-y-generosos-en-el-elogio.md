@@ -2,7 +2,7 @@
 title: "Seamos calurosos en la aprobacion y generosos en el elogio"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "Demuestre aprecio honrado y sincero"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Seamos calurosos en la aprobacion y generosos en el elogio. Y la genete acogera con cariño nuestras palabras, las atesorara y las repetira toda una vida, años despues de haberlas olvidado nosotros

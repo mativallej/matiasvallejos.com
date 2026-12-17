@@ -2,7 +2,7 @@
 title: "¿Un mal día es parte del proceso?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Sí, cuando describe un mal día. Conviene revisarlo si pasa a describir casi todos los días.

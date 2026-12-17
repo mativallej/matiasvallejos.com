@@ -2,7 +2,7 @@
 title: "Estamos preparados para el fracaso y listos para el éxito."
 book: "el-obstaculo-es-el-camino"
 group: "El obstaculo es el camino - Ryan Holiday"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Estamos preparados para el fracaso y listos para el éxito.

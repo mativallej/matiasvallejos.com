@@ -7,7 +7,7 @@ focused: "Enfoque en la productividad y filosofia de la mejora continua"
 bookId: 9
 cover: "/images/books/9-el-club-de-las-5-am.jpg"
 source: "Personal Development/El club de las 5 am - Robin Sharma.md"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 sections:
   - heading: ""
     items:

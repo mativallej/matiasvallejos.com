@@ -2,7 +2,7 @@
 title: "El impedimento a la acción lleva a la acción; el obstáculo en el camino se convierte en el camino"
 book: "el-obstaculo-es-el-camino"
 group: "Disciplina de la percepcion"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > "El impedimento a la acción lleva a la acción; el obstáculo en el camino se convierte en el camino" Marco Aurelio

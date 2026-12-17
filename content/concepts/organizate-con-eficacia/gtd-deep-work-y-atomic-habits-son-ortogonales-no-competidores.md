@@ -2,7 +2,7 @@
 title: "GTD, Deep Work y Atomic Habits son ortogonales, no competidores"
 book: "organizate-con-eficacia"
 group: "Organizate con eficacia - David Allen"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Cada sistema opera en una dimensión distinta del trabajo: elegir uno no reemplaza a los otros, los complementa.

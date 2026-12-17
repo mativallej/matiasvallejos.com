@@ -2,7 +2,7 @@
 title: "Tanto como anhelamos la aprobación, tememos la condena"
 book: "como-ganar-amigos-e-influir-en-las-personas"
 group: "No critiques, no condenes, ni te quejes"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Tanto como anhelamos la aprobación, tememos la condena

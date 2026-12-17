@@ -2,7 +2,7 @@
 title: "Actualizar el sistema"
 book: "organizate-con-eficacia"
 group: "Organizate con eficacia - David Allen"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 La autentica clave para garantizar la viabilidad, es la actualización del sistema, es tener una perspectiva mas elevada. La sostenibilidad, del proceso, esta determinada por la revisión semanal.

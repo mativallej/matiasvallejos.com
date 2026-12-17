@@ -2,7 +2,7 @@
 title: "Last Moving Advantage"
 book: "from-zero-to-one"
 group: "From Zero to One - Peter Thiel"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > La ventaja real se captura cuando el negocio está diseñado para flujos de

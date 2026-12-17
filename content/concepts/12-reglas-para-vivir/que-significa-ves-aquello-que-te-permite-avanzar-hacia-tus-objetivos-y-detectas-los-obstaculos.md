@@ -2,7 +2,7 @@
 title: "¿Qué significa \"ves aquello que te permite avanzar hacia tus objetivos y detectás los obstáculos\"?"
 book: "12-reglas-para-vivir"
 group: "FAQ"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > Que la percepción no es neutral: está organizada por lo que querés. Con un objetivo, el mundo se divide en lo que te acerca, lo que te bloquea y lo demás (que se vuelve invisible). Sin objetivo, nada resalta y nada importa.
@@ -19,4 +19,4 @@ Por eso la frase tiene una contracara: definir un objetivo es también aceptar q
 #### Siguiente experimento
 ¿Qué se volvería visible mañana si cambiara el objetivo que tengo puesto hoy?
 
-Sin objetivo, no hay nada que ver [Ves aquello que te permite avanzar hacia los objetivos que te has establecido y detectas los obstáculos cuando surgen en medio del camino.](/notes/12-reglas-para-vivir/ves-aquello-que-te-permite-avanzar-hacia-los-objetivos-que-te-has-establecido-y-detectas-los-obstaculos-cuando-surgen-en-medio-del-camino)
+Sin objetivo, no hay nada que ver [Ves aquello que te permite avanzar hacia los objetivos que te has establecido y detectas los obstáculos cuando surgen en medio del camino.](/notes/12-reglas-para-vivir/ves-aquello-que-te-permite-avanzar-hacia-los-objetivos-que-te-has-establecido-y-detectas-los-obstaculos-cuando-surgen)

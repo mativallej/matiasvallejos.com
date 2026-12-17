@@ -2,7 +2,7 @@
 title: "Creating a Good strategic framework"
 book: "escaping-the-build-trap"
 group: "Escaping the Build Trap - Melissa Perri"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 ---
 
 > When strategy is communicated well in an organization, product development and management are synchronized. The company strategy informs the activities of the product development teams.
@@ -10,7 +10,7 @@ syncedAt: "2026-12-16"
 Una buena estrategia de negocio implica dos trabajos en paralelo: el operacional — cómo mantenemos la operación del día a día moviéndose — y el estratégico de largo plazo — cómo la compañía alcanza sus metas y su visión a través de productos o servicios en el mercado.
 
 Los síntomas típicos cuando el framework no existe:
-- [The leadership team was prioritizing the work itself, based on what it thought was right to build rather than on feedback from customers.](/notes/escaping-the-build-trap/the-leadership-team-was-prioritizing-the-work-itself-based-on-what-it-thought-was-right-to-build-rather-than-on-feedback-from-customers)
+- [The leadership team was prioritizing the work itself, based on what it thought was right to build rather than on feedback from customers.](/notes/escaping-the-build-trap/the-leadership-team-was-prioritizing-the-work-itself-based-on-what-it-thought-was-right-to-build-rather-than-on)
 - [It’s pretty clear we’re not aligned on what our strategy is or what we want to become as a company.](/notes/escaping-the-build-trap/it-s-pretty-clear-we-re-not-aligned-on-what-our-strategy-is-or-what-we-want-to-become-as-a-company)
 
 Teniendo una visión fuerte del producto y un strategic framework alineado, el plan y la ejecución se vuelven más fáciles.

@@ -7,7 +7,7 @@ focused: "Responsabilidad personal y construcción de orden frente al caos"
 bookId: 1
 cover: "/images/books/1-12-reglas-para-vivir.jpg"
 source: "Personal Development/12 reglas para vivir.md"
-syncedAt: "2026-12-16"
+syncedAt: "2026-12-17"
 sections:
   - heading: "Extracts"
     items:
