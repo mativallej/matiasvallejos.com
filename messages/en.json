@@ -195,7 +195,7 @@
     "ctaAbout": "more about me",
     "ctaPrimary": "Discover Tegu",
     "ctaSecondary": "let's talk",
-    "tagline": "Founder @ <tegu>Tegu</tegu> — 0 to 5,020 users, bootstrapped, from Córdoba · Entrepreneur",
+    "tagline": "Founder @ <tegu>Tegu</tegu> — 0 to 5,020 users, bootstrapped, from Córdoba · Co-founder @ <docta>Docta Valley</docta> · Entrepreneur",
     "taglineWriting": "I <blog>write</blog> to understand myself — and so it's useful to someone else.",
     "intro": "For technical founders in LatAm who actually want to ship. I'm a entrepreneur — I write code, talk to users, and treat both as one discipline. Building from Córdoba is harder than from SF, and that's the unfair advantage. Currently shipping Tegu (5,020 users), Docta Valley (300+ builders), and open source (118K views on launch).",
     "aboutExtended": "Eight years writing code across startups and product teams taught me one thing: shipping beats planning. I work fast because I write small — tiny PRs, narrow scopes, fewer abstractions. The product is the source of truth, not the diagram. If we end up working together, expect honest feedback, weekly demos, and a bias toward cutting features instead of adding them."
@@ -327,9 +327,9 @@
     "spanish": "Spanish"
   },
   "Meta": {
-    "title": "Matias Vallejos — Founder of Tegu",
+    "title": "Matias Vallejos — Founder of Tegu, co-founder Docta Valley",
     "description": "Founder of Tegu and co-founder of Docta Valley. Building product from Córdoba, Argentina. I write to understand myself — and so it's useful to someone else.",
-    "ogAlt": "Matias Vallejos — Founder of Tegu",
+    "ogAlt": "Matias Vallejos — Founder of Tegu, co-founder Docta Valley",
     "identity": "I'm someone who learns how to learn, who writes to understand themselves, and who builds from confidence, not from fear. I listen, I take care of the people close to me, and I bring value to others. An identity that doesn't depend on a club, a company or applause.",
     "jobTitle": "Entrepreneur. Founder of Tegu and co-founder of Docta Valley"
   },

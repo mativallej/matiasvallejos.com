@@ -254,9 +254,11 @@ en los nueve lugares donde vive el posicionamiento: `Meta.jobTitle`, `Meta.title
 
 **Lo que queda anotado y no cierra un agente:**
 
-1. **El `<title>` no lleva el tagline.** El tagline mide 89 caracteres en inglés y 91
-   en español; el `<title>` corta a los 60. Lleva `Matias Vallejos — Founder de Tegu`,
-   33 caracteres. Si el tagline tiene que estar en el SERP, hay que acortarlo primero.
+1. **El `<title>` lleva las dos empresas, no el tagline entero.** El tagline mide 104
+   caracteres en inglés y 106 en español; el `<title>` corta a los 60. Lleva
+   `Matias Vallejos — Founder de Tegu, co-founder Docta Valley`, 58 — las dos
+   relaciones, sin los números. Meter el tagline completo ahí lo cortaría justo en el
+   dato que lo hace valer.
 2. **El 5.020 del tagline está pendiente de reconciliar.** `src/data/bip.ts:24` lo
    marca: `tegu.ar/building-in-public` publica "3.000+ usuarios registrados" y acá el
    pitch dice 5.020. Son el mismo dato en dos sitios públicos de la misma empresa, y
