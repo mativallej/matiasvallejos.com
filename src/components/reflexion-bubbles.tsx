@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "framer-motion"
 import { Link } from "@/i18n/navigation"
+import { ReflexionSwipe } from "./reflexion-swipe"
 
 export type BubbleItem = { slug: string; title: string }
 
@@ -18,6 +19,10 @@ const TINTS = [
 ]
 
 const MORE_SIZE = 148
+
+// Desde acá la sección es la pila con física; por debajo, las fichas que se deslizan
+// (`reflexion-swipe`). Es el `md` de Tailwind: las clases y el JS cortan en el mismo píxel.
+const DESKTOP_QUERY = "(min-width: 768px)"
 
 /** La agarradera: proporcional a la burbuja, chica para no competir con el texto,
  *  pero nunca por debajo de lo que se puede agarrar con el dedo. */
@@ -58,7 +63,19 @@ export function ReflexionBubbles({
   const sceneRef = useRef<HTMLDivElement>(null)
   const nodeRefs = useRef<(HTMLDivElement | null)[]>([])
   const [live, setLive] = useState(false)
+  const [desktop, setDesktop] = useState(false)
   const reduced = useReducedMotion()
+
+  // En el teléfono la física no anda: no hay ancho para que la pila entre en la
+  // escena, y el dedo que scrollea la página es el mismo que tendría que arrastrar.
+  // Ahí va el deslizador, y matter-js ni se descarga.
+  useEffect(() => {
+    const mq = window.matchMedia(DESKTOP_QUERY)
+    const apply = () => setDesktop(mq.matches)
+    apply()
+    mq.addEventListener("change", apply)
+    return () => mq.removeEventListener("change", apply)
+  }, [])
 
   const nodes: Node[] = [
     ...items.map((item, i) => ({
@@ -106,9 +123,10 @@ export function ReflexionBubbles({
    *
    * Hasta que monta —y siempre, si el sistema pide menos movimiento— se renderiza
    * la fila de siempre: sin JS la sección sigue siendo una lista de links.
+   * Sólo en desktop: en mobile esta escena está oculta y el efecto ni arranca.
    */
   useEffect(() => {
-    if (reduced) return
+    if (reduced || !desktop) return
     const scene = sceneRef.current
     if (!scene) return
 
@@ -309,83 +327,99 @@ export function ReflexionBubbles({
     }
     // Los nodos se derivan de `items`/`more`, que no cambian mientras la sección vive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced, items.length, more?.href])
+  }, [reduced, desktop, items.length, more?.href])
 
   if (nodes.length === 0) return null
+
+  const swipe = (
+    <div className="md:hidden">
+      <ReflexionSwipe
+        items={items.map((item, i) => ({ ...item, tint: TINTS[i % TINTS.length] }))}
+        more={more}
+      />
+    </div>
+  )
 
   // Sin movimiento: la fila de siempre, que es la que además se renderiza en el server.
   if (reduced) {
     return (
-      <ul className="flex flex-wrap items-center gap-y-8 pl-[42px] pt-8 pb-10">
-        {nodes.map((node, i) => (
-          <li
-            key={node.key}
-            style={{ width: node.size, height: node.size, marginLeft: -42 }}
-            className="relative shrink-0"
-          >
-            <Link
-              href={node.href}
-              style={{ zIndex: nodes.length - i }}
-              className={`group relative flex h-full w-full items-center justify-center rounded-full text-center transition-all duration-300 ${node.className}`}
+      <>
+        {swipe}
+        <ul className="hidden flex-wrap items-center gap-y-8 pl-[42px] pt-8 pb-10 md:flex">
+          {nodes.map((node, i) => (
+            <li
+              key={node.key}
+              style={{ width: node.size, height: node.size, marginLeft: -42 }}
+              className="relative shrink-0"
             >
-              {node.content}
-            </Link>
-          </li>
-        ))}
-      </ul>
+              <Link
+                href={node.href}
+                style={{ zIndex: nodes.length - i }}
+                className={`group relative flex h-full w-full items-center justify-center rounded-full text-center transition-all duration-300 ${node.className}`}
+              >
+                {node.content}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </>
     )
   }
 
   return (
-    <div
-      ref={sceneRef}
-      // `touch-pan-y` deja que el dedo scrollee la página sobre la sección.
-      className="relative mt-6 h-[300px] w-full touch-pan-y overflow-hidden md:h-[360px]"
-    >
-      {nodes.map((node, i) => (
-        // La agarradera es hermana del link, no hija: así no hay nada que anular ni
-        // que interceptar, porque apretarla nunca fue apretar el link. El que mueve
-        // la física es este contenedor; adentro, cada uno en lo suyo.
-        <div
-          key={node.key}
-          ref={(el) => {
-            nodeRefs.current[i] = el
-          }}
-          style={{
-            width: node.size,
-            height: node.size,
-            // Antes del primer frame se esconden arriba, fuera de cuadro, para que
-            // no se vean amontonadas en la esquina mientras arranca el motor.
-            transform: `translate(0px, ${-node.size - 80}px)`,
-            opacity: live ? 1 : 0,
-          }}
-          className="absolute left-0 top-0 transition-opacity duration-300"
-        >
-          <Link
-            href={node.href}
-            className={`group flex h-full w-full cursor-pointer select-none items-center justify-center rounded-full text-center ${node.className}`}
-          >
-            {node.content}
-          </Link>
-
-          {/* Montada sobre el borde de abajo, mitad adentro y mitad afuera: se apoya
-              en el contorno en vez de taparle el texto. El piso de la escena deja el
-              aire necesario para que no la corte. */}
-          <span
-            data-drag-handle=""
-            aria-hidden="true"
-            style={{
-              width: handleSize(node.size),
-              height: handleSize(node.size),
-              left: "50%",
-              top: "100%",
+    <>
+      {swipe}
+      <div
+        ref={sceneRef}
+        // `touch-pan-y` deja que el dedo scrollee la página sobre la sección (una tablet
+        // ya cae de este lado del corte).
+        className="relative mt-6 hidden h-[360px] w-full touch-pan-y overflow-hidden md:block"
+      >
+        {nodes.map((node, i) => (
+          // La agarradera es hermana del link, no hija: así no hay nada que anular ni
+          // que interceptar, porque apretarla nunca fue apretar el link. El que mueve
+          // la física es este contenedor; adentro, cada uno en lo suyo.
+          <div
+            key={node.key}
+            ref={(el) => {
+              nodeRefs.current[i] = el
             }}
-            className="absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab select-none items-center justify-center rounded-full border border-[#3D3935] bg-[#12100E] text-[#8A857F] shadow-lg shadow-black/50 transition-colors duration-200 hover:border-[#FB923C]/70 hover:text-[#FB923C] active:cursor-grabbing"
+            style={{
+              width: node.size,
+              height: node.size,
+              // Antes del primer frame se esconden arriba, fuera de cuadro, para que
+              // no se vean amontonadas en la esquina mientras arranca el motor.
+              transform: `translate(0px, ${-node.size - 80}px)`,
+              opacity: live ? 1 : 0,
+            }}
+            className="absolute left-0 top-0 transition-opacity duration-300"
           >
-            <GripIcon />
-          </span>
-        </div>
-      ))}
-    </div>
+            <Link
+              href={node.href}
+              className={`group flex h-full w-full cursor-pointer select-none items-center justify-center rounded-full text-center ${node.className}`}
+            >
+              {node.content}
+            </Link>
+
+            {/* Montada sobre el borde de abajo, mitad adentro y mitad afuera: se apoya
+                en el contorno en vez de taparle el texto. El piso de la escena deja el
+                aire necesario para que no la corte. */}
+            <span
+              data-drag-handle=""
+              aria-hidden="true"
+              style={{
+                width: handleSize(node.size),
+                height: handleSize(node.size),
+                left: "50%",
+                top: "100%",
+              }}
+              className="absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab select-none items-center justify-center rounded-full border border-[#3D3935] bg-[#12100E] text-[#8A857F] shadow-lg shadow-black/50 transition-colors duration-200 hover:border-[#FB923C]/70 hover:text-[#FB923C] active:cursor-grabbing"
+            >
+              <GripIcon />
+            </span>
+          </div>
+        ))}
+      </div>
+    </>
   )
 }
