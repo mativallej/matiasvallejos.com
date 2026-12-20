@@ -17,8 +17,9 @@ import { Library } from "@/components/library"
 import { NotesIndex } from "@/components/notes-index"
 import { Footer } from "@/components/footer"
 
-const ShipStatus = dynamic(() =>
-  import("@/components/ship-status").then((m) => m.ShipStatus),
+// La puerta a /building-in-public: solo en la home y solo mientras se ve el hero.
+const BipLauncher = dynamic(() =>
+  import("@/components/bip-launcher").then((m) => m.BipLauncher),
 )
 import { JsonLd } from "@/components/json-ld"
 import { pressItemListSchema, profilePageSchema } from "@/lib/schema"
@@ -144,7 +145,7 @@ export default async function Page({
       <Contact />
       <Mantra />
       <Footer />
-      <ShipStatus />
+      <BipLauncher />
     </main>
   )
 }

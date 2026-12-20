@@ -1,3 +1,5 @@
+import { STARSHIP_BODY, STARSHIP_FLAME } from "./starship"
+
 /**
  * Los mini-gráficos de la card de /building-in-public.
  *
@@ -45,7 +47,7 @@ const PEN =
 /** Los íconos de los tiles sin logo propio (de Octicons, como el resto del sitio). */
 const X_MARK = "M12.601 0.769h2.453l-5.36 6.127L16 15.231h-4.937l-3.867-5.056-4.425 5.056H0.316l5.733-6.553L0 0.769h5.063l3.495 4.621ZM11.74 13.763h1.359L4.324 2.16H2.865Z"
 
-export const ICON_PATHS = { github: GITHUB_MARK, pen: PEN, x: X_MARK }
+export const ICON_PATHS = { github: GITHUB_MARK, pen: PEN, x: X_MARK, ship: STARSHIP_BODY + STARSHIP_FLAME }
 
 export type Box = {
   /** Ancho y alto del lienzo, en las unidades del viewBox. */
