@@ -40,6 +40,8 @@ export type BipSnapshot = {
     spark: number[]
   }
   docta: { builders: number; stamp: Stamp }
+  /** X: visualizaciones totales, las del post récord y seguidores. */
+  x: { views: number; topPost: number; followers: number; stamp: Stamp }
   github: {
     stars: number
     forks: number
@@ -144,6 +146,12 @@ export const getBipSnapshot = cache(async (): Promise<BipSnapshot> => {
     docta: {
       builders: bip.doctaValleyBuilders.value,
       stamp: stamp(bip.doctaValleyBuilders.measuredAt),
+    },
+    x: {
+      views: bip.reach.value.views,
+      topPost: bip.reach.value.topPost,
+      followers: bip.reach.value.followers,
+      stamp: stamp(bip.reach.measuredAt),
     },
     github: {
       stars: github.totalStars,

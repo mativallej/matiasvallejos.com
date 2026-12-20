@@ -111,16 +111,18 @@ export function Stories({
     io.observe(frame)
     const vis = () => setTabHidden(document.hidden)
     const share = (e: Event) => setSharing(!!(e as CustomEvent<boolean>).detail)
-    // El play de una historia la vuelve a contar desde el principio, barra incluida.
+    // El play de una historia reinicia su barra: hay que darle tiempo a verlo.
     const replay = () => setReplays((n) => n + 1)
     document.addEventListener("visibilitychange", vis)
     window.addEventListener("bip:share", share)
     window.addEventListener("bip:replay", replay)
+    window.addEventListener("bip:project", replay)
     return () => {
       io.disconnect()
       document.removeEventListener("visibilitychange", vis)
       window.removeEventListener("bip:share", share)
       window.removeEventListener("bip:replay", replay)
+      window.removeEventListener("bip:project", replay)
     }
   }, [])
 

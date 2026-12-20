@@ -2,19 +2,19 @@ import Image from "next/image"
 import { Link } from "@/i18n/navigation"
 import { type BipSnapshot, type Stamp } from "@/lib/bip-snapshot"
 import { ICON_PATHS, VIZ } from "./viz"
-import { CountUp, LiveAuditorium, LiveBook, LiveRepoSky, LiveSparkline } from "./live"
+import { CountUp, LiveAuditorium, LiveBook, LiveFollowers, LiveReach, LiveRepoSky, LiveSparkline } from "./live"
 
 /**
- * La portada de las stories de /building-in-public: todo lo que hago, en cuatro
+ * La portada de las stories de /building-in-public: todo lo que hago, en seis
  * tiles. Cada tile abre su historia.
  *
- * **Matías, no Tegu.** Tegu es un producto entre otros: los cuatro tiles pesan lo
- * mismo — dos productos, el código abierto y la escritura — y cada uno lleva su
- * número y su forma. Nada más: el detalle está en su historia. Entra entero en un
- * teléfono sin scrollear.
+ * **Matías, no Tegu.** Tegu es un producto entre otros: los seis tiles pesan lo
+ * mismo — dos productos, el código abierto, la escritura y X (visualizaciones y
+ * seguidores) — y cada uno lleva su número y su forma. Nada más: el detalle está en
+ * su historia. Entra entero en un teléfono sin scrollear.
  *
  * Es también lo que se comparte: la imagen de `/api/bip-card` dibuja estos mismos
- * cuatro tiles, con los mismos gráficos (`./viz`), a partir del mismo snapshot.
+ * seis tiles, con los mismos gráficos (`./viz`), a partir del mismo snapshot.
  */
 
 export type CardLabels = {
@@ -27,6 +27,8 @@ export type CardLabels = {
   thisMonth: string
   stale: string
   writing: string
+  views: string
+  followers: string
 }
 
 const nfFor = (locale: string) => new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US")
@@ -79,13 +81,13 @@ function Tile({
           {internal ? "↗" : "→"}
         </span>
       </div>
-      <div className="mt-2.5 font-serif text-[32px] leading-none tabular-nums text-[#FAFAF9] md:text-[40px]">
+      <div className="mt-2 font-serif text-[30px] leading-none tabular-nums text-[#FAFAF9] md:text-[40px]">
         {value}
       </div>
       <div className="mt-1.5 font-mono text-[11px] uppercase leading-tight tracking-[0.06em] text-[#A8A29E]">
         {label}
       </div>
-      <div className="mt-3 flex flex-1 items-end">{viz}</div>
+      <div className="mt-2.5 flex flex-1 items-end">{viz}</div>
       <StaleMark stamp={stamp} labels={labels} />
     </>
   )
@@ -130,13 +132,13 @@ export function LineKey() {
 
 export function StatCard({ data, locale, labels }: { data: BipSnapshot; locale: string; labels: CardLabels }) {
   const nf = nfFor(locale)
-  const { tegu, docta, github, writing } = data
-  const vizBox = { width: 160, height: 56, fluid: true } as const
+  const { tegu, docta, github, writing, x } = data
+  const vizBox = { width: 160, height: 46, fluid: true } as const
   const repos = github.byRepo.slice(0, 6)
   const thisMonth = writing.monthly.at(-1)?.added ?? 0
 
   return (
-    <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+    <div className="grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
       <Tile
         name="Tegu"
         icon={<Logo src="/images/projects/tegu/logo-green.webp" />}
@@ -205,6 +207,35 @@ export function StatCard({ data, locale, labels }: { data: BipSnapshot; locale: 
         }
         labels={labels}
         delay={210}
+      />
+      <Tile
+        name="@mativallej_"
+        icon={<Glyph d={ICON_PATHS.x} />}
+        href="#views"
+        value={<CountUp value={x.views} locale={locale} delay={280} compact prefix="+" />}
+        label={labels.views}
+        viz={<LiveReach views={x.views} top={x.topPost} label={`+${nf.format(x.views)} ${labels.views}`} {...vizBox} />}
+        stamp={x.stamp}
+        labels={labels}
+        delay={280}
+      />
+      <Tile
+        name="@mativallej_"
+        icon={<Glyph d={ICON_PATHS.x} />}
+        href="#followers"
+        value={<CountUp value={x.followers} locale={locale} delay={350} />}
+        label={labels.followers}
+        viz={
+          <LiveFollowers
+            count={x.followers}
+            face="/images/me-face.webp"
+            label={`${nf.format(x.followers)} ${labels.followers}`}
+            {...vizBox}
+          />
+        }
+        stamp={x.stamp}
+        labels={labels}
+        delay={350}
       />
     </div>
   )

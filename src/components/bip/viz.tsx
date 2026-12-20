@@ -19,6 +19,12 @@
  * color fallaba el validador (el oro y el verde de la paleta quedan a ΔE 8).
  */
 
+/**
+ * El ritmo de todas las animaciones de la página, el 3D incluido: un segundo de
+ * animación dura 1/PACE de reloj. Con 1 iban demasiado rápido.
+ */
+export const PACE = 0.62
+
 export const VIZ = {
   accent: "#FB923C",
   accentSoft: "#FDBA74",
@@ -37,7 +43,9 @@ const PEN =
   "M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.762a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"
 
 /** Los íconos de los tiles sin logo propio (de Octicons, como el resto del sitio). */
-export const ICON_PATHS = { github: GITHUB_MARK, pen: PEN }
+const X_MARK = "M12.601 0.769h2.453l-5.36 6.127L16 15.231h-4.937l-3.867-5.056-4.425 5.056H0.316l5.733-6.553L0 0.769h5.063l3.495 4.621ZM11.74 13.763h1.359L4.324 2.16H2.865Z"
+
+export const ICON_PATHS = { github: GITHUB_MARK, pen: PEN, x: X_MARK }
 
 export type Box = {
   /** Ancho y alto del lienzo, en las unidades del viewBox. */
@@ -72,7 +80,8 @@ const easeInOut = (x: number) => {
 /** Se pasa un poco y vuelve: el "pop" de algo que aparece. */
 const easeOutBack = (x: number) => {
   const p = clamp01(x)
-  const c1 = 1.70158
+  // Un rebote chico: con el clásico (1,70) todo "saltaba" al aparecer.
+  const c1 = 0.6
   return 1 + (c1 + 1) * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2)
 }
 const f = (n: number) => n.toFixed(2)
@@ -90,12 +99,28 @@ function rng(seed: number) {
 
 /* ───────────────────────────── sparkline acumulada ──────────────────────────── */
 
-export function Sparkline({ values, t = null, ...box }: Box & { values: number[] }) {
+export function Sparkline({
+  values,
+  ahead = [],
+  p = null,
+  t = null,
+  ...box
+}: Box & {
+  values: number[]
+  /** La proyección: los totales de los meses que vienen, a este ritmo. */
+  ahead?: number[]
+  /** Segundos desde que se pidió proyectar (`null`: sin proyección). */
+  p?: number | null
+}) {
   const { width: W, height: H, k = 1 } = box
   if (values.length < 2) return null
   const pad = { t: 6 * k, r: 6 * k, b: 1 * k, l: 0 }
-  const max = Math.max(...values, 1)
-  const x = (i: number) => pad.l + (i / (values.length - 1)) * (W - pad.l - pad.r)
+  // Proyectar es alejar la cámara: la curva real se corre a la izquierda y el
+  // futuro entra por la derecha, punteado.
+  const zoom = p !== null && ahead.length ? easeInOut(p / 1.4) : 0
+  const n = values.length - 1 + ahead.length * zoom
+  const max = Math.max(...values, ...(zoom ? ahead.map((v) => values.at(-1)! + (v - values.at(-1)!) * zoom) : []), 1)
+  const x = (i: number) => pad.l + (i / n) * (W - pad.l - pad.r)
   const y = (v: number) => pad.t + (1 - v / max) * (H - pad.t - pad.b)
   const line = values.map((v, i) => `${i ? "L" : "M"}${f(x(i))},${f(y(v))}`).join(" ")
   const area = `${line} L${f(x(values.length - 1))},${H - pad.b} L${x(0)},${H - pad.b} Z`
@@ -104,7 +129,16 @@ export function Sparkline({ values, t = null, ...box }: Box & { values: number[]
   const live = t !== null
   const draw = live ? easeOut(t / 1.2) : 1
   // El punto final late: el número sigue moviéndose, es "en vivo".
-  const ping = live && draw >= 1 ? ((t - 1.2) % 2.2) / 2.2 : -1
+  const ping = live && draw >= 1 && !zoom ? ((t - 1.2) % 2.2) / 2.2 : -1
+  const reach = p !== null ? easeOut((p - 1.2) / 2.2) : 0
+  const future = zoom
+    ? [values.length - 1, ...ahead.map((_, i) => values.length + i)].map((i, j) => [
+        x(i),
+        y(j ? ahead[j - 1] : values.at(-1)!),
+      ])
+    : []
+  const futurePath = future.map(([a, b], i) => `${i ? "L" : "M"}${f(a)},${f(b)}`).join(" ")
+  const tip = future.length ? future[Math.min(future.length - 1, Math.round(reach * (future.length - 1)))] : null
 
   return (
     <svg {...svgProps(box)}>
@@ -121,6 +155,22 @@ export function Sparkline({ values, t = null, ...box }: Box & { values: number[]
         strokeDasharray="1 1"
         strokeDashoffset={1 - draw}
       />
+      {zoom > 0 && (
+        <g>
+          <line x1={ex} x2={ex} y1={pad.t} y2={H - pad.b} stroke={VIZ.muted} strokeWidth={1 * k} />
+          <path
+            d={futurePath}
+            fill="none"
+            stroke={VIZ.accentSoft}
+            strokeOpacity={0.75}
+            strokeWidth={1.6 * k}
+            strokeDasharray={`${3 * k} ${3 * k}`}
+            strokeLinecap="round"
+            style={{ clipPath: `inset(0 ${f((1 - reach) * 100)}% 0 0)` }}
+          />
+          {tip && reach > 0 && <circle cx={tip[0]} cy={tip[1]} r={3 * k} fill={VIZ.accentSoft} />}
+        </g>
+      )}
       {ping >= 0 && (
         <circle cx={ex} cy={ey} r={(4 + 9 * ping) * k} fill={VIZ.accent} fillOpacity={0.35 * (1 - ping)} />
       )}
@@ -488,7 +538,7 @@ export function RepoSky({
 
 /* ──────────────────────────────── el libro ─────────────────────────────────── */
 
-const BOOK = { open: 0.7, first: 0.8, perLine: 0.26 }
+const BOOK = { open: 0.7, first: 0.8, perLine: 0.42 }
 
 /** Un renglón manuscrito: una onda irregular, siempre la misma para el mismo índice. */
 function scribble(x0: number, len: number, y: number, amp: number, seed: number, W: number) {
@@ -627,6 +677,130 @@ export function Book({
           <rect x={f(-pw / 2)} y={f(-pw * 1.7 - pw * 0.9)} width={f(pw)} height={f(pw * 0.6)} fill={VIZ.accentSoft} />
         </g>
       )}
+    </svg>
+  )
+}
+
+/* ──────────────────────────── X: las visualizaciones ─────────────────────────── */
+
+/** Cuántas visualizaciones vale un punto. */
+export const VIEWS_PER_DOT = 50_000
+
+/**
+ * El alcance en X como una espiral de puntos que sale de un centro: un punto cada
+ * 50.000 visualizaciones. Los naranjas son la parte del post récord.
+ */
+export function Reach({
+  views,
+  top = 0,
+  t = null,
+  ...box
+}: Box & { views: number; top?: number }) {
+  const { width: W, height: H, k = 1 } = box
+  const n = Math.max(1, Math.round(views / VIEWS_PER_DOT))
+  const hot = Math.round(top / VIEWS_PER_DOT)
+  const live = t !== null
+  const cx = W / 2
+  const cy = H / 2
+  const rx = W / 2 - 3 * k
+  const ry = H / 2 - 3 * k
+  const dots = Array.from({ length: n }, (_, i) => {
+    const r = Math.sqrt((i + 0.6) / n)
+    const a = i * 2.39996
+    return { x: cx + Math.cos(a) * r * rx, y: cy + Math.sin(a) * r * ry, i }
+  })
+  // Una onda sale del centro cada 3,2 s.
+  const wave = live && t > 2.4 ? ((t - 2.4) % 3.2) / 3.2 : -1
+  const dot = Math.max(1.3 * k, (Math.min(rx, ry) / Math.sqrt(n)) * 0.5)
+  return (
+    <svg {...svgProps(box)}>
+      {wave >= 0 && (
+        <ellipse
+          cx={cx}
+          cy={cy}
+          rx={f(rx * easeOut(wave))}
+          ry={f(ry * easeOut(wave))}
+          fill="none"
+          stroke={VIZ.accent}
+          strokeOpacity={0.45 * (1 - wave)}
+          strokeWidth={1 * k}
+        />
+      )}
+      {dots.map((d) => {
+        const p = live ? easeOut((t - 0.3 - (d.i / n) * 2) / 0.5) : 1
+        if (p <= 0) return null
+        const isHot = d.i < hot
+        return (
+          <circle
+            key={d.i}
+            cx={f(cx + (d.x - cx) * p)}
+            cy={f(cy + (d.y - cy) * p)}
+            r={f(dot * (isHot ? 1.25 : 1))}
+            fill={isHot ? VIZ.accent : VIZ.accentSoft}
+            fillOpacity={isHot ? 1 : 0.55}
+          />
+        )
+      })}
+      <circle cx={cx} cy={cy} r={f(dot * 1.9)} fill={VIZ.accent} />
+    </svg>
+  )
+}
+
+/* ───────────────────────────── X: los seguidores ────────────────────────────── */
+
+/** Cuántos seguidores vale un punto. */
+export const FOLLOWERS_PER_DOT = 50
+
+/**
+ * Los seguidores como órbitas alrededor de una cara (la pone el que lo usa, encima,
+ * en el centro): un punto cada 50. Entran de a uno y después giran despacio.
+ */
+export function Followers({ count, t = null, ...box }: Box & { count: number }) {
+  const { width: W, height: H, k = 1 } = box
+  const n = Math.max(1, Math.round(count / FOLLOWERS_PER_DOT))
+  const live = t !== null
+  const cx = W / 2
+  const cy = H / 2
+  const face = Math.min(W, H) * 0.2
+  const rings = [0.45, 0.72, 1]
+  const weights = rings.map((r) => r)
+  const sum = weights.reduce((a, b) => a + b, 0)
+  const counts = weights.map((w) => Math.round((n * w) / sum))
+  counts[2] += n - counts.reduce((a, b) => a + b, 0)
+  const maxR = { x: W / 2 - 3 * k, y: H / 2 - 3 * k }
+  const minR = face * 1.35
+  let idx = 0
+  const dots: { x: number; y: number; i: number }[] = []
+  rings.forEach((r, j) => {
+    const rx = minR + (maxR.x - minR) * r
+    const ry = minR * 0.8 + (maxR.y - minR * 0.8) * r
+    const spin = live ? t * (0.12 - j * 0.03) * (j % 2 ? -1 : 1) : 0
+    for (let i = 0; i < counts[j]; i++) {
+      const a = (i / counts[j]) * Math.PI * 2 + j * 0.7 + spin
+      dots.push({ x: cx + Math.cos(a) * rx, y: cy + Math.sin(a) * ry, i: idx++ })
+    }
+  })
+  const dot = Math.max(1, 1.3 * k)
+  return (
+    <svg {...svgProps(box)}>
+      {rings.map((r, j) => (
+        <ellipse
+          key={j}
+          cx={cx}
+          cy={cy}
+          rx={f(minR + (maxR.x - minR) * r)}
+          ry={f(minR * 0.8 + (maxR.y - minR * 0.8) * r)}
+          fill="none"
+          stroke={VIZ.grid}
+          strokeWidth={0.8 * k}
+        />
+      ))}
+      {dots.map((d) => {
+        const p = live ? easeOutBack((t - 0.4 - (d.i / n) * 2.2) / 0.5) : 1
+        if (p <= 0) return null
+        return <circle key={d.i} cx={f(d.x)} cy={f(d.y)} r={f(dot * p)} fill={VIZ.accent} />
+      })}
+      <circle cx={cx} cy={cy} r={f(face + 1.5 * k)} fill={VIZ.accent} />
     </svg>
   )
 }

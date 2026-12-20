@@ -137,7 +137,13 @@
     "osCta": "ver en GitHub",
     "pieces": "piezas publicadas",
     "jobs": "trabajos",
-    "buildersShort": "builders",
+    "project": "proyectar a este ritmo",
+    "views": "visualizaciones",
+    "xFollowers": "seguidores",
+    "topPost": "en un solo post",
+    "xCta": "ver en X",
+    "aheadLabel": "~{n} trabajos · {month}",
+    "buildersShort": "builders y founders",
     "followers": "seguidores",
     "stale": "desactualizado",
     "writing": "Escritura",
@@ -156,8 +162,7 @@
     "play": "reproducir",
     "slideOf": "{n} de {total}",
     "caseCta": "ver caso",
-    "readCta": "leer todo",
-    "replay": "ver crecer de nuevo"
+    "readCta": "leer todo"
   },
   "ConceptPage": {
     "back": "volver al libro",

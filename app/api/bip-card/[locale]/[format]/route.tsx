@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og"
 import { getTranslations } from "next-intl/server"
 import { routing } from "@/i18n/routing"
 import { getBipSnapshot, type Stamp } from "@/lib/bip-snapshot"
-import { Auditorium, Book, ICON_PATHS, RepoSky, Sparkline, VIZ, repoSkyLabels } from "@/components/bip/viz"
+import { Auditorium, Book, Followers, ICON_PATHS, Reach, RepoSky, Sparkline, VIZ, repoSkyLabels } from "@/components/bip/viz"
 
 /**
  * La card de /building-in-public como PNG, para compartir en Instagram.
@@ -37,8 +37,8 @@ const FORMATS = {
     eyebrow: 22,
     gap: 64,
     s: 0.96,
-    /** Alto de los gráficos: sin leyendas ni fechas, el tile es número y gráfico. */
-    viz: 330,
+    /** Alto de los gráficos: seis tiles en tres filas, número y gráfico. */
+    viz: 150,
   },
   post: {
     w: 1080,
@@ -51,7 +51,7 @@ const FORMATS = {
     eyebrow: 19,
     gap: 40,
     s: 0.8,
-    viz: 235,
+    viz: 118,
   },
 } as const
 
@@ -100,7 +100,11 @@ export async function GET(
   ])
   const [stix, stixBold, mono, monoMedium, avatar, teguLogo, doctaLogo] = files
   const nf = new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US")
-  const { tegu, docta, github, writing } = data
+  const { tegu, docta, github, writing, x } = data
+  const compact = new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US", {
+    notation: "compact",
+    maximumFractionDigits: 1,
+  })
 
   // Medidas de un tile, escaladas por formato.
   const tileW = (F.w - F.pad * 2 - 24) / 2
@@ -118,7 +122,7 @@ export async function GET(
   }: {
     name: string
     icon: React.ReactNode
-    value: number
+    value: string
     label: string
     viz: React.ReactNode
     stamp?: Stamp
@@ -152,14 +156,14 @@ export async function GET(
       </div>
       <div
         style={{
-          marginTop: 26 * s,
+          marginTop: 20 * s,
           fontFamily: SERIF,
-          fontSize: 112 * s,
+          fontSize: 96 * s,
           lineHeight: 1,
           color: INK.primary,
         }}
       >
-        {nf.format(value)}
+        {value}
       </div>
       <div
         style={{
@@ -173,7 +177,7 @@ export async function GET(
       >
         {label}
       </div>
-      <div style={{ display: "flex", flexGrow: 1, alignItems: "flex-end", marginTop: 28 * s, minHeight: vizH }}>
+      <div style={{ display: "flex", flexGrow: 1, alignItems: "flex-end", marginTop: 22 * s, minHeight: vizH }}>
         {viz}
       </div>
       {/* Sin leyendas ni fechas: un número manual solo dice algo si pasó los 45 días. */}
@@ -216,7 +220,7 @@ export async function GET(
       key="tegu"
       name="Tegu"
       icon={logo(png(teguLogo))}
-      value={tegu.users}
+      value={nf.format(tegu.users)}
       label={t("registered")}
       viz={tegu.spark.length > 1 ? <Sparkline values={tegu.spark} {...vizBox} /> : null}
       stamp={tegu.stamp}
@@ -225,7 +229,7 @@ export async function GET(
       key="docta"
       name="Docta Valley"
       icon={logo(png(doctaLogo))}
-      value={docta.builders}
+      value={nf.format(docta.builders)}
       label={t("buildersShort")}
       viz={<Auditorium count={docta.builders} per={10} {...vizBox} />}
       stamp={docta.stamp}
@@ -234,7 +238,7 @@ export async function GET(
       key="os"
       name="Open source"
       icon={glyph(ICON_PATHS.github)}
-      value={github.stars}
+      value={nf.format(github.stars)}
       label={t("stars")}
       viz={
         // next/og no escribe texto dentro de un SVG: los nombres de las estrellas van
@@ -286,9 +290,44 @@ export async function GET(
       key="writing"
       name={t("writing")}
       icon={glyph(ICON_PATHS.pen)}
-      value={writing.pieces}
+      value={nf.format(writing.pieces)}
       label={t("pieces")}
       viz={<Book count={writing.pieces} highlight={thisMonth} {...vizBox} />}
+    />,
+    <Tile
+      key="views"
+      name="@mativallej_"
+      icon={glyph(ICON_PATHS.x)}
+      value={`+${compact.format(x.views)}`}
+      label={t("views")}
+      viz={<Reach views={x.views} top={x.topPost} {...vizBox} />}
+      stamp={x.stamp}
+    />,
+    <Tile
+      key="followers"
+      name="@mativallej_"
+      icon={glyph(ICON_PATHS.x)}
+      value={nf.format(x.followers)}
+      label={t("xFollowers")}
+      viz={
+        // La cara va encima del centro de las órbitas, como en la página.
+        <div style={{ display: "flex", position: "relative", width: inner, height: vizH }}>
+          <Followers count={x.followers} {...vizBox} />
+          <img
+            src={png(avatar)}
+            width={vizH * 0.4}
+            height={vizH * 0.4}
+            style={{
+              position: "absolute",
+              left: inner / 2 - vizH * 0.2,
+              top: vizH / 2 - vizH * 0.2,
+              borderRadius: 999,
+            }}
+            alt=""
+          />
+        </div>
+      }
+      stamp={x.stamp}
     />,
   ]
 
@@ -344,6 +383,12 @@ export async function GET(
             {tiles[2]}
             <div style={{ width: 24 }} />
             {tiles[3]}
+          </div>
+          <div style={{ height: 24 }} />
+          <div style={{ display: "flex", flexGrow: 1 }}>
+            {tiles[4]}
+            <div style={{ width: 24 }} />
+            {tiles[5]}
           </div>
         </div>
 
