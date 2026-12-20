@@ -1,7 +1,7 @@
 /**
  * Una Starship de frente, en un viewBox de 16: el cuerpo con sus cuatro aletas y la
- * llama aparte, para poder pintarla de otro color. Vive sola para que la home pueda
- * usarla sin cargar el resto de `viz.tsx`.
+ * llama aparte, para poder pintarla de otro color. La usa el lanzador de la home
+ * (`bip-launcher.tsx`).
  */
 export const STARSHIP_BODY =
   "M8 .5C9.3 1.6 9.9 3.2 9.9 5v7.5H6.1V5C6.1 3.2 6.7 1.6 8 .5Z" +
