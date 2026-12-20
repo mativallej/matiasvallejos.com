@@ -15,8 +15,8 @@ const OPEN_SIZE = 77
 const EDGE_PADDING = 24 // distance from the actual viewport edge
 const EDGE_BAND = 80 // how thick the spawn band is from the edge
 const MOBILE_BREAKPOINT = 768
-// Reserve the bottom band entirely — the ShipStatus widget (bottom-6 right-6,
-// ~200×200) lives there and the flag should never sit on top of it.
+// Reserve the bottom band entirely — the BipLauncher (bottom-6 right-6,
+// ~112×112, home hero only) lives there and the flag should never sit on top of it.
 const BOTTOM_RESERVED = 240
 
 type Edge = "top" | "right" | "left"
@@ -29,7 +29,7 @@ function pickEdgePosition(): { x: number; y: number } {
 
   const innerBandStart = EDGE_PADDING
   const innerBandEnd = EDGE_PADDING + EDGE_BAND
-  // Vertical range for side edges: avoid the bottom band reserved for ShipStatus.
+  // Vertical range for side edges: avoid the bottom band reserved for BipLauncher.
   const sideYRange = Math.max(
     0,
     h - COLLAPSED_SIZE - EDGE_PADDING - BOTTOM_RESERVED,

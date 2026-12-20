@@ -5,7 +5,6 @@ import dynamic from "next/dynamic"
 import Image from "next/image"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { SocialLinks } from "./social-links"
 import { WordPile } from "./word-pile"
 import type { BadgeCopy } from "./badge-texture"
 
@@ -134,8 +133,9 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
 
            `items-end` apoya las dos paredes en el piso de la franja.
 
-           En el telefono la grilla no existe: el canvas va a lo ancho y la pared
-           entera va abajo, que es donde entra. */
+           En el telefono no hay pared: el canvas va a lo ancho y queda solo la
+           credencial. Los ladrillos ahi eran diez filas de pildoras abajo del badge,
+           y se veian raros. */
         <div
           className={`relative w-full ${height} ${
             variant === "home"
@@ -155,14 +155,14 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
         </div>
       )}
 
-      {/* En el telefono el muro va abajo, acotado: a 343px de ancho la lista entera
-          son diez filas de pildoras y se come la pantalla. */}
-      {variant === "home" && (
-        <WordPile limit={24} className="mb-5 px-2 md:hidden" />
-      )}
-
-      {/* La pista y el credito quedan pegados al canvas: hablan de el. */}
-      <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
+      {/* La pista y el credito quedan pegados al canvas: hablan de el. En el telefono
+          suben sobre la franja vacia de abajo del canvas, donde la credencial no
+          cuelga: sin eso quedaba un hueco de ~110px entre la credencial y la pista. */}
+      <div
+        className={`flex flex-wrap items-center justify-center gap-x-4 gap-y-2 ${
+          mode === "static" ? "" : "relative z-[1] -mt-20 md:mt-0"
+        }`}
+      >
         {mode !== "static" && (
           <span className="font-mono text-micro uppercase text-[#8A857F]">
             {t("hint")}
@@ -178,14 +178,14 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
         </a>
       </div>
 
-      {/* Las dos salidas y las redes, con la misma forma que el par de /about: la
-          historia es la principal y el contacto la otra.
+      {/* Las dos salidas, con la misma forma que el par de /about: la historia es la
+          principal y el contacto la otra. Sin redes: ya estan en el footer.
 
           Solo en la home. En /about la credencial cuelga al lado de una cabecera que
           ya tiene sus dos CTA y sus redes, y "mi historia" ahi seria un link a la
           pagina en la que ya estas. */}
       {variant === "home" && (
-        <div className="mt-6 flex flex-col items-center gap-5">
+        <div className="mt-6 flex justify-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/about"
@@ -212,7 +212,6 @@ export function BadgeSection({ variant = "home" }: { variant?: "home" | "page" }
               </span>
             </a>
           </div>
-          <SocialLinks delay={0} />
         </div>
       )}
     </div>
