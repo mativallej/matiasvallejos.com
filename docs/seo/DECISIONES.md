@@ -724,3 +724,18 @@ estas cifras cuentan como "ya en el sitio o en este archivo" y un agente puede u
 invertido, y `tegu.ar` publica `facturado_total` **$400.000** (pesos). Se cita con la
 frase del Wrapped o no se usa. Lo que tiene fuente viva (stars de GitHub, artículos y
 palabras, trabajos de Tegu) sigue saliendo de su fuente, no de esta tabla.
+
+<a id="x-2026-12-20"></a>
+
+### ✅ X: 4.630 seguidores y +3,5 M de visualizaciones
+
+Matías, el 2026-12-20: *"en Twitter llegué a 4.630 seguidores"*, *"más de 3.5 millones
+de visualizaciones en total"*, *"principalmente me he movido por Twitter"*. Cuadra con
+lo medido en mayo (`src/data/bip.ts`: 4.220 seguidores × 831 impresiones por
+seguidor ≈ 3,5 M). Van a `bip.reach` con fecha 2026-12-20 y la primera pantalla de
+`/building-in-public` pasa a seis tiles: los cuatro de antes más visualizaciones y
+seguidores en X. El récord de un solo post (374.829) ya estaba publicado en
+`/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`.
+
+**Lo que no entra todavía:** Instagram (*"en Instagram subí 300 seguidores"*: no dice
+si son 300 nuevos o 300 en total) y TikTok (dijo que tiene cuenta, sin número).

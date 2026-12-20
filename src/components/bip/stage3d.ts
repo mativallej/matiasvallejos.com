@@ -1,4 +1,5 @@
 import {
+  AdditiveBlending,
   BoxGeometry,
   BufferAttribute,
   BufferGeometry,
@@ -21,6 +22,7 @@ import {
   Object3D,
   PerspectiveCamera,
   PlaneGeometry,
+  RepeatWrapping,
   Points,
   PointsMaterial,
   RingGeometry,
@@ -37,7 +39,7 @@ import {
   type Material,
   type Texture,
 } from "three"
-import { starSky } from "./viz"
+import { FOLLOWERS_PER_DOT, PACE, VIEWS_PER_DOT, starSky } from "./viz"
 
 /**
  * Las escenas 3D de las stories de /building-in-public.
@@ -65,6 +67,15 @@ export type StageData = {
   pages: { title: string; fresh: boolean }[]
   /** La imagen para compartir (historia 9:16). */
   card: string
+  /** La proyección de la curva de Tegu, a este ritmo, y su etiqueta. */
+  ahead: number[]
+  aheadLabel: string
+  /** X: visualizaciones totales, las del post récord y los seguidores. */
+  views: number
+  topPost: number
+  followers: number
+  /** La cara de Matías, para el centro de los seguidores. */
+  face: string
 }
 
 export type Stage = { dispose(): void }
@@ -82,9 +93,14 @@ const C = {
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x))
 const ease = (x: number) => 1 - Math.pow(1 - clamp01(x), 3)
+const easeInOut = (x: number) => {
+  const p = clamp01(x)
+  return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2
+}
+// Un rebote chico: con el clásico (1,70) todo "saltaba" al aparecer.
 const back = (x: number) => {
   const c = clamp01(x) - 1
-  return 1 + 2.70158 * c * c * c + 1.70158 * c * c
+  return 1 + 1.6 * c * c * c + 0.6 * c * c
 }
 
 function rng(seed: number) {
@@ -122,7 +138,8 @@ const glowTexture = () =>
     g.fillRect(0, 0, 64, 64)
   })
 
-type Built = { group: Group; R: number; update(t: number): void }
+/** `p`: segundos desde que se pidió proyectar (el play), o -1. */
+type Built = { group: Group; R: number; update(t: number, p: number): void }
 
 /* ───────────────────────────── portada: polvo ────────────────────────────── */
 
@@ -165,26 +182,35 @@ function dust(): Built {
 
 /* ─────────────────────────────── Tegu: la curva ─────────────────────────────── */
 
-function curve(values: number[]): Built {
+function curve(values: number[], ahead: number[], aheadLabel: string): Built {
   const group = new Group()
   const vals = values.length > 1 ? values : [0, values[0] ?? 0]
   const n = vals.length
-  const max = Math.max(...vals, 1)
-  const pts = vals.map((v, i) => new Vector3(-3 + (i / (n - 1)) * 6, -1.5 + (v / max) * 3, 0))
+  const m = ahead.length
+  const N = n + m
+  const maxReal = Math.max(...vals, 1)
+  const maxAll = Math.max(maxReal, ...ahead)
+  // Todo se arma en el dominio con el futuro incluido; `plot` lo estira para que,
+  // sin proyectar, lo medido llene el ancho. Proyectar es soltar ese estiramiento.
+  const X = (i: number) => -3 + (i / (N - 1)) * 6
+  const Y = (v: number) => -1.5 + (v / maxAll) * 3
+  const pts = vals.map((v, i) => new Vector3(X(i), Y(v), 0))
   const path = new CatmullRomCurve3(pts, false, "centripetal")
+  const plot = new Group()
+  group.add(plot)
 
-  const tube = new TubeGeometry(path, 220, 0.055, 10, false)
+  const tube = new TubeGeometry(path, 220, 0.042, 10, false)
   const total = tube.index!.count
-  group.add(new Mesh(tube, std(C.acc, { emissive: C.acc, emissiveIntensity: 0.35 })))
+  plot.add(new Mesh(tube, std(C.acc, { emissive: C.acc, emissiveIntensity: 0.35 })))
 
   // El área debajo, con espesor: crece desde la base.
   const shape = new Shape()
-  shape.moveTo(-3, 0)
+  shape.moveTo(X(0), 0)
   for (let i = 0; i <= 90; i++) {
     const p = path.getPoint(i / 90)
     shape.lineTo(p.x, p.y + 1.5)
   }
-  shape.lineTo(3, 0)
+  shape.lineTo(X(n - 1), 0)
   const slab = new Mesh(
     new ExtrudeGeometry(shape, { depth: 0.7, bevelEnabled: false }),
     std(C.deep, { transparent: true, opacity: 0.7, roughness: 0.8 }),
@@ -193,103 +219,536 @@ function curve(values: number[]): Built {
   const base = new Group()
   base.position.y = -1.5
   base.add(slab)
-  group.add(base)
+  plot.add(base)
 
   const floor = new Mesh(new BoxGeometry(6.4, 0.02, 0.9), std(C.stone))
   floor.position.set(0, -1.52, -0.35)
   group.add(floor)
 
   const end = new Mesh(new SphereGeometry(0.13, 24, 16), std(C.acc, { emissive: C.acc, emissiveIntensity: 0.7 }))
-  end.position.copy(pts[n - 1])
   group.add(end)
   const ringMat = new MeshBasicMaterial({ color: C.acc, transparent: true, side: DoubleSide, depthWrite: false })
   const ring = new Mesh(new RingGeometry(0.17, 0.21, 48), ringMat)
-  ring.position.copy(end.position)
   group.add(ring)
+
+  // La proyección: punteada, en el naranja apagado, detrás de una línea que marca hoy.
+  const future = m
+    ? new CatmullRomCurve3([pts[n - 1], ...ahead.map((v, i) => new Vector3(X(n + i), Y(v), 0))], false, "centripetal")
+    : null
+  const DOTS = 26
+  const dots = new InstancedMesh(
+    new SphereGeometry(0.04, 12, 8),
+    std(C.soft, { emissive: C.soft, emissiveIntensity: 0.5 }),
+    DOTS,
+  )
+  dots.count = 0
+  group.add(dots)
+  const today = new Mesh(new BoxGeometry(0.014, 1, 0.014), std(C.twig))
+  today.visible = false
+  group.add(today)
+  const tip = new Mesh(new SphereGeometry(0.1, 20, 14), std(C.soft, { emissive: C.soft, emissiveIntensity: 0.6 }))
+  tip.visible = false
+  group.add(tip)
+  const font =
+    getComputedStyle(document.querySelector(".font-mono") ?? document.body).fontFamily || "ui-monospace, monospace"
+  const { tex, aspect } = labelTexture(aheadLabel, null, font)
+  const label = new Sprite(new SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }))
+  label.scale.set(0.3 * aspect, 0.3, 1)
+  label.center.set(1, 0)
+  group.add(label)
+
+  const o = new Object3D()
+  const view = new Vector3()
+  const at = (v: Vector3, sx: number, sy: number) =>
+    view.set(-3 + (v.x + 3) * sx, -1.5 + (v.y + 1.5) * sy, v.z)
 
   return {
     group,
     R: 3.55,
-    update(t) {
+    update(t, p) {
+      const z = future && p >= 0 ? easeInOut(p / 1.4) : 0
+      const sx = 1 + ((N - 1) / (n - 1) - 1) * (1 - z)
+      const sy = 1 + (maxAll / maxReal - 1) * (1 - z)
+      plot.scale.set(sx, sy, 1)
+      plot.position.set(-3 * (1 - sx), -1.5 * (1 - sy), 0)
+
       const k = ease(t / 2)
       tube.setDrawRange(0, Math.floor((total * k) / 3) * 3)
       base.scale.y = Math.max(0.001, ease((t - 0.3) / 1.8))
+      end.position.copy(at(pts[n - 1], sx, sy))
+      ring.position.copy(end.position)
       end.scale.setScalar(Math.max(0.001, back((t - 1.9) / 0.4)))
-      const p = t > 2.2 ? ((t - 2.2) % 1.8) / 1.8 : 1
-      ring.scale.setScalar(1 + p * 2.6)
-      ringMat.opacity = (1 - p) * 0.6
+      const ping = t > 2.2 && p < 0 ? ((t - 2.2) % 1.8) / 1.8 : 1
+      ring.scale.setScalar(1 + ping * 2.6)
+      ringMat.opacity = (1 - ping) * 0.6
+
+      if (future && p >= 0) {
+        const reach = ease((p - 1.1) / 2.4)
+        today.visible = z > 0.05
+        today.scale.y = Math.max(0.001, (end.position.y + 1.5) * z)
+        today.position.set(end.position.x, -1.5 + today.scale.y / 2, -0.02)
+        dots.count = Math.round(DOTS * reach)
+        for (let i = 0; i < dots.count; i++) {
+          o.position.copy(at(future.getPoint((i + 1) / DOTS), sx, sy))
+          o.updateMatrix()
+          dots.setMatrixAt(i, o.matrix)
+        }
+        dots.instanceMatrix.needsUpdate = true
+        tip.visible = reach > 0
+        tip.position.copy(at(future.getPoint(reach), sx, sy))
+        label.position.set(tip.position.x - 0.05, tip.position.y + 0.18, 0)
+        ;(label.material as SpriteMaterial).opacity = ease((p - 3.2) / 0.7)
+      } else {
+        today.visible = false
+        tip.visible = false
+        dots.count = 0
+        ;(label.material as SpriteMaterial).opacity = 0
+      }
       group.rotation.y = -0.35 + Math.sin(t * 0.35) * 0.3
       group.rotation.x = 0.12
     },
   }
 }
 
-/* ─────────────────────────── Docta Valley: el auditorio ─────────────────────── */
+/* ───────────────────────────── X: las visualizaciones ───────────────────────────── */
 
 /**
- * Una persona por builder, sentadas en gradas curvas alrededor del escenario y
- * mirándolo. Llegan de a una, en desorden, y cada tanto pasa la ola.
+ * Un punto cada 50.000 visualizaciones, en una esfera alrededor del post: salen del
+ * centro y se quedan girando, con ondas que se van. Los naranjas son el post récord.
+ * Por adentro corre un chorro de polvo hacia afuera: el alcance no para.
  */
-function auditorium(count: number): Built {
+function reach(views: number, top: number): Built {
   const group = new Group()
-  const n = Math.max(1, Math.min(count, 800))
-  const rows = Math.max(3, Math.round(Math.sqrt(n / 3)))
-  const span = MathUtils.degToRad(150)
-  const r0 = 1.05
-  const dr = 2.75 / Math.max(1, rows - 1)
-  const radii = Array.from({ length: rows }, (_, j) => r0 + j * dr)
-  const sum = radii.reduce((a, b) => a + b, 0)
-  const counts = radii.map((r) => Math.round((n * r) / sum))
-  counts[rows - 1] += n - counts.reduce((a, b) => a + b, 0)
-
-  // El escenario va adelante (hacia la cámara); las gradas suben hacia atrás.
-  const stageZ = 1.3
-  const rand = rng(11)
-  const seats: { x: number; y: number; z: number; a: number; ry: number; start: number; ph: number }[] = []
-  counts.forEach((c, j) => {
-    for (let i = 0; i < c; i++) {
-      const a = -span / 2 + (span * (i + 0.5)) / c
-      seats.push({
-        x: Math.sin(a) * radii[j],
-        y: j * 0.16,
-        z: stageZ - Math.cos(a) * radii[j],
-        a,
-        ry: -a,
-        start: 0,
-        ph: rand() * Math.PI * 2,
-      })
+  const n = Math.max(1, Math.round(views / VIEWS_PER_DOT))
+  const hot = Math.max(0, Math.min(n, Math.round(top / VIEWS_PER_DOT)))
+  const hotSet = new Set(Array.from({ length: hot }, (_, i) => Math.floor(((i + 0.5) * n) / Math.max(1, hot))))
+  const glow = glowTexture()
+  const rand = rng(31)
+  const R = 1.5
+  const items = Array.from({ length: n }, (_, i) => {
+    const y = 1 - ((i + 0.5) / n) * 2
+    const r = Math.sqrt(1 - y * y)
+    const a = i * 2.39996
+    const isHot = hotSet.has(i)
+    const sp = new Sprite(
+      new SpriteMaterial({
+        map: glow,
+        color: isHot ? C.acc : C.soft,
+        transparent: true,
+        depthWrite: false,
+        blending: AdditiveBlending,
+        opacity: isHot ? 1 : 0.75,
+      }),
+    )
+    sp.scale.setScalar(0.001)
+    group.add(sp)
+    return {
+      sp,
+      to: new Vector3(Math.cos(a) * r * R, y * R, Math.sin(a) * r * R),
+      start: 0.4 + rand() * 1.8,
+      size: isHot ? 0.34 : 0.22,
     }
   })
-  seats
-    .map((s, i) => ({ i, r: rand() }))
-    .sort((p, q) => p.r - q.r)
-    .forEach((o, rank) => (seats[o.i].start = (rank / seats.length) * 1.8))
 
-  const bodyGeo = new CylinderGeometry(0.042, 0.072, 0.13, 10)
-  bodyGeo.translate(0, 0.065, 0)
-  const headGeo = new SphereGeometry(0.047, 12, 10)
-  headGeo.translate(0, 0.18, 0)
+  const core = new Mesh(new SphereGeometry(0.16, 24, 16), std(C.acc, { emissive: C.acc, emissiveIntensity: 0.9 }))
+  const halo = new Sprite(
+    new SpriteMaterial({ map: glow, color: C.acc, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+  )
+  group.add(core, halo)
+
+  const waves = [0, 1, 2].map(() => {
+    const mat = new MeshBasicMaterial({ color: C.acc, transparent: true, side: DoubleSide, depthWrite: false })
+    const w = new Mesh(new RingGeometry(0.97, 1, 96), mat)
+    group.add(w)
+    return { w, mat }
+  })
+
+  const DUST = 420
+  const dir: Vector3[] = []
+  const off: number[] = []
+  const dp = new Float32Array(DUST * 3)
+  for (let i = 0; i < DUST; i++) {
+    const u = rand() * 2 - 1
+    const a = rand() * Math.PI * 2
+    const r = Math.sqrt(1 - u * u)
+    dir.push(new Vector3(Math.cos(a) * r, u, Math.sin(a) * r))
+    off.push(rand())
+  }
+  const dustGeo = new BufferGeometry()
+  dustGeo.setAttribute("position", new BufferAttribute(dp, 3))
+  const dustMat = new PointsMaterial({ color: C.soft, size: 0.025, transparent: true, opacity: 0, depthWrite: false })
+  group.add(new Points(dustGeo, dustMat))
+
+  const pivot = new Group()
+  pivot.add(group)
+  return {
+    group: pivot,
+    R: 2.05,
+    update(t) {
+      items.forEach((it) => {
+        const k = ease((t - it.start) / 0.9)
+        it.sp.position.copy(it.to).multiplyScalar(k)
+        it.sp.scale.setScalar(Math.max(0.001, it.size * Math.min(1, k * 1.4)))
+      })
+      const pop = back(t / 0.6)
+      core.scale.setScalar(Math.max(0.001, pop * (1 + 0.06 * Math.sin(t * 2.4))))
+      halo.scale.setScalar(Math.max(0.001, pop * 1.1))
+      waves.forEach(({ w, mat }, i) => {
+        const q = t > 1.4 ? ((t - 1.4) / 3.6 + i / 3) % 1 : 0
+        w.scale.setScalar(0.2 + q * 2.1)
+        mat.opacity = t > 1.4 ? (1 - q) * 0.35 : 0
+        w.lookAt(0, 0, 10)
+      })
+      for (let i = 0; i < DUST; i++) {
+        const q = (t * 0.18 + off[i]) % 1
+        const d = 0.2 + q * 2.4
+        dp[i * 3] = dir[i].x * d
+        dp[i * 3 + 1] = dir[i].y * d
+        dp[i * 3 + 2] = dir[i].z * d
+      }
+      dustGeo.attributes.position.needsUpdate = true
+      dustMat.opacity = 0.55 * clamp01((t - 0.8) / 1.2)
+      group.rotation.y = t * 0.14
+      pivot.rotation.x = 0.18 + Math.sin(t * 0.2) * 0.08
+    },
+  }
+}
+
+/* ────────────────────────────── X: los seguidores ──────────────────────────────── */
+
+/** La cara, recortada en círculo con borde naranja. Se dibuja cuando carga la foto. */
+function faceTexture(url: string) {
+  const S = 256
+  const tex = canvasTexture(S, S, () => {})
+  const img = new Image()
+  img.onload = () => {
+    const g = (tex.image as HTMLCanvasElement).getContext("2d")!
+    g.save()
+    g.beginPath()
+    g.arc(S / 2, S / 2, S / 2 - 10, 0, Math.PI * 2)
+    g.clip()
+    g.drawImage(img, 0, 0, S, S)
+    g.restore()
+    g.lineWidth = 10
+    g.strokeStyle = "#FB923C"
+    g.beginPath()
+    g.arc(S / 2, S / 2, S / 2 - 6, 0, Math.PI * 2)
+    g.stroke()
+    tex.needsUpdate = true
+  }
+  img.src = url
+  return tex
+}
+
+/**
+ * Un punto cada 50 seguidores, en tres órbitas inclinadas alrededor de la cara. Entran
+ * de a uno y después giran, cada órbita a su ritmo.
+ */
+function orbits(count: number, faceUrl: string): Built {
+  const group = new Group()
+  const n = Math.max(1, Math.round(count / FOLLOWERS_PER_DOT))
+  const radii = [0.95, 1.35, 1.75]
+  const sum = radii.reduce((a, b) => a + b, 0)
+  const counts = radii.map((r) => Math.round((n * r) / sum))
+  counts[2] += n - counts.reduce((a, b) => a + b, 0)
+  const tilts: [number, number][] = [
+    [1.15, 0.35],
+    [1.3, -0.45],
+    [1.05, 0.1],
+  ]
+  const dotGeo = new SphereGeometry(0.045, 12, 8)
+  const dotMat = std(C.acc, { emissive: C.acc, emissiveIntensity: 0.45 })
+  let idx = 0
+  const rings = radii.map((r, j) => {
+    const g = new Group()
+    g.rotation.set(tilts[j][0], 0, tilts[j][1])
+    const line = new Mesh(
+      new RingGeometry(r - 0.005, r + 0.005, 128),
+      new MeshBasicMaterial({ color: C.stone, side: DoubleSide, transparent: true, opacity: 0 }),
+    )
+    line.rotation.x = -Math.PI / 2
+    g.add(line)
+    const mesh = new InstancedMesh(dotGeo, dotMat, counts[j])
+    g.add(mesh)
+    group.add(g)
+    const first = idx
+    idx += counts[j]
+    return { r, mesh, line, c: counts[j], first, speed: (0.22 - j * 0.05) * (j % 2 ? -1 : 1) }
+  })
+
+  const face = new Sprite(new SpriteMaterial({ map: faceTexture(faceUrl), transparent: true, depthWrite: false }))
+  group.add(face)
+
+  const o = new Object3D()
+  return {
+    group,
+    R: 2.0,
+    update(t) {
+      face.scale.setScalar(Math.max(0.001, 0.95 * back(t / 0.6)))
+      rings.forEach((ring) => {
+        ;(ring.line.material as MeshBasicMaterial).opacity = 0.7 * clamp01((t - 0.3) / 0.8)
+        for (let i = 0; i < ring.c; i++) {
+          const a = (i / ring.c) * Math.PI * 2 + t * ring.speed
+          const pop = back((t - 0.5 - ((ring.first + i) / n) * 2.4) / 0.45)
+          o.position.set(Math.cos(a) * ring.r, 0, Math.sin(a) * ring.r)
+          o.scale.setScalar(Math.max(0.001, pop))
+          o.updateMatrix()
+          ring.mesh.setMatrixAt(i, o.matrix)
+        }
+        ring.mesh.instanceMatrix.needsUpdate = true
+      })
+      group.rotation.y = Math.sin(t * 0.25) * 0.25
+    },
+  }
+}
+
+/**
+ * Una nave chica, hecha de piezas: fuselaje, cabina, alas en flecha, deriva y la
+ * tobera con su llama. Apunta a +Z, así `lookAt` la orienta en la ruta.
+ */
+function spaceship(glowMap: Texture) {
+  const group = new Group()
+  const hull = std(0xe7e5e4, { metalness: 0.35, roughness: 0.35 })
+  const wingMat = std(C.steel, { metalness: 0.3, roughness: 0.45 })
+  const accent = std(C.acc, { roughness: 0.4 })
+
+  const body = new CylinderGeometry(0.06, 0.075, 0.32, 18)
+  body.rotateX(Math.PI / 2)
+  group.add(new Mesh(body, hull))
+  const nose = new ConeGeometry(0.06, 0.17, 18)
+  nose.rotateX(Math.PI / 2)
+  nose.translate(0, 0, 0.245)
+  group.add(new Mesh(nose, hull))
+  const stripe = new CylinderGeometry(0.077, 0.077, 0.03, 18)
+  stripe.rotateX(Math.PI / 2)
+  stripe.translate(0, 0, -0.07)
+  group.add(new Mesh(stripe, accent))
+
+  const cockpit = new Mesh(new SphereGeometry(0.045, 16, 12), std(0x1c1917, { metalness: 0.7, roughness: 0.15 }))
+  cockpit.scale.set(0.95, 0.75, 1.7)
+  cockpit.position.set(0, 0.048, 0.09)
+  group.add(cockpit)
+
+  const wing = (side: 1 | -1) => {
+    const sh = new Shape()
+    sh.moveTo(0.04 * side, 0.06)
+    sh.lineTo(0.3 * side, -0.1)
+    sh.lineTo(0.31 * side, -0.16)
+    sh.lineTo(0.04 * side, -0.15)
+    sh.closePath()
+    const geo = new ExtrudeGeometry(sh, { depth: 0.014, bevelEnabled: false })
+    geo.rotateX(Math.PI / 2)
+    geo.translate(0, 0.007 - 0.01, 0)
+    return new Mesh(geo, wingMat)
+  }
+  group.add(wing(1), wing(-1))
+  // Las puntas de las alas, en naranja.
+  for (const side of [1, -1]) {
+    const tip = new Mesh(new BoxGeometry(0.02, 0.022, 0.07), accent)
+    tip.position.set(0.305 * side, -0.003, -0.13)
+    group.add(tip)
+  }
+
+  const fin = new Shape()
+  fin.moveTo(-0.06, 0)
+  fin.lineTo(-0.15, 0.14)
+  fin.lineTo(-0.19, 0.14)
+  fin.lineTo(-0.16, 0)
+  fin.closePath()
+  const finGeo = new ExtrudeGeometry(fin, { depth: 0.012, bevelEnabled: false })
+  finGeo.rotateY(-Math.PI / 2)
+  finGeo.translate(-0.006, 0.05, 0)
+  group.add(new Mesh(finGeo, wingMat))
+
+  const nozzle = new CylinderGeometry(0.05, 0.062, 0.06, 18, 1, true)
+  nozzle.rotateX(Math.PI / 2)
+  nozzle.translate(0, 0, -0.19)
+  group.add(new Mesh(nozzle, std(0x292524, { side: DoubleSide, metalness: 0.5 })))
+
+  // La llama: un halo naranja y un centro casi blanco, que titilan.
+  const glow = new Sprite(
+    new SpriteMaterial({ map: glowMap, color: C.acc, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+  )
+  glow.position.set(0, 0, -0.27)
+  const core = new Sprite(
+    new SpriteMaterial({ map: glowMap, color: 0xfff7ed, transparent: true, depthWrite: false, blending: AdditiveBlending }),
+  )
+  core.position.set(0, 0, -0.23)
+  group.add(glow, core)
+
+  return {
+    group,
+    update(t: number) {
+      const f = 1 + 0.12 * Math.sin(t * 9) + 0.06 * Math.sin(t * 23)
+      glow.scale.setScalar(0.3 * f)
+      core.scale.setScalar(0.12 * f)
+    },
+  }
+}
+
+/* ─────────────────────────── Docta Valley: el coliseo ─────────────────────── */
+
+/**
+ * La pared de un coliseo: una arcada por piso, con los arcos calados (se ve a través)
+ * y un ático con ventanitas arriba. Una sola bahía de ancho; se repite alrededor.
+ */
+function arcade(levels: number, attic: boolean) {
+  const LV = 72
+  const AT = attic ? 26 : 0
+  const H = levels * LV + AT
+  return canvasTexture(64, H, (g) => {
+    g.fillStyle = "#B9A88E"
+    g.fillRect(0, 0, 64, H)
+    // Columnas adosadas en los bordes: repetidas, quedan entre arco y arco.
+    g.fillStyle = "#CDBEA6"
+    g.fillRect(0, 0, 7, H)
+    g.fillRect(57, 0, 7, H)
+    for (let i = 0; i < levels; i++) {
+      const bottom = H - i * LV
+      // La cornisa de arriba de cada piso.
+      g.fillStyle = "#D8CBB5"
+      g.fillRect(0, bottom - LV, 64, 7)
+      g.fillStyle = "#8F7F68"
+      g.fillRect(0, bottom - LV + 7, 64, 2)
+      // El arco: el borde oscuro y después el calado.
+      const top = bottom - LV + 22
+      g.fillStyle = "#8F7F68"
+      g.beginPath()
+      g.arc(32, top, 19, Math.PI, 0)
+      g.lineTo(51, bottom)
+      g.lineTo(13, bottom)
+      g.closePath()
+      g.fill()
+      g.globalCompositeOperation = "destination-out"
+      g.beginPath()
+      g.arc(32, top + 1, 16, Math.PI, 0)
+      g.lineTo(48, bottom)
+      g.lineTo(16, bottom)
+      g.closePath()
+      g.fill()
+      g.globalCompositeOperation = "source-over"
+    }
+    if (attic) {
+      g.fillStyle = "#D8CBB5"
+      g.fillRect(0, 0, 64, 4)
+      g.globalCompositeOperation = "destination-out"
+      g.fillRect(26, 9, 12, 9)
+      g.globalCompositeOperation = "source-over"
+    }
+  })
+}
+
+/**
+ * Un coliseo con una persona por builder en las gradas, mirando a la arena. La pared
+ * está entera atrás y derrumbada adelante, como el de Roma: si no, tapa a la gente.
+ * Llegan de a una, en desorden, y cada tanto pasa la ola.
+ */
+function coliseum(count: number): Built {
+  const group = new Group()
+  const n = Math.max(1, Math.min(count, 800))
+  const rand = rng(11)
+
+  // Elipses: la arena adentro, la pared afuera. Proporción del de Roma.
+  const A = 2.2
+  const B = 1.8
+  const a0 = 0.78
+  const b0 = 0.5
+  const rows = Math.max(3, Math.min(8, Math.round(Math.sqrt(n / 12))))
+  const tierH = 0.12
+  const ring = (j: number) => {
+    const k = rows > 1 ? j / (rows - 1) : 0
+    return { a: a0 + 0.22 + k * (A - 0.32 - a0 - 0.22), b: b0 + 0.22 + k * (B - 0.32 - b0 - 0.22) }
+  }
+  const per = (j: number) => {
+    const { a, b } = ring(j)
+    return Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b)))
+  }
+  const total = Array.from({ length: rows }, (_, j) => per(j)).reduce((x, y) => x + y, 0)
+  const counts = Array.from({ length: rows }, (_, j) => Math.round((n * per(j)) / total))
+  counts[rows - 1] += n - counts.reduce((x, y) => x + y, 0)
+
+  const seats: { x: number; y: number; z: number; a: number; start: number; ph: number }[] = []
+  counts.forEach((c, j) => {
+    const { a, b } = ring(j)
+    const off = rand() * Math.PI * 2
+    for (let i = 0; i < c; i++) {
+      const th = off + (Math.PI * 2 * i) / c
+      seats.push({ x: Math.sin(th) * a, y: 0.04 + (j + 1) * tierH, z: Math.cos(th) * b, a: th, start: 0, ph: rand() * Math.PI * 2 })
+    }
+  })
+  // Se llena como un estadio: de la arena hacia afuera, con un poco de desorden.
+  seats
+    .map((s, i) => ({ i, r: s.y + rand() * tierH * 1.6 }))
+    .sort((p, q) => p.r - q.r)
+    .forEach((o, rank) => (seats[o.i].start = 0.5 + (rank / seats.length) * 2.2))
+
+  const bodyGeo = new CylinderGeometry(0.036, 0.06, 0.11, 10)
+  bodyGeo.translate(0, 0.055, 0)
+  const headGeo = new SphereGeometry(0.04, 12, 10)
+  headGeo.translate(0, 0.155, 0)
   const bodies = new InstancedMesh(bodyGeo, std(0xffffff, { roughness: 0.6 }), seats.length)
   const heads = new InstancedMesh(headGeo, std(0xffffff, { roughness: 0.5 }), seats.length)
   group.add(bodies, heads)
 
-  // Las gradas: un escalón oscuro debajo de cada fila.
-  radii.forEach((r, j) => {
-    const step = new Mesh(
-      new CylinderGeometry(r + dr * 0.45, r + dr * 0.45, 0.04, 64, 1, true, Math.PI - span / 2 - 0.05, span + 0.1),
-      std(C.stone, { side: DoubleSide, roughness: 0.9 }),
-    )
-    step.position.set(0, j * 0.16 - 0.02, stageZ)
-    group.add(step)
-  })
+  // Las gradas: un anillo elíptico por fila, cada uno más alto que el de adentro.
+  const ellipse = (a: number, b: number) => {
+    const sh = new Shape()
+    sh.absellipse(0, 0, a, b, 0, Math.PI * 2, false, 0)
+    return sh
+  }
+  const stoneMat = std(0x57534e, { roughness: 0.9 })
+  for (let j = 0; j <= rows; j++) {
+    const inner = j === 0 ? { a: a0 + 0.06, b: b0 + 0.06 } : ring(j - 1)
+    const outer = j === rows ? { a: A - 0.05, b: B - 0.05 } : ring(j)
+    const hi = { a: (inner.a + outer.a) / 2, b: (inner.b + outer.b) / 2 }
+    const lo = j === 0 ? { a: a0, b: b0 } : { a: (ring(j - 1).a + inner.a) / 2, b: (ring(j - 1).b + inner.b) / 2 }
+    const sh = ellipse(j === rows ? outer.a : hi.a, j === rows ? outer.b : hi.b)
+    sh.holes.push(ellipse(j === 0 ? lo.a : lo.a, j === 0 ? lo.b : lo.b))
+    const geo = new ExtrudeGeometry(sh, { depth: 0.04 + j * tierH, bevelEnabled: false, curveSegments: 72 })
+    geo.rotateX(-Math.PI / 2)
+    group.add(new Mesh(geo, j % 2 ? stoneMat : std(0x44403c, { roughness: 0.9 })))
+  }
 
-  // El escenario, con su borde encendido.
-  const stage = new Mesh(new CylinderGeometry(0.5, 0.5, 0.05, 48), std(0x292524))
-  stage.position.set(0, -0.03, stageZ)
-  const rim = new Mesh(new RingGeometry(0.5, 0.55, 64), new MeshBasicMaterial({ color: C.acc, side: DoubleSide }))
+  // La arena, con el borde encendido.
+  const arena = new Mesh(new CylinderGeometry(1, 1, 0.04, 64), std(0x292524))
+  arena.scale.set(a0, 1, b0)
+  arena.position.y = 0.0
+  const rim = new Mesh(new RingGeometry(1, 1.07, 72), new MeshBasicMaterial({ color: C.acc, side: DoubleSide }))
   rim.rotation.x = -Math.PI / 2
-  rim.position.set(0, 0.0, stageZ)
-  group.add(stage, rim)
+  rim.scale.set(a0, b0, 1)
+  rim.position.y = 0.025
+  group.add(arena, rim)
+
+  // La pared: tres pisos y el ático atrás, dos a los costados, uno adelante.
+  const LH = 0.3
+  const BAYS = 44
+  const tall = arcade(3, true)
+  const mid = arcade(2, false)
+  const low = arcade(1, false)
+  const rear = 2.0
+  const side = 0.42
+  const parts: [Texture, number, number, number][] = [
+    [tall, Math.PI - rear / 2, rear, 3 + 26 / 72],
+    [mid, Math.PI - rear / 2 - side, side, 2],
+    [mid, Math.PI + rear / 2, side, 2],
+    [low, Math.PI + rear / 2 + side, Math.PI * 2 - rear - side * 2, 1],
+  ]
+  for (const [src, start, len, levels] of parts) {
+    for (const inset of [0, 0.08]) {
+      const tex = src.clone()
+      tex.wrapS = RepeatWrapping
+      tex.repeat.set(Math.round((BAYS * len) / (Math.PI * 2)), 1)
+      tex.needsUpdate = true
+      const h = levels * LH
+      const wall = new Mesh(
+        new CylinderGeometry(1, 1, h, Math.max(8, Math.round(len * 40)), 1, true, start, len),
+        new MeshStandardMaterial({ map: tex, alphaTest: 0.5, side: DoubleSide, roughness: 0.85 }),
+      )
+      wall.scale.set(A - inset, 1, B - inset)
+      wall.position.y = h / 2
+      group.add(wall)
+    }
+  }
 
   const o = new Object3D()
   const acc = new Color(C.acc)
@@ -297,26 +756,25 @@ function auditorium(count: number): Built {
   const ink = new Color(C.ink)
   const tmp = new Color()
 
-  // Centrado: las gradas ocupan de z = stageZ - rMax a stageZ.
-  const rMax = radii[rows - 1]
-  group.position.set(0, -0.5, -(stageZ - rMax / 2) + 0.2)
+  group.position.set(0, -0.55, 0.15)
   const pivot = new Group()
   pivot.add(group)
 
   return {
     group: pivot,
-    R: rMax * 0.98,
+    R: 2.3,
     update(t) {
-      let wave = -9
-      if (t > 2.3) {
-        const p = ((t - 2.3) % 5) / 1.8
-        if (p <= 1) wave = -span / 2 - 0.3 + p * (span + 0.6)
-      }
+      // La ola da la vuelta entera cada 4 s, desde los 2,6 s.
+      const wave = t > 2.6 ? (t - 2.6) * ((Math.PI * 2) / 4) : -99
       seats.forEach((s, i) => {
         const pop = back((t - s.start) / 0.35)
-        const up = Math.exp(-Math.pow((s.a - wave) / 0.16, 2))
-        o.position.set(s.x, s.y + up * 0.12 + Math.sin(t * 1.4 + s.ph) * 0.006, s.z)
-        o.rotation.set(0, s.ry, 0)
+        let d = 9
+        if (wave > -99) {
+          d = (((s.a - wave) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2) - Math.PI
+        }
+        const up = Math.exp(-Math.pow(d / 0.28, 2))
+        o.position.set(s.x, s.y + up * 0.1 + Math.sin(t * 1.4 + s.ph) * 0.005, s.z)
+        o.rotation.set(0, 0, 0)
         o.scale.setScalar(Math.max(0.001, pop))
         o.updateMatrix()
         bodies.setMatrixAt(i, o.matrix)
@@ -330,8 +788,9 @@ function auditorium(count: number): Built {
       heads.instanceMatrix.needsUpdate = true
       bodies.instanceColor!.needsUpdate = true
       heads.instanceColor!.needsUpdate = true
-      pivot.rotation.x = 0.55
-      pivot.rotation.y = Math.sin(t * 0.25) * 0.22
+      pivot.rotation.x = 0.62
+      pivot.rotation.y = Math.sin(t * 0.25) * 0.28
+      pivot.scale.setScalar(Math.max(0.001, back(t / 0.6)))
     },
   }
 }
@@ -453,10 +912,64 @@ function sky(total: number, starred: number[], names: string[]): Built {
   )
   group.add(shooter)
 
+  // La nave: da vueltas por el cielo pasando entre los repos, adelante y atrás.
+  const ship = spaceship(glowMap)
+  ship.group.scale.setScalar(0.001)
+  group.add(ship.group)
+  const route = (a: number) =>
+    new Vector3(2.35 * Math.sin(a), 0.75 * Math.sin(2 * a) + 0.1, 0.25 + 1.05 * Math.cos(a))
+  const TRAIL = 46
+  const trailPos = new Float32Array(TRAIL * 3)
+  const trailCol = new Float32Array(TRAIL * 3)
+  const trailGeo = new BufferGeometry()
+  trailGeo.setAttribute("position", new BufferAttribute(trailPos, 3))
+  trailGeo.setAttribute("color", new BufferAttribute(trailCol, 3))
+  const trail = new Points(
+    trailGeo,
+    new PointsMaterial({
+      size: 0.07,
+      map: glowMap,
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false,
+      blending: AdditiveBlending,
+    }),
+  )
+  group.add(trail)
+  const flame = new Color(C.acc)
+  const SHIP_T0 = 2.2
+  const LAP = 16
+
   return {
     group,
     R: 2.45,
     update(t) {
+      // Entra por atrás y da una vuelta cada 16 s.
+      const a = Math.PI + ((t - SHIP_T0) / LAP) * Math.PI * 2
+      const here = route(a)
+      const ahead = route(a + 0.04)
+      const k = clamp01((t - SHIP_T0) / 1.2)
+      ship.group.position.copy(here)
+      ship.group.lookAt(group.localToWorld(ahead.clone()))
+      // Se inclina hacia adentro de la curva, como un avión.
+      const prev = route(a - 0.04)
+      const d1x = here.x - prev.x
+      const d1z = here.z - prev.z
+      const d2x = ahead.x - here.x
+      const d2z = ahead.z - here.z
+      const turn = (d2x * d1z - d2z * d1x) / (Math.hypot(d1x, d1z) * Math.hypot(d2x, d2z) || 1)
+      ship.group.rotateZ(Math.max(-0.55, Math.min(0.55, turn * 9)))
+      ship.group.scale.setScalar(Math.max(0.001, ease(k)))
+      ship.update(t)
+      for (let i = 0; i < TRAIL; i++) {
+        const p = route(a - 0.035 - i * 0.012)
+        trailPos.set([p.x, p.y, p.z], i * 3)
+        const f = k * Math.pow(1 - i / TRAIL, 1.6) * 0.8
+        trailCol.set([flame.r * f, flame.g * f, flame.b * f], i * 3)
+      }
+      trailGeo.attributes.position.needsUpdate = true
+      trailGeo.attributes.color.needsUpdate = true
+
       items.forEach((it) => {
         const p = Math.max(0.001, back((t - it.t0) / 0.4))
         if (it.big) {
@@ -532,11 +1045,12 @@ function paperTexture(page: { title: string; fresh: boolean } | null) {
  */
 function book(list: { title: string; fresh: boolean }[]): Built {
   const group = new Group()
-  const pages = list.slice(-40)
+  // Las últimas cuatro, despacio: el título de cada hoja se tiene que poder leer.
+  const pages = list.slice(-4)
   const n = pages.length
   const W = 1.45
   const D = 1.95
-  const th = 0.014
+  const th = 0.04
 
   const cover = new Mesh(new BoxGeometry(W * 2 + 0.18, 0.06, D + 0.14), std(C.deep, { roughness: 0.7 }))
   cover.position.y = -0.03
@@ -581,7 +1095,9 @@ function book(list: { title: string; fresh: boolean }[]): Built {
   pen.add(body, nib)
   group.add(pen)
 
-  const every = Math.min(0.42, 6.5 / Math.max(1, n))
+  // Una hoja tarda 1 (1,6 s de reloj, con PACE) en pasar y queda quieta antes de la siguiente.
+  const flip = 1
+  const every = 1.35
   const first = 0.8
 
   const pivot = new Group()
@@ -591,10 +1107,9 @@ function book(list: { title: string; fresh: boolean }[]): Built {
     group: pivot,
     R: 1.95,
     update(t) {
-      const flipping = (t - first) / every
-      const landed = clamp01(Math.floor(flipping) / n) * n
-      const leftH = 0.02 + landed * th
-      const rightH = 0.02 + (n - landed) * th
+      const landed = Math.min(n, Math.max(0, Math.floor((t - first - flip) / every) + 1))
+      const leftH = 0.04 + landed * th
+      const rightH = 0.04 + (n - landed) * th
       left.scale.y = leftH
       left.position.y = leftH / 2
       right.scale.y = Math.max(0.001, rightH)
@@ -602,7 +1117,7 @@ function book(list: { title: string; fresh: boolean }[]): Built {
       rightTop.position.y = rightH + 0.002
 
       sheets.forEach((s, i) => {
-        const p = clamp01((flipping - i) / 1.1)
+        const p = clamp01((t - first - i * every) / flip)
         // Visible mientras pasa, y la última que cayó queda arriba de la pila izquierda.
         s.visible = (p > 0 && p < 1) || (p >= 1 && i === landed - 1)
         if (!s.visible) return
@@ -611,11 +1126,11 @@ function book(list: { title: string; fresh: boolean }[]): Built {
       })
 
       // La punta recorre los renglones de la página derecha, con el temblor de una mano.
-      const w = t * 0.9
+      const w = t * 0.4
       const row = Math.floor(w) % 6
       const x = 0.22 + (w % 1) * 1.0
       const z = -0.65 + row * 0.26
-      pen.position.set(x, rightH + 0.005 + Math.abs(Math.sin(t * 28)) * 0.012, z)
+      pen.position.set(x, rightH + 0.005 + Math.abs(Math.sin(t * 14)) * 0.01, z)
       pen.rotation.set(0.35, 0, -0.55)
       pen.visible = t > 0.4
 
@@ -677,7 +1192,7 @@ function card(url: string): Built {
       group.rotation.y = Math.sin(t * 0.6) * 0.32
       group.rotation.x = Math.sin(t * 0.4) * 0.06
       group.position.y = Math.sin(t * 0.9) * 0.05
-      dustScene.update(t)
+      dustScene.update(t, -1)
     },
   }
 }
@@ -713,16 +1228,18 @@ export function createStage(canvas: HTMLCanvasElement, root: HTMLElement, data: 
 
   const factories: Record<string, () => Built> = {
     dust: () => dust(),
-    tegu: () => curve(data.tegu),
-    docta: () => auditorium(data.builders),
+    tegu: () => curve(data.tegu, data.ahead, data.aheadLabel),
+    docta: () => coliseum(data.builders),
+    views: () => reach(data.views, data.topPost),
+    followers: () => orbits(data.followers, data.face),
     sky: () => sky(data.repos, data.starred, data.names),
     book: () => book(data.pages),
     card: () => card(data.card),
   }
-  type View = { el: HTMLElement; key: string; built?: Built; t: number; on: boolean }
+  type View = { el: HTMLElement; key: string; built?: Built; t: number; p0: number; on: boolean }
   const views: View[] = Array.from(root.querySelectorAll<HTMLElement>("[data-stage][data-scene]"))
     .filter((el) => factories[el.dataset.scene ?? ""])
-    .map((el) => ({ el, key: el.dataset.scene!, t: 0, on: false }))
+    .map((el) => ({ el, key: el.dataset.scene!, t: 0, p0: -1, on: false }))
 
   let raf = 0
   let last = 0
@@ -756,13 +1273,14 @@ export function createStage(canvas: HTMLCanvasElement, root: HTMLElement, data: 
       if (!v.on) {
         v.on = true
         v.t = 0
+        v.p0 = -1
       }
       if (!v.built) {
         v.built = factories[v.key]()
         scene.add(v.built.group)
       }
-      v.t += dt
-      v.built.update(v.t)
+      v.t += dt * PACE
+      v.built.update(v.t, v.p0 >= 0 ? v.t - v.p0 : -1)
       visible.push({ v, x, y, w: r.width, h: r.height })
     }
 
@@ -809,6 +1327,14 @@ export function createStage(canvas: HTMLCanvasElement, root: HTMLElement, data: 
     })
   }
   window.addEventListener("bip:replay", replay)
+  // El de Tegu proyecta: la escena sigue desde donde está y la curva se estira.
+  const project = (e: Event) => {
+    const id = (e as CustomEvent<{ id: string }>).detail?.id
+    views.forEach((v) => {
+      if (id && v.el.closest(`[id="${id}"]`)) v.p0 = v.t
+    })
+  }
+  window.addEventListener("bip:project", project)
 
   return {
     dispose() {
@@ -816,6 +1342,7 @@ export function createStage(canvas: HTMLCanvasElement, root: HTMLElement, data: 
       running = false
       document.removeEventListener("visibilitychange", sync)
       window.removeEventListener("bip:replay", replay)
+      window.removeEventListener("bip:project", project)
       const textures = new Set<Texture>()
       scene.traverse((o) => {
         const m = o as Mesh

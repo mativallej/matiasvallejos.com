@@ -62,20 +62,17 @@ export const bip = {
   } satisfies Measured<number>,
 
   /**
-   * Distribución de la marca.
-   *
-   * **El número que se publica es el ratio, no los seguidores.** Está razonado en el
-   * material de marca de Matías: la métrica de éxito declarada es *respeto y
-   * oportunidades, no followers*, y lo verdaderamente asimétrico de la cuenta no es
-   * su tamaño sino que entrega distribución de otra categoría — audiencia chica con
-   * motor de distribución grande. El conteo de seguidores va como contexto del ratio,
-   * nunca como el titular.
+   * X, la red donde más se movió Matías. Los números los dio él el 2026-12-20:
+   * **4.630 seguidores** y **más de 3,5 millones de visualizaciones en total**. Cuadran
+   * con lo medido en mayo (4.220 seguidores × 831 impresiones por seguidor ≈ 3,5 M).
+   * El récord de un solo post, 374.829, está publicado en
+   * `/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`.
    */
   reach: {
-    value: { followers: 4220, impressionsPerFollower: 831 },
-    measuredAt: "2026-05-13",
-    source: "analytics de X, ventana may 2025 → may 2026",
-  } satisfies Measured<{ followers: number; impressionsPerFollower: number }>,
+    value: { followers: 4630, views: 3_500_000, topPost: 374_829 },
+    measuredAt: "2026-12-20",
+    source: "Matías, 2026-12-20",
+  } satisfies Measured<{ followers: number; views: number; topPost: number }>,
 
   /**
    * El sitio midiéndose a sí mismo. Sale del export de Search Console, que es manual

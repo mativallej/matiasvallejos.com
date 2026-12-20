@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type ComponentProps } from "react"
-import { Auditorium, Book, RepoSky, Sparkline } from "./viz"
+import { Auditorium, Book, Followers, PACE, Reach, RepoSky, Sparkline } from "./viz"
 
 /**
  * Los gráficos de la card, en movimiento.
@@ -15,19 +15,23 @@ import { Auditorium, Book, RepoSky, Sparkline } from "./viz"
  *   gráfico entra de nuevo.
  * - **`prefers-reduced-motion`:** el reloj nunca arranca y queda el estado final.
  * - **Pasar el mouse por el tile** repite la entrada.
- * - **El botón de play** (`PlayButton`) repite todo lo de su historia: manda
- *   `bip:replay` con el id, y lo escuchan el número, el gráfico, el 3D y las stories.
+ * - **El botón de play** (`PlayButton`) proyecta la curva hacia adelante: manda
+ *   `bip:project` con el id, y lo escuchan el gráfico, el 3D y las stories.
  */
 
 /** El evento que repite la animación de una historia. `detail.id`: el id de la historia. */
 export const REPLAY = "bip:replay"
+/** El que la proyecta hacia adelante: la curva sigue, punteada, al ritmo de hoy. */
+export const PROJECT = "bip:project"
 
-function onReplay(id: string | undefined, fn: () => void) {
+
+function onEvent(name: string, id: string | undefined, fn: () => void) {
   if (!id) return () => {}
   const h = (e: Event) => (e as CustomEvent<{ id: string }>).detail?.id === id && fn()
-  window.addEventListener(REPLAY, h)
-  return () => window.removeEventListener(REPLAY, h)
+  window.addEventListener(name, h)
+  return () => window.removeEventListener(name, h)
 }
+const onReplay = (id: string | undefined, fn: () => void) => onEvent(REPLAY, id, fn)
 
 function useClock(replayId?: string) {
   const ref = useRef<HTMLDivElement>(null)
@@ -43,7 +47,7 @@ function useClock(replayId?: string) {
     let running = false
     const loop = (now: number) => {
       // Un cuadro nunca avanza más de 50 ms: volver de otra pestaña no salta la animación.
-      if (last) elapsed += Math.min(0.05, (now - last) / 1000)
+      if (last) elapsed += Math.min(0.05, (now - last) / 1000) * PACE
       last = now
       setT(elapsed)
       raf = requestAnimationFrame(loop)
@@ -97,9 +101,41 @@ type Without<P> = Omit<P, "t"> & { replay?: string }
 
 export function LiveSparkline({ replay, ...props }: Without<ComponentProps<typeof Sparkline>>) {
   const [ref, t] = useClock(replay)
+  // Cuándo se pidió proyectar, en el reloj del gráfico.
+  const now = useRef(0)
+  now.current = t ?? 0
+  const [p0, setP0] = useState<number | null>(null)
+  useEffect(() => onEvent(PROJECT, replay, () => setP0(now.current)), [replay])
   return (
     <div ref={ref} className="w-full">
-      <Sparkline {...props} t={t} />
+      <Sparkline {...props} t={t} p={p0 !== null && t !== null ? Math.max(0, t - p0) : null} />
+    </div>
+  )
+}
+
+export function LiveReach({ replay, ...props }: Without<ComponentProps<typeof Reach>>) {
+  const [ref, t] = useClock(replay)
+  return (
+    <div ref={ref} className="w-full">
+      <Reach {...props} t={t} />
+    </div>
+  )
+}
+
+/** Las órbitas de seguidores, con la cara en el centro. */
+export function LiveFollowers({ replay, face, ...props }: Without<ComponentProps<typeof Followers>> & { face: string }) {
+  const [ref, t] = useClock(replay)
+  const size = (Math.min(props.width, props.height) * 0.4) / props.width
+  return (
+    <div ref={ref} className="relative w-full">
+      <Followers {...props} t={t} />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={face}
+        alt=""
+        className="absolute left-1/2 top-1/2 aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full object-cover"
+        style={{ width: `${size * 100}%` }}
+      />
     </div>
   )
 }
@@ -140,8 +176,10 @@ export function CountUp({
   value,
   locale,
   delay = 0,
-  duration = 1100,
+  duration = 2000,
   replay,
+  compact = false,
+  prefix = "",
 }: {
   value: number
   locale: string
@@ -149,6 +187,9 @@ export function CountUp({
   duration?: number
   /** El id de la historia cuyo play lo repite. */
   replay?: string
+  /** "3,5 M" en vez de "3.500.000". */
+  compact?: boolean
+  prefix?: string
 }) {
   const ref = useRef<HTMLSpanElement>(null)
   const [n, setN] = useState(value)
@@ -187,13 +228,22 @@ export function CountUp({
       cancelAnimationFrame(raf)
     }
   }, [value, delay, duration, replay])
-  return <span ref={ref}>{new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US").format(n)}</span>
+  const fmt = new Intl.NumberFormat(
+    locale === "es" ? "es-AR" : "en-US",
+    compact ? { notation: "compact", maximumFractionDigits: 1 } : {},
+  )
+  return (
+    <span ref={ref}>
+      {prefix}
+      {fmt.format(n)}
+    </span>
+  )
 }
 
 /**
- * ▶ Repite la animación de una historia: el número vuelve a contar desde 0 y el
- * gráfico (o la escena 3D) se vuelve a dibujar. Con `prefers-reduced-motion` no hay
- * nada que repetir, así que no aparece.
+ * ▶ Proyecta la curva hacia adelante: la cámara se aleja, lo medido se corre a la
+ * izquierda y el futuro entra punteado, al ritmo de los últimos tres meses. No repite
+ * la entrada: sigue desde donde está. Con `prefers-reduced-motion` no aparece.
  */
 export function PlayButton({ id, label }: { id: string; label: string }) {
   return (
@@ -201,7 +251,7 @@ export function PlayButton({ id, label }: { id: string; label: string }) {
       type="button"
       aria-label={label}
       title={label}
-      onClick={() => window.dispatchEvent(new CustomEvent(REPLAY, { detail: { id } }))}
+      onClick={() => window.dispatchEvent(new CustomEvent(PROJECT, { detail: { id } }))}
       className="group/play flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border border-[#3D3935] bg-[#0C0A09]/60 text-[#FB923C] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C] hover:text-[#080706] motion-reduce:hidden"
     >
       <svg viewBox="0 0 12 12" width="13" height="13" aria-hidden className="ml-0.5 fill-current">

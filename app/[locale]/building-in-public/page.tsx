@@ -20,7 +20,17 @@ import {
 } from "@/components/bip/stat-card"
 import { ShareCard, type ShareLabels } from "@/components/bip/share-card"
 import { Stories } from "@/components/bip/stories"
-import { CountUp, LiveAuditorium, LiveBook, LiveRepoSky, LiveSparkline, PlayButton } from "@/components/bip/live"
+import {
+  CountUp,
+  LiveAuditorium,
+  LiveBook,
+  LiveFollowers,
+  LiveReach,
+  LiveRepoSky,
+  LiveSparkline,
+  PlayButton,
+} from "@/components/bip/live"
+import { project } from "@/lib/projection"
 import { ICON_PATHS } from "@/components/bip/viz"
 import type { StageData } from "@/components/bip/stage3d"
 
@@ -157,7 +167,7 @@ export default async function BuildingInPublicPage({
   const nf = new Intl.NumberFormat(isEs ? "es-AR" : "en-US")
 
   const data = await getBipSnapshot()
-  const { tegu, docta, github, writing } = data
+  const { tegu, docta, github, writing, x } = data
   const thisMonth = writing.monthly.at(-1)?.added ?? 0
   const repos = github.byRepo.slice(0, 6)
 
@@ -177,6 +187,8 @@ export default async function BuildingInPublicPage({
     thisMonth: t("thisMonth"),
     stale: t("stale"),
     writing: t("writing"),
+    views: t("views"),
+    followers: t("xFollowers"),
   }
   const shareLabels: ShareLabels = {
     share: t("share"),
@@ -190,6 +202,17 @@ export default async function BuildingInPublicPage({
   }
 
   const ym = data.asOf.slice(0, 7)
+  // El play de Tegu: la curva sigue al ritmo de los últimos tres meses cerrados.
+  const ahead = project(tegu.cumulative, 6)
+  const aheadEnd = ahead.at(-1)
+  const aheadLabel = aheadEnd
+    ? t("aheadLabel", {
+        n: nf.format(aheadEnd.total),
+        month: new Intl.DateTimeFormat(isEs ? "es-AR" : "en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+          .format(new Date(`${aheadEnd.month}-01T00:00:00Z`))
+          .replace(".", ""),
+      })
+    : ""
   const stage: StageData = {
     tegu: tegu.cumulative.length > 1 ? tegu.cumulative.map((p) => p.total) : tegu.spark,
     builders: docta.builders,
@@ -198,9 +221,15 @@ export default async function BuildingInPublicPage({
     names: repos.slice(0, 4).map((r) => r.name),
     pages: writing.all.map((p) => ({ title: p.title, fresh: p.date.slice(0, 7) === ym })),
     card: `/api/bip-card/${locale}/story`,
+    ahead: ahead.map((p) => p.total),
+    aheadLabel,
+    views: x.views,
+    topPost: x.topPost,
+    followers: x.followers,
+    face: "/images/me-face.webp",
   }
 
-  const TOTAL = 6
+  const TOTAL = 8
   const slide = (n: number) => t("slideOf", { n, total: TOTAL })
   const box = { width: 320, height: 190, fluid: true } as const
 
@@ -210,14 +239,14 @@ export default async function BuildingInPublicPage({
       <JsonLd data={breadcrumbs} />
 
       <Stories
-        durations={[9000, 7000, 7000, 8000, 9000, 0]}
+        durations={[9000, 11000, 10000, 10000, 11000, 9000, 9000, 0]}
         stage={stage}
         labels={{ region: t("region"), pause: t("pause"), play: t("play") }}
       >
         {/* 1 · La card: todo en una pantalla. Cada tile abre su historia. */}
         <Story id="card" cover label={slide(1)}>
           <header className="flex items-center gap-3">
-            <Image src="/images/emoji.webp" alt="" width={36} height={36} className="rounded-full" />
+            <Image src="/images/me-face.webp" alt="" width={36} height={36} className="rounded-full" />
             <div className="min-w-0 flex-1">
               <p className="font-serif text-[18px] leading-tight text-[#FAFAF9]">Matias Vallejos</p>
               <h1 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E]">
@@ -238,14 +267,17 @@ export default async function BuildingInPublicPage({
             name="Tegu"
             aside={<StaleMark stamp={tegu.stamp} labels={cardLabels} />}
           />
-          <Big label={t("registered")} action={<PlayButton id="tegu" label={t("replay")} />}>
-            {/* Cuenta lo mismo que tarda la curva 3D en dibujarse: terminan juntos. */}
-            <CountUp value={tegu.users} locale={locale} duration={2000} replay="tegu" />
+          <Big
+            label={t("registered")}
+            action={ahead.length ? <PlayButton id="tegu" label={t("project")} /> : null}
+          >
+            <CountUp value={tegu.users} locale={locale} />
           </Big>
           <Stage scene="tegu">
             {tegu.spark.length > 1 && (
               <LiveSparkline
                 values={tegu.spark}
+                ahead={ahead.map((p) => p.total)}
                 label={`${t("curveLabel")}: ${tegu.jobs ?? ""}`}
                 replay="tegu"
                 {...box}
@@ -356,10 +388,56 @@ export default async function BuildingInPublicPage({
           </Link>
         </Story>
 
-        {/* 6 · El cierre: la card como imagen. */}
-        <Story id="share" label={slide(6)}>
+        {/* 6 · X: las visualizaciones. Un punto cada 50.000; los naranjas, el post récord. */}
+        <Story id="views" label={slide(6)}>
+          <Head icon={<Glyph d={ICON_PATHS.x} />} name="@mativallej_" aside={<StaleMark stamp={x.stamp} labels={cardLabels} />} />
+          <Big label={t("views")}>
+            <CountUp value={x.views} locale={locale} compact prefix="+" />
+          </Big>
+          <Stage scene="views">
+            <LiveReach
+              views={x.views}
+              top={x.topPost}
+              label={`+${nf.format(x.views)} ${t("views")}`}
+              {...box}
+            />
+          </Stage>
+          <Facts>
+            <li className="flex items-center gap-2">
+              <LineKey />
+              <span>
+                <Num>{nf.format(x.topPost)}</Num> {t("topPost")}
+              </span>
+            </li>
+          </Facts>
+          <a href="https://x.com/mativallej_" target="_blank" rel="noopener noreferrer" className={moreClass}>
+            {t("xCta")} ↗
+          </a>
+        </Story>
+
+        {/* 7 · X: los seguidores, en órbita alrededor de la cara. Un punto cada 50. */}
+        <Story id="followers" flip label={slide(7)}>
+          <Head icon={<Glyph d={ICON_PATHS.x} />} name="@mativallej_" aside={<StaleMark stamp={x.stamp} labels={cardLabels} />} />
+          <Big label={t("xFollowers")}>
+            <CountUp value={x.followers} locale={locale} />
+          </Big>
+          <Stage scene="followers" flip>
+            <LiveFollowers
+              count={x.followers}
+              face="/images/me-face.webp"
+              label={`${nf.format(x.followers)} ${t("xFollowers")}`}
+              {...box}
+            />
+          </Stage>
+          <a href="https://x.com/mativallej_" target="_blank" rel="noopener noreferrer" className={moreClass}>
+            {t("xCta")} ↗
+          </a>
+        </Story>
+
+        {/* 8 · El cierre: la card como imagen. */}
+        <Story id="share" label={slide(8)}>
           <Head
-            icon={<Image src="/images/emoji.webp" alt="" width={16} height={16} className="rounded-full" />}
+            icon={<Image src="/images/me-face.webp" alt="" width={16} height={16} className="rounded-full" />}
             name="Matias Vallejos"
           />
           <Stage scene="card">
