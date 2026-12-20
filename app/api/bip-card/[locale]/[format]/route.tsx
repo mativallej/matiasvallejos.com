@@ -4,7 +4,7 @@ import { ImageResponse } from "next/og"
 import { getTranslations } from "next-intl/server"
 import { routing } from "@/i18n/routing"
 import { getBipSnapshot, formatStamp, type Stamp } from "@/lib/bip-snapshot"
-import { Columns, ICON_PATHS, Sparkline, UnitDots, VIZ } from "@/components/bip/viz"
+import { Auditorium, Book, ICON_PATHS, RepoTree, Sparkline, VIZ } from "@/components/bip/viz"
 
 /**
  * La card de /building-in-public como PNG, para compartir en Instagram.
@@ -37,6 +37,8 @@ const FORMATS = {
     eyebrow: 22,
     gap: 64,
     s: 0.96,
+    /** Alto de los gráficos: la historia tiene aire de sobra, que lo usen ellos. */
+    viz: 190,
   },
   post: {
     w: 1080,
@@ -49,6 +51,7 @@ const FORMATS = {
     eyebrow: 19,
     gap: 40,
     s: 0.8,
+    viz: 130,
   },
 } as const
 
@@ -109,7 +112,7 @@ export async function GET(
   // Medidas de un tile, escaladas por formato.
   const tileW = (F.w - F.pad * 2 - 24) / 2
   const inner = tileW - 2 * 36 * s
-  const vizH = 120 * s
+  const vizH = F.viz * s
   const k = 2.4 * s
 
   const stampText = (stamp?: Stamp) =>
@@ -117,15 +120,21 @@ export async function GET(
       ? `${t("measuredLabel")} ${formatStamp(stamp.dates, locale)}${stamp.stale ? ` · ${t("stale")}` : ""}`
       : t("live")
 
-  const Line = ({ segs, mark }: { segs: Seg[]; mark?: "line" | "dot" }) => (
+  const Line = ({ segs, mark }: { segs: Seg[]; mark?: "line" | "person" | "star" }) => (
     <div style={{ display: "flex", alignItems: "center", fontSize: 25 * s, lineHeight: 1.4, color: INK.secondary }}>
       {mark === "line" && (
         <div style={{ width: 22 * s, height: 4 * s, background: VIZ.accent, marginRight: 12 * s, borderRadius: 2 }} />
       )}
-      {mark === "dot" && (
-        <div
-          style={{ width: 14 * s, height: 14 * s, background: VIZ.accent, marginRight: 12 * s, borderRadius: 999 }}
-        />
+      {mark === "star" && (
+        <svg viewBox="0 0 10 10" width={18 * s} height={18 * s} style={{ marginRight: 12 * s }}>
+          <path d="M5 0.6 6.3 3.4 9.4 3.7 7.1 5.8 7.7 8.9 5 7.3 2.3 8.9 2.9 5.8 0.6 3.7 3.7 3.4Z" fill={VIZ.accent} />
+        </svg>
+      )}
+      {mark === "person" && (
+        <svg viewBox="0 0 10 10" width={18 * s} height={18 * s} style={{ marginRight: 12 * s }}>
+          <circle cx="5" cy="2.6" r="2.1" fill={VIZ.accent} />
+          <path d="M1 10 Q1 5.4 5 5.4 Q9 5.4 9 10Z" fill={VIZ.accent} />
+        </svg>
       )}
       {segs.map((seg, i) => (
         <span key={i} style={{ whiteSpace: "pre", color: seg.strong ? INK.primary : INK.secondary }}>
@@ -241,7 +250,8 @@ export async function GET(
   )
 
   const vizBox = { width: inner, height: vizH, k, label: "" }
-  const topRepos = github.byRepo.slice(0, 8)
+  const topRepos = github.byRepo.slice(0, 6)
+  const thisMonth = writing.monthly.at(-1)?.added ?? 0
 
   const tiles = [
     <Tile
@@ -266,8 +276,8 @@ export async function GET(
       icon={logo(png(doctaLogo))}
       value={docta.builders}
       label={t("buildersShort")}
-      viz={<UnitDots count={docta.builders} per={10} cols={10} {...vizBox} />}
-      lines={[<Line key="d" mark="dot" segs={[{ t: t("perDot") }]} />]}
+      viz={<Auditorium count={docta.builders} per={10} {...vizBox} />}
+      lines={[<Line key="d" mark="person" segs={[{ t: t("perDot") }]} />]}
       stamp={docta.stamp}
     />,
     <Tile
@@ -276,8 +286,9 @@ export async function GET(
       icon={glyph(ICON_PATHS.github)}
       value={github.stars}
       label={t("stars")}
-      viz={<Columns values={topRepos.map((r) => r.stars)} {...vizBox} />}
+      viz={<RepoTree total={github.repos} starred={topRepos.map((r) => r.stars)} {...vizBox} />}
       lines={[
+        <Line key="l" mark="star" segs={[{ t: t("branchLegend") }]} />,
         <Line
           key="r"
           segs={[
@@ -296,8 +307,13 @@ export async function GET(
       icon={glyph(ICON_PATHS.pen)}
       value={writing.pieces}
       label={t("pieces")}
-      viz={<Columns values={writing.monthly.map((m) => m.added)} highlightLast {...vizBox} />}
+      viz={<Book count={writing.pieces} highlight={thisMonth} {...vizBox} />}
       lines={[
+        <Line
+          key="m"
+          mark="line"
+          segs={[{ t: nf.format(thisMonth), strong: true }, { t: ` ${t("thisMonth")}` }]}
+        />,
         <Line key="w" segs={[{ t: nf.format(writing.words), strong: true }, { t: ` ${t("words")}` }]} />,
         <Line key="b" segs={[{ t: nf.format(writing.books), strong: true }, { t: ` ${t("notes")}` }]} />,
         <Line key="c" segs={[{ t: nf.format(writing.concepts), strong: true }, { t: ` ${t("concepts")}` }]} />,

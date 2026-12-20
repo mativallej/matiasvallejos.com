@@ -139,7 +139,7 @@
     "pieces": "pieces published",
     "jobs": "jobs",
     "buildersShort": "builders",
-    "perDot": "each dot = 10",
+    "perDot": "each person = 10",
     "followers": "followers",
     "live": "live",
     "stale": "stale",
@@ -152,7 +152,9 @@
     "download": "download",
     "close": "close",
     "preparing": "preparing image…",
-    "shareError": "couldn't generate the image"
+    "shareError": "couldn't generate the image",
+    "thisMonth": "this month",
+    "branchLegend": "1 branch = 1 repo"
   },
   "ConceptPage": {
     "back": "back to the book",

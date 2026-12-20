@@ -1,7 +1,8 @@
 import Image from "next/image"
 import { Link } from "@/i18n/navigation"
 import { formatStamp, type BipSnapshot, type Stamp } from "@/lib/bip-snapshot"
-import { Columns, ICON_PATHS, Sparkline, UnitDots, VIZ } from "./viz"
+import { ICON_PATHS, VIZ } from "./viz"
+import { CountUp, LiveAuditorium, LiveBook, LiveRepoTree, LiveSparkline } from "./live"
 
 /**
  * La primera pantalla de /building-in-public: todo lo que hago, en cuatro tiles.
@@ -33,18 +34,11 @@ export type CardLabels = {
   measured: string
   stale: string
   writing: string
+  thisMonth: string
+  branchLegend: string
 }
 
 const nfFor = (locale: string) => new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US")
-
-function monthTitle(month: string, locale: string) {
-  const [y, m] = month.split("-").map(Number)
-  return new Intl.DateTimeFormat(locale === "es" ? "es-AR" : "en-US", {
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(Date.UTC(y, m - 1, 1)))
-}
 
 function StampLine({
   stamp,
@@ -89,7 +83,7 @@ function Tile({
   name: string
   icon: React.ReactNode
   href: string
-  value: string
+  value: React.ReactNode
   label: string
   viz: React.ReactNode
   lines: React.ReactNode[]
@@ -163,6 +157,32 @@ function Logo({ src }: { src: string }) {
   )
 }
 
+/** La clave de línea (—) que une un renglón de texto con la marca naranja del gráfico. */
+function LineKey() {
+  return (
+    <svg width="10" height="2" aria-hidden className="flex-shrink-0">
+      <line x1="0" y1="1" x2="10" y2="1" stroke={VIZ.accent} strokeWidth="2" />
+    </svg>
+  )
+}
+
+function PersonKey() {
+  return (
+    <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden className="flex-shrink-0">
+      <circle cx="5" cy="2.6" r="2.1" fill={VIZ.accent} />
+      <path d="M1 10 Q1 5.4 5 5.4 Q9 5.4 9 10Z" fill={VIZ.accent} />
+    </svg>
+  )
+}
+
+function StarKey() {
+  return (
+    <svg viewBox="0 0 10 10" width="9" height="9" aria-hidden className="flex-shrink-0">
+      <path d="M5 0.6 6.3 3.4 9.4 3.7 7.1 5.8 7.7 8.9 5 7.3 2.3 8.9 2.9 5.8 0.6 3.7 3.7 3.4Z" fill={VIZ.accent} />
+    </svg>
+  )
+}
+
 export function StatCard({
   data,
   locale,
@@ -174,7 +194,9 @@ export function StatCard({
 }) {
   const nf = nfFor(locale)
   const { tegu, docta, github, writing } = data
-  const vizBox = { width: 160, height: 40, fluid: true, animate: true } as const
+  const vizBox = { width: 160, height: 56, fluid: true } as const
+  const repos = github.byRepo.slice(0, 6)
+  const thisMonth = writing.monthly.at(-1)?.added ?? 0
 
   return (
     <div className="grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
@@ -182,20 +204,18 @@ export function StatCard({
         name="Tegu"
         icon={<Logo src="/images/projects/tegu/logo-green.webp" />}
         href="#tegu"
-        value={nf.format(tegu.users)}
+        value={<CountUp value={tegu.users} locale={locale} />}
         label={labels.registered}
         viz={
           tegu.spark.length > 1 ? (
-            <Sparkline values={tegu.spark} label={`${labels.jobs}: ${tegu.jobs ?? ""}`} {...vizBox} />
+            <LiveSparkline values={tegu.spark} label={`${labels.jobs}: ${tegu.jobs ?? ""}`} {...vizBox} />
           ) : null
         }
         lines={[
           ...(tegu.jobs !== null
             ? [
                 <span key="j" className="flex items-center gap-1.5">
-                  <svg width="10" height="2" aria-hidden>
-                    <line x1="0" y1="1" x2="10" y2="1" stroke={VIZ.accent} strokeWidth="2" />
-                  </svg>
+                  <LineKey />
                   <span>
                     <Num>{nf.format(tegu.jobs)}</Num> {labels.jobs}
                   </span>
@@ -218,21 +238,19 @@ export function StatCard({
         name="Docta Valley"
         icon={<Logo src="/images/projects/docta-valley/logo.jpg" />}
         href="/case-study/docta-valley"
-        value={nf.format(docta.builders)}
+        value={<CountUp value={docta.builders} locale={locale} delay={70} />}
         label={labels.builders}
         viz={
-          <UnitDots
+          <LiveAuditorium
             count={docta.builders}
             per={10}
-            cols={10}
-            label={`${nf.format(docta.builders)} ${labels.builders}`}
+            label={`${nf.format(docta.builders)} ${labels.builders}, ${labels.perDot}`}
             {...vizBox}
-            height={48}
           />
         }
         lines={[
           <span key="d" className="flex items-center gap-1.5">
-            <span aria-hidden className="h-[7px] w-[7px] rounded-full bg-[#FB923C]" />
+            <PersonKey />
             {labels.perDot}
           </span>,
         ]}
@@ -245,20 +263,22 @@ export function StatCard({
         name="Open source"
         icon={<Glyph d={ICON_PATHS.github} />}
         href="#open-source"
-        value={nf.format(github.stars)}
+        value={<CountUp value={github.stars} locale={locale} delay={140} />}
         label={labels.stars}
         viz={
-          <Columns
-            values={github.byRepo.slice(0, 8).map((r) => r.stars)}
-            titles={github.byRepo.slice(0, 8).map((r) => `${r.name} · ${r.stars}`)}
-            label={`${labels.stars}: ${github.byRepo
-              .slice(0, 8)
-              .map((r) => `${r.name} ${r.stars}`)
-              .join(", ")}`}
+          <LiveRepoTree
+            total={github.repos}
+            starred={repos.map((r) => r.stars)}
+            titles={repos.map((r) => `${r.name} · ${r.stars} ★`)}
+            label={`${nf.format(github.repos)} ${labels.repos}: ${repos.map((r) => `${r.name} ${r.stars} ★`).join(", ")}`}
             {...vizBox}
           />
         }
         lines={[
+          <span key="l" className="flex items-center gap-1.5">
+            <StarKey />
+            {labels.branchLegend}
+          </span>,
           <span key="r">
             <Num>{nf.format(github.repos)}</Num> {labels.repos} · <Num>{nf.format(github.forks)}</Num>{" "}
             {labels.forks}
@@ -275,20 +295,24 @@ export function StatCard({
         name={labels.writing}
         icon={<Glyph d={ICON_PATHS.pen} />}
         href="#writing"
-        value={nf.format(writing.pieces)}
+        value={<CountUp value={writing.pieces} locale={locale} delay={210} />}
         label={labels.pieces}
         viz={
-          <Columns
-            values={writing.monthly.map((m) => m.added)}
-            titles={writing.monthly.map((m) => `${monthTitle(m.month, locale)} · ${m.added}`)}
-            label={`${labels.pieces}: ${writing.monthly
-              .map((m) => `${monthTitle(m.month, locale)} ${m.added}`)
-              .join(", ")}`}
-            highlightLast
+          <LiveBook
+            count={writing.pieces}
+            highlight={thisMonth}
+            titles={writing.all.map((p) => p.title)}
+            label={`${nf.format(writing.pieces)} ${labels.pieces}, ${thisMonth} ${labels.thisMonth}`}
             {...vizBox}
           />
         }
         lines={[
+          <span key="m" className="flex items-center gap-1.5">
+            <LineKey />
+            <span>
+              <Num>{nf.format(thisMonth)}</Num> {labels.thisMonth}
+            </span>
+          </span>,
           <span key="w">
             <Num>{nf.format(writing.words)}</Num> {labels.words}
           </span>,

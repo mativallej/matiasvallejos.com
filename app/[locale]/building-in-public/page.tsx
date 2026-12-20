@@ -123,6 +123,8 @@ export default async function BuildingInPublicPage({
               measured: t("measuredLabel"),
               stale: t("stale"),
               writing: t("writing"),
+              thisMonth: t("thisMonth"),
+              branchLegend: t("branchLegend"),
             }}
           />
         </div>

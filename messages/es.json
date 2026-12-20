@@ -139,7 +139,7 @@
     "pieces": "piezas publicadas",
     "jobs": "trabajos",
     "buildersShort": "builders",
-    "perDot": "cada punto = 10",
+    "perDot": "cada persona = 10",
     "followers": "seguidores",
     "live": "en vivo",
     "stale": "desactualizado",
@@ -152,7 +152,9 @@
     "download": "descargar",
     "close": "cerrar",
     "preparing": "preparando imagen…",
-    "shareError": "no se pudo generar la imagen"
+    "shareError": "no se pudo generar la imagen",
+    "thisMonth": "este mes",
+    "branchLegend": "cada rama = 1 repo"
   },
   "ConceptPage": {
     "back": "volver al libro",
