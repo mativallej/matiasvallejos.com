@@ -136,7 +136,6 @@ comercial, y por eso están últimas en esta lista y primeras en importancia.
 |---|---|
 | Los 3 productos no declaran `subtitle`, así que el eyebrow cae en una etiqueta neutra | `src/data/products.ts` |
 | 7 `<title>` pasan los 60 caracteres — **son títulos de artículos de Matías**, no se truncan sin que él lo diga | [`B3`](ANTIPATRONES.md#b3) |
-| `tegu.ar` publica "3.000+ usuarios" y acá el pitch dice **5.020** | Mismo dato, dos sitios públicos |
 | La cadena de 2 saltos desde `http://` + ápex | [`C4`](ANTIPATRONES.md#c4) — se arregla en el host, no en el repo |
 | El informe de apariencia en búsqueda está vacío | [`A4`](ANTIPATRONES.md#a4) — verificar con la Rich Results Test antes de tocar markup |
 | **Core Web Vitals de campo sin medir** — es lo que Google usa; lo del 2026-12-16 es laboratorio. PSI sin key da 429 | [`E1`](ANTIPATRONES.md#e1) |

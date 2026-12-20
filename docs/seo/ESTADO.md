@@ -164,11 +164,9 @@ ayer salen de un endpoint público. Es el número más chico y el que más vale.
 porque la métrica de éxito declarada de la marca es *respeto y oportunidades, no
 followers*, y lo asimétrico de la cuenta no es su tamaño.
 
-> ⚠️ **Pendiente de reconciliar:** `tegu.ar/building-in-public` publica *"3.000+
-> usuarios registrados"* y acá el pitch dice **5.020**. Mismo dato, dos sitios
-> públicos de la misma empresa. `src/data/bip.ts` es ahora el único lugar donde vive
-> el número en este repo, así que ya no puede divergir **dentro** del sitio — pero
-> entre los dos sitios sí, y eso lo resuelve Matías.
+> ✅ **Reconciliado el 2026-12-20:** `tegu.ar/building-in-public` publicaba *"3.000+
+> usuarios registrados"* y acá el pitch dice **5.020**. Matías confirmó que **5.020 es
+> el correcto**; lo que se corrige es tegu.ar (`teguapp/tegu-landing`), no este sitio.
 
 **2026-12-20 — la página pasa a ser de Matías, no de Tegu.** La primera pantalla es
 una card de cuatro tiles iguales (Tegu, Docta Valley, open source, escritura) con un
