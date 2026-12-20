@@ -10,9 +10,10 @@
  * Si fueran dos implementaciones, la imagen y la página terminarían mostrando formas
  * distintas del mismo dato. Por eso acá no hay hooks ni clases de Tailwind.
  *
- * **Cada forma es el dato, no una decoración encima.** La red tiene un nodo cada 10
- * builders; cada rama es un repo y su altura son sus stars; cada línea escrita en el
- * libro es una pieza publicada, y las de este mes van en naranja.
+ * **Cada forma es el dato, no una decoración encima.** El auditorio tiene una persona
+ * cada 10 builders; cada estrella del cielo es un repo, y su tamaño son sus stars;
+ * cada línea escrita en el libro es una pieza publicada, y las de este mes van en
+ * naranja.
  *
  * **Color:** un solo acento, el naranja de la marca. Pintar cada producto de otro
  * color fallaba el validador (el oro y el verde de la paleta quedan a ΔE 8).
@@ -265,7 +266,7 @@ export function Auditorium({ count, per, t = null, ...box }: Box & { count: numb
   )
 }
 
-/* ─────────────────────────────── árbol de git ──────────────────────────────── */
+/* ──────────────────────────────── el cielo ─────────────────────────────────── */
 
 function starPath(cx: number, cy: number, R: number) {
   const r = R * 0.45
@@ -277,205 +278,210 @@ function starPath(cx: number, cy: number, R: number) {
   return `M${pts.join(" L")} Z`
 }
 
-/** El mark de GitHub, 16×16, para la raíz del árbol. */
-const GH_ROOT = GITHUB_MARK
+/** El nombre de un repo para `chars` caracteres: con sus stars si entran, si no recortado. */
+export function repoLabel(name: string, stars: number, chars: number) {
+  const count = String(stars)
+  if (name.length + count.length + 2 <= chars) return { name, count }
+  if (name.length <= chars) return { name, count: null }
+  return { name: `${name.slice(0, Math.max(3, Math.floor(chars) - 1))}\u2026`, count: null }
+}
 
-type Pt = [number, number]
-const lerp = (a: Pt, b: Pt, p: number): Pt => [a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p]
+export type SkyStar = {
+  x: number
+  y: number
+  /** Radio: crece con las stars del repo. Los repos sin stars son puntos chicos. */
+  r: number
+  stars: number
+  /** El nombre, a la derecha de la estrella, para los primeros `names`. */
+  label: { x: number; y: number; name: string; count: string | null } | null
+}
 
-/** El tramo `[0, g]` de una cuadrática: así una rama crece sin depender de dasharray. */
-function quadUpTo(p0: Pt, c: Pt, p1: Pt, g: number) {
-  const a = lerp(p0, c, g)
-  const end = lerp(a, lerp(c, p1, g), g)
-  return { d: `M${f(p0[0])},${f(p0[1])} Q${f(a[0])},${f(a[1])} ${f(end[0])},${f(end[1])}`, end }
+/** Cuántos repos entran en el cielo. */
+export const SKY_MAX = 48
+
+/**
+ * Mi GitHub como un cielo: **cada repo es una estrella**, y su tamaño son sus stars.
+ * Los repos sin stars son puntos que titilan; los de más stars, las estrellas grandes,
+ * con su nombre.
+ *
+ * Se reparten con muestreo del mejor candidato (Mitchell), de la más grande a la más
+ * chica, para que no se pisen entre sí ni con los nombres. Es determinista: el mismo
+ * dato da el mismo cielo en el servidor, en la página, en la imagen y en el 3D.
+ *
+ * `u` escala los radios; `fs` es el cuerpo de los nombres (0: sin nombres).
+ */
+export function starSky(
+  total: number,
+  starred: number[],
+  names: string[],
+  W: number,
+  H: number,
+  u: number,
+  fs: number,
+): SkyStar[] {
+  const n = Math.max(starred.length, Math.min(total, SKY_MAX))
+  const max = Math.max(...starred, 1)
+  const rand = rng(7)
+  const m = 3 * u
+  type Rect = { x0: number; y0: number; x1: number; y1: number }
+  const rects: Rect[] = []
+  const out: SkyStar[] = []
+  const toRect = (R: Rect, x: number, y: number) =>
+    Math.hypot(Math.max(R.x0 - x, 0, x - R.x1), Math.max(R.y0 - y, 0, y - R.y1))
+  const gap = (A: Rect, B: Rect) => Math.max(B.x0 - A.x1, A.x0 - B.x1, B.y0 - A.y1, A.y0 - B.y1)
+
+  for (let i = 0; i < n; i++) {
+    const stars = starred[i] ?? 0
+    const r = stars > 0 ? (2.4 + 5.6 * Math.sqrt(stars / max)) * u : (0.7 + 0.6 * rand()) * u
+    const name = fs ? names[i] : undefined
+    const label = name ? repoLabel(name, stars, (W - 2 * m - 2 * r - 4 * u) / (0.6 * fs)) : null
+    const lw = label ? (label.name.length + (label.count ? label.count.length + 2 : 0)) * 0.6 * fs : 0
+    const span = Math.max(0, W - 2 * (m + r) - (label ? lw + 3 * u : 0))
+    let best = { x: m + r, y: H / 2, score: -Infinity }
+    for (let c = 0; c < 48; c++) {
+      const x = m + r + rand() * span
+      const y = m + r + rand() * Math.max(0, H - 2 * (m + r))
+      let clear = 24 * u
+      for (const p of out) clear = Math.min(clear, Math.hypot(p.x - x, p.y - y) - p.r - r)
+      for (const R of rects) clear = Math.min(clear, toRect(R, x, y) - r)
+      if (label) {
+        const L = { x0: x + r + 3 * u, y0: y - fs * 0.65, x1: x + r + 3 * u + lw, y1: y + fs * 0.45 }
+        for (const p of out) clear = Math.min(clear, toRect(L, p.x, p.y) - p.r)
+        for (const R of rects) clear = Math.min(clear, gap(L, R))
+      }
+      // Las grandes, un poco hacia el centro: el cielo no se arma desde los bordes.
+      const score = clear - (stars > 0 ? 0.08 * Math.hypot(x - W * 0.42, y - H / 2) : 0)
+      if (score > best.score) best = { x, y, score }
+    }
+    const { x, y } = best
+    if (label) rects.push({ x0: x + r + 3 * u, y0: y - fs * 0.65, x1: x + r + 3 * u + lw, y1: y + fs * 0.45 })
+    out.push({ x, y, r, stars, label: label ? { x: x + r + 3 * u, y: y + fs * 0.35, ...label } : null })
+  }
+  return out
+}
+
+/** El radio base de un cielo en una caja: crece con el área. */
+export const skyUnit = (W: number, H: number) => Math.sqrt(W * H) / 95
+
+/**
+ * Los nombres del cielo como texto aparte, para quien no puede escribir dentro de un
+ * SVG (`next/og`): línea de base, nombre recortado y stars si entran.
+ */
+export function repoSkyLabels(
+  total: number,
+  starred: number[],
+  names: string[],
+  { width: W, height: H }: Pick<Box, "width" | "height">,
+  fs: number,
+) {
+  return starSky(total, starred, names, W, H, skyUnit(W, H), fs).flatMap((s) => (s.label ? [s.label] : []))
 }
 
 /**
- * Mi GitHub como una rama: nace en la raíz (el mark) abajo a la izquierda y sube en
- * curva; de ella sale **una bifurcación por repo** —tantas como repos tiene la cuenta,
- * un dato en vivo—, alternando a cada lado y apuntando hacia adelante, como crece una
- * rama de verdad. Los repos con stars son las ramas largas de arriba, con su estrella
- * en la punta: cuanto más stars, más alto llegan. El resto son ramitas con un brote.
+ * El cielo de mi GitHub (ver `starSky`). Con `names`, las estrellas grandes llevan el
+ * nombre de su repo; sin nombres (el tile, que es chico) queda el cielo.
+ *
+ * Animado, las estrellas se encienden de la más grande a la más chica, las chicas
+ * titilan y cada tanto cruza una estrella fugaz.
  */
-export function RepoTree({
+export function RepoSky({
   total,
   starred,
+  names,
   titles,
+  labelSize,
+  labelText = true,
   t = null,
   ...box
 }: Box & {
-  /** Cuántos repos tiene la cuenta: una bifurcación por cada uno. */
+  /** Cuántos repos tiene la cuenta: una estrella por cada uno. */
   total: number
-  /** Stars de los repos destacados, de mayor a menor. */
+  /** Stars de los repos que tienen, de mayor a menor. */
   starred: number[]
+  /** Los nombres de los primeros, para escribirlos al lado de su estrella. */
+  names?: string[]
   titles?: string[]
+  /** Cuerpo de los nombres; por defecto 12. */
+  labelSize?: number
+  /** `false`: deja el lugar de los nombres sin escribirlos (la imagen los pone encima). */
+  labelText?: boolean
 }) {
   const { width: W, height: H, k = 1 } = box
-  const n = Math.max(Math.min(total, 40), starred.length)
-  if (!n) return null
+  const u = skyUnit(W, H)
+  const fs = names ? (labelSize ?? 12 * k) : 0
+  const sky = starSky(total, starred, names ?? [], W, H, u, fs)
+  if (!sky.length) return null
   const live = t !== null
-  const rand = rng(31)
-  const m = 2 * k
+  const rand = rng(91)
+  const phase = sky.map(() => rand() * Math.PI * 2)
 
-  // main: una S que sube de la raíz a la punta.
-  const root: Pt = [7 * k, H - 8 * k]
-  const P: Pt[] = [root, [W * 0.36, H - 8 * k], [W * 0.58, H * 0.3], [W - 3 * k, H * 0.16]]
-  const bez = (u: number): Pt => {
-    const v = 1 - u
-    return [
-      v * v * v * P[0][0] + 3 * v * v * u * P[1][0] + 3 * v * u * u * P[2][0] + u * u * u * P[3][0],
-      v * v * v * P[0][1] + 3 * v * v * u * P[1][1] + 3 * v * u * u * P[2][1] + u * u * u * P[3][1],
-    ]
-  }
-  const SEG = 64
-  const pts = Array.from({ length: SEG + 1 }, (_, i) => bez(i / SEG))
-  const acc = [0]
-  for (let i = 1; i <= SEG; i++)
-    acc.push(acc[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
-  const L = acc[SEG]
-  /** Punto y ángulo de la tangente a una fracción `s` del largo de main. */
-  const along = (s: number) => {
-    const target = clamp01(s) * L
-    let i = 1
-    while (i < SEG && acc[i] < target) i++
-    const p = (target - acc[i - 1]) / (acc[i] - acc[i - 1] || 1)
-    const a = pts[i - 1]
-    const b = pts[i]
-    return { p: lerp(a, b, p), ang: Math.atan2(b[1] - a[1], b[0] - a[0]) }
-  }
-  /** Cuánto se puede avanzar desde `o` en el ángulo `ang` sin salir de la caja. */
-  const room = (o: Pt, ang: number) => {
-    const dx = Math.cos(ang)
-    const dy = Math.sin(ang)
-    const tx = dx > 0 ? (W - m - o[0]) / dx : dx < 0 ? (m - o[0]) / dx : Infinity
-    const ty = dy > 0 ? (H - m - o[1]) / dy : dy < 0 ? (m - o[1]) / dy : Infinity
-    return Math.max(0, Math.min(tx, ty))
-  }
-
-  // Una bifurcación por repo, repartidas a lo largo de main, alternando lados.
-  const slots = Array.from({ length: n }, (_, i) => ({
-    s: 0.1 + ((i + 0.5) / n) * 0.88,
-    up: i % 2 === 0,
-    stars: -1,
-    title: undefined as string | undefined,
-    jitter: rand(),
-  }))
-  // Los destacados van arriba, espaciados (de cada dos ramas de arriba, una), y los de
-  // más stars cerca de la base, donde hay más alto. Se espacia antes de ordenar por
-  // distancia: al revés, las alternas caen todas del mismo lado.
-  const prefer = 0.36
-  const byPrefer = (list: typeof slots) =>
-    [...list].sort((a, b) => Math.abs(a.s - prefer) - Math.abs(b.s - prefer))
-  const ups = slots.filter((o) => o.up)
-  const pick = byPrefer(ups.filter((_, j) => j % 2 === 0)).concat(byPrefer(ups.filter((_, j) => j % 2 === 1)))
-  const max = Math.max(...starred, 1)
-  starred.forEach((v, j) => {
-    const slot = pick[j]
-    if (!slot) return
-    slot.stars = v
-    slot.title = titles?.[j]
-  })
-
-  const R = 3.8 * k
-  const SPREAD = (50 * Math.PI) / 180
-  const grow0 = 1.2
-  const mainDraw = live ? easeOut(t / grow0) : 1
-  // Un commit recorre main en loop, una vez armado el árbol.
-  const pulse = live && t > 2 ? ((t - 2) % 2.8) / 2.8 : -1
-
-  const branches = slots.map((o, i) => {
-    const { p: base, ang: tang } = along(o.s)
-    const side = o.up ? -1 : 1
-    const sway = live ? Math.sin(t * 1.1 + i * 0.8) * 0.04 : 0
-    const ang = tang + side * SPREAD * (0.8 + 0.45 * o.jitter) + sway
-    const starredBranch = o.stars >= 0
-    const space = room(base, ang) - (starredBranch ? R * 1.2 : 1.5 * k)
-    const twig = 13 * k * (0.5 + o.jitter * 0.75) * (1 - 0.45 * o.s)
-    const len = Math.max(
-      2 * k,
-      starredBranch ? Math.min(space, 12 * k + (o.stars / max) * (space - 12 * k)) : Math.min(space, twig),
-    )
-    const end: Pt = [base[0] + len * Math.cos(ang), base[1] + len * Math.sin(ang)]
-    // Sale pegada a main y se abre: el control apunta más cerca de la tangente.
-    const cAng = tang + side * SPREAD * 0.3
-    const ctrl: Pt = [base[0] + len * 0.5 * Math.cos(cAng), base[1] + len * 0.5 * Math.sin(cAng)]
-    const t0 = 0.1 + o.s * grow0
-    const grow = live ? easeOut((t - t0) / 0.45) : 1
-    const pop = live ? easeOutBack((t - t0 - 0.35) / 0.35) : 1
-    const tw = live && starredBranch ? Math.pow(Math.max(0, Math.sin(t * 1.7 + i * 1.3)), 8) : 0
-    const flash = pulse >= 0 ? Math.max(0, 1 - Math.abs(pulse - o.s) / 0.05) : 0
-    return { o, i, base, ctrl, end, grow, pop, tw, flash, starredBranch }
-  })
-
-  // main se afina de la raíz a la punta: tramos de ancho decreciente.
-  const shown = Math.round(mainDraw * SEG)
-  const pulseAt = pulse >= 0 ? along(pulse).p : null
+  // Una estrella fugaz cada 6,5 s, una vez encendido el cielo.
+  const ft = live && t > 3 ? ((t - 3) % 6.5) / 0.9 : 2
+  const shoot =
+    ft < 1
+      ? {
+          x: W * (0.12 + 0.5 * easeInOut(ft)),
+          y: H * (0.12 + 0.3 * easeInOut(ft)),
+          o: Math.sin(Math.PI * ft),
+        }
+      : null
 
   return (
     <svg {...svgProps(box)}>
-      {branches.map((b) => {
-        if (b.grow <= 0) return null
-        const { d, end } = quadUpTo(b.base, b.ctrl, b.end, b.grow)
+      {sky.map((s, i) => {
+        const big = s.stars > 0
+        const t0 = big ? 0.1 + i * 0.12 : 0.5 + (i / sky.length) * 1.4
+        const p = live ? easeOutBack((t - t0) / 0.35) : 1
+        if (p <= 0) return null
+        if (!big) {
+          const tw = live ? 0.55 + 0.45 * Math.sin(t * (1.3 + (i % 5) * 0.35) + phase[i]) : 0.8
+          return (
+            <circle key={i} cx={f(s.x)} cy={f(s.y)} r={f(s.r * p)} fill={VIZ.steel} fillOpacity={f(tw)} />
+          )
+        }
+        const tw = live ? Math.pow(Math.max(0, Math.sin(t * 1.4 + phase[i])), 10) : 0
+        const R = s.r * p * (1 + 0.12 * tw)
+        const labelIn = live ? clamp01((t - t0 - 0.25) / 0.4) : 1
         return (
-          <g key={b.i}>
-            {b.o.title && <title>{b.o.title}</title>}
-            <path
-              d={d}
-              fill="none"
-              stroke={b.starredBranch ? VIZ.accent : VIZ.muted}
-              strokeWidth={f((b.starredBranch ? 1.5 : 1) * k)}
-              strokeLinecap="round"
-            />
-            {b.pop > 0 && b.starredBranch && (
-              <g>
-                <path d={starPath(end[0], end[1], R * b.pop * (1 + 0.25 * b.tw) + 1.3 * k)} fill={VIZ.surface} />
-                <path
-                  d={starPath(end[0], end[1], R * b.pop * (1 + 0.25 * b.tw))}
-                  fill={b.tw > 0.5 || b.flash > 0.5 ? VIZ.accentSoft : VIZ.accent}
-                />
-                {b.tw > 0.05 && (
-                  <g stroke={VIZ.accentSoft} strokeWidth={f(1 * k)} strokeLinecap="round" opacity={f(b.tw)}>
-                    <line x1={f(end[0] + R * 1.5)} y1={f(end[1] - R * 1.5)} x2={f(end[0] + R * 2.3)} y2={f(end[1] - R * 2.3)} />
-                    <line x1={f(end[0] - R * 1.5)} y1={f(end[1] - R * 1.5)} x2={f(end[0] - R * 2.3)} y2={f(end[1] - R * 2.3)} />
-                  </g>
-                )}
+          <g key={i}>
+            {titles?.[i] && <title>{titles[i]}</title>}
+            <circle cx={f(s.x)} cy={f(s.y)} r={f(R * 1.25)} fill={VIZ.accent} fillOpacity={f(0.1 + 0.1 * tw)} />
+            <path d={starPath(s.x, s.y, R)} fill={tw > 0.5 ? VIZ.accentSoft : VIZ.accent} />
+            {tw > 0.05 && (
+              <g stroke={VIZ.accentSoft} strokeWidth={f(1 * k)} strokeLinecap="round" opacity={f(tw)}>
+                <line x1={f(s.x - R * 1.9)} y1={f(s.y)} x2={f(s.x - R * 1.4)} y2={f(s.y)} />
+                <line x1={f(s.x + R * 1.4)} y1={f(s.y)} x2={f(s.x + R * 1.9)} y2={f(s.y)} />
+                <line x1={f(s.x)} y1={f(s.y - R * 1.9)} x2={f(s.x)} y2={f(s.y - R * 1.4)} />
               </g>
             )}
-            {b.pop > 0 && !b.starredBranch && (
-              <circle
-                cx={f(end[0])}
-                cy={f(end[1])}
-                r={f(1.4 * k * b.pop * (1 + 0.7 * b.flash))}
-                fill={b.flash > 0.2 ? VIZ.accentSoft : VIZ.muted}
-              />
+            {s.label && labelText && labelIn > 0 && (
+              <text
+                x={f(s.label.x)}
+                y={f(s.label.y)}
+                fontSize={f(fs)}
+                fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+                fill={VIZ.steel}
+                opacity={f(labelIn)}
+              >
+                {s.label.name}
+                {s.label.count && <tspan fill={VIZ.accent}>{` ${s.label.count}\u2605`}</tspan>}
+              </text>
             )}
           </g>
         )
       })}
-      {/* main: la rama gruesa, encima de donde nacen las demás. */}
-      <g stroke={VIZ.accent} strokeLinecap="round" fill="none">
-        {pts.slice(1, shown + 1).map((p, i) => (
-          <line
-            key={i}
-            x1={f(pts[i][0])}
-            y1={f(pts[i][1])}
-            x2={f(p[0])}
-            y2={f(p[1])}
-            strokeWidth={f((3 - 1.7 * (i / SEG)) * k)}
-          />
-        ))}
-      </g>
-      {pulseAt && (
-        <g>
-          <circle cx={f(pulseAt[0])} cy={f(pulseAt[1])} r={f(4.5 * k)} fill={VIZ.accentSoft} fillOpacity={0.25} />
-          <circle cx={f(pulseAt[0])} cy={f(pulseAt[1])} r={f(2 * k)} fill={VIZ.accentSoft} />
-        </g>
+      {shoot && (
+        <line
+          x1={f(shoot.x - W * 0.08)}
+          y1={f(shoot.y - H * 0.048)}
+          x2={f(shoot.x)}
+          y2={f(shoot.y)}
+          stroke={VIZ.accentSoft}
+          strokeWidth={f(1.2 * k)}
+          strokeLinecap="round"
+          opacity={f(shoot.o)}
+        />
       )}
-      {/* La raíz: mi GitHub. */}
-      <circle cx={f(root[0])} cy={f(root[1])} r={f(6 * k)} fill={VIZ.surface} stroke={VIZ.accent} strokeWidth={f(1.4 * k)} />
-      <g transform={`translate(${f(root[0] - 4.2 * k)} ${f(root[1] - 4.2 * k)}) scale(${f((8.4 * k) / 16)})`}>
-        <path d={GH_ROOT} fill={VIZ.steel} />
-      </g>
     </svg>
   )
 }

@@ -179,6 +179,26 @@ h): la imagen no puede publicar otra cifra que la página. Fuera el título gran
 bajada y la nota de la proyección. El alcance en X sigue fuera: su dato es del
 2026-05-13 y está vencido.
 
+**2026-12-20, después — stories en el teléfono, página en desktop, y 3D.** En el
+teléfono la página son seis historias que se deslizan, se tocan y avanzan solas
+(pausables, y quietas con `prefers-reduced-motion`): la card, un frente por historia y
+el cierre con la imagen para compartir. En desktop es el mismo HTML leído como página:
+una sección por frente, el texto de un lado y la escena del otro, sin nada que avance
+solo. Las escenas son three.js —la curva de Tegu (con un ▶ que la vuelve a dibujar
+mientras el número cuenta), un auditorio con una persona por builder de Docta Valley,
+un cielo con una estrella por repo y su tamaño según sus stars, un libro que pasa sus
+páginas con los títulos reales—. three.js se pide recién cuando hace falta una escena
+(un gesto, o una escena que entra en pantalla): cargarlo de entrada llevaba
+Lighthouse móvil de 90 a 71 (TBT 164 → 915 ms); diferido mide 91 (TBT 128 ms),
+mediana de 5. Sin WebGL o con movimiento reducido queda el gráfico SVG. **Todo el
+texto y todos los números siguen en el HTML del servidor:** lo que un buscador o un
+modelo lee no depende del 3D.
+
+**Y sin leyendas ni fechas**, a pedido de Matías: ni "cada X = 1 Y", ni "medido el…",
+ni "en vivo", ni en la página ni en la imagen. La regla de los 45 días sigue: la fecha
+de cada número manual vive en `src/data/bip.ts`, y el que se vence se marca
+`desactualizado` — lo único que se muestra.
+
 ## 4ter. Lo que se arregló el 2026-12-16 — todo pendiente de deploy
 
 | | Antes | Ahora |

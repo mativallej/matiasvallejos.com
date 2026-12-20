@@ -31,7 +31,16 @@ export type ShareLabels = {
 const SHARE_ICON =
   "M8 1.5a.75.75 0 0 1 .53.22l2.75 2.75a.75.75 0 1 1-1.06 1.06L8.75 4.06v6.19a.75.75 0 0 1-1.5 0V4.06L5.78 5.53a.75.75 0 0 1-1.06-1.06l2.75-2.75A.75.75 0 0 1 8 1.5ZM3.5 7.75a.25.25 0 0 1 .25-.25h1a.75.75 0 0 0 0-1.5h-1A1.75 1.75 0 0 0 2 7.75v5.5c0 .966.784 1.75 1.75 1.75h8.5A1.75 1.75 0 0 0 14 13.25v-5.5A1.75 1.75 0 0 0 12.25 6h-1a.75.75 0 0 0 0 1.5h1a.25.25 0 0 1 .25.25v5.5a.25.25 0 0 1-.25.25h-8.5a.25.25 0 0 1-.25-.25Z"
 
-export function ShareCard({ locale, labels }: { locale: string; labels: ShareLabels }) {
+export function ShareCard({
+  locale,
+  labels,
+  variant = "pill",
+}: {
+  locale: string
+  labels: ShareLabels
+  /** `cta`: el botón grande del cierre de las stories. */
+  variant?: "pill" | "cta"
+}) {
   const [open, setOpen] = useState(false)
   const [format, setFormat] = useState<Format>("story")
   const [ready, setReady] = useState<Partial<Record<Format, { file: File; url: string }>>>({})
@@ -60,6 +69,11 @@ export function ShareCard({ locale, labels }: { locale: string; labels: ShareLab
       cancelled = true
     }
   }, [open, format, locale, ready, failed])
+
+  // Las stories se pausan mientras la hoja está abierta.
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("bip:share", { detail: open }))
+  }, [open])
 
   // Esc cierra, el fondo no scrollea, y el foco vuelve al botón al cerrar.
   useEffect(() => {
@@ -115,9 +129,13 @@ export function ShareCard({ locale, labels }: { locale: string; labels: ShareLab
         ref={triggerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[#FB923C]/50 bg-[#FB923C]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FDBA74] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/20"
+        className={
+          variant === "cta"
+            ? "inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FB923C] px-5 py-3.5 md:mt-8 md:w-auto md:self-start md:px-8 font-mono text-[13px] uppercase tracking-[0.08em] text-[#080706] transition-colors duration-200 hover:bg-[#FDBA74]"
+            : "inline-flex flex-shrink-0 items-center gap-1.5 rounded-full border border-[#FB923C]/50 bg-[#FB923C]/10 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FDBA74] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/20"
+        }
       >
-        <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden className="fill-current">
+        <svg viewBox="0 0 16 16" width={variant === "cta" ? 14 : 12} height={variant === "cta" ? 14 : 12} aria-hidden className="fill-current">
           <path d={SHARE_ICON} />
         </svg>
         {labels.share}

@@ -3,8 +3,8 @@ import path from "node:path"
 import { ImageResponse } from "next/og"
 import { getTranslations } from "next-intl/server"
 import { routing } from "@/i18n/routing"
-import { getBipSnapshot, formatStamp, type Stamp } from "@/lib/bip-snapshot"
-import { Auditorium, Book, ICON_PATHS, RepoTree, Sparkline, VIZ } from "@/components/bip/viz"
+import { getBipSnapshot, type Stamp } from "@/lib/bip-snapshot"
+import { Auditorium, Book, ICON_PATHS, RepoSky, Sparkline, VIZ, repoSkyLabels } from "@/components/bip/viz"
 
 /**
  * La card de /building-in-public como PNG, para compartir en Instagram.
@@ -37,8 +37,8 @@ const FORMATS = {
     eyebrow: 22,
     gap: 64,
     s: 0.96,
-    /** Alto de los gráficos: la historia tiene aire de sobra, que lo usen ellos. */
-    viz: 190,
+    /** Alto de los gráficos: sin leyendas ni fechas, el tile es número y gráfico. */
+    viz: 330,
   },
   post: {
     w: 1080,
@@ -51,7 +51,7 @@ const FORMATS = {
     eyebrow: 19,
     gap: 40,
     s: 0.8,
-    viz: 130,
+    viz: 235,
   },
 } as const
 
@@ -82,8 +82,6 @@ const SERIF = "STIX Two Text"
 const MONO = "JetBrains Mono"
 const INK = { primary: "#FAFAF9", secondary: "#A8A29E", muted: "#8A857F", border: "#3D3935" }
 
-type Seg = { t: string; strong?: boolean }
-
 export async function GET(
   _req: Request,
   { params }: { params: Promise<{ locale: string; format: string }> },
@@ -102,11 +100,6 @@ export async function GET(
   ])
   const [stix, stixBold, mono, monoMedium, avatar, teguLogo, doctaLogo] = files
   const nf = new Intl.NumberFormat(locale === "es" ? "es-AR" : "en-US")
-  const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions) =>
-    new Intl.DateTimeFormat(locale === "es" ? "es-AR" : "en-US", { ...opts, timeZone: "UTC" })
-      .format(new Date(iso))
-      .replace(".", "")
-
   const { tegu, docta, github, writing } = data
 
   // Medidas de un tile, escaladas por formato.
@@ -115,42 +108,12 @@ export async function GET(
   const vizH = F.viz * s
   const k = 2.4 * s
 
-  const stampText = (stamp?: Stamp) =>
-    stamp
-      ? `${t("measuredLabel")} ${formatStamp(stamp.dates, locale)}${stamp.stale ? ` · ${t("stale")}` : ""}`
-      : t("live")
-
-  const Line = ({ segs, mark }: { segs: Seg[]; mark?: "line" | "person" | "star" }) => (
-    <div style={{ display: "flex", alignItems: "center", fontSize: 25 * s, lineHeight: 1.4, color: INK.secondary }}>
-      {mark === "line" && (
-        <div style={{ width: 22 * s, height: 4 * s, background: VIZ.accent, marginRight: 12 * s, borderRadius: 2 }} />
-      )}
-      {mark === "star" && (
-        <svg viewBox="0 0 10 10" width={18 * s} height={18 * s} style={{ marginRight: 12 * s }}>
-          <path d="M5 0.6 6.3 3.4 9.4 3.7 7.1 5.8 7.7 8.9 5 7.3 2.3 8.9 2.9 5.8 0.6 3.7 3.7 3.4Z" fill={VIZ.accent} />
-        </svg>
-      )}
-      {mark === "person" && (
-        <svg viewBox="0 0 10 10" width={18 * s} height={18 * s} style={{ marginRight: 12 * s }}>
-          <circle cx="5" cy="2.6" r="2.1" fill={VIZ.accent} />
-          <path d="M1 10 Q1 5.4 5 5.4 Q9 5.4 9 10Z" fill={VIZ.accent} />
-        </svg>
-      )}
-      {segs.map((seg, i) => (
-        <span key={i} style={{ whiteSpace: "pre", color: seg.strong ? INK.primary : INK.secondary }}>
-          {seg.t}
-        </span>
-      ))}
-    </div>
-  )
-
   const Tile = ({
     name,
     icon,
     value,
     label,
     viz,
-    lines,
     stamp,
   }: {
     name: string
@@ -158,7 +121,6 @@ export async function GET(
     value: number
     label: string
     viz: React.ReactNode
-    lines: React.ReactNode[]
     stamp?: Stamp
   }) => (
     <div
@@ -214,28 +176,22 @@ export async function GET(
       <div style={{ display: "flex", flexGrow: 1, alignItems: "flex-end", marginTop: 28 * s, minHeight: vizH }}>
         {viz}
       </div>
-      <div style={{ display: "flex", flexDirection: "column", marginTop: 22 * s, fontFamily: MONO }}>
-        {lines}
-      </div>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          marginTop: 14 * s,
-          fontFamily: MONO,
-          fontSize: 19 * s,
-          letterSpacing: 2 * s,
-          textTransform: "uppercase",
-          color: stamp?.stale ? "#B45309" : INK.muted,
-        }}
-      >
-        {!stamp && (
-          <div
-            style={{ width: 12 * s, height: 12 * s, borderRadius: 999, background: "#A3B86C", marginRight: 12 * s }}
-          />
-        )}
-        {stampText(stamp)}
-      </div>
+      {/* Sin leyendas ni fechas: un número manual solo dice algo si pasó los 45 días. */}
+      {stamp?.stale && (
+        <div
+          style={{
+            display: "flex",
+            marginTop: 18 * s,
+            fontFamily: MONO,
+            fontSize: 19 * s,
+            letterSpacing: 2 * s,
+            textTransform: "uppercase",
+            color: "#B45309",
+          }}
+        >
+          {t("stale")}
+        </div>
+      )}
     </div>
   )
 
@@ -250,6 +206,8 @@ export async function GET(
   )
 
   const vizBox = { width: inner, height: vizH, k, label: "" }
+  // Los nombres de las estrellas de open source, más chicos que el texto del tile.
+  const LABEL_FS = 19 * s
   const topRepos = github.byRepo.slice(0, 6)
   const thisMonth = writing.monthly.at(-1)?.added ?? 0
 
@@ -261,13 +219,6 @@ export async function GET(
       value={tegu.users}
       label={t("registered")}
       viz={tegu.spark.length > 1 ? <Sparkline values={tegu.spark} {...vizBox} /> : null}
-      lines={[
-        ...(tegu.jobs !== null
-          ? [<Line key="j" mark="line" segs={[{ t: nf.format(tegu.jobs), strong: true }, { t: ` ${t("jobs")}` }]} />]
-          : []),
-        <Line key="p" segs={[{ t: nf.format(tegu.pros), strong: true }, { t: ` ${t("pros")}` }]} />,
-        <Line key="q" segs={[{ t: nf.format(tegu.requests), strong: true }, { t: ` ${t("requests")}` }]} />,
-      ]}
       stamp={tegu.stamp}
     />,
     <Tile
@@ -277,7 +228,6 @@ export async function GET(
       value={docta.builders}
       label={t("buildersShort")}
       viz={<Auditorium count={docta.builders} per={10} {...vizBox} />}
-      lines={[<Line key="d" mark="person" segs={[{ t: t("perDot") }]} />]}
       stamp={docta.stamp}
     />,
     <Tile
@@ -286,20 +236,51 @@ export async function GET(
       icon={glyph(ICON_PATHS.github)}
       value={github.stars}
       label={t("stars")}
-      viz={<RepoTree total={github.repos} starred={topRepos.map((r) => r.stars)} {...vizBox} />}
-      lines={[
-        <Line key="l" mark="star" segs={[{ t: t("branchLegend") }]} />,
-        <Line
-          key="r"
-          segs={[
-            { t: nf.format(github.repos), strong: true },
-            { t: ` ${t("repos")} · ` },
-            { t: nf.format(github.forks), strong: true },
-            { t: ` ${t("forks")}` },
-          ]}
-        />,
-        <Line key="f" segs={[{ t: nf.format(github.followers), strong: true }, { t: ` ${t("followers")}` }]} />,
-      ]}
+      viz={
+        // next/og no escribe texto dentro de un SVG: los nombres de las estrellas van
+        // encima, en el lugar que les da el mismo layout.
+        <div style={{ display: "flex", position: "relative", width: inner, height: vizH }}>
+          <RepoSky
+            total={github.repos}
+            starred={github.byRepo.map((r) => r.stars)}
+            names={topRepos.slice(0, 3).map((r) => r.name)}
+            labelSize={LABEL_FS}
+            labelText={false}
+            {...vizBox}
+          />
+          {repoSkyLabels(
+            github.repos,
+            github.byRepo.map((r) => r.stars),
+            topRepos.slice(0, 3).map((r) => r.name),
+            vizBox,
+            LABEL_FS,
+          ).map((l, i) => (
+            <div
+              key={i}
+              style={{
+                position: "absolute",
+                left: l.x,
+                top: l.y - LABEL_FS * 0.85,
+                display: "flex",
+                alignItems: "center",
+                fontFamily: MONO,
+                fontSize: LABEL_FS,
+                lineHeight: 1,
+                color: VIZ.steel,
+                whiteSpace: "pre",
+              }}
+            >
+              {l.name}
+              {l.count && <span style={{ color: VIZ.accent }}>{` ${l.count}`}</span>}
+              {l.count && (
+                <svg viewBox="0 0 10 10" width={LABEL_FS * 0.75} height={LABEL_FS * 0.75} style={{ marginLeft: LABEL_FS * 0.1 }}>
+                  <path d="M5 0.6 6.3 3.4 9.4 3.7 7.1 5.8 7.7 8.9 5 7.3 2.3 8.9 2.9 5.8 0.6 3.7 3.7 3.4Z" fill={VIZ.accent} />
+                </svg>
+              )}
+            </div>
+          ))}
+        </div>
+      }
     />,
     <Tile
       key="writing"
@@ -308,16 +289,6 @@ export async function GET(
       value={writing.pieces}
       label={t("pieces")}
       viz={<Book count={writing.pieces} highlight={thisMonth} {...vizBox} />}
-      lines={[
-        <Line
-          key="m"
-          mark="line"
-          segs={[{ t: nf.format(thisMonth), strong: true }, { t: ` ${t("thisMonth")}` }]}
-        />,
-        <Line key="w" segs={[{ t: nf.format(writing.words), strong: true }, { t: ` ${t("words")}` }]} />,
-        <Line key="b" segs={[{ t: nf.format(writing.books), strong: true }, { t: ` ${t("notes")}` }]} />,
-        <Line key="c" segs={[{ t: nf.format(writing.concepts), strong: true }, { t: ` ${t("concepts")}` }]} />,
-      ]}
     />,
   ]
 
@@ -356,7 +327,7 @@ export async function GET(
                 color: INK.secondary,
               }}
             >
-              {`${t("label")} · ${fmtDate(data.asOf, { month: "short", year: "numeric" })}`}
+              {t("label")}
             </div>
           </div>
         </div>
@@ -380,7 +351,6 @@ export async function GET(
           style={{
             display: "flex",
             alignItems: "center",
-            justifyContent: "space-between",
             flexShrink: 0,
             marginTop: F.gap * 0.6,
             fontFamily: MONO,
@@ -392,7 +362,6 @@ export async function GET(
             <div style={{ width: 14, height: 14, borderRadius: 999, background: VIZ.accent, marginRight: 16 }} />
             matiasvallejos.com/building-in-public
           </div>
-          <div style={{ color: INK.muted }}>{fmtDate(data.asOf, { day: "numeric", month: "short" })}</div>
         </div>
       </div>
     ),
