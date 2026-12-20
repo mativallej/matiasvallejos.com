@@ -141,7 +141,6 @@
     "xCta": "ver en X",
     "aheadLabel": "~{n} usuarios · {months} meses",
     "buildersShort": "builders y founders",
-    "shipped": "lanzamientos",
     "followers": "seguidores",
     "stale": "desactualizado",
     "writing": "Escritura",
@@ -719,59 +718,9 @@
     "back": "volver a reflexiones",
     "empty": "Todavía no hay reflexiones publicadas."
   },
-  "Ship": {
-    "deck": "Lo que lancé",
-    "prev": "anterior",
-    "next": "siguiente",
-    "launcher": "building in public",
-    "launcherAria": "Mis números, en público",
-    "shipped": "lanzado",
-    "open": "Abrir",
-    "tagOpenSource": "open source",
-    "tagMilestone": "hito",
-    "tagPress": "prensa",
-    "tagBlog": "blog",
-    "tagUpdate": "tegu updates",
-    "ships": {
-      "bip-template": {
-        "target": "building-in-public-template",
-        "description": "Template open-source de Next.js para tener tu propia página de building in public — con skills de Claude Code que la configuran y draftean tu dev log entrevistándote."
-      },
-      "github-milestone-2026-08": {
-        "target": "+200 stars · +145 followers",
-        "description": "Superé las 200 stars y los 145 seguidores en mi trabajo open source en GitHub."
-      },
-      "blog-equipo": {
-        "target": "Un equipo no se busca. Se construye.",
-        "description": "Nuevo ensayo: un equipo no se busca — se construye, en línea con una visión. Cómo empezó Tegu, desde un café en Chacabuco."
-      },
-      "tegu-update-2026-08": {
-        "target": "Tegu updates — Agosto",
-        "description": "Mensual de Tegu — el mes más grande hasta ahora.",
-        "bullets": [
-          "Cuotas en la app con 0% comisión",
-          "Primer trabajo de $150.000 ofrecido en cuotas",
-          "Tegu 1.3: sin formulario, 100% IA conversacional",
-          "6 presupuestos en un pedido en 10 minutos",
-          "Superamos los 3.000 usuarios registrados"
-        ]
-      },
-      "shipstats": {
-        "target": "shipstats",
-        "description": "Métricas semanales → poster de marca para X. JSON entra, HTML listo para screenshot sale."
-      },
-      "tegu-update-2026-05": {
-        "target": "Tegu updates",
-        "description": "Mensual de Tegu — milestones del último mes.",
-        "bullets": [
-          "2.110 usuarios · 1.000 activos esta semana",
-          "8 pros pagaron en 4 días",
-          "Pico de 21 tareas en un solo día",
-          "13K visitas SEO",
-          "1 mes monetizando · sólo Córdoba"
-        ]
-      }
-    }
+  "Launcher": {
+    "label": "building in public",
+    "aria": "Mis números, en público"
   },
   "WhatIDo": {
     "label": "Lo que hago",

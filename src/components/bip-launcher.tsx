@@ -11,13 +11,13 @@ const HERO_ONLY = 48
 
 /**
  * La puerta a `/building-in-public`, en la esquina de la home: la misma pila de cards
- * que antes era "Shipped" (eso ahora es una historia de esa página), con una Starship.
+ * que antes era el flotante "Shipped", ahora con una Starship.
  *
  * Solo en la home y solo en el hero: apenas se scrollea, se va, y vuelve si se sube
  * hasta arriba. En el teléfono es más chica para no tapar los botones del hero.
  */
 export function BipLauncher() {
-  const t = useTranslations("Ship")
+  const t = useTranslations("Launcher")
   const [top, setTop] = useState(true)
   const [hovered, setHovered] = useState(false)
 
@@ -38,7 +38,7 @@ export function BipLauncher() {
     >
       <Link
         href="/building-in-public"
-        aria-label={t("launcherAria")}
+        aria-label={t("aria")}
         tabIndex={top ? undefined : -1}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
@@ -78,7 +78,7 @@ export function BipLauncher() {
               />
             </motion.svg>
             <span className="hidden text-center font-mono text-[9px] uppercase leading-tight tracking-[0.08em] text-[#FB923C] md:block">
-              {t("launcher")}
+              {t("label")}
             </span>
           </span>
 

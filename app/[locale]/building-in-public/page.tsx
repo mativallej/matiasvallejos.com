@@ -20,7 +20,6 @@ import {
 } from "@/components/bip/stat-card"
 import { ShareCard, type ShareLabels } from "@/components/bip/share-card"
 import { Stories } from "@/components/bip/stories"
-import { ShipStack } from "@/components/bip/ship-stack"
 import {
   CountUp,
   LiveAuditorium,
@@ -63,7 +62,6 @@ function Story({
   label,
   flip,
   cover,
-  wide,
   children,
 }: {
   id: string
@@ -71,15 +69,11 @@ function Story({
   flip?: boolean
   /** La portada: sin columnas, y ella misma es el escenario del fondo. */
   cover?: boolean
-  /** Sin columnas en desktop: lo que va adentro se centra a lo ancho. */
-  wide?: boolean
   children: React.ReactNode
 }) {
   const desk = cover
     ? "md:pb-16 md:pt-10"
-    : wide
-      ? "md:min-h-[480px] md:border-t md:border-[#292524] md:py-16"
-      : `md:min-h-[480px] md:justify-center md:border-t md:border-[#292524] md:py-16 ${flip ? "md:pl-[54%]" : "md:pr-[54%]"}`
+    : `md:min-h-[480px] md:justify-center md:border-t md:border-[#292524] md:py-16 ${flip ? "md:pl-[54%]" : "md:pr-[54%]"}`
   return (
     <section
       id={id}
@@ -227,7 +221,7 @@ export default async function BuildingInPublicPage({
     face: "/images/me-face.webp",
   }
 
-  const TOTAL = 9
+  const TOTAL = 8
   const slide = (n: number) => t("slideOf", { n, total: TOTAL })
   const box = { width: 320, height: 190, fluid: true } as const
 
@@ -237,7 +231,7 @@ export default async function BuildingInPublicPage({
       <JsonLd data={breadcrumbs} />
 
       <Stories
-        durations={[9000, 11000, 10000, 10000, 11000, 9000, 9000, 0, 0]}
+        durations={[9000, 11000, 10000, 10000, 11000, 9000, 9000, 0]}
         stage={stage}
         labels={{ region: t("region"), pause: t("pause"), play: t("play") }}
       >
@@ -418,16 +412,8 @@ export default async function BuildingInPublicPage({
           </a>
         </Story>
 
-        {/* 8 · Lo que lancé: el mazo, para pasarlo con el dedo. No avanza solo. */}
-        <Story id="shipped" wide label={slide(8)}>
-          <Head icon={<Glyph d={ICON_PATHS.ship} />} name={t("shipped")} />
-          <div className="my-4 flex min-h-0 flex-1 items-center justify-center md:my-8">
-            <ShipStack />
-          </div>
-        </Story>
-
-        {/* 9 · El cierre: la card como imagen. */}
-        <Story id="share" label={slide(9)}>
+        {/* 8 · El cierre: la card como imagen. */}
+        <Story id="share" label={slide(8)}>
           <Head
             icon={<Image src="/images/me-face.webp" alt="" width={16} height={16} className="rounded-full" />}
             name="Matias Vallejos"

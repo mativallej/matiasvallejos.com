@@ -141,7 +141,6 @@
     "xCta": "see on X",
     "aheadLabel": "~{n} users · {months} months",
     "buildersShort": "builders & founders",
-    "shipped": "shipped",
     "followers": "followers",
     "stale": "stale",
     "writing": "Writing",
@@ -719,59 +718,9 @@
     "back": "back to reflections",
     "empty": "No reflections published yet."
   },
-  "Ship": {
-    "deck": "What I shipped",
-    "prev": "previous",
-    "next": "next",
-    "launcher": "building in public",
-    "launcherAria": "My numbers, in public",
-    "shipped": "shipped",
-    "open": "Open",
-    "tagOpenSource": "open source",
-    "tagMilestone": "milestone",
-    "tagPress": "press",
-    "tagBlog": "blog",
-    "tagUpdate": "tegu updates",
-    "ships": {
-      "bip-template": {
-        "target": "building-in-public-template",
-        "description": "Open-source Next.js template to run your own building-in-public page — with Claude Code skills that set it up and draft your dev log by interviewing you."
-      },
-      "github-milestone-2026-08": {
-        "target": "+200 stars · +145 followers",
-        "description": "Crossed 200 stars and 145 followers across my open-source work on GitHub."
-      },
-      "blog-equipo": {
-        "target": "Un equipo no se busca. Se construye.",
-        "description": "New essay: a team isn't found — it's built, in line with a vision. How Tegu started, from a café in Chacabuco."
-      },
-      "tegu-update-2026-08": {
-        "target": "Tegu updates — August",
-        "description": "Tegu monthly — the biggest month yet.",
-        "bullets": [
-          "Installments live with 0% commission",
-          "First $150K job offered in cuotas",
-          "Tegu 1.3: no form, 100% conversational AI",
-          "6 quotes on one request in 10 minutes",
-          "Passed 3,000 registered users"
-        ]
-      },
-      "shipstats": {
-        "target": "shipstats",
-        "description": "Weekly metrics → brand poster for X. JSON in, screenshot-ready HTML out."
-      },
-      "tegu-update-2026-05": {
-        "target": "Tegu updates",
-        "description": "Tegu monthly — milestones from the last month.",
-        "bullets": [
-          "2,110 users · 1,000 active this week",
-          "8 pros paid in 4 days",
-          "Peak of 21 tasks in a single day",
-          "13K SEO visits",
-          "1 month monetizing · Córdoba only"
-        ]
-      }
-    }
+  "Launcher": {
+    "label": "building in public",
+    "aria": "My numbers, in public"
   },
   "WhatIDo": {
     "label": "What I do",
