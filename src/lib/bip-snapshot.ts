@@ -3,7 +3,7 @@ import { getAllPosts, getBlogStats } from "@/lib/blog"
 import { getAllReflexiones } from "@/lib/reflexiones"
 import { getAllNotes, getAllConceptParams } from "@/lib/notes"
 import { getGitHubStats } from "@/lib/github"
-import { getTeguMetrics, type CumulativePoint } from "@/lib/tegu"
+import type { CumulativePoint } from "@/lib/tegu"
 import { bip, daysSince, STALE_AFTER_DAYS } from "@/data/bip"
 import { repos } from "@/data/opensource"
 
@@ -32,11 +32,9 @@ export type BipSnapshot = {
     pros: number
     requests: number
     stamp: Stamp
-    /** Trabajos terminados, de la API pública. `null` si la API no respondió. */
-    jobs: number | null
-    /** Curva entera, para el gráfico grande. */
+    /** Usuarios registrados por mes, de los hitos publicados, para el gráfico grande. */
     cumulative: CumulativePoint[]
-    /** Últimos 12 meses del acumulado, para la sparkline de la card. */
+    /** Últimos 12 meses de esa curva, para la sparkline de la card. */
     spark: number[]
   }
   docta: { builders: number; stamp: Stamp }
@@ -85,8 +83,33 @@ function lastMonths(n: number, today = new Date()): string[] {
   return out
 }
 
+/**
+ * Hitos sueltos → un punto por mes. Entre dos hitos, línea recta: solo para que la
+ * curva tenga forma y la proyección un ritmo; ningún valor interpolado se publica.
+ */
+function monthlyCurve(points: readonly { month: string; total: number }[]): CumulativePoint[] {
+  const idx = (k: string) => {
+    const [y, m] = k.split("-").map(Number)
+    return y * 12 + (m - 1)
+  }
+  const sorted = [...points].sort((a, b) => idx(a.month) - idx(b.month))
+  const out: CumulativePoint[] = []
+  for (let i = 0; i < sorted.length; i++) {
+    const a = sorted[i]
+    const b = sorted[i + 1]
+    const span = b ? idx(b.month) - idx(a.month) : 1
+    for (let j = 0; j < span; j++) {
+      const at = idx(a.month) + j
+      const total = b ? Math.round(a.total + ((b.total - a.total) * j) / span) : a.total
+      const prev = out.length ? out[out.length - 1].total : 0
+      out.push({ month: monthKey(Math.floor(at / 12), (at % 12) + 1), total, added: total - prev })
+    }
+  }
+  return out
+}
+
 export const getBipSnapshot = cache(async (): Promise<BipSnapshot> => {
-  const [tegu, github] = await Promise.all([getTeguMetrics(), getGitHubStats()])
+  const github = await getGitHubStats()
   const blog = getBlogStats()
   const posts = getAllPosts()
   const reflexiones = getAllReflexiones()
@@ -115,17 +138,17 @@ export const getBipSnapshot = cache(async (): Promise<BipSnapshot> => {
   // dato, y saltearlo dibujaría un ritmo que no hubo.
   const monthly = lastMonths(WINDOW).map((month) => ({ month, added: byMonth.get(month) ?? 0 }))
 
+  // Usuarios de Tegu: los hitos publicados y, al final, el número de hoy.
+  const teguUsers = monthlyCurve([
+    ...bip.teguUsersMilestones.value,
+    { month: bip.teguRegisteredUsers.measuredAt.slice(0, 7), total: bip.teguRegisteredUsers.value },
+  ])
   const teguSpark = (() => {
-    if (!tegu?.cumulative.length) return []
-    const months = lastMonths(WINDOW)
-    const byKey = new Map(tegu.cumulative.map((p) => [p.month, p.total]))
-    let last = 0
-    return months.map((m) => {
-      // Antes del primer trabajo el acumulado es 0; después, el último conocido.
-      if (byKey.has(m)) last = byKey.get(m)!
-      else if (m > tegu.cumulative[tegu.cumulative.length - 1].month) last = tegu.works
-      return last
-    })
+    if (!teguUsers.length) return []
+    const byKey = new Map(teguUsers.map((p) => [p.month, p.total]))
+    const lastPoint = teguUsers[teguUsers.length - 1]
+    // Antes del lanzamiento es 0; después del último hito, el último conocido.
+    return lastMonths(WINDOW).map((m) => byKey.get(m) ?? (m > lastPoint.month ? lastPoint.total : 0))
   })()
 
   return {
@@ -139,8 +162,7 @@ export const getBipSnapshot = cache(async (): Promise<BipSnapshot> => {
         bip.teguProfessionals.measuredAt,
         bip.teguRequests.measuredAt,
       ),
-      jobs: tegu?.works ?? null,
-      cumulative: tegu?.cumulative ?? [],
+      cumulative: teguUsers,
       spark: teguSpark,
     },
     docta: {

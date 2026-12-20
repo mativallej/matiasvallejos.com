@@ -19,7 +19,6 @@ import { CountUp, LiveAuditorium, LiveBook, LiveFollowers, LiveReach, LiveRepoSk
 
 export type CardLabels = {
   registered: string
-  jobs: string
   builders: string
   stars: string
   repos: string
@@ -147,7 +146,7 @@ export function StatCard({ data, locale, labels }: { data: BipSnapshot; locale: 
         label={labels.registered}
         viz={
           tegu.spark.length > 1 ? (
-            <LiveSparkline values={tegu.spark} label={`${labels.jobs}: ${tegu.jobs ?? ""}`} {...vizBox} />
+            <LiveSparkline values={tegu.spark} label={`${labels.registered}: ${tegu.users}`} {...vizBox} />
           ) : null
         }
         stamp={tegu.stamp}
@@ -212,9 +211,9 @@ export function StatCard({ data, locale, labels }: { data: BipSnapshot; locale: 
         name="@mativallej_"
         icon={<Glyph d={ICON_PATHS.x} />}
         href="#views"
-        value={<CountUp value={x.views} locale={locale} delay={280} compact prefix="+" />}
+        value={<CountUp value={x.views} locale={locale} delay={280} compact />}
         label={labels.views}
-        viz={<LiveReach views={x.views} top={x.topPost} label={`+${nf.format(x.views)} ${labels.views}`} {...vizBox} />}
+        viz={<LiveReach views={x.views} top={x.topPost} label={`${nf.format(x.views)} ${labels.views}`} {...vizBox} />}
         stamp={x.stamp}
         labels={labels}
         delay={280}

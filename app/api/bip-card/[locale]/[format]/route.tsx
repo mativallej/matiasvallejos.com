@@ -298,7 +298,7 @@ export async function GET(
       key="views"
       name="@mativallej_"
       icon={glyph(ICON_PATHS.x)}
-      value={`+${compact.format(x.views)}`}
+      value={compact.format(x.views)}
       label={t("views")}
       viz={<Reach views={x.views} top={x.topPost} {...vizBox} />}
       stamp={x.stamp}
