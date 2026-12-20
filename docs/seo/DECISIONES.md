@@ -727,15 +727,38 @@ palabras, trabajos de Tegu) sigue saliendo de su fuente, no de esta tabla.
 
 <a id="x-2026-12-20"></a>
 
-### ✅ X: 4.630 seguidores y +3,5 M de visualizaciones
+### ✅ X: 4.630 seguidores y 3,2 M de impresiones en un año
 
 Matías, el 2026-12-20: *"en Twitter llegué a 4.630 seguidores"*, *"más de 3.5 millones
-de visualizaciones en total"*, *"principalmente me he movido por Twitter"*. Cuadra con
-lo medido en mayo (`src/data/bip.ts`: 4.220 seguidores × 831 impresiones por
-seguidor ≈ 3,5 M). Van a `bip.reach` con fecha 2026-12-20 y la primera pantalla de
-`/building-in-public` pasa a seis tiles: los cuatro de antes más visualizaciones y
-seguidores en X. El récord de un solo post (374.829) ya estaba publicado en
-`/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`.
+de visualizaciones en total"*, *"principalmente me he movido por Twitter"*. El mismo día
+mandó la captura de **X Account Analytics con la ventana de 1 año** (*"Las métricas 1Y
+solo en X"*):
+
+| Métrica (1 año) | Valor |
+|---|---|
+| Impresiones | **3,2 M** |
+| Engagements | 56,3 K · tasa 1,7 % |
+| Visitas al perfil | 17,7 K |
+| Likes · guardados | 23,8 K · 10,3 K |
+| Respuestas · reposts · compartidos | 1,5 K · 1,4 K · 1,5 K |
+| Seguidores | 4,6 K (820 verificados) |
+
+En `/building-in-public` va el número medido: **3,2 M de impresiones en un año**. El
+"más de 3,5 M en total" es de toda la cuenta y no tiene captura, así que no se publica.
+Los seguidores van como los dijo él (4.630; la captura redondea a 4,6 K). Todo en
+`bip.reach` con fecha 2026-12-20, y la primera pantalla pasa a seis tiles: los cuatro
+de antes más impresiones y seguidores en X. El récord de un solo post (374.829) ya
+estaba publicado en `/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`.
+
+### ✅ La curva de Tegu es de usuarios, no de trabajos
+
+Matías, el 2026-12-20: *"La proyección debe ser en usuarios no en jobs"* y *"170 jobs y
+esas cosas quitalas"*. En `/building-in-public` la curva de Tegu (tile, historia 3D e
+imagen para compartir) y su proyección pasan a usuarios registrados. Salen los
+renglones de trabajos, profesionales y pedidos. La curva se arma solo con hitos ya
+publicados: 843 al cerrar marzo, 2.110 al cerrar abril, 3.293 en agosto y el 5.020 de
+hoy (`bip.teguUsersMilestones`). Los meses del medio se interpolan para dar forma a la
+curva y no se publican como cifras.
 
 **Lo que no entra todavía:** Instagram (*"en Instagram subí 300 seguidores"*: no dice
 si son 300 nuevos o 300 en total) y TikTok (dijo que tiene cuenta, sin número).

@@ -179,7 +179,6 @@ export default async function BuildingInPublicPage({
 
   const cardLabels: CardLabels = {
     registered: t("registered"),
-    jobs: t("jobs"),
     builders: t("buildersShort"),
     stars: t("stars"),
     repos: t("repos"),
@@ -205,14 +204,7 @@ export default async function BuildingInPublicPage({
   // El play de Tegu: la curva sigue al ritmo de los últimos tres meses cerrados.
   const ahead = project(tegu.cumulative, 6)
   const aheadEnd = ahead.at(-1)
-  const aheadLabel = aheadEnd
-    ? t("aheadLabel", {
-        n: nf.format(aheadEnd.total),
-        month: new Intl.DateTimeFormat(isEs ? "es-AR" : "en-US", { month: "short", year: "numeric", timeZone: "UTC" })
-          .format(new Date(`${aheadEnd.month}-01T00:00:00Z`))
-          .replace(".", ""),
-      })
-    : ""
+  const aheadLabel = aheadEnd ? t("aheadLabel", { n: nf.format(aheadEnd.total), months: ahead.length }) : ""
   const stage: StageData = {
     tegu: tegu.cumulative.length > 1 ? tegu.cumulative.map((p) => p.total) : tegu.spark,
     builders: docta.builders,
@@ -278,26 +270,12 @@ export default async function BuildingInPublicPage({
               <LiveSparkline
                 values={tegu.spark}
                 ahead={ahead.map((p) => p.total)}
-                label={`${t("curveLabel")}: ${tegu.jobs ?? ""}`}
+                label={`${t("curveLabel")}: ${nf.format(tegu.users)}`}
                 replay="tegu"
                 {...box}
               />
             )}
           </Stage>
-          <Facts>
-            {tegu.jobs !== null && (
-              <li className="flex items-center gap-2">
-                <LineKey />
-                <span>
-                  <Num>{nf.format(tegu.jobs)}</Num> {t("jobs")}
-                </span>
-              </li>
-            )}
-            <li>
-              <Num>{nf.format(tegu.pros)}</Num> {t("pros")} · <Num>{nf.format(tegu.requests)}</Num>{" "}
-              {t("requests")}
-            </li>
-          </Facts>
           <Link href="/case-study/tegu" className={moreClass}>
             {t("caseCta")} →
           </Link>
@@ -392,13 +370,13 @@ export default async function BuildingInPublicPage({
         <Story id="views" label={slide(6)}>
           <Head icon={<Glyph d={ICON_PATHS.x} />} name="@mativallej_" aside={<StaleMark stamp={x.stamp} labels={cardLabels} />} />
           <Big label={t("views")}>
-            <CountUp value={x.views} locale={locale} compact prefix="+" />
+            <CountUp value={x.views} locale={locale} compact />
           </Big>
           <Stage scene="views">
             <LiveReach
               views={x.views}
               top={x.topPost}
-              label={`+${nf.format(x.views)} ${t("views")}`}
+              label={`${nf.format(x.views)} ${t("views")}`}
               {...box}
             />
           </Stage>

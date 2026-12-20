@@ -55,6 +55,32 @@ export const bip = {
     source: "panel de Tegu",
   } satisfies Measured<number>,
 
+  /**
+   * La curva de usuarios de Tegu: **solo hitos ya publicados**, cada uno al cierre de su
+   * mes. El último punto no va acá: es `teguRegisteredUsers`, para que el 5.020 tenga
+   * una sola fuente.
+   *
+   * - 0 antes del lanzamiento (2 de marzo de 2026) · Wrapped, `DECISIONES.md`
+   * - 843 al cerrar marzo · Wrapped y la portada de
+   *   `/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`
+   * - 2.110 al cerrar abril · tegu.ar/building-in-public ("De 843 a 2.110 usuarios en un
+   *   mes", abril) y la misma portada
+   * - 3.293 en agosto · la misma portada; cuadra con "más de 3.200" del 2026-08-31
+   *
+   * Los meses del medio se interpolan **solo para dibujar la curva**: no se publican
+   * como cifras.
+   */
+  teguUsersMilestones: {
+    value: [
+      { month: "2026-02", total: 0 },
+      { month: "2026-03", total: 843 },
+      { month: "2026-04", total: 2110 },
+      { month: "2026-08", total: 3293 },
+    ],
+    measuredAt: "2026-12-07",
+    source: "hitos publicados (Wrapped, blog, tegu.ar)",
+  } satisfies Measured<{ month: string; total: number }[]>,
+
   doctaValleyBuilders: {
     value: 300,
     measuredAt: "2026-11-24",
@@ -62,16 +88,17 @@ export const bip = {
   } satisfies Measured<number>,
 
   /**
-   * X, la red donde más se movió Matías. Los números los dio él el 2026-12-20:
-   * **4.630 seguidores** y **más de 3,5 millones de visualizaciones en total**. Cuadran
-   * con lo medido en mayo (4.220 seguidores × 831 impresiones por seguidor ≈ 3,5 M).
-   * El récord de un solo post, 374.829, está publicado en
-   * `/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`.
+   * X, la red donde más se movió Matías. **Impresiones: 3,2 M en el último año**, de
+   * X Account Analytics con la ventana de 1 año (captura de Matías, 2026-12-20). Es el
+   * número medido; el "más de 3,5 millones en total" que dijo él es de toda la cuenta
+   * y no tiene captura, así que no se publica. Seguidores: **4.630**, dicho por él el
+   * mismo día (la captura dice 4,6 K). El récord de un solo post, 374.829, está
+   * publicado en `/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa`.
    */
   reach: {
-    value: { followers: 4630, views: 3_500_000, topPost: 374_829 },
+    value: { followers: 4630, views: 3_200_000, topPost: 374_829 },
     measuredAt: "2026-12-20",
-    source: "Matías, 2026-12-20",
+    source: "X Account Analytics, 1 año (captura de Matías, 2026-12-20)",
   } satisfies Measured<{ followers: number; views: number; topPost: number }>,
 
   /**
