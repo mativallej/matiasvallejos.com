@@ -2,22 +2,15 @@ import type { Metadata } from "next"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { PageHeader } from "@/components/page-header"
 import { Link } from "@/i18n/navigation"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/schema"
 import { buildAlternates, buildBreadcrumbs, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
-import { getAllPosts, getBlogStats } from "@/lib/blog"
-import { getAllReflexiones } from "@/lib/reflexiones"
-import { getAllNotes, getAllConceptParams } from "@/lib/notes"
-import { getGitHubStats } from "@/lib/github"
-import { getTeguMetrics } from "@/lib/tegu"
-import { bip } from "@/data/bip"
-import { repos } from "@/data/opensource"
-import { Metric, Block } from "./metric"
-import { CumulativeArea } from "./charts"
-import { GitHubStatsBlock } from "@/components/github-card"
+import { getBipSnapshot } from "@/lib/bip-snapshot"
+import { StatCard } from "@/components/bip/stat-card"
+import { ShareCard } from "@/components/bip/share-card"
+import { CumulativeArea, BarList } from "./charts"
 import { Typing } from "@/components/typing"
 
 export async function generateMetadata({
@@ -37,6 +30,22 @@ export async function generateMetadata({
   }
 }
 
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#A8A29E]">{children}</h2>
+  )
+}
+
+/**
+ * /building-in-public — Matías construyendo en público, no Tegu.
+ *
+ * **La primera pantalla es la card**: los cuatro frentes (Tegu, Docta Valley, open
+ * source, escritura) con su número y su forma, y el botón para compartirla como
+ * imagen. Todo entra en un teléfono sin scrollear.
+ *
+ * **Abajo, solo gráficos.** El detalle de cada tile — la curva de Tegu, la de lo
+ * publicado, los repos — sin párrafos que expliquen lo que el gráfico ya dice.
+ */
 export default async function BuildingInPublicPage({
   params,
 }: {
@@ -47,47 +56,10 @@ export default async function BuildingInPublicPage({
   const t = await getTranslations("BuildingInPublic")
   const isEs = locale === "es"
 
-  // Derivado: el repo, la API de Tegu y la de GitHub. Nadie los edita a mano.
-  const [tegu, github] = await Promise.all([getTeguMetrics(), getGitHubStats()])
-  const blog = getBlogStats()
-  const reflexiones = getAllReflexiones()
-  const notes = getAllNotes()
-  const concepts = getAllConceptParams()
+  const data = await getBipSnapshot()
+  const { tegu, github, writing } = data
 
-  // Lo último que escribí, derivado. No hay curaduría: si la pieza es nueva, está.
-  const allPieces = [
-    ...getAllPosts().map((p) => ({ date: p.date, title: p.title, href: `/${p.slug}` })),
-    ...reflexiones.map((r) => ({
-      date: r.date,
-      title: r.title,
-      href: `/reflexiones/${r.slug}`,
-    })),
-  ].sort((a, b) => (a.date < b.date ? -1 : 1))
-
-  const latest = [
-    ...getAllPosts().map((p) => ({ slug: `/${p.slug}`, title: p.title, date: p.date })),
-    ...reflexiones.map((r) => ({
-      slug: `/reflexiones/${r.slug}`,
-      title: r.title,
-      date: r.date,
-    })),
-  ]
-    .sort((a, b) => (a.date < b.date ? 1 : -1))
-    .slice(0, 5)
-
-  // Lo publicado por mes, derivado de las fechas del repo. Nada escrito a mano.
-  const byMonth = new Map<string, number>()
-  for (const d of [...getAllPosts(), ...reflexiones]) {
-    const key = d.date.slice(0, 7)
-    byMonth.set(key, (byMonth.get(key) ?? 0) + 1)
-  }
-  let running = 0
-  const writingSeries = [...byMonth.entries()]
-    .sort((a, b) => (a[0] < b[0] ? -1 : 1))
-    .map(([month, added]) => {
-      running += added
-      return { month, total: running, added }
-    })
+  const latest = [...writing.all].reverse().slice(0, 3)
 
   const breadcrumbs = breadcrumbSchema(
     buildBreadcrumbs(locale as Locale, [
@@ -95,177 +67,152 @@ export default async function BuildingInPublicPage({
     ]),
   )
 
-  const fmtDate = (iso: string) =>
-    new Intl.DateTimeFormat(isEs ? "es-AR" : "en-US", {
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-    }).format(new Date(iso))
+  const fmtDate = (iso: string, opts: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(isEs ? "es-AR" : "en-US", { ...opts, timeZone: "UTC" })
+      .format(new Date(iso))
+      .replace(".", "")
 
   return (
     <main className="min-h-screen bg-[#080706]">
       <Navbar />
       <JsonLd data={breadcrumbs} />
 
-      <PageHeader
-        label={t("label")}
-        title={t("title")}
-        description={t("description")}
-      />
-
       <div className="mx-auto max-w-[1080px] px-4 pb-24 lg:px-8">
-        <Block eyebrow="Tegu">
-          <Metric
-            value={bip.teguProfessionals.value}
-            label={t("pros")}
-            measuredAt={bip.teguProfessionals.measuredAt}
+        {/* ─── Primera pantalla: la card ─── */}
+        {/* Sin título grande: la card ya dice qué es. El h1 es el eyebrow. */}
+        <header className="flex items-center justify-between gap-3 pt-5 md:pt-12">
+          <h1 className="min-w-0 font-mono text-[12px] uppercase tracking-[0.06em] text-[#A8A29E]">
+            {t("label")}
+            <span className="whitespace-nowrap text-[#8A857F]"> · {fmtDate(data.asOf, { month: "short", year: "numeric" })}</span>
+          </h1>
+          <ShareCard
             locale={locale}
+            labels={{
+              share: t("share"),
+              shareTitle: t("shareTitle"),
+              story: t("story"),
+              post: t("post"),
+              download: t("download"),
+              close: t("close"),
+              preparing: t("preparing"),
+              shareError: t("shareError"),
+            }}
           />
-          <Metric
-            value={bip.teguRequests.value}
-            label={t("requests")}
-            measuredAt={bip.teguRequests.measuredAt}
+        </header>
+
+        <div className="mt-4 md:mt-6">
+          <StatCard
+            data={data}
             locale={locale}
+            labels={{
+              registered: t("registered"),
+              pros: t("pros"),
+              requests: t("requests"),
+              jobs: t("jobs"),
+              builders: t("buildersShort"),
+              perDot: t("perDot"),
+              stars: t("stars"),
+              repos: t("repos"),
+              forks: t("forks"),
+              followers: t("followers"),
+              pieces: t("pieces"),
+              words: t("words"),
+              books: t("notes"),
+              concepts: t("concepts"),
+              live: t("live"),
+              measured: t("measuredLabel"),
+              stale: t("stale"),
+              writing: t("writing"),
+            }}
           />
-          <Metric
-            value={bip.teguRegisteredUsers.value}
-            label={t("registered")}
-            measuredAt={bip.teguRegisteredUsers.measuredAt}
-            locale={locale}
-          />
-        </Block>
+        </div>
 
-        {/* La curva del 0 a hoy. Es el unico grafico que prueba el arco entero, y
-            sale de la API publica: cualquiera lo puede rehacer. */}
-        {tegu && tegu.cumulative.length > 1 && (
-          <CumulativeArea
-            data={tegu.cumulative}
-            locale={locale}
-            label={t("curveLabel")}
-            projection
-            projectionLabel={t("projectionLabel")}
-            projectionNote={t("projectionNote")}
-            measuredLabel={t("measuredLabel")}
-            replayLabel={t("replayLabel")}
-          />
-        )}
-
-        {/* Open source no es otra seccion: es un proyecto mas, full width, con sus
-            numeros, sus repos y el CTA. */}
-        <GitHubStatsBlock
-          card
-          eyebrow="Open source"
-          blurb={t("osBlurb")}
-          stars={github.totalStars}
-          forks={github.totalForks}
-          repos={github.totalRepos}
-          followers={github.followers}
-          locale={locale}
-          labels={{
-            stars: t("stars"),
-            forks: t("forks"),
-            repos: t("repos"),
-            followers: t("ghFollowers"),
-          }}
-          items={[...repos]
-            .sort((a, b) => b.stars - a.stars)
-            .map((r) => ({ name: r.name, url: r.url, stars: r.stars }))}
-          cta={t("osCta")}
-          ctaHref="https://github.com/mativallej"
-        />
-
-        <section className="mt-14">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
-            {isEs ? "Escritura" : "Writing"}
-          </span>
-          {/* Los titulos reales de lo ultimo publicado, tipeandose. El primero sale
-              entero en el HTML: sin JS la frase esta igual. */}
-          <div className="mt-3">
-            <Typing items={latest.map((l) => ({ title: l.title, href: l.slug }))} />
-          </div>
-
-          {/* La curva propia de esta seccion. Antes vivia suelta mas abajo y la
-              seccion repetia la grilla de Open source, que es lo que la hacia plana. */}
-          {writingSeries.length > 1 && (
-            <div className="mt-8">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
-                {t("writingSeriesTitle")}
-              </h3>
+        {/* ─── El detalle de cada tile, en gráficos ─── */}
+        <div className="mt-16 grid gap-14 md:mt-20 md:grid-cols-2 md:gap-x-10">
+          {/* La curva del 0 a hoy. Sale de la API pública: cualquiera la puede rehacer. */}
+          {tegu.cumulative.length > 1 && (
+            <section id="tegu" className="scroll-mt-20">
+              <Eyebrow>Tegu</Eyebrow>
               <CumulativeArea
-                data={writingSeries}
+                data={tegu.cumulative}
                 locale={locale}
-                label={t("writingCurveLabel")}
-                pieces={allPieces}
+                label={t("curveLabel")}
+                projection
+                projectionLabel={t("projectionLabel")}
+                measuredLabel={t("measuredLabel")}
+                replayLabel={t("replayLabel")}
               />
-              <p className="mt-3 text-[12px] leading-relaxed text-[#8A857F]">
-                {t("writingSeriesNote")}
-              </p>
-            </div>
+            </section>
           )}
 
+          {writing.cumulative.length > 1 && (
+            <section id="writing" className="scroll-mt-20">
+              <Eyebrow>{t("writing")}</Eyebrow>
+              {/* Los títulos reales de lo último publicado, tipeándose. El primero sale
+                  entero en el HTML: sin JS la frase está igual. */}
+              <div className="mt-3">
+                <Typing items={[...writing.all].reverse().slice(0, 5).map((p) => ({ title: p.title, href: p.href }))} />
+              </div>
+              <CumulativeArea
+                data={writing.cumulative}
+                locale={locale}
+                label={t("pieces")}
+                pieces={writing.all}
+              />
+            </section>
+          )}
 
-          {/* Los numeros en una linea, no en la grilla de cuatro: la grilla ya es
-              el lenguaje de Open source y repetirla era lo que aplanaba la pagina. */}
-          <ul className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[#292524] pt-4">
-            {[
-              { v: blog.posts, l: t("posts") },
-              { v: blog.words, l: t("words") },
-              { v: notes.length, l: t("notes") },
-              { v: concepts.length, l: t("concepts") },
-            ].map((it) => (
-              <li key={it.l} className="flex items-baseline gap-2">
-                <span className="font-serif text-[22px] leading-none tabular-nums text-[#FAFAF9]">
-                  {new Intl.NumberFormat(isEs ? "es-AR" : "en-US").format(it.v)}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E]">
-                  {it.l}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="mt-16">
-          <div className="mb-8 flex items-center justify-between">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E]">
-              {isEs ? "Lo último" : "Latest"}
-            </h2>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#3D3935]/60 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
-            >
-              {isEs ? "ver todo" : "see all"} →
-            </Link>
-          </div>
-
-          <div className="flex flex-col">
-            {latest.map((item) => (
-              <Link
-                key={item.slug}
-                href={item.slug}
-                className="group relative flex cursor-pointer items-center justify-between gap-4 border-b border-[#3D3935] py-4"
+          <section id="open-source" className="scroll-mt-20">
+            <div className="flex items-center justify-between gap-4">
+              <Eyebrow>Open source · {t("starsByRepo")}</Eyebrow>
+              <a
+                href="https://github.com/mativallej"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors hover:text-[#FB923C]"
               >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#FB923C] transition-transform duration-300 ease-out group-hover:scale-x-100"
-                />
-                <div className="flex min-w-0 flex-col gap-1">
-                  <span className="truncate font-semibold text-white transition-colors duration-200 group-hover:text-[#FB923C]">
-                    {item.title}
-                  </span>
-                  <span className="font-mono text-[11px] text-[#A8A29E]">
-                    {fmtDate(item.date)}
-                  </span>
-                </div>
-                <span className="ml-4 flex-shrink-0 text-[#A8A29E] transition-transform duration-200 group-hover:translate-x-1">
-                  →
-                </span>
+                {t("osCta")} →
+              </a>
+            </div>
+            <BarList
+              rows={github.byRepo.slice(0, 6).map((r) => ({ label: r.name, value: r.stars }))}
+              locale={locale}
+            />
+          </section>
+
+          <section>
+            <div className="flex items-center justify-between gap-4">
+              <Eyebrow>{isEs ? "Lo último" : "Latest"}</Eyebrow>
+              <Link
+                href="/blog"
+                className="font-mono text-[12px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors hover:text-[#FB923C]"
+              >
+                {isEs ? "ver todo" : "see all"} →
               </Link>
-            ))}
-          </div>
-        </section>
-
-
+            </div>
+            <div className="mt-4 flex flex-col">
+              {latest.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="group relative flex items-center justify-between gap-4 border-b border-[#292524] py-3"
+                >
+                  <span className="min-w-0">
+                    <span className="block truncate text-[15px] text-[#FAFAF9] transition-colors duration-200 group-hover:text-[#FB923C]">
+                      {item.title}
+                    </span>
+                    <span className="font-mono text-[12px] text-[#8A857F]">
+                      {fmtDate(item.date, { day: "numeric", month: "short", year: "numeric" })}
+                    </span>
+                  </span>
+                  <span className="flex-shrink-0 text-[#A8A29E] transition-transform duration-200 group-hover:translate-x-1">
+                    →
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
       </div>
 
       <Footer />

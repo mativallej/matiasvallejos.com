@@ -30,6 +30,12 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
+  // La imagen para compartir de /building-in-public se regenera en runtime cada 6 h y
+  // lee con fs las tipografías, los logos y el contenido del repo. Sin esto el deploy
+  // puede no incluirlos y la regeneración falla en producción.
+  outputFileTracingIncludes: {
+    "/api/bip-card/**": ["./assets/**/*", "./content/**/*"],
+  },
   experimental: {
     // El CSS son 15,6 KB en un <link> que bloquea el render: el navegador no
     // pinta nada hasta bajarlo. Inline lo mete en el HTML y el primer pintado

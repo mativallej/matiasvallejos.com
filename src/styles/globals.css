@@ -157,33 +157,45 @@ html {
 .viz-draw-late { animation-delay: 0.9s; }
 .viz-fade { animation: viz-fade 1.4s ease-out 0.3s both; }
 
+/* Las columnas crecen desde la línea base y los puntos aparecen de a uno. El dato ya
+   está en el HTML: la animación solo lo presenta. */
+@keyframes viz-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+@keyframes viz-pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.viz-grow {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: viz-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.viz-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viz-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .viz-draw,
   .viz-draw-late,
-  .viz-fade {
+  .viz-fade,
+  .viz-grow,
+  .viz-pop {
     animation: none;
     stroke-dashoffset: 0;
     opacity: 1;
+    transform: none;
   }
 }
 
-/* Bloque de GitHub: el mark late despacio detrás de los números y cada stat entra
-   escalonada. Decoración pura — el dato ya está en el HTML sin que corra nada. */
-@keyframes gh-mark-in {
-  from { opacity: 0; transform: scale(0.9) rotate(-6deg); }
-  to   { opacity: 0.07; transform: scale(1) rotate(0deg); }
-}
-@keyframes gh-breathe {
-  0%, 100% { opacity: 0.07; }
-  50%      { opacity: 0.13; }
-}
+/* Los tiles de /building-in-public entran escalonados. Decoración pura — el dato ya
+   está en el HTML sin que corra nada. */
 @keyframes gh-stat-in {
   from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
-}
-.gh-mark {
-  animation: gh-mark-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both,
-             gh-breathe 5s ease-in-out 0.8s infinite;
 }
 .gh-stat { animation: gh-stat-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
@@ -192,10 +204,9 @@ html {
 .caret { animation: caret 1s steps(1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  .gh-mark, .gh-stat, .caret {
+  .gh-stat, .caret {
     animation: none;
     opacity: 1;
     transform: none;
   }
-  .gh-mark { opacity: 0.07; }
 }

@@ -170,6 +170,15 @@ followers*, y lo asimétrico de la cuenta no es su tamaño.
 > el número en este repo, así que ya no puede divergir **dentro** del sitio — pero
 > entre los dos sitios sí, y eso lo resuelve Matías.
 
+**2026-12-20 — la página pasa a ser de Matías, no de Tegu.** La primera pantalla es
+una card de cuatro tiles iguales (Tegu, Docta Valley, open source, escritura) con un
+mini-gráfico cada uno, y entra entera en un teléfono. Todos los números salen de
+`src/lib/bip-snapshot.ts`, que alimenta también la imagen para compartir
+(`/api/bip-card/<locale>/<story|post>`, PNG 1080×1920 y 1080×1350, regenerada cada 6
+h): la imagen no puede publicar otra cifra que la página. Fuera el título grande, la
+bajada y la nota de la proyección. El alcance en X sigue fuera: su dato es del
+2026-05-13 y está vencido.
+
 ## 4ter. Lo que se arregló el 2026-12-16 — todo pendiente de deploy
 
 | | Antes | Ahora |
