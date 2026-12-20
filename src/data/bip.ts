@@ -21,13 +21,6 @@ export type Measured<T> = { value: T; measuredAt: string; source: string }
 
 export const bip = {
   /**
-   * ⚠️ **Pendiente de reconciliar.** `tegu.ar/building-in-public` publica "3.000+
-   * usuarios registrados" y acá el pitch dice 5.020. Son el mismo dato en dos sitios
-   * públicos de la misma empresa y no pueden decir cosas distintas. Hasta que Matías
-   * confirme cuál es, **este campo es el único lugar donde vive el número en este
-   * repo** — así deja de poder divergir dentro del sitio.
-   */
-  /**
    * Los profesionales de Tegu, del panel.
    *
    * ⚠️ **No es el mismo numero que devuelve la API publica**, y los dos son ciertos:
@@ -51,10 +44,15 @@ export const bip = {
     source: "panel de Tegu",
   } satisfies Measured<number>,
 
+  /**
+   * **5.020 es el número: lo confirmó Matías el 2026-12-20.** `tegu.ar/building-in-public`
+   * publicaba "3.000+", que era el valor viejo; lo que se corrige es tegu.ar
+   * (`teguapp/tegu-landing`, `platform_metrics`), no este campo.
+   */
   teguRegisteredUsers: {
     value: 5020,
     measuredAt: "2026-12-05",
-    source: "panel de Tegu — pendiente de sincronizar con tegu.ar",
+    source: "panel de Tegu",
   } satisfies Measured<number>,
 
   doctaValleyBuilders: {

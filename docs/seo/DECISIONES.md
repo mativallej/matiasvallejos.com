@@ -259,10 +259,10 @@ en los nueve lugares donde vive el posicionamiento: `Meta.jobTitle`, `Meta.title
    `Matias Vallejos — Founder de Tegu, co-founder Docta Valley`, 58 — las dos
    relaciones, sin los números. Meter el tagline completo ahí lo cortaría justo en el
    dato que lo hace valer.
-2. **El 5.020 del tagline está pendiente de reconciliar.** `src/data/bip.ts:24` lo
-   marca: `tegu.ar/building-in-public` publica "3.000+ usuarios registrados" y acá el
-   pitch dice 5.020. Son el mismo dato en dos sitios públicos de la misma empresa, y
-   ahora el número está en el tagline de la home.
+2. ~~**El 5.020 del tagline está pendiente de reconciliar.**~~ **Cerrado el
+   2026-12-20:** `tegu.ar/building-in-public` publicaba "3.000+ usuarios registrados"
+   y acá el pitch dice 5.020. Matías: *"El 5.020 es el correcto, cambiá el 3.000+"*. El
+   número de este sitio queda; el que se corrige es el de tegu.ar.
 3. **El `· Entrepreneur` del tagline en español** quedó tal cual lo escribió Matías en
    el documento de marca, pero el resto del sitio usa "Emprendedor"; acá se tradujo
    para no mezclar idiomas en la misma línea.
@@ -683,3 +683,44 @@ La forma con tilde, y la que pierde la `s` final. La segunda no es teórica: jun
 **Van sólo las dos que Matías confirmó.** El nombre completo quedó afuera porque no lo
 usa en público, y un `alternateName` inventado es una afirmación falsa sobre una
 persona real en el formato que Google lee como verdad declarada.
+
+---
+
+## Cierres del 2026-12-20
+
+<a id="tegu-5020-cierre"></a>
+
+### ✅ Usuarios de Tegu: 5.020
+
+Matías: *"El 5.020 es el correcto, cambiá el 3.000+"*. Cierra el punto 2 de D-05.
+Este sitio no cambia; `tegu.ar` sí: el respaldo de `platform_metrics` en
+`teguapp/tegu-landing` pasa de "3.000+" a "5.020" (rama
+`claude/usuarios-registrados-5020`). Si la fila de Supabase también dice "3.000+",
+hay que cambiarla ahí.
+
+<a id="wrapped-2026-cierre"></a>
+
+### ✅ Los datos del Wrapped 2026 son públicos
+
+Matías: *"Los datos de [Wrapped] son todos públicos, son todos publicados."* La fuente
+es su artifact *Wrapped 2026* (claude.ai/artifact/5DHTXWofrHKcbEoQtyxU9C). Desde hoy
+estas cifras cuentan como "ya en el sitio o en este archivo" y un agente puede usarlas,
+**con la fecha del Wrapped**: son de 2026 y no se actualizan solas.
+
+| Tema | Lo que publica el Wrapped |
+|---|---|
+| Lanzamiento de Tegu | 2 de marzo de 2026 · **108** usuarios el día 1 · **397** a los diez días · **843** al cerrar marzo · sin publicidad paga |
+| Usuarios de Tegu | **5.020** registrados · *"unos US$6.500 en total y sin inversión externa"* |
+| Tegu en diciembre | **900+** pedidos publicados · **245** profesionales · **2** ciudades · en Córdoba, plomería es más de la mitad |
+| Giros | cuatro: el Uber de los plomeros → paseadores de perros → todo por WhatsApp → suscripción mensual → hoy, el perfil del trabajador como producto |
+| Prensa | tele, radio y diarios, ninguna nota paga: Canal 10, Cadena 3, Perfil, El Canciller, Radio Continental, iProUP |
+| X | **+1M** visualizaciones hablando de marketplaces · **227K** en un solo post (sus 16 años en el fútbol) |
+| GitHub | **207** estrellas |
+| Docta Valley | **300+** · Builder House en Buenos Aires en agosto |
+| Escritura | **16** artículos · **16.969** palabras · Reflexiones abierto en diciembre |
+| Mantra 2027 | *"Construyo desde la confianza, no desde el miedo."* |
+
+**Lo que no cierra:** el *"unos US$6.500 en total"* no dice si es facturado o
+invertido, y `tegu.ar` publica `facturado_total` **$400.000** (pesos). Se cita con la
+frase del Wrapped o no se usa. Lo que tiene fuente viva (stars de GitHub, artículos y
+palabras, trabajos de Tegu) sigue saliendo de su fuente, no de esta tabla.
