@@ -35,6 +35,10 @@ Sentir es otra cosa. Es preguntarme qué me pasa, ponerle nombre, tristeza, mied
 
 Una pareja no es un objetivo que se ejecuta. Es la consecuencia de tener una vida a la que alguien quiera sumarse. Y cuando llega, no se trata de mostrar lo que tengo ni de impresionar, sino de crear un vínculo desde un sentimiento verdadero: co-crear desde adentro hacia afuera, no desde el ego, no desde lo material, no desde lo que se ve.
 
+Durante mucho tiempo quería comprarme una Amarok V6, una camioneta. La realidad es que son simples artículos. Lo que importa son las relaciones, lo que importa es lo de adentro. Lo material tiene que venir como consecuencia de tener una vida alineada, porque todos somos un reflejo de lo que llevamos adentro.
+
+Y ese conocimiento también lo podemos transmitir, ya sea a un hijo, a un amigo o a otra persona. Es importante tenerlo muy presente, muy en claro.
+
 Pero todo empieza antes, por aprender a amarme a mí mismo. Amarme para dejar de necesitar lo externo, para construir una fortaleza interior y generar ese amor propio que hace falta para poder entregar amor a otros.
 
 Por eso no la salgo a buscar. Construyo las bases, desde la confianza y no desde el miedo, y el resto llega cuando tiene que llegar.
