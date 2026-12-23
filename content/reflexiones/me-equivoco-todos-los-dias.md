@@ -16,3 +16,11 @@ Muchas veces pensé, y sigo con la reflexión, que somos producto de las persona
 Porque creo que este juego se gana con autenticidad, porque lo auténtico, lo que no se puede copiar, es tu fuerza interior y es tu capacidad interior. Es lo único que no van a poder copiar, porque aquello que no vemos, lo esencial, es lo más importante.
 
 Y desde lo esencial viene construir productos, servicios, empresas, organizaciones, liderazgos alineados con estos valores, los valores de la humildad, los valores del respeto, los valores de la libertad, los valores de dejar de creernos más por hacer algo, porque ningún camino es más ni menos. Y nada, eso.
+
+En este proceso de cambio, de crecimiento, me di cuenta que empezar a mirar hacia afuera, empezar a valorar a las personas, empezar a decir lo que sentís, aunque no te importen las consecuencias, aunque no te importa el resultado en realidad, decir lo que sentís con respeto, ser honesto y también equivocarte, porque me equivoco siempre, me equivoco todos los días, me equivoco sobre todo muchas veces con las personas que más quiero y me duele, pero es el dolor y el sufrimiento el que nos invita a cambiar, es el dolor y el sufrimiento el que nos invita a crecer, porque hay una frase de Gerardo Schmedling Torres que dice: "Aquello que no eres capaz de aceptar es la única causa de tu sufrimiento", y eso te lo das cuenta cuando sufrís.
+
+Emprender te moldea, te cambia la vida como persona, te cambia porque emprender te fuerza todo el tiempo a estar bajo un proceso constante de alerta, y eso implica tener una red de contención, y cuando tenés una red de contención empezás a cambiar quién sos, cómo te relacionás, cómo liderás, y por sobre todas las cosas empezás a escuchar más a tus clientes, a tu entorno, a todo.
+
+Yo no era una persona que escuchaba. Yo era una persona cerrada, una persona que valoraba otras cosas, una persona que le importaba más el lograr cosas por uno mismo que las cosas en sí mismo.
+
+Y en el fondo, logres o no algo, hay otra frase de Borja Vilaseca que dice: la realidad es neutra, todo es justo, necesario y perfecto. Todo justo, necesario y perfecto. Quiero cerrar con esa frase.
