@@ -2,6 +2,8 @@
   "About": {
     "label": "About",
     "backHome": "Back home",
+    "brands": "I built two brands: Tegu and my own. The second one was the main reason the first one worked.",
+    "forWho": "If you're at zero and want to reach your first thousand users, I've already walked that road.",
     "foundations": {
       "builder": {
         "title": "Builder",
@@ -84,16 +86,6 @@
     },
     "planCta": "Where I am going",
     "methodCta": "Read the method"
-  },
-  "Badge": {
-    "name": "Matias Vallejos",
-    "place": "Córdoba · Argentina",
-    "site": "matiasvallejos.com",
-    "hint": "drag the badge",
-    "cta": "My story",
-    "ctaContact": "Let's talk",
-    "credit": "3D badge by Vercel",
-    "nationality": "argentine"
   },
   "BlogPage": {
     "label": "Blog",
