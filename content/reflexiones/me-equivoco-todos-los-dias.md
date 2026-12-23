@@ -15,10 +15,14 @@ Porque creo que este juego se gana con autenticidad, porque lo auténtico, lo qu
 
 Y desde lo esencial viene construir productos, servicios, empresas, organizaciones, liderazgos alineados con estos valores, los valores de la humildad, los valores del respeto, los valores de la libertad, los valores de dejar de creernos más por hacer algo, porque ningún camino es más ni menos.
 
-En este proceso de cambio, de crecimiento, empecé a mirar hacia afuera, empecé a valorar a las personas, a decir lo que siento con respeto, a ser honesto y también a equivocarme, porque me equivoco siempre, me equivoco todos los días y me duele, pero es el dolor y el sufrimiento el que nos invita a cambiar, es el dolor y el sufrimiento el que nos invita a crecer, porque hay una frase de Gerardo Schmedling Torres que dice: "Aquello que no eres capaz de aceptar es la única causa de tu sufrimiento", y eso te lo das cuenta cuando sufrís.
+En este proceso de cambio, de crecimiento, empecé a mirar hacia afuera, empecé a valorar a las personas, a decir lo que siento con respeto, a ser honesto y también a equivocarme, porque me equivoco siempre, me equivoco todos los días.
 
 Emprender te moldea, te cambia la vida como persona, te cambia porque emprender te fuerza todo el tiempo a estar bajo un proceso constante de alerta, y eso implica tener una red de contención, y cuando tenés una red de contención empezás a cambiar quién sos, cómo te relacionás, cómo liderás, y por sobre todas las cosas empezás a escuchar más a tus clientes, a tu entorno, a todo.
 
 Yo no era una persona que escuchaba. Yo era una persona cerrada, una persona que valoraba otras cosas, una persona que le importaba más el lograr cosas por uno mismo que las cosas en sí mismo.
 
-Y en el fondo, logres o no algo, hay otra frase de Borja Vilaseca que dice: la realidad es neutra. Y como dice Schmedling, todo es justo, necesario y perfecto. Todo justo, necesario y perfecto. Quiero cerrar con esa frase.
+Duele, pero el dolor es lo que te invita a crecer. Como dice Gerardo Schmedling: "Aquello que no eres capaz de aceptar es la única causa de tu sufrimiento".
+
+La realidad es neutra. Todo es justo, necesario y perfecto.
+
+Y desde ahí sigo construyendo Tegu, con más ganas que nunca.
