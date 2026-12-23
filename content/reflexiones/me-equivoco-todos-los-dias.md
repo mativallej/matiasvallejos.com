@@ -25,4 +25,4 @@ Duele, pero el dolor es lo que te invita a crecer. Como dice Gerardo Schmedling:
 
 La realidad es neutra. Todo es justo, necesario y perfecto.
 
-Y desde ahí sigo construyendo Tegu, con más ganas que nunca.
+Y desde ahí, sigo construyendo.
