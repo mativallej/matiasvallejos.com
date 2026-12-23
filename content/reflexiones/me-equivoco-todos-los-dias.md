@@ -7,7 +7,7 @@ Para realmente llegar alto tenés que tener la humildad de aceptar los errores. 
 
 Pero sobre todas las cosas hay algo que descubrí en este último tiempo y se los quiero compartir. Se logra estando bien contigo mismo. Si vos no tenés que demostrar nada, si vos no tenés o no buscas reconocimiento, si vos te salís un poco del papel del yo y empezás a construir no desde lo externo sino desde adentro, es cuando verdaderamente viene el cambio.
 
-Ojo, no considero que sea un cambio fácil y no considero que sea donde estoy yo. Me equivoco todos los días. Me equivoco con mis amigos, me equivoco con las personas que quiero, pero son esos errores los que te invitan a crecer, los que te invitan a, no sé, en mi caso, en su momento, empezar terapia, los que te invitan a valorar más el otro, a admirar en vez de envidiar, a crear en vez de buscar reconocimiento.
+Ojo, no considero que sea un cambio fácil y no considero que sea donde estoy yo. Me equivoco todos los días, pero son esos errores los que te invitan a crecer, los que te invitan a, no sé, en mi caso, en su momento, empezar terapia, los que te invitan a valorar más el otro, a admirar en vez de envidiar, a crear en vez de buscar reconocimiento.
 
 Muchas veces pensé, y sigo con la reflexión, que somos producto de las personas que nos rodean, ¿no? Las personas que nos rodean nos moldean y nos enseñan todo el tiempo que construir un camino implica también compartir con otras personas, compartir ese proceso, pero no desde buscar algo, desde buscar un reconocimiento, sino compartir lo que vas creando, lo que vas diciendo, tus reflexiones.
 
@@ -21,4 +21,4 @@ Emprender te moldea, te cambia la vida como persona, te cambia porque emprender 
 
 Yo no era una persona que escuchaba. Yo era una persona cerrada, una persona que valoraba otras cosas, una persona que le importaba más el lograr cosas por uno mismo que las cosas en sí mismo.
 
-Y en el fondo, logres o no algo, hay otra frase de Borja Vilaseca que dice: la realidad es neutra, todo es justo, necesario y perfecto. Todo justo, necesario y perfecto. Quiero cerrar con esa frase.
+Y en el fondo, logres o no algo, hay otra frase de Borja Vilaseca que dice: la realidad es neutra. Y como dice Schmedling, todo es justo, necesario y perfecto. Todo justo, necesario y perfecto. Quiero cerrar con esa frase.
