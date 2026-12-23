@@ -14,6 +14,14 @@ import { Link } from "@/i18n/navigation"
  *
  * Al costado cuelga la credencial, y debajo van las mismas cards del hero.
  */
+/** Los tres fundamentos y a dónde manda cada uno. Mismo destino que usaba el
+ *  word-pile: construir → proyectos, Tegu → tegu.ar, escribir → el blog. */
+const FOUNDATIONS = [
+  { key: "builder", href: "/projects", external: false },
+  { key: "founder", href: "https://tegu.ar", external: true },
+  { key: "writer", href: "/blog", external: false },
+] as const
+
 export function AboutIntro() {
   const [longOpen, setLongOpen] = useState(false)
   const t = useTranslations("About")
@@ -159,6 +167,45 @@ export function AboutIntro() {
             <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#FAFAF9]">
               {t("forWho")}
             </p>
+          </div>
+
+          {/* Los tres fundamentos. La copy existía desde el word-pile de la
+              credencial, que sólo usaba los títulos: las descripciones nunca
+              habían llegado a la página. */}
+          <div className="grid gap-6 sm:grid-cols-3 sm:gap-7 pt-2">
+            {FOUNDATIONS.map(({ key, href, external }) => (
+              <div key={key} className="flex flex-col gap-2">
+                <span className="font-mono text-caption uppercase tracking-[0.08em] text-[#FB923C]">
+                  {t(`foundations.${key}.title`)}
+                </span>
+                <p className="text-[14px] md:text-[15px] leading-[1.6] text-[#A8A29E]">
+                  {t(`foundations.${key}.description`)}
+                </p>
+                {external ? (
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center gap-1.5 font-mono text-caption uppercase tracking-[0.04em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors"
+                  >
+                    {t(`foundations.${key}.link`)}
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
+                  </a>
+                ) : (
+                  <Link
+                    href={href}
+                    className="group inline-flex items-center gap-1.5 font-mono text-caption uppercase tracking-[0.04em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors"
+                  >
+                    {t(`foundations.${key}.link`)}
+                    <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                )}
+              </div>
+            ))}
           </div>
 
       </div>
