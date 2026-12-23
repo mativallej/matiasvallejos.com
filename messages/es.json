@@ -87,16 +87,6 @@
     "planCta": "A dónde voy",
     "methodCta": "Leer el método"
   },
-  "Badge": {
-    "name": "Matias Vallejos",
-    "place": "Córdoba · Argentina",
-    "site": "matiasvallejos.com",
-    "hint": "arrastrá la credencial",
-    "cta": "Mi historia",
-    "ctaContact": "Hablemos",
-    "credit": "badge 3D de Vercel",
-    "nationality": "argentino"
-  },
   "BlogPage": {
     "label": "Blog",
     "title": "Pensando en voz alta.",

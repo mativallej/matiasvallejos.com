@@ -87,16 +87,6 @@
     "planCta": "Where I am going",
     "methodCta": "Read the method"
   },
-  "Badge": {
-    "name": "Matias Vallejos",
-    "place": "Córdoba · Argentina",
-    "site": "matiasvallejos.com",
-    "hint": "drag the badge",
-    "cta": "My story",
-    "ctaContact": "Let's talk",
-    "credit": "3D badge by Vercel",
-    "nationality": "argentine"
-  },
   "BlogPage": {
     "label": "Blog",
     "title": "Thinking out loud.",
