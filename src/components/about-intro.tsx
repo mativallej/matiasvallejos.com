@@ -5,8 +5,6 @@ import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { SocialLinks } from "./social-links"
-import { BadgeSection } from "./badge-section"
 
 /**
  * La cabecera de /about: la misma forma que el hero de la home —saludo, titular,
@@ -34,8 +32,7 @@ export function AboutIntro() {
         <span>{t("backHome")}</span>
       </Link>
 
-      <div className="grid gap-10 md:grid-cols-[1fr_320px] md:gap-14 md:items-start">
-        <div className="flex flex-col gap-7 md:gap-9">
+      <div className="flex flex-col gap-7 md:gap-9 max-w-[720px]">
           {/* Saludo: igual que en la home — avatar y nombre a la izquierda, estado
               a la derecha. */}
           <div className="flex items-center justify-between gap-4 max-w-[640px]">
@@ -154,38 +151,16 @@ export function AboutIntro() {
                 ),
               })}
             </p>
+            {/* La tesis de las dos marcas y para quien es esto: las dos preguntas
+                que la pagina contestaba recien abajo, en el bloque de contacto. */}
+            <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
+              {t("brands")}
+            </p>
+            <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#FAFAF9]">
+              {t("forWho")}
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            {/* Otros CTA que los de la home: acá la acción es leer la historia,
-                no conocer Tegu. */}
-            <a
-              href="#historia"
-              className="group inline-flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-5 py-3 rounded-md hover:bg-[#E8742A] transition-colors duration-200"
-            >
-              {t("ctaStory")}
-              <span className="transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true">
-                ↓
-              </span>
-            </a>
-            <Link
-              href="/blog"
-              className="group inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors"
-            >
-              {t("ctaWriting")}
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-
-          <SocialLinks />
-        </div>
-
-        {/* La credencial cuelga al costado del titular. */}
-        <div className="md:-mt-12">
-          <BadgeSection variant="page" />
-        </div>
       </div>
     </section>
   )

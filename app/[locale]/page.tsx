@@ -3,7 +3,6 @@ import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { BadgeSection } from "@/components/badge-section"
 import { Now } from "@/components/now"
 import { Products } from "@/components/products"
 import { Writing } from "@/components/writing"
@@ -129,10 +128,6 @@ export default async function Page({
       {locale === routing.defaultLocale && <JsonLd data={profilePageSchema()} />}
       <Navbar />
       <Hero writing={writing} />
-      {/* La credencial cuelga justo debajo de las cards del hero. */}
-      <section className="px-4 lg:px-8 pb-8 max-w-[1080px] mx-auto">
-        <BadgeSection />
-      </section>
       <Now />
       <Products />
       <Writing posts={posts} />
