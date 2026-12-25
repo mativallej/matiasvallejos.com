@@ -21,4 +21,6 @@ Este 2026, este año de tantos cambios y de tanto crecimiento, me hace ponerme a
 
 Pero sobre todas las cosas aprendí el valor de crear una vida alineada con los valores que reflejamos. Y dentro de esos valores también están nuestros errores.
 
-Como dice la Biblia: "El amor es sufrido, es benigno; el amor no tiene envidia […] no guarda rencor" (1 Corintios 13:4-5).
+Como dice la Biblia: "En todo tiempo ama el amigo, y es como un hermano en tiempo de angustia" (Proverbios 17:17).
+
+Y también: "Amarás a tu prójimo como a ti mismo" (Mateo 22:39).
