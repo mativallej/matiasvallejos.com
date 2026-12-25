@@ -9,7 +9,7 @@ Pero dentro de cada oscuridad también hay una luz que ilumina todo, una luz que
 
 Porque Navidad representa la familia, representa a las personas que más queremos, a las personas que siempre estuvieron. Representa el llanto, la angustia, pero también el perdón. Y quizás el perdón sea la forma más difícil de esa luz.
 
-Y sin lugar a dudas, esa luz también representa la abundancia que tenemos, la abundancia de pertenecer y ser parte de algo más grande. Porque la verdadera sabiduría está en vivir con esa luz, en dar esa luz y en reconocer que también en esa luz hay oscuridad, también hay errores, también hay momentos donde nos equivocamos.
+Y sin lugar a dudas, esa luz también representa la abundancia que tenemos, la abundancia de pertenecer y ser parte de algo más grande. Y creo que se trata de vivir con esa luz, de dar esa luz y de reconocer que también en esa luz hay oscuridad, también hay errores, también hay momentos donde nos equivocamos.
 
 La Navidad también representa aquello que nos hace falta, aquella soledad, aquello que nos duele. Nos hace pensar que cuando vamos para adelante y seguimos esa luz podemos hacer las cosas con fe, podemos hacer las cosas con el corazón, sin envidia, sin rencor.
 
@@ -20,7 +20,3 @@ Y hoy yo quería aprovechar para escribirles a todas ellas. Para escribirles que
 Este 2026, este año de tantos cambios y de tanto crecimiento, me hace ponerme a reflexionar un segundo y, sobre todo, entender que aprendí muchas cosas: el valor de las personas, el valor de la palabra. Y muchas veces lo aprendí a la fuerza.
 
 Pero sobre todas las cosas aprendí el valor de crear una vida alineada con los valores que reflejamos. Y dentro de esos valores también están nuestros errores.
-
-Como dice la Biblia: "En todo tiempo ama el amigo, y es como un hermano en tiempo de angustia" (Proverbios 17:17).
-
-Y también: "Amarás a tu prójimo como a ti mismo" (Mateo 22:39).
