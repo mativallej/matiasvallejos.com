@@ -7,7 +7,7 @@ Navidad representa la luz, pero también la oscuridad. Representa el bien, pero 
 
 Pero dentro de cada oscuridad también hay una luz que ilumina todo, una luz que nos marca el camino, una luz que nos dice: somos producto de nuestros errores, producto de aquello que decimos y no tendríamos que haber dicho. Y son esos errores, junto con esa luz, los que nos guían en la oscuridad.
 
-Porque Navidad representa la familia, representa a las personas que más queremos, a las personas que siempre estuvieron. Representa el perdón, representa el llanto, pero también la angustia.
+Porque Navidad representa la familia, representa a las personas que más queremos, a las personas que siempre estuvieron. Representa el llanto, la angustia, pero también el perdón. Y quizás el perdón sea la forma más difícil de esa luz.
 
 Y sin lugar a dudas, esa luz también representa la abundancia que tenemos, la abundancia de pertenecer y ser parte de algo más grande. Porque la verdadera sabiduría está en vivir con esa luz, en dar esa luz y en reconocer que también en esa luz hay oscuridad, también hay errores, también hay momentos donde nos equivocamos.
 
