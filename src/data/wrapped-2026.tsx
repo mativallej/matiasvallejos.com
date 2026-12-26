@@ -17,12 +17,11 @@ export type WrappedSlide = {
 export const WRAPPED_PATH = "/building-in-public"
 /** Dónde están las imágenes, en `public/`. */
 export const WRAPPED_ASSETS = "/wrapped-2026"
-/** Su versión del tema de Luther Vandross, en su cuenta oficial: no está en Spotify. */
-export const WRAPPED_SONG = {
-  title: "Never Too Much",
-  artist: "Teddy Swims",
-  url: "https://soundcloud.com/teddyswims/never-too-much-luther-vandross-cover",
-}
+/**
+ * Un minuto de "Unwind", de HoliznaCC0. Es CC0 (dominio público), por eso se puede alojar:
+ * https://freemusicarchive.org/music/holiznacc0/kick-it-laid-back-hiphop/unwind/
+ */
+export const WRAPPED_MUSIC = `${WRAPPED_ASSETS}/musica.mp3`
 
 /** Cada palabra en su span, para que aparezcan de a una. */
 const words = (text: string) =>

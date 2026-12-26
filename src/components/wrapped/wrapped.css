@@ -521,25 +521,3 @@
   font-size: 28px;
 }
 }
-/* El reproductor de SoundCloud tiene su lugar abajo: nunca tapa la tarjeta. */
-.wrapped .player {
-  position: absolute;
-  z-index: 6;
-  left: 0;
-  right: 0;
-  bottom: max(8px, env(safe-area-inset-bottom));
-  height: 116px;
-  max-width: 520px;
-  margin: auto;
-  padding: 0 14px;
-}
-.wrapped .player iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  border-radius: 12px;
-}
-.wrapped.sound #deck {
-  bottom: calc(128px + env(safe-area-inset-bottom));
-}

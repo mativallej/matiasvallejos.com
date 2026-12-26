@@ -6,37 +6,20 @@ import { mount } from "./engine"
 import { ShareSheet } from "./share-sheet"
 import "./wrapped.css"
 
-/** El reproductor oficial de SoundCloud, que se carga recién cuando alguien pide música. */
-const playerUrl = (track: string) =>
-  `https://w.soundcloud.com/player/?${new URLSearchParams({
-    url: track,
-    auto_play: "true",
-    color: "#fb923c",
-    hide_related: "true",
-    show_comments: "false",
-    show_reposts: "false",
-    show_teaser: "false",
-    visual: "false",
-  })}`
-
-/**
- * El Wrapped a pantalla completa.
- *
- * La canción suena por el **reproductor oficial de SoundCloud**, visible: es la forma de
- * usarla sin alojar el archivo, que no es nuestro.
- */
+/** El Wrapped a pantalla completa. La música se baja recién cuando alguien la pide. */
 export function Wrapped({
   slides,
   assets,
-  song,
+  music,
   shareUrl,
 }: {
   slides: { key: string; size: [number, number]; content: ReactNode; bottom: ReactNode }[]
   assets: string
-  song: { title: string; artist: string; url: string }
+  music: string
   shareUrl: string
 }) {
   const root = useRef<HTMLElement>(null)
+  const audio = useRef<HTMLAudioElement>(null)
   const [sound, setSound] = useState(false)
   const [sharing, setSharing] = useState(false)
 
@@ -47,12 +30,19 @@ export function Wrapped({
     [],
   )
 
+  // El botón sigue a lo que de verdad suena: si el navegador no la deja arrancar, no dice "on".
+  const toggleMusic = () => {
+    const el = audio.current!
+    if (el.paused) el.play().catch(() => setSound(false))
+    else el.pause()
+  }
+
   const closeShare = useCallback(() => setSharing(false), [])
 
   return (
     <>
       {/* `data-hold`: con la hoja de compartir abierta, las tarjetas esperan. */}
-      <main ref={root} lang="es" className={sound ? "wrapped sound" : "wrapped"} data-hold={sharing || undefined}>
+      <main ref={root} lang="es" className="wrapped" data-hold={sharing || undefined}>
         <h1 className="sr-only">Building in public: el 2026 de Matias Vallejos</h1>
         <div id="deck">
           {slides.map((s, i) => (
@@ -69,9 +59,6 @@ export function Wrapped({
                       <button type="button" className="main" onClick={() => setSharing(true)}>
                         Compartir
                       </button>
-                      <a href={song.url} target="_blank" rel="noopener noreferrer">
-                        ♪ {song.title}
-                      </a>
                       <Link href="/">Inicio</Link>
                     </div>
                   )}
@@ -93,8 +80,8 @@ export function Wrapped({
               type="button"
               id="snd"
               aria-pressed={sound}
-              aria-label={sound ? "Sacar la música" : `Poner ${song.title}, de ${song.artist}`}
-              onClick={() => setSound((v) => !v)}
+              aria-label={sound ? "Sacar la música" : "Poner música"}
+              onClick={toggleMusic}
             >
               {sound ? "♪ on" : "♪ música"}
             </button>
@@ -111,11 +98,14 @@ export function Wrapped({
         <button type="button" id="next" className="side" aria-label="Siguiente">
           →
         </button>
-        {sound && (
-          <div className="player">
-            <iframe title={`${song.title}, de ${song.artist}`} src={playerUrl(song.url)} allow="autoplay" />
-          </div>
-        )}
+        <audio
+          ref={audio}
+          src={music}
+          preload="none"
+          loop
+          onPlay={() => setSound(true)}
+          onPause={() => setSound(false)}
+        />
       </main>
       {sharing && <ShareSheet assets={assets} url={shareUrl} onClose={closeShare} />}
     </>

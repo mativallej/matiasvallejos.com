@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { Wrapped } from "@/components/wrapped/wrapped"
-import { WRAPPED_ASSETS, WRAPPED_PATH, WRAPPED_SONG, wrapped2026 } from "@/data/wrapped-2026"
+import { WRAPPED_ASSETS, WRAPPED_MUSIC, WRAPPED_PATH, wrapped2026 } from "@/data/wrapped-2026"
 import { absoluteUrl, buildAlternates } from "@/lib/seo"
 import type { Locale } from "@/i18n/routing"
 
@@ -29,7 +29,7 @@ export default async function BuildingInPublicPage({ params }: { params: Promise
   return (
     <Wrapped
       assets={WRAPPED_ASSETS}
-      song={WRAPPED_SONG}
+      music={WRAPPED_MUSIC}
       shareUrl={absoluteUrl(WRAPPED_PATH)}
       slides={wrapped2026.map(({ key, size, tag, top, bottom }) => ({
         key,
