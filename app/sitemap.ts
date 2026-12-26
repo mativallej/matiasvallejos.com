@@ -88,6 +88,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     )
   }
 
+  // El Wrapped esta escrito en espanol: una sola `loc`, como el blog (D-03).
+  entries.push(singleLanguageEntry("/wrapped-2026", new Date("2026-12-26"), 0.6, "monthly"))
+
   for (const note of getAllNotes()) {
     entries.push(singleLanguageEntry(`/notes/${note.slug}`, now, 0.6, "monthly"))
   }

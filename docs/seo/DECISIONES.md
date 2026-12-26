@@ -762,3 +762,9 @@ curva y no se publican como cifras.
 
 **Lo que no entra todavía:** Instagram (*"en Instagram subí 300 seguidores"*: no dice
 si son 300 nuevos o 300 en total) y TikTok (dijo que tiene cuenta, sin número).
+
+### ✅ El Wrapped 2026 vive en `/wrapped-2026`
+
+Matías, el 2026-12-26: *"agregalo a la página web"*. Está escrito en español, así que
+lleva una sola canónica, la sin prefijo, y entra al sitemap (D-03). Las cifras son las
+del Wrapped, que ya eran públicas, y quedan fechadas en 2026: no se actualizan solas.
