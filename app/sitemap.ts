@@ -14,10 +14,6 @@ const STATIC_ROUTES: { path: string; changeFrequency: "weekly" | "monthly"; prio
   { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
   { path: "/press", changeFrequency: "monthly", priority: 0.8 },
   { path: "/plan", changeFrequency: "monthly", priority: 0.8 },
-  // /building-in-public queda despublicada por ahora (2026-12-16): la pagina y sus
-  // graficos siguen en el repo, sin enlazar y fuera del sitemap. No lleva 301 porque
-  // nunca llego a produccion — no hay URL indexada que proteger. Volver es sumar
-  // esta linea de nuevo.
   { path: "/reflexiones", changeFrequency: "weekly", priority: 0.7 },
 ]
 
@@ -89,7 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // El Wrapped esta escrito en espanol: una sola `loc`, como el blog (D-03).
-  entries.push(singleLanguageEntry("/wrapped-2026", new Date("2026-12-26"), 0.6, "monthly"))
+  entries.push(singleLanguageEntry("/building-in-public", new Date("2026-12-26"), 0.6, "monthly"))
 
   for (const note of getAllNotes()) {
     entries.push(singleLanguageEntry(`/notes/${note.slug}`, now, 0.6, "monthly"))

@@ -30,12 +30,6 @@ const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
   },
-  // La imagen para compartir de /building-in-public se regenera en runtime cada 6 h y
-  // lee con fs las tipografías, los logos y el contenido del repo. Sin esto el deploy
-  // puede no incluirlos y la regeneración falla en producción.
-  outputFileTracingIncludes: {
-    "/api/bip-card/**": ["./assets/**/*", "./content/**/*"],
-  },
   experimental: {
     // El CSS son 15,6 KB en un <link> que bloquea el render: el navegador no
     // pinta nada hasta bajarlo. Inline lo mete en el HTML y el primer pintado
@@ -60,6 +54,10 @@ const nextConfig = {
       // posicion 5,94. Un 404 tira la posicion y no vuelve cuando republicas.
       { source: "/products", destination: "/projects", permanent: true },
       { source: "/es/products", destination: "/es/projects", permanent: true },
+      // El Wrapped salio en /wrapped-2026 el 2026-12-26 y ese mismo dia paso a ser la
+      // pagina de building in public: el link ya estaba compartido.
+      { source: "/wrapped-2026", destination: "/building-in-public", permanent: true },
+      { source: "/es/wrapped-2026", destination: "/es/building-in-public", permanent: true },
     ]
   },
 }

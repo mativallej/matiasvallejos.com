@@ -140,6 +140,9 @@ Ver [`A0bis`](ANTIPATRONES.md#a-llms).
 
 ## 4bis. `/building-in-public` — nueva, 2026-12-16
 
+> 🔁 **Rehecha el 2026-12-26.** La página es ahora el Wrapped 2026. Lo que sigue describe la
+> versión anterior y queda como historial ([`DECISIONES.md`](DECISIONES.md)).
+
 La página de progreso, con su URL propia. **Cierra [`D-11`](DECISIONES.md#d-11) en su
 parte estructural**: la prueba, lo rankeable y lo citable por un modelo, en un lugar.
 

@@ -763,8 +763,13 @@ curva y no se publican como cifras.
 **Lo que no entra todavía:** Instagram (*"en Instagram subí 300 seguidores"*: no dice
 si son 300 nuevos o 300 en total) y TikTok (dijo que tiene cuenta, sin número).
 
-### ✅ El Wrapped 2026 vive en `/wrapped-2026`
+### ✅ `/building-in-public` es el Wrapped 2026
 
-Matías, el 2026-12-26: *"agregalo a la página web"*. Está escrito en español, así que
-lleva una sola canónica, la sin prefijo, y entra al sitemap (D-03). Las cifras son las
-del Wrapped, que ya eran públicas, y quedan fechadas en 2026: no se actualizan solas.
+Matías, el 2026-12-26: *"son lo mismo, literalmente lo mismo. Lo viejo lo tenés que
+borrar"* y *"Wrapped, cámbialo a Building in Public Page"*. La página vieja se borra, con
+el generador de su imagen (`/api/bip-card`) y el código que solo usaba ella, y en su URL
+queda el Wrapped, que conserva el botón de compartir con imagen. `/wrapped-2026`, donde salió ese mismo día, va con 301.
+
+Está escrito en español, así que lleva una sola canónica, la sin prefijo, y entra al
+sitemap (D-03). Las cifras son las del Wrapped, que ya eran públicas, y quedan fechadas
+en 2026: no se actualizan solas. `tegu.ar/building-in-public` es otra página y no cambia.

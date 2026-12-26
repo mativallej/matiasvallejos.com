@@ -39,9 +39,8 @@ function formatTick(v: number): string {
  * Proyecta una serie `{label, value}` hacia adelante.
  *
  * **Una proyeccion no es un dato**, y por eso se dibuja punteada y apagada, detras
- * de una linea que marca donde termina lo medido. El metodo es el mismo que el de
- * /building-in-public y es el mas simple que se puede defender: el promedio de los
- * ultimos 3 saltos, repetido. "A este ritmo", no un modelo.
+ * de una linea que marca donde termina lo medido. El metodo es el
+ * mas simple que se puede defender: el promedio de los ultimos 3 saltos, repetido. "A este ritmo", no un modelo.
  *
  * Devuelve vacio si la serie es corta o si el ritmo no es positivo: una proyeccion
  * plana o cayendo no aporta nada y ensucia la tarjeta.

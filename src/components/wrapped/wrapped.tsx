@@ -1,8 +1,9 @@
 "use client"
 
-import { useEffect, useRef, useState, type ReactNode } from "react"
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { Link } from "@/i18n/navigation"
 import { mount } from "./engine"
+import { ShareSheet } from "./share-sheet"
 import "./wrapped.css"
 
 const SPOTIFY_API = "https://open.spotify.com/embed/iframe-api/v1"
@@ -54,7 +55,7 @@ export function Wrapped({
   const root = useRef<HTMLElement>(null)
   const player = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(false)
-  const [shareLabel, setShareLabel] = useState("Compartir")
+  const [sharing, setSharing] = useState(false)
 
   useEffect(
     () => mount(root.current!, { assets, total: 60, sizes: Object.fromEntries(slides.map((s) => [s.key, s.size])) }),
@@ -86,78 +87,73 @@ export function Wrapped({
     }
   }, [sound, song])
 
-  const share = async () => {
-    try {
-      if (navigator.share) return await navigator.share({ title: "Wrapped 2026 · Matias Vallejos", url: shareUrl })
-      await navigator.clipboard.writeText(shareUrl)
-      setShareLabel("Link copiado")
-      setTimeout(() => setShareLabel("Compartir"), 2500)
-    } catch {
-      // Cerró la hoja de compartir: no es un error.
-    }
-  }
+  const closeShare = useCallback(() => setSharing(false), [])
 
   return (
-    <main ref={root} lang="es" className={sound ? "wrapped sound" : "wrapped"}>
-      <h1 className="sr-only">Wrapped 2026 de Matias Vallejos</h1>
-      <div id="deck">
-        {slides.map((s, i) => (
-          <section key={s.key} className="s" data-k={s.key}>
-            <div className="in">
-              <div className="top">{s.content}</div>
-              <div className="ob">
-                <canvas className="obj" width={s.size[0]} height={s.size[1]} aria-hidden="true" />
+    <>
+      {/* `data-hold`: con la hoja de compartir abierta, las tarjetas esperan. */}
+      <main ref={root} lang="es" className={sound ? "wrapped sound" : "wrapped"} data-hold={sharing || undefined}>
+        <h1 className="sr-only">Building in public: el 2026 de Matias Vallejos</h1>
+        <div id="deck">
+          {slides.map((s, i) => (
+            <section key={s.key} className="s" data-k={s.key}>
+              <div className="in">
+                <div className="top">{s.content}</div>
+                <div className="ob">
+                  <canvas className="obj" width={s.size[0]} height={s.size[1]} aria-hidden="true" />
+                </div>
+                <div className="bot">
+                  {s.bottom}
+                  {i === slides.length - 1 && (
+                    <div className="act">
+                      <button type="button" className="main" onClick={() => setSharing(true)}>
+                        Compartir
+                      </button>
+                      <a href={`https://open.spotify.com/track/${song}`} target="_blank" rel="noopener noreferrer">
+                        ♪ Bad Dreams
+                      </a>
+                      <Link href="/">Inicio</Link>
+                    </div>
+                  )}
+                </div>
               </div>
-              <div className="bot">
-                {s.bottom}
-                {i === slides.length - 1 && (
-                  <div className="act">
-                    <button type="button" className="main" onClick={share}>
-                      {shareLabel}
-                    </button>
-                    <a href={`https://open.spotify.com/track/${song}`} target="_blank" rel="noopener noreferrer">
-                      ♪ Bad Dreams
-                    </a>
-                    <Link href="/">Inicio</Link>
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-        ))}
-      </div>
-      <div id="hud">
-        <div id="bars">
-          {slides.map((s) => (
-            <i key={s.key}>
-              <b />
-            </i>
+            </section>
           ))}
         </div>
-        <div>
-          <button
-            type="button"
-            id="snd"
-            aria-pressed={sound}
-            aria-label={sound ? "Sacar la música" : "Poner Bad Dreams, de Teddy Swims"}
-            onClick={() => setSound((v) => !v)}
-          >
-            {sound ? "♪ on" : "♪ música"}
-          </button>
-          <button type="button" id="play" aria-label="Pausar">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M3 2h3v12H3zM10 2h3v12h-3z" />
-            </svg>
-          </button>
+        <div id="hud">
+          <div id="bars">
+            {slides.map((s) => (
+              <i key={s.key}>
+                <b />
+              </i>
+            ))}
+          </div>
+          <div>
+            <button
+              type="button"
+              id="snd"
+              aria-pressed={sound}
+              aria-label={sound ? "Sacar la música" : "Poner Bad Dreams, de Teddy Swims"}
+              onClick={() => setSound((v) => !v)}
+            >
+              {sound ? "♪ on" : "♪ música"}
+            </button>
+            <button type="button" id="play" aria-label="Pausar">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M3 2h3v12H3zM10 2h3v12h-3z" />
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
-      <button type="button" id="prev" className="side" aria-label="Anterior">
-        ←
-      </button>
-      <button type="button" id="next" className="side" aria-label="Siguiente">
-        →
-      </button>
-      {sound && <div ref={player} className="player" />}
-    </main>
+        <button type="button" id="prev" className="side" aria-label="Anterior">
+          ←
+        </button>
+        <button type="button" id="next" className="side" aria-label="Siguiente">
+          →
+        </button>
+        {sound && <div ref={player} className="player" />}
+      </main>
+      {sharing && <ShareSheet assets={assets} url={shareUrl} onClose={closeShare} />}
+    </>
   )
 }

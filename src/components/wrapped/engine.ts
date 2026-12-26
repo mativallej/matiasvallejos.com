@@ -201,7 +201,7 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
     // Una pestaña que vuelve de segundo plano no se saltea tarjetas.
     const dt = Math.min((now - then) / 1000, 0.25)
     then = now
-    const run = playing && !(held && now - down.t > 300)
+    const run = playing && !root.dataset.hold && !(held && now - down.t > 300)
     const im = sheet(idx)!
     const ready = im.complete || waiting > 5
     waiting = ready ? 0 : waiting + dt
@@ -243,6 +243,7 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
   addEventListener(
     "keydown",
     (e) => {
+      if (root.dataset.hold) return
       if (e.key === "ArrowRight") go(1)
       if (e.key === "ArrowLeft") go(-1)
     },

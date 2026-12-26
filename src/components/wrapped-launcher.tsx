@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
-import { STARSHIP_BODY, STARSHIP_FLAME } from "@/components/bip/starship"
+import { STARSHIP_BODY, STARSHIP_FLAME } from "@/components/starship"
 
 /** Hasta dónde se puede bajar antes de que se vaya: el hero, y nada más. */
 const HERO_ONLY = 48
@@ -16,7 +16,7 @@ const HERO_ONLY = 48
  * Solo en la home y solo en el hero: apenas se scrollea, se va, y vuelve si se sube
  * hasta arriba. En el teléfono es más chica para no tapar los botones del hero.
  */
-export function BipLauncher() {
+export function WrappedLauncher() {
   const t = useTranslations("Launcher")
   const [top, setTop] = useState(true)
   const [hovered, setHovered] = useState(false)

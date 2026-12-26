@@ -16,9 +16,9 @@ import { Library } from "@/components/library"
 import { NotesIndex } from "@/components/notes-index"
 import { Footer } from "@/components/footer"
 
-// La puerta a /building-in-public: solo en la home y solo mientras se ve el hero.
-const BipLauncher = dynamic(() =>
-  import("@/components/bip-launcher").then((m) => m.BipLauncher),
+// La puerta al Wrapped del año: solo en la home y solo mientras se ve el hero.
+const WrappedLauncher = dynamic(() =>
+  import("@/components/wrapped-launcher").then((m) => m.WrappedLauncher),
 )
 import { JsonLd } from "@/components/json-ld"
 import { pressItemListSchema, profilePageSchema } from "@/lib/schema"
@@ -140,7 +140,7 @@ export default async function Page({
       <Contact />
       <Mantra />
       <Footer />
-      <BipLauncher />
+      <WrappedLauncher />
     </main>
   )
 }

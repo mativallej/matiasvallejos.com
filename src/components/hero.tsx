@@ -181,17 +181,8 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
           </a>
         </div>
 
-        {/* Redes: peso mínimo, sin caja. Al lado, la puerta al Wrapped del año. */}
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <SocialLinks />
-          <Link
-            href="/wrapped-2026"
-            className="group inline-flex items-center gap-2 font-mono text-[13px] text-[#FB923C] hover:text-[#FDBA74] transition-colors"
-          >
-            <span aria-hidden="true">▶</span>
-            {t('wrapped')}
-          </Link>
-        </div>
+        {/* Redes: peso mínimo, sin caja */}
+        <SocialLinks />
       </div>
 
       {/* Las cards se anclan al bottom del fold */}

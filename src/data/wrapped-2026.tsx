@@ -14,7 +14,9 @@ export type WrappedSlide = {
   bottom: ReactNode
 }
 
-export const WRAPPED_PATH = "/wrapped-2026"
+export const WRAPPED_PATH = "/building-in-public"
+/** Dónde están las imágenes, en `public/`. */
+export const WRAPPED_ASSETS = "/wrapped-2026"
 /** "Bad Dreams", el single original de Teddy Swims. */
 export const WRAPPED_SONG = "3nHuKdFJZm78CoeBnDcFKe"
 
