@@ -6,40 +6,24 @@ import { mount } from "./engine"
 import { ShareSheet } from "./share-sheet"
 import "./wrapped.css"
 
-const SPOTIFY_API = "https://open.spotify.com/embed/iframe-api/v1"
-
-type SpotifyController = { play: () => void; destroy: () => void; addListener: (e: "ready", cb: () => void) => void }
-type SpotifyApi = {
-  createController: (
-    el: HTMLElement,
-    options: { uri: string; width: string; height: number },
-    cb: (c: SpotifyController) => void,
-  ) => void
-}
-
-let spotify: Promise<SpotifyApi> | undefined
-/** El script de Spotify se baja recién cuando alguien pide música. */
-function loadSpotify() {
-  spotify ??= new Promise<SpotifyApi>((resolve, reject) => {
-    ;(window as unknown as { onSpotifyIframeApiReady: (api: SpotifyApi) => void }).onSpotifyIframeApiReady = resolve
-    const s = document.createElement("script")
-    s.src = SPOTIFY_API
-    s.async = true
-    s.onerror = () => {
-      spotify = undefined
-      reject(new Error("spotify"))
-    }
-    document.body.append(s)
-  })
-  return spotify
-}
+/** El reproductor oficial de SoundCloud, que se carga recién cuando alguien pide música. */
+const playerUrl = (track: string) =>
+  `https://w.soundcloud.com/player/?${new URLSearchParams({
+    url: track,
+    auto_play: "true",
+    color: "#fb923c",
+    hide_related: "true",
+    show_comments: "false",
+    show_reposts: "false",
+    show_teaser: "false",
+    visual: "false",
+  })}`
 
 /**
  * El Wrapped a pantalla completa.
  *
- * La canción suena por el **reproductor oficial de Spotify**, visible: es la forma de
- * usarla sin alojar el archivo, que es del sello. Spotify decide si suena entera o el
- * adelanto, según la cuenta de quien escucha.
+ * La canción suena por el **reproductor oficial de SoundCloud**, visible: es la forma de
+ * usarla sin alojar el archivo, que no es nuestro.
  */
 export function Wrapped({
   slides,
@@ -49,11 +33,10 @@ export function Wrapped({
 }: {
   slides: { key: string; size: [number, number]; content: ReactNode; bottom: ReactNode }[]
   assets: string
-  song: string
+  song: { title: string; artist: string; url: string }
   shareUrl: string
 }) {
   const root = useRef<HTMLElement>(null)
-  const player = useRef<HTMLDivElement>(null)
   const [sound, setSound] = useState(false)
   const [sharing, setSharing] = useState(false)
 
@@ -63,29 +46,6 @@ export function Wrapped({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   )
-
-  useEffect(() => {
-    const box = player.current
-    if (!sound || !box) return
-    let gone = false
-    let controller: SpotifyController | undefined
-    const slot = document.createElement("div")
-    box.append(slot)
-    loadSpotify()
-      .then((api) => {
-        if (gone) return
-        api.createController(slot, { uri: `spotify:track:${song}`, width: "100%", height: 80 }, (c) => {
-          controller = c
-          c.addListener("ready", () => c.play())
-        })
-      })
-      .catch(() => !gone && setSound(false))
-    return () => {
-      gone = true
-      controller?.destroy()
-      box.replaceChildren()
-    }
-  }, [sound, song])
 
   const closeShare = useCallback(() => setSharing(false), [])
 
@@ -109,8 +69,8 @@ export function Wrapped({
                       <button type="button" className="main" onClick={() => setSharing(true)}>
                         Compartir
                       </button>
-                      <a href={`https://open.spotify.com/track/${song}`} target="_blank" rel="noopener noreferrer">
-                        ♪ Bad Dreams
+                      <a href={song.url} target="_blank" rel="noopener noreferrer">
+                        ♪ {song.title}
                       </a>
                       <Link href="/">Inicio</Link>
                     </div>
@@ -133,7 +93,7 @@ export function Wrapped({
               type="button"
               id="snd"
               aria-pressed={sound}
-              aria-label={sound ? "Sacar la música" : "Poner Bad Dreams, de Teddy Swims"}
+              aria-label={sound ? "Sacar la música" : `Poner ${song.title}, de ${song.artist}`}
               onClick={() => setSound((v) => !v)}
             >
               {sound ? "♪ on" : "♪ música"}
@@ -151,7 +111,11 @@ export function Wrapped({
         <button type="button" id="next" className="side" aria-label="Siguiente">
           →
         </button>
-        {sound && <div ref={player} className="player" />}
+        {sound && (
+          <div className="player">
+            <iframe title={`${song.title}, de ${song.artist}`} src={playerUrl(song.url)} allow="autoplay" />
+          </div>
+        )}
       </main>
       {sharing && <ShareSheet assets={assets} url={shareUrl} onClose={closeShare} />}
     </>

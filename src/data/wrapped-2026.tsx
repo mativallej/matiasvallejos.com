@@ -17,8 +17,12 @@ export type WrappedSlide = {
 export const WRAPPED_PATH = "/building-in-public"
 /** Dónde están las imágenes, en `public/`. */
 export const WRAPPED_ASSETS = "/wrapped-2026"
-/** "Bad Dreams", el single original de Teddy Swims. */
-export const WRAPPED_SONG = "3nHuKdFJZm78CoeBnDcFKe"
+/** Su versión del tema de Luther Vandross, en su cuenta oficial: no está en Spotify. */
+export const WRAPPED_SONG = {
+  title: "Never Too Much",
+  artist: "Teddy Swims",
+  url: "https://soundcloud.com/teddyswims/never-too-much-luther-vandross-cover",
+}
 
 /** Cada palabra en su span, para que aparezcan de a una. */
 const words = (text: string) =>
