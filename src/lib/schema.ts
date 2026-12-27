@@ -7,7 +7,10 @@ import { books, type Book } from "@/data/books"
 export type PersonMeta = { jobTitle: string; identity: string }
 
 export const PERSON_ID = `${SITE_URL}/#person`
-export const ORG_ID = `${SITE_URL}/#org`
+// El `@id` que cada organizacion publica de si misma en su propio sitio. Con uno
+// inventado aca, los tres grafos hablaban de entidades distintas con el mismo nombre.
+export const ORG_ID = "https://tegu.ar/#organization"
+export const DOCTA_VALLEY_ID = "https://www.doctavalley.com.ar/#org"
 export const WEBSITE_ID = `${SITE_URL}/#website`
 
 const SAME_AS = [
@@ -16,7 +19,7 @@ const SAME_AS = [
   "https://www.linkedin.com/in/mativallej/",
   "https://instagram.com/mativallej_",
   "https://tegu.ar",
-  "https://doctavalley.com.ar",
+  "https://www.doctavalley.com.ar",
 ]
 
 /**
@@ -47,6 +50,7 @@ export function personSchema(meta: PersonMeta) {
     jobTitle: meta.jobTitle,
     description: meta.identity,
     worksFor: { "@id": ORG_ID },
+    affiliation: { "@id": DOCTA_VALLEY_ID },
     homeLocation: {
       "@type": "Place",
       name: "Córdoba, Argentina",
@@ -81,6 +85,29 @@ export function organizationSchema() {
   }
 }
 
+/** El nodo minimo: la descripcion completa la publica doctavalley.com.ar en su home. */
+export function doctaValleyOrganization() {
+  return {
+    "@type": "Organization",
+    "@id": DOCTA_VALLEY_ID,
+    name: "Docta Valley",
+    url: "https://www.doctavalley.com.ar",
+    founder: { "@id": PERSON_ID },
+    sameAs: ["https://x.com/doctavalley", "https://www.linkedin.com/company/doctavalley"],
+  }
+}
+
+export function doctaValleySchema(description: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Docta Valley",
+    description,
+    author: { "@id": PERSON_ID },
+    about: { "@id": DOCTA_VALLEY_ID },
+  }
+}
+
 export function websiteSchema() {
   return {
     "@type": "WebSite",
@@ -99,7 +126,7 @@ export function websiteSchema() {
 export function rootGraph(meta: PersonMeta) {
   return {
     "@context": "https://schema.org",
-    "@graph": [personSchema(meta), organizationSchema(), websiteSchema()],
+    "@graph": [personSchema(meta), organizationSchema(), doctaValleyOrganization(), websiteSchema()],
   }
 }
 

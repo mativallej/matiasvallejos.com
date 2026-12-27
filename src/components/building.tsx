@@ -189,7 +189,7 @@ export function Building({ writing }: { writing: WritingEntry[] }) {
                   </span>
                 </div>
                 <a
-                  href="https://doctavalley.com.ar"
+                  href="https://www.doctavalley.com.ar"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] bg-[#F5E6B0] text-[#080706] px-4 py-2.5 rounded-md hover:bg-[#E8D89E] transition-colors duration-200 self-start sm:self-end"

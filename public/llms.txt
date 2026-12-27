@@ -11,7 +11,7 @@
 ## Products
 - [Projects](https://www.matiasvallejos.com/projects): Tegu, Docta Valley, AI Expense Tracker
 - [Tegu](https://tegu.ar): AI-powered marketplace connecting Argentine homeowners with verified pros — pay-per-lead + subscription
-- [Docta Valley](https://doctavalley.com.ar): Community for tech founders and builders in Córdoba (240+ members)
+- [Docta Valley](https://www.doctavalley.com.ar): Non-profit community for tech founders and builders in Córdoba, Argentina (300+ members)
 
 ## Writing
 - [Blog](https://www.matiasvallejos.com/blog): Essays on product building, AI workflows, indie making
