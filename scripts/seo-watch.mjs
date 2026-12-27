@@ -226,8 +226,11 @@ async function slugs() {
 
 async function run() {
   const urls = await sitemapUrls()
+  // De a 8: en serie eran mas de cien requests encadenados.
   const pages = []
-  for (const url of urls) pages.push(await inspect(url))
+  for (let i = 0; i < urls.length; i += 8) {
+    pages.push(...(await Promise.all(urls.slice(i, i + 8).map(inspect))))
+  }
 
   // Ninguna URL del sitemap puede devolver 3xx: el sitemap ofrece destinos, no saltos.
   const redirecting = pages.filter((p) => p.status >= 300 && p.status < 400)
@@ -249,6 +252,14 @@ async function run() {
   for (const p of ok) byTitle.set(p.title, [...(byTitle.get(p.title) || []), p.url])
   const duplicateTitles = [...byTitle.entries()].filter(([, v]) => v.length > 1)
   for (const [t, v] of duplicateTitles) fail("B4", `titulo repetido en ${v.length}: "${t}"`)
+
+  // Una description repetida casi siempre es una ruta que hereda la del layout: asi
+  // sirvieron seis reflexiones en espanol la bio en ingles de la home. ANTIPATRONES.md B1.
+  const byDescription = new Map()
+  for (const p of ok) if (p.description) byDescription.set(p.description, [...(byDescription.get(p.description) || []), p.url])
+  for (const [d, v] of byDescription) {
+    if (v.length > 1) fail("B1", `description repetida en ${v.length} (${v.join(", ")}): "${d.slice(0, 60)}"`)
+  }
 
   const canaries = []
   for (const path of CANARIES) {

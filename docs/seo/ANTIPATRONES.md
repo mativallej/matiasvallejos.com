@@ -398,7 +398,13 @@ curl -s https://www.matiasvallejos.com/es | grep -o '<html lang="[^"]*'
 La URL que más cerca está de ganar el SERP del nombre le muestra a un lector
 hispanohablante un título en inglés.
 
-**Guardia: `ninguna`.**
+> **Reapareció en `/reflexiones/<slug>`, medido el 2026-12-27.** `/es` ya está limpia en
+> producción, pero las seis reflexiones declaraban `title` y no `description`, así que
+> servían la bio en inglés de la home, repetida seis veces. Ahora usan su primer párrafo,
+> textual. Pendiente de deploy.
+
+**Guardia: `trip-wire`** desde el 2026-12-27: `seo-watch.mjs` falla si dos URLs comparten
+`description`.
 
 <a id="b2"></a>
 

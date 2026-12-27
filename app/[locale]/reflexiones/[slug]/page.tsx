@@ -7,7 +7,7 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/schema"
-import { getAllReflexionSlugs, getReflexionBySlug } from "@/lib/reflexiones"
+import { getAllReflexionSlugs, getExcerpt, getReflexionBySlug } from "@/lib/reflexiones"
 import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
@@ -24,11 +24,17 @@ export async function generateMetadata({
   const reflexion = await getReflexionBySlug(slug)
   if (!reflexion) return {}
 
+  // El primer parrafo tal cual. Sin esto la pagina heredaba la description en ingles
+  // de la home, repetida en todas las reflexiones. docs/seo/ANTIPATRONES.md B1.
+  const description = getExcerpt(reflexion.content, 150)
+
   return {
     title: reflexion.title,
+    description,
     alternates: buildAlternates(`/reflexiones/${slug}`, locale as Locale, { singleLanguage: true }),
     openGraph: {
       title: reflexion.title,
+      description,
       type: "article",
       publishedTime: reflexion.date,
     },

@@ -147,7 +147,7 @@ export const now: NowData = {
     {
       id: 2,
       text: "Growing Docta Valley — tech community in Córdoba",
-      link: "https://doctavalley.com.ar",
+      link: "https://www.doctavalley.com.ar",
       linkLabel: "doctavalley.com.ar",
     },
     {

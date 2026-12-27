@@ -13,6 +13,13 @@ que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 > [`ROADMAP`](ROADMAP.md) es qué sigue · [`audit/`](audit/README.md) son fotos
 > fechadas · [`measure/`](measure/README.md) son las series.
 
+> **2026-12-27 — Docta Valley tiene su propio sistema.** Vive en su repo
+> (`mativallej/docta-valley`, `docs/seo/`). Cómo se enlazan los tres sitios y qué no se
+> hace está en su `docs/seo/RED.md`. Acá cambió: los enlaces a Docta Valley van directo a
+> `www`, el grafo usa el `@id` que publica cada organización, y las cifras de la comunidad
+> quedan unificadas en +300 personas, 6 eventos y 11 startups, que es lo que dice su sitio.
+> Abierta: [`D-13`](DECISIONES.md#d-13).
+
 ---
 
 ## 1. El sistema, montado

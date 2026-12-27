@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/json-ld"
 import { plan } from "@/data/plan"
 import { formatUpdatedAt, planFreshness } from "@/lib/plan"
 import { breadcrumbSchema } from "@/lib/schema"
-import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
+import { buildAlternates, buildBreadcrumbs, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
 /**
@@ -31,9 +31,9 @@ export async function generateMetadata({
   const isEs = locale === "es"
   return {
     title: "Plan",
-    description: isEs
+    description: metaDescription(isEs
       ? "El plan de convergencia que estoy corriendo: las horas, los bloques, el loop de 30 días, los principios con los que decido qué entra y cómo me mido. Publicado mientras corre, no cuando termine."
-      : "The convergence plan I'm running right now: the hours, the blocks, the 30-day loop, the principles behind what gets in, and how I measure it. Published while it runs, not once it's done.",
+      : "The convergence plan I'm running right now: the hours, the blocks, the 30-day loop, the principles behind what gets in, and how I measure it. Published while it runs, not once it's done."),
     alternates: buildAlternates("/plan", locale as Locale),
   }
 }

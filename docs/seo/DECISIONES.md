@@ -35,6 +35,7 @@ con fecha, con lo que se decidió y con el cambio que la implementó. El histori
 | D-10 | ¿Cuál de las tres ofertas manda en la home? | `url-por-oferta` | **Abierta** |
 | D-11 | ¿El `0 → 5.020` se cuenta entero, con el cómo? | `pagina-de-prueba` | **Abierta** |
 | D-12 | ¿Las empresas tradicionales entran a este sitio? | `cuarto-comprador` | **Cerrada 2026-12-16 (Matías)** — no entran |
+| D-13 | ¿`tegu.ar` y `doctavalley.com.ar` siguen en el `sameAs` de la `Person`? | `person-entity` | **Abierta** |
 
 ---
 
@@ -773,3 +774,19 @@ queda el Wrapped, que conserva el botón de compartir con imagen. `/wrapped-2026
 Está escrito en español, así que lleva una sola canónica, la sin prefijo, y entra al
 sitemap (D-03). Las cifras son las del Wrapped, que ya eran públicas, y quedan fechadas
 en 2026: no se actualizan solas. `tegu.ar/building-in-public` es otra página y no cambia.
+
+---
+
+<a id="d-13"></a>
+
+## D-13 · ¿`tegu.ar` y `doctavalley.com.ar` siguen en el `sameAs` de la `Person`?
+
+**Contexto.** `sameAs` significa *"esta URL es la misma persona"*. X, LinkedIn, GitHub e
+Instagram lo son. `tegu.ar` y `doctavalley.com.ar` son **organizaciones**: la relación
+correcta es `worksFor`, `affiliation` y `founder`, y desde el 2026-12-27 las tres están
+declaradas con el `@id` que publica cada sitio.
+
+**Recomendación:** sacarlas del `sameAs`. No se pierde ningún enlace visible, y se deja de
+decir que Matías y Tegu son la misma entidad.
+
+**Quién decide:** Matías. **Forma de la respuesta:** sacarlas o dejarlas.

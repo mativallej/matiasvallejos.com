@@ -137,7 +137,7 @@ export function AboutIntro() {
                 // next-intl tira FORMATTING_ERROR y el parrafo entero no renderiza.
                 docta: (chunks) => (
                   <a
-                    href="https://doctavalley.com.ar"
+                    href="https://www.doctavalley.com.ar"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"

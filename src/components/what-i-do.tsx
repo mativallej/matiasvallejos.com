@@ -156,7 +156,7 @@ const CARDS = [
   { key: "product", accent: "#A3B86C", href: "/projects", external: false, visual: null },
   { key: "code", accent: "#E8742A", href: "https://github.com/mativallej", external: true, visual: <Terminal /> },
   { key: "writing", accent: "#7CA5C4", href: "/blog", external: false, visual: <Specimen /> },
-  { key: "community", accent: "#D4A76A", href: "https://doctavalley.com.ar", external: true, visual: <Dots /> },
+  { key: "community", accent: "#D4A76A", href: "https://www.doctavalley.com.ar", external: true, visual: <Dots /> },
 ] as const
 
 export function WhatIDo() {

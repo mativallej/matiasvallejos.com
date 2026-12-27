@@ -7,6 +7,8 @@ import { Link } from "@/i18n/navigation"
 import { buildAlternates, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { CaseMetrics } from "@/components/case-metrics"
+import { JsonLd } from "@/components/json-ld"
+import { doctaValleySchema } from "@/lib/schema"
 
 type DVLocale = "en" | "es"
 
@@ -38,8 +40,8 @@ const CONTENT: Record<DVLocale, {
     meta: { roleL: "Role", role: "Co-Founder", yearL: "Since", year: "2025", locL: "Where", loc: "Córdoba, Argentina", catL: "What", cat: "Tech community" },
     metrics: [
       { value: "+300", label: "builders" },
-      { value: "+4", label: "events" },
-      { value: "+12", label: "startups" },
+      { value: "6", label: "events" },
+      { value: "11", label: "startups" },
     ],
     bodyHeading: "What it is",
     body: [
@@ -57,8 +59,8 @@ const CONTENT: Record<DVLocale, {
     meta: { roleL: "Rol", role: "Co-Founder", yearL: "Desde", year: "2025", locL: "Dónde", loc: "Córdoba, Argentina", catL: "Qué", cat: "Comunidad tech" },
     metrics: [
       { value: "+300", label: "builders" },
-      { value: "+4", label: "eventos" },
-      { value: "+12", label: "startups" },
+      { value: "6", label: "eventos" },
+      { value: "11", label: "startups" },
     ],
     bodyHeading: "Qué es",
     body: [
@@ -104,6 +106,7 @@ export default async function DoctaValleyCaseStudyPage({
 
   return (
     <main className="min-h-screen bg-[#080706] flex flex-col text-[#FAFAF9]">
+      <JsonLd data={doctaValleySchema(c.intro)} />
       <Navbar />
 
       {/* Hero */}
@@ -147,7 +150,7 @@ export default async function DoctaValleyCaseStudyPage({
       {/* What it is */}
       <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-14 border-t border-[#3D3935]/40">
         <a
-          href="https://doctavalley.com.ar"
+          href="https://www.doctavalley.com.ar"
           target="_blank"
           rel="noopener noreferrer"
           className="group inline-flex items-center gap-2 mb-6"
@@ -183,7 +186,7 @@ export default async function DoctaValleyCaseStudyPage({
       <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-16 border-t border-[#3D3935]/40">
         <div className="flex flex-wrap items-center gap-4">
           <a
-            href="https://doctavalley.com.ar"
+            href="https://www.doctavalley.com.ar"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 font-mono text-caption font-semibold uppercase bg-[#E8742A] text-[#080706] px-5 py-3 rounded-md hover:bg-[#D4622A] transition-colors duration-200"
