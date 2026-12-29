@@ -1,194 +1,303 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
+import { LocaleSwitcher } from '@/components/locale-switcher';
+import { STARSHIP_BODY, STARSHIP_FLAME } from '@/components/starship';
 import { Building } from './building';
-import { SocialLinks } from './social-links';
+import { cn } from '@/lib/utils';
 import { type WritingEntry } from './writing-card';
+
+/**
+ * El hero es una sola oración: nombre + rol + lugar + organizaciones.
+ *
+ * Esa frase hace trabajo doble — es el titular y es lo que `docs/seo/README.md`
+ * necesita que Google lea para entender que Matías es una persona concreta. Por
+ * eso vive en un `<h1>` continuo y no en elementos sueltos.
+ *
+ * Las líneas vienen de `messages/*.json` como array: el corte de línea depende
+ * del largo de las palabras y no sobrevive una traducción. En mobile los spans
+ * son `inline` y el texto fluye solo; recién en `md` se vuelven bloques con la
+ * sangría alternada.
+ *
+ * Los dos satélites (building-in-public y la bandera) son círculos color página
+ * recortados sobre el disco naranja. Antes los dos flotaban `fixed` sobre todo
+ * el sitio con estilo oscuro, que sobre un hero claro no se podía leer.
+ *
+ * Las posiciones son porcentajes de la caja del círculo, así que lo siguen solo
+ * al cambiar de breakpoint. En `md` van abajo a la derecha; en mobile el disco
+ * se corta contra el borde y el titular sube, así que los satélites se mudan a
+ * la mitad de arriba, que es la única zona del disco que queda libre.
+ */
+/** El mismo set que el navbar global, recortado a lo que entra en el fold. */
+const heroNav = [
+  { key: 'products', href: '/projects' },
+  { key: 'blog', href: '/blog' },
+  { key: 'reflexiones', href: '/reflexiones' },
+  { key: 'about', href: '/about' },
+] as const;
+
+/**
+ * La hora de Córdoba. Se resuelve recién en el cliente: renderizarla en el
+ * servidor daría una hora distinta a la del navegador y rompería la hidratación.
+ * El guion mantiene el ancho mientras tanto, así que no hay salto de layout.
+ */
+function CordobaClock({ label }: { label: string }) {
+  const [time, setTime] = useState<string | null>(null);
+
+  useEffect(() => {
+    const format = new Intl.DateTimeFormat('es-AR', {
+      timeZone: 'America/Argentina/Cordoba',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    });
+    const tick = () => setTime(format.format(new Date()));
+    tick();
+    const id = window.setInterval(tick, 15_000);
+    return () => window.clearInterval(id);
+  }, []);
+
+  return (
+    <div className="flex flex-col gap-1 text-center md:text-right">
+      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#57534E]">
+        {label}
+      </span>
+      <span className="font-mono text-[13px] tabular-nums tracking-[0.04em] text-[#12100E]">
+        {time ?? '--:--'}
+      </span>
+    </div>
+  );
+}
 
 export function Hero({ writing }: { writing: WritingEntry[] }) {
   const t = useTranslations('Hero');
-  const [longOpen, setLongOpen] = useState(false);
+  const tLauncher = useTranslations('Launcher');
+  const tNav = useTranslations('Navbar');
+  const lines = t.raw('sentenceLines') as string[];
+  const [flagOpen, setFlagOpen] = useState(false);
+  // El arrastre se limita a la tarjeta y no al disco: el disco se corta contra
+  // el borde, así que constreñirlo ahí dejaría soltar el sol en la parte oculta.
+  const cardRef = useRef<HTMLDivElement>(null);
+  // Un arrastre termina en `click`; sin esto, mover el sol abriría el video.
+  const dragged = useRef(false);
 
   return (
-    <section
-      id="about"
-      className="px-4 lg:px-8 pt-10 pb-6 md:pt-14 md:pb-4 max-w-[1080px] mx-auto flex flex-col md:min-h-[calc(100svh-3rem)]"
-    >
-      <div className="max-w-[760px] flex flex-col gap-7 md:gap-9 md:flex-1 md:justify-center md:py-10">
-        {/* Saludo: avatar + nombre a la izquierda, estado a la derecha */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={(e) => {
-                // Easter egg: la bandera flotante salta arriba del cursor.
-                window.dispatchEvent(
-                  new CustomEvent('flag-to-cursor', {
-                    detail: { x: e.clientX, y: e.clientY },
-                  }),
-                );
-              }}
-              aria-label="Mover la bandera de Argentina acá"
-              className="relative h-11 w-11 md:h-12 md:w-12 rounded-full overflow-hidden border border-[#3D3935]/60 shrink-0 cursor-pointer group"
-            >
-              <Image
-                src="/images/me.webp"
-                alt="Matias Vallejos"
-                fill
-                priority
-                sizes="48px"
-                className="object-cover object-center scale-125 transition-transform duration-500 group-hover:scale-[1.4]"
-              />
-            </button>
-            <p className="font-mono text-[13px] md:text-[14px] text-[#A8A29E]">
-              {t('greeting')} <span className="text-[#FAFAF9] font-semibold">Mati</span>
-            </p>
+    <>
+      <section id="about">
+        <div ref={cardRef}
+          className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#FAFAF9] px-6 py-7 sm:px-9 md:px-[clamp(40px,5vw,72px)] md:py-10">
+          {/* El navbar global se esconde mientras se ve el hero: acá adentro la
+              tarjeta lleva su propia barra, que es como está en el artboard. */}
+          <div className="relative z-30 flex justify-end">
+            <LocaleSwitcher light />
           </div>
 
-          <span className="inline-flex items-center gap-2 font-mono text-[10px] md:text-[11px] uppercase tracking-[0.08em] text-[#99938D]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#A3B86C]" aria-hidden="true" />
-            {t('status')}
-          </span>
-        </div>
-
-        {/* Identidad: la frase corta es el titular */}
-        <div className="flex flex-col gap-4">
-          <h1 className="font-serif text-[28px] sm:text-[38px] md:text-[48px] font-normal leading-[1.14] tracking-[-0.03em] text-balance">
-            <span className="text-[#FAFAF9]">{t('identityShort')}</span>{' '}
-            <span className="text-[#8A857F]">{t('identityShortTail')}</span>
-          </h1>
-
-          <div>
-            <button
-              type="button"
-              onClick={() => setLongOpen((v) => !v)}
-              aria-expanded={longOpen}
-              aria-controls="identity-long"
-              className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors cursor-pointer"
+          {/* El disco se recorta contra el borde de la tarjeta (overflow-hidden),
+              así que nunca puede generar scroll horizontal. */}
+          <div className="pointer-events-none absolute left-[34%] top-[10%] aspect-square w-[min(108vw,780px)] rounded-full bg-[#FB923C] sm:left-[36%] sm:top-[10%] md:left-[38%] md:top-[6%] md:w-[min(92vw,780px)]">
+            {/* Satélite 1 — building in public */}
+            <Link
+              href="/building-in-public"
+              aria-label={tLauncher('aria')}
+              className="group pointer-events-auto absolute left-[32%] top-[18%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[58%] md:top-[66%]"
             >
-              {longOpen ? t('ctaLongExpanded') : t('ctaLong')}
-              <motion.span
-                animate={{ rotate: longOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-                className="inline-block"
+              <motion.svg
+                viewBox="0 0 16 16"
                 aria-hidden="true"
+                className="h-6 w-6"
+                animate={{ y: [0, -2.5, 0] }}
+                transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
               >
-                ↓
-              </motion.span>
-            </button>
+                <path d={STARSHIP_BODY} fill="currentColor" />
+                <path d={STARSHIP_FLAME} fill="currentColor" opacity="0.45" />
+              </motion.svg>
+              {/* El nombre vuelve solo en hover: sin él el círculo no se lee como
+                  clickeable, y fijo era el ruido que sobraba. */}
+              <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.12em] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-[9px]">
+                {tLauncher('label')}
+              </span>
+            </Link>
 
-            <AnimatePresence initial={false}>
-              {longOpen && (
-                <motion.div
-                  id="identity-long"
-                  key="identity-long"
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
-                  className="overflow-hidden"
+            {/* El crédito, centrado contra el pie del disco. En mobile ese punto
+                cae encima del titular, así que ahí baja al pie de la tarjeta. */}
+            <a
+              href="https://rauno.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pointer-events-auto absolute left-1/2 top-[88%] z-20 hidden -translate-x-1/2 -translate-y-1/2 whitespace-nowrap font-mono text-[9px] lowercase tracking-[0.06em] text-[#12100E] underline decoration-[#12100E]/30 underline-offset-[3px] transition-colors hover:decoration-[#12100E] md:block"
+            >
+              inspired by rauno.me
+            </a>
+
+            {/* Satélite 4 — Tegu. La marca es un lagarto porque el tegu es un
+                lagarto: sale del nombre, no de un logo inventado. */}
+            <a
+              href="https://tegu.ar"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t('teguAria')}
+              className="group pointer-events-auto absolute left-[38%] top-[36%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[80%] md:top-[57%]"
+            >
+              {/* El emoji del lagarto, pasado a silueta: `brightness(0)` aplasta
+                  cualquier color a negro, así queda monocromo como los demás. */}
+              <span
+                aria-hidden="true"
+                className="text-[22px] leading-none [filter:brightness(0)]"
+              >
+                🦎
+              </span>
+              <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.12em] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-[9px]">
+                {t('teguLabel')}
+              </span>
+            </a>
+
+            {/* Satélite 3 — la única acción del fold. El hero viejo tenía dos
+                CTAs; al restar quedaron cero, y una web personal sin forma de
+                escribirte no sirve. `#contact` es la sección de esta misma página. */}
+            <a
+              href="#contact"
+              aria-label={t('contactAria')}
+              className="group pointer-events-auto absolute left-[50%] top-[16%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[70%] md:top-[80%]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className="h-6 w-6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+                <path d="M3.8 7 12 13l8.2-6" />
+              </svg>
+              <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.12em] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-[9px]">
+                {t('contactLabel')}
+              </span>
+            </a>
+
+            {/* Satélite 2 — el sol de la bandera. Antes era un emoji flotando
+                suelto por todo el sitio; ahora se arrastra dentro del hero y al
+                tocarlo abre el video. El wrapper hace el centrado porque el
+                `transform` del drag pisa cualquier translate de clase. */}
+            <div className="pointer-events-none absolute left-[13%] top-[34%] z-20 -translate-x-1/2 -translate-y-1/2 md:left-[80%] md:top-[42%]">
+              <motion.button
+                type="button"
+                drag
+                dragConstraints={cardRef}
+                dragElastic={0.1}
+                dragMomentum={false}
+                onPointerDown={() => {
+                  dragged.current = false;
+                }}
+                onDrag={() => {
+                  dragged.current = true;
+                }}
+                onClick={() => {
+                  if (!dragged.current) setFlagOpen((v) => !v);
+                }}
+                aria-label={t('flagAria')}
+                animate={{ width: flagOpen ? 104 : 56, height: flagOpen ? 104 : 56 }}
+                whileDrag={{ scale: 1.1 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                className="group pointer-events-auto relative flex cursor-grab touch-none items-center justify-center rounded-full border border-[#12100E]/25 leading-none transition-colors duration-300 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:border-[#12100E] active:cursor-grabbing"
+              >
+                {flagOpen ? (
+                  <video
+                    src="/argentina.mp4"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="none"
+                    className="h-full w-full rounded-full object-cover"
+                  />
+                ) : (
+                  <svg
+                    viewBox="0 0 32 32"
+                    aria-hidden="true"
+                    className="h-7 w-7 text-[#12100E]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.3"
+                    strokeLinecap="round"
+                  >
+                    <circle cx="16" cy="16" r="5.4" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(0.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(22.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(45.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(67.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(90.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(112.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(135.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(157.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(180.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(202.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(225.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(247.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(270.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(292.5 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(315.0 16 16)" />
+                    <line x1="16" y1="7.6" x2="16" y2="2.2" transform="rotate(337.5 16 16)" />
+                  </svg>
+                )}
+                <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.12em] text-[#12100E] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-[9px]">
+                  {t('flagLabel')}
+                </span>
+              </motion.button>
+            </div>
+
+          </div>
+
+          <div className="relative flex flex-1 items-center">
+            <h1 className="font-serif text-[clamp(2rem,7.2vw,6rem)] font-normal leading-[1.04] tracking-[-0.04em] text-[#12100E]">
+              {lines.map((line, i) => (
+                <span
+                  key={line}
+                  className={cn('md:block', i % 2 === 1 && 'md:pl-[clamp(28px,5vw,76px)]')}
                 >
-                  <div className="pt-4 border-l border-[#3D3935] pl-4 flex flex-col items-start gap-3">
-                    <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
-                      {t('identityLong')}
-                    </p>
-                    {/* El que abre la versión larga es el que más chances tiene de
-                        querer /about, que es la página que describe a la persona. */}
-                    <Link
-                      href="/about"
-                      className="group inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F] hover:text-[#FAFAF9] transition-colors"
-                    >
-                      {t('ctaAbout')}
-                      <span
-                        className="transition-transform duration-200 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      >
-                        →
-                      </span>
-                    </Link>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  {line}{' '}
+                </span>
+              ))}
+            </h1>
+          </div>
+
+          {/* Tres columnas en md para que el crédito caiga centrado en la tarjeta
+              sin depender del ancho del estado. En mobile se apilan centrados. */}
+          <div className="relative grid grid-cols-1 justify-items-center gap-4 pt-8 font-mono text-[10px] uppercase leading-none tracking-[0.16em] text-[#1C1917] md:flex md:items-end md:justify-between md:gap-7">
+            <nav aria-label="Hero" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+              {heroNav.map((link) => (
+                <Link
+                  key={link.key}
+                  href={link.href}
+                  className="transition-colors duration-200 hover:text-[#B84D1E]"
+                >
+                  {tNav(link.key)}
+                </Link>
+              ))}
+            </nav>
+
+            <a
+              href="https://rauno.me/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap font-mono text-[9px] lowercase tracking-[0.06em] underline decoration-[#12100E]/25 underline-offset-[3px] transition-colors hover:decoration-[#12100E] md:hidden"
+            >
+              inspired by rauno.me
+            </a>
+
+            <CordobaClock label={t('clockLabel')} />
           </div>
         </div>
+      </section>
 
-        {/* Qué hago, en dos líneas */}
-        <div className="flex flex-col gap-1.5">
-          <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
-            {t.rich('tagline', {
-              tegu: (chunks) => (
-                <a
-                  href="https://tegu.ar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
-                >
-                  {chunks}
-                </a>
-              ),
-              docta: (chunks) => (
-                <a
-                  href="https://www.doctavalley.com.ar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
-                >
-                  {chunks}
-                </a>
-              ),
-            })}
-          </p>
-          <p className="text-[15px] md:text-[17px] leading-[1.6] text-[#A8A29E]">
-            {t.rich('taglineWriting', {
-              blog: (chunks) => (
-                <Link
-                  href="/blog"
-                  className="text-[#FAFAF9] underline underline-offset-4 decoration-1 decoration-[#8A857F] hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors"
-                >
-                  {chunks}
-                </Link>
-              ),
-            })}
-          </p>
-        </div>
-
-        {/* CTA: una acción primaria, una secundaria */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <a
-            href="https://tegu.ar"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group inline-flex items-center gap-2 font-mono text-[13px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-5 py-3 rounded-md hover:bg-[#E8742A] transition-colors duration-200"
-          >
-            {t('ctaPrimary')}
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-              →
-            </span>
-          </a>
-          <a
-            href="#contact"
-            className="group inline-flex items-center gap-2 font-mono text-[13px] uppercase tracking-[0.04em] text-[#A8A29E] hover:text-[#FAFAF9] transition-colors"
-          >
-            {t('ctaSecondary')}
-            <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-              →
-            </span>
-          </a>
-        </div>
-
-        {/* Redes: peso mínimo, sin caja */}
-        <SocialLinks />
-      </div>
-
-      {/* Las cards se anclan al bottom del fold */}
-      <div className="mt-10 md:mt-0">
+      <div className="mx-auto max-w-[1080px] px-4 pt-12 lg:px-8">
         <Building writing={writing} />
       </div>
-    </section>
+    </>
   );
 }

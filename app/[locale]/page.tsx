@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import dynamic from "next/dynamic"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
@@ -16,10 +15,6 @@ import { Library } from "@/components/library"
 import { NotesIndex } from "@/components/notes-index"
 import { Footer } from "@/components/footer"
 
-// La puerta al Wrapped del año: solo en la home y solo mientras se ve el hero.
-const WrappedLauncher = dynamic(() =>
-  import("@/components/wrapped-launcher").then((m) => m.WrappedLauncher),
-)
 import { JsonLd } from "@/components/json-ld"
 import { pressItemListSchema, profilePageSchema } from "@/lib/schema"
 import { buildAlternates } from "@/lib/seo"
@@ -140,7 +135,6 @@ export default async function Page({
       <Contact />
       <Mantra />
       <Footer />
-      <WrappedLauncher />
     </main>
   )
 }

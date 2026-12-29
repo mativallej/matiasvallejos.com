@@ -134,6 +134,21 @@
     "followOn": "Follow on {label}"
   },
   "Hero": {
+    "sentenceLines": [
+      "Matias Vallejos is an",
+      "entrepreneur from",
+      "Córdoba, founder of",
+      "Tegu and co-founder",
+      "of Docta Valley"
+    ],
+    "location": "Córdoba, AR",
+    "clockLabel": "Córdoba",
+    "contactAria": "Go to contact",
+    "contactLabel": "say hi",
+    "teguAria": "Go to Tegu",
+    "teguLabel": "tegu",
+    "flagAria": "Play the Argentine flag video",
+    "flagLabel": "Argentina",
     "greeting": "hi, I'm",
     "status": "open to talk",
     "identityShort": "I'm someone who writes, builds and brings value to people.",

@@ -22,17 +22,37 @@ export function Navbar() {
   const t = useTranslations("Navbar")
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  // La home arranca con el hero claro a pantalla completa. Mientras el navbar
+  // flota encima, sus colores oscuros son ilegibles: se invierte hasta que el
+  // scroll lo saca del hero.
+  const [onHeroCard, setOnHeroCard] = useState(false)
 
   // Inner pages always show the border. Home only shows it after scroll.
   const isInnerPage = pathname !== "/" && pathname !== ""
   const showBorder = isInnerPage || scrolled || menuOpen
+  // Mientras el hero claro ocupa el fold, el navbar global se retira: la tarjeta
+  // del hero lleva sus propios links. Vuelve al entrar en la parte oscura.
+  const light = onHeroCard && !menuOpen
+  const linkTone = light
+    ? "text-[#57534E] hover:text-[#12100E]"
+    : "text-[#A8A29E] hover:text-white"
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      const hero = document.getElementById("about")
+      setOnHeroCard(
+        hero !== null && window.scrollY < hero.offsetTop + hero.offsetHeight - 96,
+      )
+    }
     onScroll()
     window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
+    window.addEventListener("resize", onScroll)
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [pathname])
 
   // Lock body scroll when mobile menu open
   useEffect(() => {
@@ -70,7 +90,7 @@ export function Navbar() {
   return (
     <>
       <nav
-        className={`sticky top-0 z-50 backdrop-blur-[6px] transition-colors duration-200 ${showBorder ? "border-b border-[#3D3935]/60" : "border-b border-transparent"}`}
+        className={`${isInnerPage ? "sticky" : "fixed inset-x-0"} top-0 z-50 backdrop-blur-[6px] transition-all duration-200 ${light ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"} ${showBorder ? (light ? "border-b border-[#12100E]/10" : "border-b border-[#3D3935]/60") : "border-b border-transparent"}`}
         role="navigation"
         aria-label="Main navigation"
       >
@@ -106,7 +126,7 @@ export function Navbar() {
                   key={link.key}
                   href={link.href}
                   onClick={(e) => handleScrollLink(e, link.href)}
-                  className="font-mono text-[13px] lowercase leading-none text-[#A8A29E] hover:text-white transition-colors duration-200 cursor-pointer px-2 py-3"
+                  className={`font-mono text-[13px] lowercase leading-none transition-colors duration-200 cursor-pointer px-2 py-3 ${linkTone}`}
                 >
                   {t(link.key)}
                 </a>
@@ -114,13 +134,13 @@ export function Navbar() {
                 <Link
                   key={link.key}
                   href={link.href}
-                  className="font-mono text-[13px] lowercase leading-none text-[#A8A29E] hover:text-white transition-colors duration-200 px-2 py-3"
+                  className={`font-mono text-[13px] lowercase leading-none transition-colors duration-200 px-2 py-3 ${linkTone}`}
                 >
                   {t(link.key)}
                 </Link>
               )
             )}
-            <LocaleSwitcher />
+            <LocaleSwitcher light={light} />
           </div>
 
           {/* Mobile menu trigger — text-only, on-brand */}
@@ -129,7 +149,7 @@ export function Navbar() {
             onClick={() => setMenuOpen((v) => !v)}
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
-            className="md:hidden font-mono text-[13px] lowercase leading-none text-[#A8A29E] hover:text-white transition-colors duration-200 cursor-pointer px-2 py-3"
+            className={`md:hidden font-mono text-[13px] lowercase leading-none transition-colors duration-200 cursor-pointer px-2 py-3 ${linkTone}`}
           >
             {menuOpen ? "close" : "menu"}
           </button>
@@ -209,7 +229,7 @@ export function Navbar() {
                 Language
               </span>
               <div className="py-2">
-                <LocaleSwitcher />
+                <LocaleSwitcher light={light} />
               </div>
             </motion.div>
           </motion.div>

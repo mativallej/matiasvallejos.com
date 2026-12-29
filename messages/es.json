@@ -134,6 +134,21 @@
     "followOn": "Seguime en {label}"
   },
   "Hero": {
+    "sentenceLines": [
+      "Matias Vallejos es",
+      "un emprendedor de",
+      "Córdoba, founder de",
+      "Tegu y co-founder",
+      "de Docta Valley"
+    ],
+    "location": "Córdoba, AR",
+    "clockLabel": "Córdoba",
+    "contactAria": "Ir a contacto",
+    "contactLabel": "hablemos",
+    "teguAria": "Ir a Tegu",
+    "teguLabel": "tegu",
+    "flagAria": "Ver la bandera de Argentina",
+    "flagLabel": "Argentina",
     "greeting": "hola, soy",
     "status": "abierto a hablar",
     "identityShort": "Soy alguien que escribe, construye y aporta valor a la gente.",
