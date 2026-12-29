@@ -49,8 +49,9 @@ export const products: Product[] = [
     twitter: "https://x.com/tegu_app",
     linkedin: "https://linkedin.com/company/teguapp",
     metrics: [
-      { value: "7", label: "pros committed" },
-      { value: "+50", label: "waitlist" },
+      // Los 7 pros y los 50 de la waitlist eran del prelanzamiento. El numero
+      // vivo es el mismo que sirven el hero y la card de Tegu updates.
+      { value: "5.020", label: "usuarios" },
     ],
   },
   {

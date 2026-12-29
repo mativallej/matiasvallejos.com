@@ -17,7 +17,7 @@ import { Link } from "@/i18n/navigation"
 /** Los tres fundamentos y a dónde manda cada uno. Mismo destino que usaba el
  *  word-pile: construir → proyectos, Tegu → tegu.ar, escribir → el blog. */
 const FOUNDATIONS = [
-  { key: "builder", href: "/projects", external: false },
+  { key: "builder", href: "/crafts", external: false },
   { key: "founder", href: "https://tegu.ar", external: true },
   { key: "writer", href: "/blog", external: false },
 ] as const

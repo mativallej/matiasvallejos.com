@@ -27,7 +27,7 @@ const rowVariants: Variants = {
 /** Un link de hito: interno con el `Link` del locale, externo con `<a rel="noopener">`. */
 function MilestoneLink({ href, label }: { href: string; label: string }) {
   const className =
-    "font-mono text-[11px] text-[#A8A29E] border border-[#3D3935]/60 rounded-md px-2 py-1 hover:text-[#FB923C] hover:border-[#57534E] transition-colors duration-200"
+    "font-mono text-[11px] text-[#57534E] border border-[#12100E]/12 rounded-md px-2 py-1 hover:text-[#B84D1E] hover:border-[#12100E]/35 transition-colors duration-200"
 
   if (href.startsWith("/")) {
     return (
@@ -58,10 +58,10 @@ function Node({
       aria-hidden="true"
       className={cn(
         "absolute left-0 top-[7px] size-[9px] rounded-full border-2 -translate-x-1/2 transition-all duration-300",
-        tone === "past" && "border-[#57534E] bg-[#080706]",
-        tone === "present" && "border-[#FB923C] bg-[#FB923C]",
-        tone === "future" && "border-[#A3B86C] bg-[#080706]",
-        active && "size-[13px] border-[#FB923C] bg-[#FB923C]",
+        tone === "past" && "border-[#78716C] bg-[#FAFAF9]",
+        tone === "present" && "border-[#B84D1E] bg-[#B84D1E]",
+        tone === "future" && "border-[#5F7034] bg-[#FAFAF9]",
+        active && "size-[13px] border-[#B84D1E] bg-[#B84D1E]",
       )}
     />
   )
@@ -82,13 +82,13 @@ function ZoneHeading({
   return (
     <div className="relative pl-6 sm:pl-8 pt-12 first:pt-0 pb-6">
       <Node tone={tone} />
-      <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.08em]">
+      <span className="font-mono text-caption text-[#6B6560] uppercase tracking-[0.08em]">
         {index}
       </span>
-      <h2 className="font-serif text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.01em] font-bold text-white mt-1">
+      <h2 className="font-serif text-[24px] sm:text-[28px] leading-[1.15] tracking-[-0.01em] font-bold text-[#12100E] mt-1">
         {title}
       </h2>
-      <p className="font-mono text-caption text-[#A8A29E] uppercase tracking-[0.08em] mt-2">
+      <p className="font-mono text-caption text-[#57534E] uppercase tracking-[0.08em] mt-2">
         {label}
       </p>
     </div>
@@ -114,23 +114,23 @@ function PlanRows({
   if (rows.length === 0) return null
   return (
     <div className="mt-8">
-      <h3 className="font-serif italic text-caption text-[#A8A29E] mb-3">{title}</h3>
-      <dl className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] divide-y divide-[#3D3935]/60">
+      <h3 className="font-serif italic text-caption text-[#57534E] mb-3">{title}</h3>
+      <dl className="rounded-2xl border border-[#12100E]/12 bg-[#EFEDEA] divide-y divide-[#12100E]/10">
         {rows.map((row) => (
           <div
             key={row}
             className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 px-4 py-3"
           >
-            <dt className="font-mono text-[12px] text-[#A8A29E] uppercase tracking-[0.04em] sm:w-[180px] sm:flex-shrink-0">
+            <dt className="font-mono text-[12px] text-[#57534E] uppercase tracking-[0.04em] sm:w-[180px] sm:flex-shrink-0">
               {t(`content.${group}.${row}.label`)}
             </dt>
             <dd className="min-w-0 flex-1">
-              <span className="text-body-sm text-[#FAFAF9]">
+              <span className="text-body-sm text-[#12100E]">
                 {t(`content.${group}.${row}.value`)}
               </span>
               {/* La nota es opcional: "Total semanal" no lleva. */}
               {t.has(`content.${group}.${row}.note`) && (
-                <span className="block text-body-sm text-[#99938D] mt-0.5">
+                <span className="block text-body-sm text-[#57534E] mt-0.5">
                   {t(`content.${group}.${row}.note`)}
                 </span>
               )}
@@ -154,7 +154,7 @@ export function PlanTimeline() {
   return (
     <section className="px-4 lg:px-8 pb-24 max-w-[1080px] mx-auto">
       {/* El riel es uno y atraviesa las tres zonas. */}
-      <div className="relative border-l border-[#3D3935]/60 ml-[5px] sm:ml-2 max-w-[720px]">
+      <div className="relative border-l border-[#12100E]/12 ml-[5px] sm:ml-2 max-w-[720px]">
         {/* ── Zona 1 · De dónde vengo ──────────────────────────────────── */}
         {past.length > 0 && (
           <>
@@ -164,7 +164,7 @@ export function PlanTimeline() {
               label={t("pastLabel")}
               title={t("pastTitle")}
             />
-            <p className="pl-6 sm:pl-8 text-body-sm text-[#99938D] leading-relaxed max-w-[560px] -mt-2 mb-2">
+            <p className="pl-6 sm:pl-8 text-body-sm text-[#57534E] leading-relaxed max-w-[560px] -mt-2 mb-2">
               {t("pastIntro")}
             </p>
             <ol className="list-none">
@@ -190,22 +190,22 @@ export function PlanTimeline() {
 
                       Sin `cn()` a propósito: `text-caption` es un tamaño propio del
                       theme y tailwind-merge no lo reconoce — lo toma por clase de color
-                      y lo descarta al ver `text-[#8A857F]` al lado, con lo que el año
+                      y lo descarta al ver `text-[#6B6560]` al lado, con lo que el año
                       inactivo se quedaba sin tamaño. */}
                   <span
                     className={`block font-mono tabular-nums uppercase leading-none transition-all duration-300 ${
                       active
-                        ? "text-[15px] md:text-[17px] tracking-[0.03em] text-[#FB923C]"
-                        : "text-[12px] tracking-[0.04em] text-[#8A857F]"
+                        ? "text-[15px] md:text-[17px] tracking-[0.03em] text-[#B84D1E]"
+                        : "text-[12px] tracking-[0.04em] text-[#6B6560]"
                     }`}
                   >
                     {milestone.when}
                   </span>
-                  <h3 className="text-body text-[#FAFAF9] mt-1.5 leading-snug">
+                  <h3 className="text-body text-[#12100E] mt-1.5 leading-snug">
                     {t(`content.past.${milestone.key}.title`)}
                   </h3>
                   {t.has(`content.past.${milestone.key}.note`) && (
-                    <p className="text-body-sm text-[#A8A29E] leading-relaxed mt-1 max-w-[560px]">
+                    <p className="text-body-sm text-[#57534E] leading-relaxed mt-1 max-w-[560px]">
                       {t(`content.past.${milestone.key}.note`)}
                     </p>
                   )}
@@ -235,10 +235,10 @@ export function PlanTimeline() {
           title={t("presentTitle")}
         />
         <div className="relative pl-6 sm:pl-8 pb-4">
-          <span className="font-mono text-caption text-[#FB923C] uppercase tracking-[0.04em]">
+          <span className="font-mono text-caption text-[#B84D1E] uppercase tracking-[0.04em]">
             {t("content.present.title")}
           </span>
-          <p className="text-body text-[#FAFAF9] leading-relaxed mt-2 max-w-[600px]">
+          <p className="text-body text-[#12100E] leading-relaxed mt-2 max-w-[600px]">
             {t("content.present.convergence")}
           </p>
 
@@ -246,10 +246,10 @@ export function PlanTimeline() {
           <PlanRows rows={present.blocks} group="blocks" title={t("blocksTitle")} />
 
           <div className="mt-8">
-            <h3 className="font-serif italic text-caption text-[#A8A29E] mb-3">
+            <h3 className="font-serif italic text-caption text-[#57534E] mb-3">
               {t("loopTitle")}
             </h3>
-            <p className="rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] px-4 py-4 text-body-sm text-[#FAFAF9] leading-relaxed">
+            <p className="rounded-2xl border border-[#12100E]/12 bg-[#EFEDEA] px-4 py-4 text-body-sm text-[#12100E] leading-relaxed">
               {t("content.present.loop")}
             </p>
           </div>
@@ -263,24 +263,24 @@ export function PlanTimeline() {
           title={t("futureTitle")}
         />
         <div className="relative pl-6 sm:pl-8">
-          <h3 className="font-serif italic text-caption text-[#A8A29E] mb-3">
+          <h3 className="font-serif italic text-caption text-[#57534E] mb-3">
             {t("destinationTitle")}
           </h3>
-          <p className="font-serif text-[20px] sm:text-[22px] leading-[1.35] text-white max-w-[600px]">
+          <p className="font-serif text-[20px] sm:text-[22px] leading-[1.35] text-[#12100E] max-w-[600px]">
             {t("content.future.destination")}
           </p>
 
           <div className="mt-8">
-            <h3 className="font-serif italic text-caption text-[#A8A29E] mb-3">
+            <h3 className="font-serif italic text-caption text-[#57534E] mb-3">
               {t("principlesTitle")}
             </h3>
-            <ul className="flex flex-col gap-0 rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] divide-y divide-[#3D3935]/60">
+            <ul className="flex flex-col gap-0 rounded-2xl border border-[#12100E]/12 bg-[#EFEDEA] divide-y divide-[#12100E]/10">
               {future.principles.map((principle) => (
                 <li
                   key={principle}
-                  className="flex items-baseline gap-3 px-4 py-3 text-body-sm text-[#FAFAF9]"
+                  className="flex items-baseline gap-3 px-4 py-3 text-body-sm text-[#12100E]"
                 >
-                  <span aria-hidden="true" className="font-mono text-[#A3B86C] flex-shrink-0">
+                  <span aria-hidden="true" className="font-mono text-[#5F7034] flex-shrink-0">
                     →
                   </span>
                   <span className="min-w-0">{t(`content.principles.${principle}`)}</span>
@@ -291,27 +291,18 @@ export function PlanTimeline() {
 
           <PlanRows rows={future.metrics} group="metrics" title={t("metricsTitle")} />
 
-          <div className="mt-8 rounded-2xl border border-[#3D3935]/60 bg-[#12100E] px-4 py-4">
-            <h3 className="font-mono text-caption text-[#A8A29E] uppercase tracking-[0.08em] mb-2">
-              {t("caveatTitle")}
-            </h3>
-            <p className="text-body-sm text-[#A8A29E] leading-relaxed">
-              {t("content.future.caveat")}
-            </p>
-          </div>
-
           {/* La vuelta al artículo que cuenta el método en largo. */}
           <div className="mt-10">
             <Link
               href={article.href}
-              className="group inline-flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.04em] bg-[#FB923C] text-[#080706] px-3 py-2 rounded-md hover:bg-[#E8742A] transition-colors duration-200"
+              className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] border border-[#12100E]/15 text-[#57534E] px-4 py-2 rounded-full hover:text-[#12100E] hover:border-[#12100E]/40 transition-colors duration-200"
             >
               <span>{t("articleCta")}</span>
               <span className="transition-transform duration-200 group-hover:translate-x-0.5">
                 →
               </span>
             </Link>
-            <p className="font-mono text-caption text-[#8A857F] mt-2">
+            <p className="font-mono text-caption text-[#6B6560] mt-2">
               {t("content.article.label")}
             </p>
           </div>

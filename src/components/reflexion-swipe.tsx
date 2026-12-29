@@ -193,7 +193,7 @@ export function ReflexionSwipe({
               data-slot=""
               data-offset={d}
               aria-hidden={copy || undefined}
-              className="absolute left-1/2 top-1/2 rounded-full shadow-xl shadow-[#080706]/70"
+              className="absolute left-1/2 top-1/2 rounded-full shadow-none"
               style={{
                 width: SIZE,
                 height: SIZE,
@@ -217,7 +217,7 @@ export function ReflexionSwipe({
                   if (!e.currentTarget.matches(":focus-visible")) return
                   setPos((cur) => cur + offsetOf(slot, cur, slots))
                 }}
-                className={`flex h-full w-full items-center justify-center rounded-full px-9 text-center ring-1 ring-[#3D3935]/70 [-webkit-tap-highlight-color:transparent] ${item.tint}`}
+                className={`flex h-full w-full items-center justify-center rounded-full px-9 text-center ring-1 ring-[#12100E]/15 [-webkit-tap-highlight-color:transparent] ${item.tint}`}
               >
                 <span className="font-serif text-[19px] leading-[1.25] tracking-[-0.01em] line-clamp-5">
                   {item.title}
@@ -225,7 +225,7 @@ export function ReflexionSwipe({
               </Link>
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-full bg-[#080706]"
+                className="pointer-events-none absolute inset-0 rounded-full bg-[#FAFAF9]"
                 style={{ opacity: v.dim, transition }}
               />
             </div>
@@ -246,7 +246,7 @@ export function ReflexionSwipe({
             >
               <span
                 className={`block h-1.5 rounded-full transition-all duration-300 ${
-                  i === active ? "w-4 bg-[#A8A29E]" : "w-1.5 bg-[#3D3935]"
+                  i === active ? "w-4 bg-[#57534E]" : "w-1.5 bg-[#12100E]/20"
                 }`}
               />
             </button>
@@ -258,7 +258,7 @@ export function ReflexionSwipe({
         <div className="mt-6 flex justify-center">
           <Link
             href={more.href}
-            className="group inline-flex items-center gap-1.5 rounded-full border border-[#3D3935]/60 px-3 py-1 font-mono text-caption text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
+            className="group inline-flex items-center gap-1.5 rounded-full border border-[#12100E]/15 px-3 py-1 font-mono text-caption text-[#57534E] transition-colors duration-200 hover:border-[#12100E]/40 hover:text-[#12100E]"
           >
             {more.label}
             <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-0.5">

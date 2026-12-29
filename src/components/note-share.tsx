@@ -29,7 +29,7 @@ export async function NoteShare({
   const x = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`
 
   const pill =
-    "inline-flex items-center gap-2 rounded-full border border-[#3D3935] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-[#FAFAF9]"
+    "inline-flex items-center gap-2 rounded-full border border-[#12100E]/15 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] transition-colors duration-200 hover:border-[#12100E]/40 hover:text-[#12100E]"
 
   return (
     <div className="mt-5 flex flex-wrap items-center gap-2">

@@ -22,7 +22,14 @@
       }
     },
     "ctaStory": "Leé mi historia",
-    "ctaWriting": "lo que escribo"
+    "ctaWriting": "lo que escribo",
+    "bio": {
+      "p1": "Combino tecnología, growth y producto: le dedico la energía a entender todo el camino, desde una venta hasta un desarrollo. A lo largo de mi carrera construí tres marcas: <tegu>Tegu</tegu>, <x>@mativallej</x> y <docta>Docta Valley</docta>, una comunidad de más de 300 founders y builders tech que co-fundé.",
+      "p2": "En la actualidad dedico mi tiempo y esfuerzo a <tegu>Tegu</tegu>, para que cualquier persona pueda contratar desde su casa de forma simple y segura. Lo que empezó siendo una nota de Obsidian hoy tiene más de 5.000 usuarios, sin inversión externa, en un mercado que históricamente vivió en la informalidad.",
+      "p3": "Mi marca personal fue lo principal en ese camino: 3,2 millones de impresiones en X en los últimos 12 meses, y notas en Canal 10, Continental, Cadena 3, Perfil y El Canciller sin pagar por ellas. También publico proyectos <github>open source</github>, con más de 200 estrellas en GitHub, y <blog>escribo</blog> sobre tecnología, producto y filosofía.",
+      "p4": "Si estás en cero y querés llegar a tus primeros mil usuarios, ya hice ese camino. Puedo ayudarte a recorrerlo: <mail>escribime</mail> y contame en qué etapa estás."
+    },
+    "closer": "No me crean nada. Vayan y busquen sus propias conclusiones. Pero actúen. Siempre actúen."
   },
   "AboutStory": {
     "label": "La historia",
@@ -99,12 +106,18 @@
     "statsWords": "{count, plural, one {palabra} other {palabras}}",
     "statsMinutes": "min de lectura",
     "reflexionesLink": "Reflexiones",
-    "reflexionesPrefix": "últimas:"
+    "reflexionesPrefix": "últimas:",
+    "navArticles": "Artículos",
+    "navReflexiones": "Reflexiones",
+    "reflexionesIntro": "Lo que voy aprendiendo en el camino. Textos cortos, de una sentada.",
+    "navPress": "Prensa",
+    "pressIntro": "Cada medio tomó la historia por su cuenta — sin agencia, sin canje."
   },
   "BlogPost": {
     "backToBlog": "volver al blog",
     "readOnTwitter": "leer en twitter",
-    "buyCafecito": "invitame un cafecito"
+    "buyCafecito": "invitame un cafecito",
+    "toc": "Secciones"
   },
   "Building": {
     "communityTitle": "Builders en Docta Valley",
@@ -118,6 +131,11 @@
   "Contact": {
     "label": "Trabajemos juntos",
     "statement": "Si estás en cero y querés llegar a tus primeros mil usuarios, ya hice ese camino. Puedo ayudarte a recorrerlo.",
+    "pillars": [
+      "Producto",
+      "Growth",
+      "Tecnología"
+    ],
     "bubble1": "Llevé Tegu de 0 a 5.020 usuarios. Sin equipo de growth, sin inversión, desde Córdoba.",
     "bubble2": "¿En qué estás trabajando vos?",
     "placeholder": "Estoy construyendo…",
@@ -134,20 +152,32 @@
     "followOn": "Seguime en {label}"
   },
   "Hero": {
+    "sentenceLines": [
+      "Matias Vallejos es",
+      "un emprendedor de",
+      "Córdoba, founder de",
+      "Tegu y co-founder",
+      "de Docta Valley"
+    ],
+    "location": "Córdoba, AR",
+    "clockLabel": "Córdoba",
+    "contactAria": "Ir a contacto",
+    "contactLabel": "hablemos",
+    "teguAria": "Ir a Tegu",
+    "teguLabel": "tegu",
+    "flagAria": "Ver la bandera de Argentina",
+    "flagLabel": "Argentina",
+    "songAria": "Reproducir Bad Dreams de Teddy Swims",
+    "songLabel": "bad dreams",
     "greeting": "hola, soy",
     "status": "abierto a hablar",
     "identityShort": "Soy alguien que escribe, construye y aporta valor a la gente.",
     "identityShortTail": "Y eso no depende de afuera.",
-    "identityLong": "Soy alguien que aprende a aprender, que escribe para entenderse y que construye desde la confianza, no desde el miedo. Escucho, cuido a la gente que tengo cerca y aporto valor a otros. Una identidad que no depende de un club, de una empresa ni de un aplauso.",
     "ctaLong": "la versión larga",
     "ctaLongExpanded": "ocultar",
-    "ctaAbout": "más sobre mí",
-    "ctaPrimary": "Conocé Tegu",
-    "ctaSecondary": "hablemos",
     "tagline": "Founder @ <tegu>Tegu</tegu> — de 0 a 5.020 usuarios, bootstrap, desde Córdoba · Co-founder @ <docta>Docta Valley</docta> · Emprendedor",
     "taglineWriting": "<blog>Escribo</blog> para entenderme — y para que a otro le sirva.",
-    "intro": "Para founders técnicos en LatAm que quieren shippear. Soy emprendedor — escribo código, hablo con usuarios y los trato como una sola disciplina. Construir desde Córdoba es harder que desde SF, y esa es la ventaja injusta. Construyendo Tegu (5.020 usuarios), Docta Valley (+300 builders) y open source (118K vistas en su lanzamiento).",
-    "aboutExtended": "Ocho años escribiendo código en startups y equipos de producto me enseñaron una cosa: lanzar pesa más que planear. Trabajo rápido porque escribo poco — PRs chicos, scopes acotados, menos abstracciones. El producto es la fuente de verdad, no el diagrama. Si trabajamos juntos, esperá feedback honesto, demos semanales y sesgo a cortar features antes que agregarlas."
+    "intro": "Para founders técnicos en LatAm que quieren shippear. Soy emprendedor — escribo código, hablo con usuarios y los trato como una sola disciplina. Construir desde Córdoba es harder que desde SF, y esa es la ventaja injusta. Construyendo Tegu (5.020 usuarios), Docta Valley (+300 builders) y open source (118K vistas en su lanzamiento)."
   },
   "Impact": {
     "title": "Resultados",
@@ -160,14 +190,11 @@
       "chartLabel": "Usuarios totales (acumulado)",
       "tldr": [
         "5.020 usuarios registrados · Córdoba, orgánico",
-        "Cuotas en la app con 0% comisión · primer trabajo de $150.000 ofrecido en cuotas",
         "Tegu 1.3: sin formulario — 100% IA conversacional · 6 presupuestos en 10 min"
       ],
       "pages": [
         [
-          "Agosto 2026 — Las cuotas llegan a la app",
-          "Ya se puede pagar un trabajo en cuotas desde la app, sin que Tegu cobre comisión.",
-          "El primer profesional ofreció un trabajo de $150.000 en cuotas.",
+          "Agosto 2026",
           "Tegu 1.3: se borró el formulario entero — pedir un servicio ahora es 100% conversar con el asistente de IA.",
           "Un pedido recibió 6 presupuestos en 10 minutos: la densidad funciona.",
           "Superamos los 3.000 usuarios registrados."
@@ -286,9 +313,9 @@
     "tagline": "Matias Vallejos",
     "now": "ahora",
     "about": "sobre mí",
-    "products": "proyectos",
+    "products": "crafts",
     "blog": "blog",
-    "reading": "lecturas",
+    "reading": "libros",
     "plan": "plan",
     "reflexiones": "reflexiones"
   },
@@ -334,6 +361,8 @@
     "updated": "Actualizado {date}",
     "teguMetrics": "Tegu — métricas públicas",
     "buildLogs": "Build log mensual",
+    "viewMore": "ver {count} más",
+    "viewLess": "ver menos",
     "whatNow": "Qué estoy haciendo ahora",
     "consolePlaceholder": "probá: git checkout tegu · o escribí un log",
     "buildLog": {
@@ -591,7 +620,8 @@
     "features": "apariciones",
     "viewMore": "ver {count} más",
     "viewLess": "ver menos",
-    "viewAllPress": "ver toda la prensa →"
+    "viewAllPress": "ver toda la prensa →",
+    "play": "ver el video"
   },
   "PressPage": {
     "label": "Prensa",
@@ -609,6 +639,7 @@
   "Products": {
     "title": "Lo que lancé",
     "viewAll": "ver todos →",
+    "more": "ver más",
     "also": "También lancé"
   },
   "ProjectCard": {
@@ -639,7 +670,12 @@
         "title": "Iterar con propósito",
         "text": "El feedback marca la dirección. Cada cambio responde a algo real, no a una suposición."
       }
-    }
+    },
+    "hint": "deslizá — el riel no termina",
+    "site": "sitio",
+    "caso": "caso de estudio",
+    "code": "código",
+    "more": "Más cosas que publiqué"
   },
   "ReadingPage": {
     "back": "volver",
@@ -657,6 +693,8 @@
   },
   "Reflexiones": {
     "label": "Reflexiones",
+    "tree": "Escribo para entenderme",
+    "signature": "Matias Vallejos",
     "more": "ver más",
     "mantra": "Construyo desde la confianza, no desde el miedo. Cada obstáculo me muestra en quién me estoy convirtiendo."
   },
@@ -707,5 +745,9 @@
     "reflexiones": "reflexiones",
     "kindBlog": "Último artículo",
     "kindReflexion": "Última reflexión"
+  },
+  "FieldNotes": {
+    "title": "Matias' Field Notes",
+    "cta": "ver todas las notas"
   }
 }

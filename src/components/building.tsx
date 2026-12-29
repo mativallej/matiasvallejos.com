@@ -1,210 +1,310 @@
-'use client';
+"use client"
 
-import { useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import Image from 'next/image';
-import { useTranslations } from 'next-intl';
-import { ResultsCard, MakeItCard, PressStripCard } from './dashboard';
-import { WritingCard, type WritingEntry } from './writing-card';
+import { useEffect, useState } from "react"
+import Image from "next/image"
+import { useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
+import { now } from "@/data/now"
+import { FALLBACK_GITHUB_STATS, type GitHubStats } from "@/lib/github"
+import { lockScroll, unlockScroll } from "@/components/smooth-scroll"
+import { Sparkline, TEGU_SERIES } from "@/components/dashboard"
+import { WritingLatest } from "@/components/writing-latest"
+import { type WritingEntry } from "@/components/writing-latest"
 
-const doctaImages = [
-  '/images/projects/docta-valley/event-001.jpeg',
-  '/images/projects/docta-valley/event-002.jpeg',
-];
+const DOCTA_PHOTOS = [
+  "/images/projects/docta-valley/event-001.jpeg",
+  "/images/projects/docta-valley/event-002.jpeg",
+]
 
-export function Building({ writing }: { writing: WritingEntry[] }) {
-  const t = useTranslations('Building');
-  const [doctaOpen, setDoctaOpen] = useState(false);
-  const [doctaImageIndex, setDoctaImageIndex] = useState(0);
+type TileKey = "tegu" | "github" | "docta"
 
+/**
+ * El popup de una métrica: panel claro, sin borde ni sombra, cerrable con Esc,
+ * con el backdrop o con la ×.
+ *
+ * Antes había dos modales distintos —el de Tegu con pestañas y gráfico, el de
+ * Docta Valley con carrusel y flechas— los dos oscuros. Este es uno solo:
+ * número, líneas y un link.
+ */
+function MetricModal({
+  value,
+  label,
+  lines,
+  pages,
+  photos,
+  action,
+  onClose,
+}: {
+  value: string
+  label: string
+  lines?: string[]
+  /** Las páginas del relato: una tab aparte, como en el popup anterior. */
+  pages?: string[][]
+  photos?: string[]
+  action?: { href: string; text: string; internal?: boolean }
+  onClose: () => void
+}) {
+  const [tab, setTab] = useState<"updates" | "chart">("updates")
+  const [page, setPage] = useState(0)
+  const [scale, setScale] = useState<"monthly" | "historical">("monthly")
   useEffect(() => {
-    if (!doctaOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDoctaOpen(false);
-      if (e.key === 'ArrowRight') setDoctaImageIndex((i) => (i + 1) % doctaImages.length);
-      if (e.key === 'ArrowLeft') setDoctaImageIndex((i) => (i - 1 + doctaImages.length) % doctaImages.length);
-    };
-    window.addEventListener('keydown', onKey);
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-    const prevOverflow = document.body.style.overflow;
-    const prevPaddingRight = document.body.style.paddingRight;
-    document.body.style.overflow = 'hidden';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
+      if (e.key === "Escape") onClose()
     }
+    window.addEventListener("keydown", onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = "hidden"
+    // El overflow del body no frena a Lenis: hay que pararlo a mano.
+    lockScroll()
     return () => {
-      window.removeEventListener('keydown', onKey);
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPaddingRight;
-    };
-  }, [doctaOpen]);
+      window.removeEventListener("keydown", onKey)
+      document.body.style.overflow = prev
+      unlockScroll()
+    }
+  }, [onClose])
 
   return (
-    <div id="building" className="w-full">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <div className="col-span-2 md:col-span-2">
-          <ResultsCard />
-        </div>
-        <div className="col-span-1 md:col-span-1">
-          <MakeItCard />
-        </div>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={label}
+      onClick={onClose}
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#12100E]/40 p-4 backdrop-blur-sm"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="relative max-h-[86vh] w-full max-w-[560px] overflow-y-auto bg-[#FAFAF9] p-7 md:p-9"
+      >
         <button
           type="button"
-          onClick={() => {
-            setDoctaImageIndex(0);
-            setDoctaOpen(true);
-          }}
-          className="relative w-full text-left rounded-2xl border border-[#3D3935]/60 p-4 pb-9 hover:border-[#57534E] transition-colors group flex flex-col items-start gap-2 min-h-[170px] overflow-hidden cursor-pointer"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-5 top-5 font-mono text-[15px] leading-none text-[#6B6560] transition-colors hover:text-[#12100E]"
         >
-          <span className="font-serif text-[34px] md:text-[44px] leading-none tracking-tight text-[#F5E6B0]">
-            +300
-          </span>
-          <p className="text-[13px] text-[#FAFAF9] leading-snug font-medium">{t('communityTitle')}</p>
-          <Image
-            src="/images/projects/docta-valley/logo.jpg"
-            alt="Docta Valley"
-            width={32}
-            height={32}
-            className="absolute bottom-3 right-4 h-7 w-7 rounded-full object-cover opacity-90"
-          />
-          <span className="absolute bottom-3 left-4 font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-            {t('communityTag')}
-          </span>
+          ×
         </button>
 
-        <div className="col-span-2 md:col-span-2">
-          <PressStripCard />
-        </div>
-        <div className="col-span-2 md:col-span-2">
-          <WritingCard entries={writing} />
-        </div>
-      </div>
+        <span className="block font-serif text-[44px] leading-none tracking-tight text-[#12100E] md:text-[56px]">
+          {value}
+        </span>
+        <span className="mt-2 block text-[15px] text-[#57534E]">{label}</span>
 
-      <AnimatePresence>
-        {doctaOpen && (
-          <motion.div
-            key="docta-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            onClick={() => setDoctaOpen(false)}
-            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 backdrop-blur-sm p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Docta Valley"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 8 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              transition={{ duration: 0.22, ease: [0.25, 0.46, 0.45, 0.94] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-[720px] rounded-2xl border border-[#3D3935] bg-[#0C0A09] overflow-hidden shadow-2xl"
-            >
+        {pages?.length ? (
+          <div className="mt-7 flex gap-6 border-b border-[#12100E]/10 font-mono text-[11px] uppercase tracking-[0.12em]">
+            {(["updates", "chart"] as const).map((key) => (
               <button
+                key={key}
                 type="button"
-                onClick={() => setDoctaOpen(false)}
-                aria-label="Close"
-                className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full flex items-center justify-center text-[#FAFAF9] bg-[#080706]/70 hover:bg-[#080706] transition-colors cursor-pointer"
+                onClick={() => setTab(key)}
+                className={`-mb-px cursor-pointer border-b pb-2 transition-colors ${
+                  tab === key
+                    ? "border-[#12100E] text-[#12100E]"
+                    : "border-transparent text-[#6B6560] hover:text-[#12100E]"
+                }`}
               >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
+                {key === "updates" ? "updates" : "métricas"}
               </button>
+            ))}
+          </div>
+        ) : null}
 
-              <div className="relative aspect-[16/10] bg-[#080706]">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={doctaImages[doctaImageIndex]}
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="absolute inset-0"
-                  >
-                    <Image
-                      src={doctaImages[doctaImageIndex]}
-                      alt={`Docta Valley event ${doctaImageIndex + 1}`}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 720px"
-                      className="object-cover"
-                    />
-                  </motion.div>
-                </AnimatePresence>
-
-                {doctaImages.length > 1 && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => setDoctaImageIndex((i) => (i - 1 + doctaImages.length) % doctaImages.length)}
-                      aria-label="Previous image"
-                      className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#080706]/60 hover:bg-[#080706] text-[#FAFAF9] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="15 18 9 12 15 6" />
-                      </svg>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setDoctaImageIndex((i) => (i + 1) % doctaImages.length)}
-                      aria-label="Next image"
-                      className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-[#080706]/60 hover:bg-[#080706] text-[#FAFAF9] flex items-center justify-center transition-colors cursor-pointer"
-                    >
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="9 18 15 12 9 6" />
-                      </svg>
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {doctaImages.length > 1 && (
-                <div className="flex items-center gap-2 px-5 pt-4">
-                  {doctaImages.map((src, i) => (
-                    <button
-                      key={src}
-                      type="button"
-                      onClick={() => setDoctaImageIndex(i)}
-                      aria-label={`Image ${i + 1}`}
-                      className={`relative w-14 h-14 rounded-md overflow-hidden border transition-colors cursor-pointer ${
-                        i === doctaImageIndex ? 'border-[#F5E6B0]' : 'border-[#3D3935] hover:border-[#57534E]'
-                      }`}
-                    >
-                      <Image src={src} alt="" fill sizes="56px" className="object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 p-5">
-                <div className="flex flex-col gap-1">
-                  <span className="font-serif text-[28px] md:text-[32px] leading-none tracking-tight text-[#F5E6B0]">
-                    +300
-                  </span>
-                  <p className="text-[13px] text-[#FAFAF9] leading-snug font-medium">{t('communityTitle')}</p>
-                  <span className="font-mono text-[10px] text-[#A8A29E] uppercase tracking-[0.08em]">
-                    {t('communityTag')}
-                  </span>
-                </div>
-                <a
-                  href="https://www.doctavalley.com.ar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] bg-[#F5E6B0] text-[#080706] px-4 py-2.5 rounded-md hover:bg-[#E8D89E] transition-colors duration-200 self-start sm:self-end"
+        {pages?.length && tab === "chart" ? (
+          <div className="mt-6">
+            <Sparkline data={TEGU_SERIES[scale]} color="#B84D1E" height={150} showAxes />
+            <div className="mt-4 flex gap-5 font-mono text-[11px] uppercase tracking-[0.1em]">
+              {(["monthly", "historical"] as const).map((key) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setScale(key)}
+                  className={`cursor-pointer transition-colors ${
+                    scale === key ? "text-[#12100E]" : "text-[#A8A29E] hover:text-[#12100E]"
+                  }`}
                 >
-                  doctavalley.com.ar
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
-                </a>
+                  {key === "monthly" ? "mensual" : "histórico"}
+                </button>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {lines?.length && (!pages?.length || tab === "updates") ? (
+          <ul className="mt-6 flex flex-col gap-3">
+            {lines.map((line) => (
+              <li
+                key={line}
+                className="border-t border-[#12100E]/10 pt-3 text-[15px] leading-snug text-[#44403C]"
+              >
+                {line}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        {pages?.length && tab === "updates" ? (
+          <div className="mt-6 border-t border-[#12100E]/10 pt-5">
+            <ul className="flex flex-col gap-2">
+              {pages[page]?.map((line) => (
+                <li key={line} className="text-[15px] leading-snug text-[#44403C]">
+                  {line}
+                </li>
+              ))}
+            </ul>
+            {pages.length > 1 ? (
+              <div className="mt-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#6B6560]">
+                <button
+                  type="button"
+                  onClick={() => setPage((i) => Math.max(0, i - 1))}
+                  disabled={page === 0}
+                  className="cursor-pointer transition-colors hover:text-[#12100E] disabled:cursor-default disabled:opacity-35"
+                >
+                  ‹
+                </button>
+                <span className="tabular-nums">
+                  {page + 1} / {pages.length}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage((i) => Math.min(pages.length - 1, i + 1))}
+                  disabled={page === pages.length - 1}
+                  className="cursor-pointer transition-colors hover:text-[#12100E] disabled:cursor-default disabled:opacity-35"
+                >
+                  ›
+                </button>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            ) : null}
+          </div>
+        ) : null}
+
+        {photos?.length ? (
+          <div className="mt-7 grid grid-cols-2 gap-2">
+            {photos.map((src) => (
+              <span key={src} className="relative block aspect-[4/3] overflow-hidden bg-[#EFEDEA]">
+                <Image src={src} alt={label} fill sizes="260px" className="object-cover" />
+              </span>
+            ))}
+          </div>
+        ) : null}
+
+        {action ? (
+          <div className="mt-8 font-mono text-[11px] uppercase tracking-[0.12em]">
+            {action.internal ? (
+              <Link
+                href={action.href}
+                className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
+              >
+                {action.text} →
+              </Link>
+            ) : (
+              <a
+                href={action.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
+              >
+                {action.text} →
+              </a>
+            )}
+          </div>
+        ) : null}
+      </div>
     </div>
-  );
+  )
+}
+
+/**
+ * Las tres métricas, y nada más.
+ *
+ * Antes eran cinco cards con borde: estas tres más "aparecido en" (un marquee
+ * de logos de prensa) y "último artículo". Las dos salieron — la prensa ya
+ * tiene su propia sección y el blog la suya.
+ */
+export function Building({ entries }: { entries: WritingEntry[] }) {
+  const t = useTranslations("Building")
+  const tImpact = useTranslations("Impact")
+  const [stats, setStats] = useState<GitHubStats>(FALLBACK_GITHUB_STATS)
+  const [open, setOpen] = useState<TileKey | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    fetch("/api/github-stats")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data: GitHubStats | null) => {
+        if (!cancelled && data) setStats(data)
+      })
+      .catch(() => {})
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  const tiles = [
+    {
+      key: "tegu" as const,
+      value: now.teguMetrics[0]?.value ?? "5.020",
+      label: tImpact("tegu.label"),
+      lines: tImpact.raw("tegu.tldr") as string[],
+      pages: tImpact.raw("tegu.pages") as string[][],
+      action: { href: "https://tegu.ar/building-in-public", text: tImpact("visit") },
+    },
+    {
+      key: "github" as const,
+      value: `+${stats.totalStars}`,
+      label: "Stars on GitHub",
+      lines: [
+        `${stats.totalStars} stars`,
+        `${stats.totalForks} forks`,
+        `${stats.totalRepos} repos`,
+        `${stats.followers} followers`,
+      ],
+      action: { href: "https://github.com/mativallej", text: "GitHub" },
+    },
+    {
+      key: "docta" as const,
+      value: "+300",
+      label: t("communityTitle"),
+      photos: DOCTA_PHOTOS,
+      action: {
+        href: "/case-study/docta-valley",
+        text: t("communityTag"),
+        internal: true,
+      },
+    },
+  ]
+
+  const active = tiles.find((tile) => tile.key === open)
+
+  return (
+    <section data-surface="light" className="bg-[#FAFAF9] px-4 py-12 md:py-16 lg:px-8">
+      <ul className="mx-auto grid max-w-[1080px] grid-cols-1 gap-2 sm:grid-cols-6 md:gap-3">
+        {tiles.map((tile) => (
+          <li key={tile.key} className="sm:col-span-2">
+            <button
+              type="button"
+              onClick={() => setOpen(tile.key)}
+              className="flex h-full w-full cursor-pointer flex-col items-start justify-between gap-6 bg-[#EFEDEA] p-6 text-left transition-colors duration-300 hover:bg-[#E7E4E0] md:p-7"
+            >
+              <span className="font-serif text-[40px] leading-none tracking-tight text-[#12100E] md:text-[52px]">
+                {tile.value}
+              </span>
+              <span className="text-[14px] leading-snug text-[#57534E]">{tile.label}</span>
+            </button>
+          </li>
+        ))}
+        <WritingLatest entries={entries} />
+      </ul>
+
+      {active ? (
+        <MetricModal
+          value={active.value}
+          label={active.label}
+          lines={active.lines}
+          pages={"pages" in active ? active.pages : undefined}
+          photos={active.photos}
+          action={active.action}
+          onClose={() => setOpen(null)}
+        />
+      ) : null}
+    </section>
+  )
 }

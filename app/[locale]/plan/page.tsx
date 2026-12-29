@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import { setRequestLocale, getTranslations } from "next-intl/server"
-import { Link } from "@/i18n/navigation"
 import { Navbar } from "@/components/navbar"
-import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
 import { Mantra } from "@/components/mantra"
 import { PlanTimeline } from "@/components/plan-timeline"
@@ -56,43 +54,30 @@ export default async function PlanPage({
   const freshness = planFreshness(plan.updatedAt)
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <JsonLd data={breadcrumbs} />
       <Navbar />
-      <PageHeader
-        label={t("label")}
-        title={t("title")}
-        titleAccent={t("titleAccent")}
-        description={t("description")}
-        meta={
-          // Mismo par que los otros hero: contacto como accion principal, y el
-          // about como la secundaria para el que todavia no sabe quien escribe esto.
-          <div className="mt-1 flex flex-wrap items-center gap-3">
-            <Link
-              href="/#contact"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#FB923C]/40 bg-[#FB923C]/[0.07] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FB923C] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/[0.12]"
-            >
-              {t("contactCta")}
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-                →
-              </span>
-            </Link>
-            <Link
-              href="/about"
-              className="group inline-flex items-center gap-2 rounded-full border border-[#3D3935]/60 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-white"
-            >
-              {t("aboutCta")}
-              <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-                →
-              </span>
-            </Link>
-          </div>
-        }
-      />
+
+      {/* El mismo encabezado que /about y los casos de estudio: etiqueta, titular
+          y bajada. Los dos CTA que colgaban acá —"Hablemos" y "Sobre mí"— se
+          fueron: esta página es un texto que se lee, y mandaban afuera antes de
+          que empezara. */}
+      <header className="mx-auto w-full max-w-[1080px] px-4 pt-24 md:pt-32 lg:px-8">
+        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
+          {t("label")}
+        </p>
+        <h1 className="mt-6 max-w-[18ch] text-balance font-serif text-[clamp(38px,6.2vw,74px)] font-normal leading-[1.03] tracking-[-0.035em]">
+          {t("title")}{" "}
+          <span className="text-[#6B6560]">{t("titleAccent")}</span>
+        </h1>
+        <p className="mt-7 max-w-[62ch] text-[17px] leading-[1.75] text-[#44403C]">
+          {t("description")}
+        </p>
+      </header>
 
       {/* La fecha va arriba, antes de la línea de tiempo: la antigüedad es parte
           del contenido y no se gana leyéndola al final. */}
-      <div className="px-4 lg:px-8 pb-10 max-w-[1080px] mx-auto">
+      <div className="mx-auto max-w-[1080px] px-4 pb-10 pt-12 lg:px-8">
         <PlanUpdatedAt
           level={freshness.level}
           dateLabel={t("updated", { date: formatUpdatedAt(plan.updatedAt, locale) })}

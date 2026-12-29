@@ -3,17 +3,14 @@
 import { useEffect, useState } from "react"
 import dynamic from "next/dynamic"
 
-// Las dos son decorativas y las dos se apagan solas donde no corresponde: la
-// bandera no monta DOM abajo de 768px, el punto se va si el puntero no tiene
-// hover. Pero eso lo deciden *despues* de hidratar, asi que el movil —que es
-// donde mide Lighthouse— bajaba y evaluaba las dos para nada.
+// El punto del cursor es decorativo y se apaga solo donde no corresponde: se va
+// si el puntero no tiene hover. Pero eso lo decide *despues* de hidratar, asi
+// que el movil —que es donde mide Lighthouse— bajaba y lo evaluaba para nada.
 //
 // Aca el chunk ni se pide: primero se pregunta por el medio, y recien si da,
 // se importa, y en idle para no competir con el primer pintado.
-const DraggableFlag = dynamic(
-  () => import("./draggable-flag").then((m) => m.DraggableFlag),
-  { ssr: false },
-)
+//
+// La bandera arrastrable vivia aca; ahora es un satelite del disco del hero.
 const CursorDot = dynamic(
   () => import("./cursor-dot").then((m) => m.CursorDot),
   { ssr: false },
@@ -43,7 +40,6 @@ export function Decorations() {
 
   return (
     <>
-      <DraggableFlag />
       <CursorDot />
     </>
   )

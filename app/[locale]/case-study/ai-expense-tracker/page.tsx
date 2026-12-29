@@ -5,11 +5,9 @@ import { Footer } from "@/components/footer"
 import { Link } from "@/i18n/navigation"
 import { buildAlternates, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
-import { CaseMetrics } from "@/components/case-metrics"
 
 type AELocale = "en" | "es"
 
-const LOGO_BG = "#1C1917"
 const GITHUB = "https://github.com/mativallej/ai-expense-tracker-n8n"
 const X_POST = "https://x.com/mativallejosdev/status/1979669047622209758"
 const VIDEO = "/images/projects/ai-expense-tracker/demo.mp4"
@@ -96,111 +94,87 @@ export default async function AiExpenseTrackerCaseStudyPage({
   setRequestLocale(locale)
   const c = CONTENT[(locale as AELocale)] ?? CONTENT.en
 
+  // Las métricas eran tres cards con borde; como línea son los mismos números.
+  const metrics = c.metrics.map((m) => `${m.value} ${m.label}`).join("  ·  ")
+
   return (
-    <main className="min-h-screen bg-[#080706] flex flex-col text-[#FAFAF9]">
+    <main
+      data-surface="light"
+      className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#12100E]"
+    >
       <Navbar />
 
-      {/* Hero */}
-      <header className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full pt-20 pb-10">
-        <div className="flex items-center gap-3 mb-6">
-          <span
-            className="flex items-center justify-center w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-[#3D3935]/60 text-[20px]"
-            style={{ backgroundColor: LOGO_BG }}
-          >
-            💸
-          </span>
-          <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.12em]">{c.label}</span>
-        </div>
-        <div className="flex flex-col gap-4 max-w-[760px]">
-          <h1 className="font-serif text-[44px] sm:text-[60px] md:text-[72px] leading-[0.98] tracking-tight">AI Expense Tracker</h1>
-          <p className="font-serif text-[21px] sm:text-[26px] leading-[1.2] tracking-tight text-[#E7E5E4]">{c.tagline}</p>
-          <p className="text-body text-[#A8A29E] leading-relaxed mt-2 max-w-[620px]">{c.intro}</p>
-        </div>
-      </header>
+      {/* Artículo: titular, media, prosa. Sin encabezados de sección. */}
+      <article className="mx-auto w-full max-w-[1080px] px-4 lg:px-8">
+        <header className="pt-24 md:pt-32">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
+            {c.label}
+          </p>
+          <h1 className="mt-5 max-w-[900px] text-balance font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.03em] sm:text-[52px] md:text-[62px]">
+            {c.tagline}
+          </h1>
+          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#57534E]">
+            <span className="text-[#12100E]">AI Expense Tracker</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.cat}</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.role}</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.year}</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.loc}</span>
+          </p>
+        </header>
 
-      {/* Meta bar */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-6 border-y border-[#3D3935]/60">
-          {[
-            [c.meta.roleL, c.meta.role],
-            [c.meta.yearL, c.meta.year],
-            [c.meta.locL, c.meta.loc],
-            [c.meta.catL, c.meta.cat],
-          ].map(([label, value]) => (
-            <div key={label} className="flex flex-col gap-1">
-              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#8A857F]">{label}</span>
-              <span className="text-body-sm text-[#FAFAF9] leading-snug">{value}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Outcomes */}
-      <CaseMetrics metrics={c.metrics} />
-
-      {/* What it is */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-14 border-t border-[#3D3935]/40">
-        <a
-          href={GITHUB}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 mb-6"
-        >
-          <h2 className="font-mono text-caption uppercase tracking-[0.08em] text-[#A8A29E] group-hover:text-white transition-colors">
-            {c.bodyHeading}
-          </h2>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-[#8A857F] group-hover:text-white group-hover:translate-x-0.5 transition-all">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="7 7 17 7 17 17" />
-          </svg>
-        </a>
-        <div className="flex flex-col gap-4 max-w-[720px]">
-          {c.body.map((p, i) => (
-            <p key={i} className="text-body text-[#A8A29E] leading-relaxed">{p}</p>
-          ))}
-        </div>
-      </section>
-
-      {/* Demo video */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-14 border-t border-[#3D3935]/40">
-        <h2 className="font-mono text-caption uppercase tracking-[0.08em] text-[#A8A29E] mb-6">{c.videoHeading}</h2>
-        <div className="relative rounded-2xl overflow-hidden border border-[#3D3935]/60 bg-[#0C0A09]">
+        <figure className="mt-10 w-full overflow-hidden bg-[#EFEDEA] md:mt-14">
           <video
             src={VIDEO}
+            className="h-full w-full object-contain"
             autoPlay
             loop
             muted
             playsInline
-            preload="none"
-            className="w-full h-auto max-h-[70vh] object-contain block mx-auto"
+            preload="metadata"
+            aria-label={c.videoHeading}
           />
-        </div>
-      </section>
+        </figure>
 
-      {/* CTA */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-16 border-t border-[#3D3935]/40">
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="mx-auto mt-14 flex max-w-[680px] flex-col gap-6 md:mt-20">
+          <p className="text-[20px] leading-[1.55] tracking-[-0.01em] text-[#12100E] md:text-[23px]">
+            {c.intro}
+          </p>
+          {c.body.map((paragraph, i) => (
+            <p key={i} className="text-[17px] leading-[1.75] text-[#44403C]">
+              {paragraph}
+            </p>
+          ))}
+          <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-[#57534E]">
+            {metrics}
+          </p>
+        </div>
+
+        <div className="mx-auto mt-14 flex max-w-[680px] flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[12px] uppercase tracking-[0.1em] md:mt-20">
           <a
             href={GITHUB}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption font-semibold uppercase bg-[#E8742A] text-[#080706] px-5 py-3 rounded-md hover:bg-[#D4622A] transition-colors duration-200"
+            className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
           >
-            {c.cta.github} →
+            {c.cta.github}
           </a>
           <a
             href={X_POST}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption uppercase text-[#A8A29E] border border-[#3D3935]/60 px-5 py-3 rounded-md hover:text-white hover:border-[#57534E] transition-colors duration-200"
+            className="text-[#57534E] transition-colors hover:text-[#12100E]"
           >
-            {c.cta.x} →
+            {c.cta.x}
           </a>
-          <Link href="/" className="font-mono text-caption text-[#8A857F] hover:text-white transition-colors duration-200 ml-auto">
+          <Link href="/" className="text-[#57534E] transition-colors hover:text-[#12100E]">
             ← {c.cta.back}
           </Link>
         </div>
-      </section>
+      </article>
 
       <Footer />
     </main>

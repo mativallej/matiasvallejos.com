@@ -1,90 +1,82 @@
-"use client"
-
-import { motion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 
 type FeaturedPost = {
   slug: string
   title: string
+  description: string
   date: string
   tags: string[]
 }
 
-const rowVariants = {
-  hidden: { opacity: 0, y: 10 },
-  visible: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.4,
-      ease: "easeOut" as const,
-      delay: i * 0.08,
-    },
-  }),
-}
-
+/**
+ * El blog, a sangre y en cards de texto.
+ *
+ * Sin imágenes a propósito: el título y la bajada alcanzan, y sólo 2 de 16
+ * posts tienen cover, así que una grilla mixta quedaba despareja.
+ *
+ * Todas las cards miden lo mismo: ninguna destacada, ninguna a dos columnas.
+ *
+ * Antes era una lista de filas con borde inferior dentro de un contenedor de
+ * 1080px, todas del mismo tamaño.
+ */
 export function Writing({ posts }: { posts: FeaturedPost[] }) {
   const t = useTranslations("Writing")
-  return (
-    <section id="writing" className="px-4 lg:px-8 py-20 max-w-[1080px] mx-auto">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6, ease: "easeOut" as const }}
-      >
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="font-mono text-caption text-[#A8A29E] uppercase">
-            {t("title")}
-          </h2>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200"
-          >
-            {t("viewAll")}
-          </Link>
-        </div>
-      </motion.div>
+  const tProducts = useTranslations("Products")
+  // El string compartido ya trae la flecha; acá va suelta en la línea de abajo.
+  const viewAll = t("viewAll").replace("→", "").trim()
 
-      <div className="flex flex-col">
-        {posts.map((post, i) => (
-          <motion.div
+  return (
+    <section
+      id="writing"
+      data-surface="light"
+      className="bg-[#FAFAF9] px-2 py-12 md:px-3 md:py-16"
+    >
+      {/* Mismo contenedor que el resto de los títulos de sección. */}
+      <div className="mx-auto mb-9 max-w-[1080px] md:mb-12">
+        <h2 className="font-serif text-[22px] leading-[1.2] tracking-[-0.02em] text-[#12100E] md:text-[26px]">
+          {t("title")}
+        </h2>
+      </div>
+
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-3 lg:auto-rows-[300px] lg:grid-cols-3">
+        {posts.map((post) => (
+          <Link
             key={post.slug}
-            custom={i}
-            variants={rowVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-40px" }}
+            href={`/${post.slug}`}
+            className="group flex aspect-[4/3] flex-col justify-end gap-2 bg-[#EFEDEA] p-5 transition-colors duration-300 hover:bg-[#E7E4E0] md:p-6 lg:aspect-auto"
           >
-            <Link
-              href={`/${post.slug}`}
-              className="group relative flex items-center justify-between py-4 border-b border-[#3D3935] cursor-pointer gap-4"
-            >
-              {/* La línea de abajo se pinta de izquierda a derecha al pasar el mouse. */}
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-px left-0 h-px w-full origin-left scale-x-0 bg-[#FB923C] transition-transform duration-300 ease-out group-hover:scale-x-100"
-              />
-              <div className="flex flex-col gap-1 min-w-0">
-                <span className="text-body font-semibold text-white group-hover:text-[#FB923C] transition-colors duration-200 truncate">
-                  {post.title}
-                </span>
-                <div className="flex flex-wrap items-center gap-3 font-mono text-caption">
-                  <span className="text-[#A8A29E]">{post.date}</span>
-                  {post.tags.map((tag) => (
-                    <span key={tag} className="text-[#FB923C]">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <span className="text-[#A8A29E] text-body group-hover:translate-x-1 transition-transform duration-200 flex-shrink-0 ml-4">
-                {"→"}
-              </span>
-            </Link>
-          </motion.div>
+            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6560]">
+              {post.date}
+            </span>
+            <span className="font-serif text-[21px] leading-[1.15] tracking-[-0.02em] text-[#12100E] md:text-[25px]">
+              {post.title}
+            </span>
+            <span className="line-clamp-3 text-[14px] leading-snug text-[#57534E]">
+              {post.description}
+            </span>
+          </Link>
         ))}
+
+        {/* La misma pieza que el "ver todos" de proyectos: una card del layout,
+            con el título abajo a la izquierda. Suelto como barra quedaba raro. */}
+        <Link
+          href="/blog"
+          className="group flex aspect-[4/3] flex-col justify-end gap-2 bg-[#EFEDEA] p-5 transition-colors duration-300 hover:bg-[#E7E4E0] md:p-6 lg:aspect-auto"
+        >
+          <span className="font-serif text-[21px] leading-tight text-[#12100E] md:text-[25px]">
+            {viewAll}
+          </span>
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6560] transition-colors duration-200 group-hover:text-[#12100E]">
+            {tProducts("more")}
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </span>
+        </Link>
       </div>
     </section>
   )

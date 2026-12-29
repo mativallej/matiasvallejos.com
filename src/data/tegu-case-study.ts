@@ -68,7 +68,6 @@ export interface TeguCaseContent {
   trust: { heading: string; intro: string; items: { label: string; description: string; href: string }[] }
   traction: { heading: string; captions: string[] }
   press: { heading: string; note: string }
-  team: { heading: string; groupCaption: string; bios: string[] }
   next: { heading: string; items: CaseNextItem[] }
   quote: { text: string; author: string; role: string }
   banner: { heading: string; subtitle: string; placeholder: string; cta: string; note: string }
@@ -78,8 +77,6 @@ export interface TeguCaseContent {
 /* ── Locale-independent assets ─────────────────────────────────────────── */
 
 export const caseImages = {
-  teamGroup: "/images/case-study/tegu/team-conf.jpg",
-  problemWorker: "/images/case-study/tegu/worker-card.webp",
   // Parallel to product.items
   // Parallel to product.items (assistant, pro profile, pro map, installments).
   product: [
@@ -102,12 +99,6 @@ export const caseImages = {
     "/images/case-study/tegu/recap.jpg",
     "/images/case-study/tegu/seo.jpg",
     "/images/case-study/tegu/reviews.jpg",
-  ],
-  // Parallel to team.bios
-  team: [
-    { name: "Matías Vallejos", role: "Founder", photo: "/images/case-study/tegu/team/matias.png" },
-    { name: "Lucas Segurola", role: "CTO & Co-Founder", photo: "/images/case-study/tegu/team/lucas.jpeg" },
-    { name: "Ezequiel Obreque", role: "Principal Software Engineer", photo: "/images/case-study/tegu/team/eze.jpeg" },
   ],
   press: [
     { src: "/images/case-study/tegu/press/perfil.png", name: "Perfil" },
@@ -244,15 +235,6 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
     press: {
       heading: "In the press",
       note: "Every outlet picked up the story on its own — no PR firm, no payola.",
-    },
-    team: {
-      heading: "The team",
-      groupCaption: "Lucas, Eze and me — the team today.",
-      bios: [
-        "Product and design. Documents the process in public, decision by decision.",
-        "Writes the code behind Tegu: the platform, the matching, and the site itself.",
-        "Came from Ushuaia, the end of the world. The mobile app is his, screen by screen.",
-      ],
     },
     next: {
       heading: "What's next",
@@ -402,15 +384,6 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
     press: {
       heading: "En la prensa",
       note: "Cada medio levantó la historia por su cuenta — sin agencia de prensa, sin pauta.",
-    },
-    team: {
-      heading: "El equipo",
-      groupCaption: "Lucas, Eze y yo — el equipo hoy.",
-      bios: [
-        "Producto y diseño. Documenta el proceso en público, decisión por decisión.",
-        "Escribe el código detrás de Tegu: la plataforma, el matching y este mismo sitio.",
-        "Se vino desde Ushuaia, el fin del mundo. La app mobile es suya, pantalla por pantalla.",
-      ],
     },
     next: {
       heading: "Qué sigue",

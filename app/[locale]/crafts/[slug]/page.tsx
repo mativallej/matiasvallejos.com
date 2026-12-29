@@ -27,12 +27,12 @@ export async function generateMetadata({
   return {
     title: project.title,
     description: metaDescription(project.description),
-    alternates: buildAlternates(`/projects/${slug}`, locale as Locale),
+    alternates: buildAlternates(`/crafts/${slug}`, locale as Locale),
     openGraph: {
       title: project.title,
       description: metaDescription(project.description),
       type: "article",
-      url: `https://www.matiasvallejos.com/projects/${slug}`,
+      url: `https://www.matiasvallejos.com/crafts/${slug}`,
     },
     twitter: {
       card: "summary_large_image",
@@ -55,8 +55,8 @@ export default async function ProjectCaseStudyPage({
 
   const breadcrumbs = breadcrumbSchema(
     buildBreadcrumbs(locale as Locale, [
-      { key: "projects", path: "/projects" },
-      { key: "projects", path: `/projects/${slug}`, nameOverride: project.title },
+      { key: "crafts", path: "/crafts" },
+      { key: "crafts", path: `/crafts/${slug}`, nameOverride: project.title },
     ]),
   )
 

@@ -42,7 +42,7 @@ export default async function ReadingPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <JsonLd data={breadcrumbs} />
       <JsonLd data={booksItemListSchema()} />
       <Navbar />

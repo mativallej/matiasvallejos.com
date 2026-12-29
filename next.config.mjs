@@ -52,8 +52,21 @@ const nextConfig = {
       { source: "/es/books", destination: "/es/reading", permanent: true },
       // /products fue la url de proyectos y hoy devuelve 404 con 33 impresiones en
       // posicion 5,94. Un 404 tira la posicion y no vuelve cuando republicas.
-      { source: "/products", destination: "/projects", permanent: true },
-      { source: "/es/products", destination: "/es/projects", permanent: true },
+      { source: "/products", destination: "/crafts", permanent: true },
+      { source: "/es/products", destination: "/es/crafts", permanent: true },
+      // /projects paso a llamarse /crafts el 2026-12-29. Las fichas de cada
+      // proyecto se mudaron con ella, asi que el 301 va con comodin.
+      { source: "/projects", destination: "/crafts", permanent: true },
+      { source: "/es/projects", destination: "/es/crafts", permanent: true },
+      { source: "/projects/:slug", destination: "/crafts/:slug", permanent: true },
+      // El indice de reflexiones paso a ser una seccion de /blog el 2026-12-29.
+      // Las reflexiones sueltas siguen en /reflexiones/<slug>: esto es la raiz sola.
+      { source: "/reflexiones", destination: "/blog#reflexiones", permanent: true },
+      { source: "/es/reflexiones", destination: "/es/blog#reflexiones", permanent: true },
+      // Prensa paso a ser la tercera seccion de /blog el 2026-12-29.
+      { source: "/press", destination: "/blog#prensa", permanent: true },
+      { source: "/es/press", destination: "/es/blog#prensa", permanent: true },
+      { source: "/es/projects/:slug", destination: "/es/crafts/:slug", permanent: true },
       // El Wrapped salio en /wrapped-2026 el 2026-12-26 y ese mismo dia paso a ser la
       // pagina de building in public: el link ya estaba compartido.
       { source: "/wrapped-2026", destination: "/building-in-public", permanent: true },

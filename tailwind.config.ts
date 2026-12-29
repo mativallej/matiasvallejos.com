@@ -66,6 +66,7 @@ const config: Config = {
         sans: ["var(--font-stix)", "Georgia", "serif"],
         serif: ["var(--font-stix)", "Georgia", "serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
+        hand: ["var(--font-hand)", "cursive"],
       },
       fontSize: {
         "display-lg": [

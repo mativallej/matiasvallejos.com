@@ -129,12 +129,12 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
 
 /**
  * Locale-aware breadcrumb labels + absolute URLs.
- * Pass the path *without* locale prefix (e.g. "/about", "/projects/tegu").
+ * Pass the path *without* locale prefix (e.g. "/about", "/crafts/tegu").
  * Locale prefix and `Home` root are added automatically.
  */
 export function buildBreadcrumbs(
   locale: Locale,
-  segments: { key: "about" | "projects" | "reading" | "notes" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
+  segments: { key: "about" | "crafts" | "reading" | "notes" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
 ): { name: string; url: string }[] {
   const labels = BREADCRUMB_LABELS[locale]
   const localePrefix = locale === "es" ? "/es" : ""

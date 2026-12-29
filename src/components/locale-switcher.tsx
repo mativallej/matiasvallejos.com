@@ -6,7 +6,7 @@ import { usePathname, useRouter } from "@/i18n/navigation"
 import { useParams } from "next/navigation"
 import { routing } from "@/i18n/routing"
 
-export function LocaleSwitcher() {
+export function LocaleSwitcher({ light = false }: { light?: boolean }) {
   const locale = useLocale()
   const router = useRouter()
   const pathname = usePathname()
@@ -28,7 +28,7 @@ export function LocaleSwitcher() {
     <div className="flex items-center gap-1 font-mono text-[12px] sm:text-[13px] lowercase leading-none">
       {routing.locales.map((l, i) => (
         <span key={l} className="flex items-center">
-          {i > 0 && <span className="text-[#8A857F] mx-1">/</span>}
+          {i > 0 && <span className={`mx-1 ${light ? "text-[#A8A29E]" : "text-[#8A857F]"}`}>/</span>}
           <button
             type="button"
             onClick={() => switchTo(l)}
@@ -36,8 +36,12 @@ export function LocaleSwitcher() {
             aria-label={`Switch language to ${l}`}
             className={
               l === locale
-                ? "text-white"
-                : "text-[#A8A29E] hover:text-white transition-colors duration-200 cursor-pointer"
+                ? light
+                  ? "text-[#12100E]"
+                  : "text-white"
+                : light
+                  ? "text-[#57534E] hover:text-[#12100E] transition-colors duration-200 cursor-pointer"
+                  : "text-[#A8A29E] hover:text-white transition-colors duration-200 cursor-pointer"
             }
           >
             {l}

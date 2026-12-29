@@ -153,7 +153,7 @@ function Dots() {
 }
 
 const CARDS = [
-  { key: "product", accent: "#A3B86C", href: "/projects", external: false, visual: null },
+  { key: "product", accent: "#A3B86C", href: "/crafts", external: false, visual: null },
   { key: "code", accent: "#E8742A", href: "https://github.com/mativallej", external: true, visual: <Terminal /> },
   { key: "writing", accent: "#7CA5C4", href: "/blog", external: false, visual: <Specimen /> },
   { key: "community", accent: "#D4A76A", href: "https://www.doctavalley.com.ar", external: true, visual: <Dots /> },
@@ -177,7 +177,7 @@ export function WhatIDo() {
             {t("label")}
           </h2>
           <Link
-            href="/projects"
+            href="/crafts"
             className="flex-shrink-0 inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200"
           >
             {t("viewAll")}

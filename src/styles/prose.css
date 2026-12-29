@@ -117,3 +117,58 @@
   margin-inline: auto;
   border-radius: 6px;
 }
+
+/* Variante clara del cuerpo del artículo.
+   `prose-invert` de Tailwind está pensado para fondo oscuro; los posts pasaron
+   a #FAFAF9, así que acá se reasignan sólo los colores. La tipografía, los
+   tamaños y los espaciados siguen viniendo de `.prose-custom`.
+
+   Va con doble clase a propósito: este archivo entra por @import antes de
+   @tailwind, así que con una sola clase `.prose` del plugin lo pisaba. */
+.prose.prose.prose-light {
+  --tw-prose-body: #44403C;
+  --tw-prose-headings: #12100E;
+  --tw-prose-lead: #57534E;
+  --tw-prose-links: #B84D1E;
+  --tw-prose-bold: #12100E;
+  --tw-prose-counters: #78716C;
+  --tw-prose-bullets: #A8A29E;
+  --tw-prose-hr: rgba(18, 16, 14, 0.12);
+  --tw-prose-quotes: #12100E;
+  --tw-prose-quote-borders: #B84D1E;
+  --tw-prose-captions: #78716C;
+  --tw-prose-th-borders: rgba(18, 16, 14, 0.15);
+  --tw-prose-td-borders: rgba(18, 16, 14, 0.1);
+}
+
+.prose.prose-light :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  color: #B84D1E;
+}
+
+.prose.prose-light :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+  color: #12100E;
+}
+
+.prose.prose-light :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: #EFEDEA;
+  border: 1px solid rgba(18, 16, 14, 0.12);
+  color: #12100E;
+}
+
+.prose.prose-light :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  color: #44403C;
+}
+
+.prose.prose-light :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *)) {
+  background-color: #EFEDEA;
+  border: 1px solid rgba(18, 16, 14, 0.12);
+  color: #12100E;
+}
+
+.prose.prose-light :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border-left-color: #B84D1E;
+}
+
+.prose.prose-light :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  color: #12100E;
+}

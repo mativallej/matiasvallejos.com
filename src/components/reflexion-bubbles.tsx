@@ -12,10 +12,10 @@ export type BubbleItem = { slug: string; title: string }
 // La burbuja tiene que dar lugar al título: el texto manda el tamaño, no al revés.
 const SIZES = [244, 204, 228, 192, 236, 212]
 const TINTS = [
-  "bg-[#1C1917] text-[#E7E5E4]",
-  "bg-[#12100E] text-[#D6D3D1]",
-  "bg-[#211D1A] text-[#E7E5E4]",
-  "bg-[#15120F] text-[#D6D3D1]",
+  "bg-[#12100E]/[0.07] text-[#12100E]",
+  "bg-[#12100E]/[0.11] text-[#12100E]",
+  "bg-[#12100E]/[0.05] text-[#12100E]",
+  "bg-[#12100E]/[0.13] text-[#12100E]",
 ]
 
 const MORE_SIZE = 148
@@ -81,10 +81,10 @@ export function ReflexionBubbles({
     ...items.map((item, i) => ({
       key: item.slug,
       size: SIZES[i % SIZES.length],
-      className: `${TINTS[i % TINTS.length]} ring-1 ring-[#3D3935]/70 hover:ring-[#FB923C]/70 px-9 shadow-xl shadow-[#080706]/70`,
+      className: `${TINTS[i % TINTS.length]} ring-1 ring-[#12100E]/15 hover:ring-[#12100E]/40 px-9`,
       href: `/reflexiones/${item.slug}`,
       content: (
-        <span className="font-serif text-[19px] md:text-[22px] leading-[1.25] tracking-[-0.01em] line-clamp-5 group-hover:text-white transition-colors">
+        <span className="font-serif text-[15px] md:text-[17px] leading-[1.3] tracking-[-0.01em] line-clamp-5 transition-colors">
           {item.title}
         </span>
       ),
@@ -95,15 +95,15 @@ export function ReflexionBubbles({
             key: "__more",
             size: MORE_SIZE,
             className:
-              "bg-[#0C0A09] border border-[#3D3935] hover:border-[#FB923C] gap-1.5",
+              "border border-[#12100E]/30 hover:border-[#12100E]/60 gap-1.5",
             href: more.href,
             content: (
               <>
-                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] group-hover:text-[#FAFAF9] transition-colors">
+                <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] group-hover:text-[#12100E] transition-colors">
                   {more.label}
                 </span>
                 <span
-                  className="font-mono text-[11px] text-[#8A857F] group-hover:text-[#FB923C] transition-colors duration-200"
+                  className="font-mono text-[11px] text-[#6B6560] group-hover:text-[#12100E] transition-colors duration-200"
                   aria-hidden="true"
                 >
                   →
@@ -373,7 +373,7 @@ export function ReflexionBubbles({
         ref={sceneRef}
         // `touch-pan-y` deja que el dedo scrollee la página sobre la sección (una tablet
         // ya cae de este lado del corte).
-        className="relative mt-6 hidden h-[360px] w-full touch-pan-y overflow-hidden md:block"
+        className="relative hidden h-[360px] w-full touch-pan-y overflow-hidden md:block"
       >
         {nodes.map((node, i) => (
           // La agarradera es hermana del link, no hija: así no hay nada que anular ni
@@ -413,7 +413,7 @@ export function ReflexionBubbles({
                 left: "50%",
                 top: "100%",
               }}
-              className="absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab select-none items-center justify-center rounded-full border border-[#3D3935] bg-[#12100E] text-[#8A857F] shadow-lg shadow-black/50 transition-colors duration-200 hover:border-[#FB923C]/70 hover:text-[#FB923C] active:cursor-grabbing"
+              className="absolute flex -translate-x-1/2 -translate-y-1/2 cursor-grab select-none items-center justify-center rounded-full border border-[#12100E]/25 text-[#57534E] transition-colors duration-200 hover:border-[#12100E]/40 hover:text-[#12100E] active:cursor-grabbing"
             >
               <GripIcon />
             </span>
