@@ -60,7 +60,7 @@ function projectSeries(
   })
 }
 
-function Sparkline({
+export function Sparkline({
   data,
   color,
   height = 60,
@@ -335,6 +335,29 @@ function Sparkline({
   )
 }
 
+export const TEGU_SERIES = {
+  // Month-end user checkpoints (cumulative), real snapshots.
+  monthly: [
+    { label: "Mar", value: 600 },
+    { label: "Apr", value: 2110 },
+    { label: "May", value: 2200 },
+    { label: "Jun", value: 2220 },
+    { label: "Jul", value: 2220 },
+    { label: "Aug", value: 3000 },
+    { label: "Dec", value: 5020 },
+  ],
+  historical: [
+    { label: "Feb", value: 0 },
+    { label: "Mar", value: 600 },
+    { label: "Apr", value: 2110 },
+    { label: "May", value: 2200 },
+    { label: "Jun", value: 2220 },
+    { label: "Jul", value: 2220 },
+    { label: "Aug", value: 3000 },
+    { label: "Dec", value: 5020 },
+  ],
+}
+
 const ROTATE_MS = 3500
 
 export function ResultsCard() {
@@ -350,28 +373,7 @@ export function ResultsCard() {
       pages: t.raw("tegu.pages") as string[][],
       accent: "#A78BFA",
       href: "https://tegu.ar/building-in-public",
-      series: {
-        // Month-end user checkpoints (cumulative), real snapshots.
-        monthly: [
-          { label: "Mar", value: 600 },
-          { label: "Apr", value: 2110 },
-          { label: "May", value: 2200 },
-          { label: "Jun", value: 2220 },
-          { label: "Jul", value: 2220 },
-          { label: "Aug", value: 3000 },
-          { label: "Dec", value: 5020 },
-        ],
-        historical: [
-          { label: "Feb", value: 0 },
-          { label: "Mar", value: 600 },
-          { label: "Apr", value: 2110 },
-          { label: "May", value: 2200 },
-          { label: "Jun", value: 2220 },
-          { label: "Jul", value: 2220 },
-          { label: "Aug", value: 3000 },
-          { label: "Dec", value: 5020 },
-        ],
-      },
+      series: TEGU_SERIES,
     },
   ]
 

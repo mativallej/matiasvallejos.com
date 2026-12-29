@@ -5,6 +5,7 @@ import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { PostToc } from "@/components/post-toc"
 import { AuthorBio } from "@/components/author-bio"
 import { PostAudio } from "@/components/post-audio"
 import { JsonLd } from "@/components/json-ld"
@@ -90,115 +91,103 @@ export default async function BlogPostPage({
   )
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <main
+      data-surface="light"
+      className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#12100E]"
+    >
       <JsonLd data={blogPostingSchema(post, locale)} />
       <JsonLd data={breadcrumbs} />
       <Navbar />
 
-      <article className="px-4 lg:px-8 pt-14 pb-16 md:pt-16 max-w-[1080px] mx-auto">
-        {/* Back link — pill style for design system consistency */}
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200 mb-8"
-        >
-          <span className="text-[#8A857F]">←</span>
-          <span>{t("backToBlog")}</span>
-        </Link>
-
-        {/* Post header */}
-        <header className="flex flex-col gap-4 mb-12">
-          <div className="flex items-center gap-3 font-mono text-caption">
-            <span className="text-[#8A857F]">
-              {format(parseISO(post.date), "MMMM d, yyyy")}
-            </span>
-            <span className="text-[#8A857F]">{"/"}</span>
-            <span className="text-[#8A857F]">{post.readTime}</span>
-          </div>
-          <h1 className="font-serif text-[36px] sm:text-[44px] md:text-[56px] leading-[1.05] tracking-[-0.02em] font-bold text-white">
+      {/* Misma estructura que los casos de estudio: etiqueta, titular grande,
+          línea de metadata, y después la imagen a todo el ancho. */}
+      <article className="mx-auto w-full max-w-[1080px] px-4 lg:px-8">
+        <header className="pt-24 md:pt-32">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
+            {post.category}
+          </p>
+          <h1 className="mt-5 max-w-[900px] text-balance font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.03em] sm:text-[52px] md:text-[62px]">
             {post.title}
           </h1>
-          <p className="text-body text-[#A8A29E] max-w-[560px] leading-relaxed">
-            {post.description}
-          </p>
-          <div className="flex items-center gap-2 flex-wrap">
-            {post.tags.map((tag) => (
-              <span
-                key={tag}
-                className="font-mono text-caption uppercase px-3 py-1.5 rounded-md bg-[#FB923C]/15 text-[#FB923C]"
-              >
-                {tag}
+          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#57534E]">
+            <span className="text-[#12100E]">
+              {format(parseISO(post.date), "MMMM d, yyyy")}
+            </span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{post.readTime}</span>
+            {post.tags.slice(0, 3).map((tag) => (
+              <span key={tag} className="flex items-center gap-3">
+                <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+                <span>{tag}</span>
               </span>
             ))}
-            {post.twitterUrl && (
-              <a
-                href={post.twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-mono text-caption text-[#8A857F] hover:text-[#A8A29E] transition-colors duration-200 ml-2"
-              >
-                {t("readOnTwitter")} →
-              </a>
-            )}
-          </div>
+          </p>
         </header>
 
-        {/* Cover, when the post ships one. Goes after the header, not before the
-            title: a 567px-tall image above the <h1> pushes the title below the fold on
-            mobile, and the reader already clicked — the title did its job in the card.
-            width/height are explicit even with the image optimizer off, so the browser
-            reserves the space and the page doesn't jump on load. */}
         {post.cover && (
-          <figure className="mb-12">
+          <figure className="mt-10 md:mt-14">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.cover.src}
               alt={post.cover.alt}
               width={post.cover.width}
               height={post.cover.height}
-              className="w-full h-auto rounded-lg border border-[#3D3935]/60"
+              className="h-auto w-full"
             />
             {post.cover.caption && (
-              <figcaption className="mt-3 font-mono text-caption text-[#8A857F]">
+              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#6B6560]">
                 {post.cover.caption}
               </figcaption>
             )}
           </figure>
         )}
 
-        {/* Audio version, when the post ships one */}
-        {post.audio && <PostAudio audio={post.audio} locale={locale} />}
+        {/* Dos columnas en lg: el índice vive en el margen izquierdo y el
+            texto mantiene su medida. Abajo de lg el índice no se renderiza. */}
+        <div className="mt-14 md:mt-20 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12">
+          <PostToc label={t("toc")} />
 
-        {/* Post content */}
-        <div
-          className="prose prose-invert prose-custom max-w-[720px]"
-          dangerouslySetInnerHTML={{ __html: post.html }}
-        />
+          <div className="mx-auto w-full max-w-[680px]">
+          <p className="text-[20px] leading-[1.55] tracking-[-0.01em] text-[#12100E] md:text-[23px]">
+            {post.description}
+          </p>
 
-        <AuthorBio locale={locale} />
+          {post.audio && <PostAudio audio={post.audio} locale={locale} />}
 
-        {/* Support link */}
-        <div className="max-w-[720px] mt-16 pt-8 border-t border-[#3D3935]">
-          <a
-            href="https://cafecito.app/mativallej"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption text-[#99938D] hover:text-[#FB923C] transition-colors duration-200"
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
+          <div
+            className="prose prose-custom prose-light mt-10 max-w-none"
+            dangerouslySetInnerHTML={{ __html: post.html }}
+          />
+
+          <AuthorBio locale={locale} />
+
+          <div className="mt-14 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#12100E]/10 pt-7 font-mono text-[12px] uppercase tracking-[0.1em] md:mt-20">
+            <Link href="/blog" className="text-[#57534E] transition-colors hover:text-[#12100E]">
+              ← {t("backToBlog")}
+            </Link>
+            {post.twitterUrl && (
+              <a
+                href={post.twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#57534E] transition-colors hover:text-[#12100E]"
+              >
+                {t("readOnTwitter")}
+              </a>
+            )}
+            <a
+              href="https://cafecito.app/mativallej"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
             >
-              <path d="M18.5 3H6a4 4 0 0 0-4 4v1a4 4 0 0 0 3 3.87V17a5 5 0 0 0 5 5h4a5 5 0 0 0 5-5v-5.13A4 4 0 0 0 22 8V7a4 4 0 0 0-3.5-4zM6 5h12.5A2 2 0 0 1 20 7v1a2 2 0 0 1-2 2h-1V7a1 1 0 0 0-2 0v3H9V7a1 1 0 0 0-2 0v3H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
-            </svg>
-            {t("buyCafecito")}
-          </a>
+              {t("buyCafecito")}
+            </a>
+          </div>
+          </div>
         </div>
       </article>
 
-      <div className="pt-8" />
       <Footer />
     </main>
   )

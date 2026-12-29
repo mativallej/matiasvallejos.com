@@ -9,7 +9,6 @@ import {
   books,
   getVerdict,
   verdictLabels,
-  verdictColors,
   type Book,
   type Verdict,
 } from "@/data/books"
@@ -21,11 +20,22 @@ const VERDICT_ORDER: Record<Verdict, number> = {
   skip: 3,
 }
 
+// Las versiones claras de los acentos del sitio. Los originales —#E8742A,
+// #A3B86C, #D4A76A, #7CA5C4— se leen sobre #080706; sobre #FAFAF9 ninguno
+// llega a 3:1. Estos cuatro miden entre 4.8 y 6.0.
 const CATEGORY_COLORS: Record<string, string> = {
-  product: "#E8742A",
-  design: "#A3B86C",
-  business: "#D4A76A",
-  life: "#7CA5C4",
+  product: "#B84D1E",
+  design: "#5F7034",
+  business: "#7A5C1F",
+  life: "#3C6E92",
+}
+
+/** Lo mismo para el veredicto: `verdictColors` de `data/books` es el set oscuro. */
+const VERDICT_FG: Record<Verdict, string> = {
+  "must-read": "#B84D1E",
+  "worth-it": "#5F7034",
+  skim: "#6B6560",
+  skip: "#78716C",
 }
 
 /**
@@ -45,8 +55,8 @@ type Axis = "x" | "y"
 function Cover({ book, priority }: { book: Book; priority?: boolean }) {
   if (!book.cover) {
     return (
-      <div className="flex h-full w-full items-center justify-center bg-[#1C1917] px-3 text-center">
-        <span className="font-serif text-[14px] leading-tight text-[#A8A29E]">
+      <div className="flex h-full w-full items-center justify-center bg-[#EFEDEA] px-3 text-center">
+        <span className="font-serif text-[14px] leading-tight text-[#57534E]">
           {book.title}
         </span>
       </div>
@@ -265,7 +275,7 @@ export function ReadingClient({
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/"
-            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors hover:text-[#FAFAF9]"
+            className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] transition-colors hover:text-[#12100E]"
           >
             <span
               aria-hidden="true"
@@ -275,22 +285,22 @@ export function ReadingClient({
             </span>
             {t("back")}
           </Link>
-          <span aria-hidden="true" className="text-[#8A857F]">
+          <span aria-hidden="true" className="text-[#6B6560]">
             ·
           </span>
-          <h1 className="truncate font-serif text-[16px] tracking-tight text-[#FAFAF9] sm:text-[17px] md:text-[19px]">
+          <h1 className="truncate font-serif text-[16px] tracking-tight text-[#12100E] sm:text-[17px] md:text-[19px]">
             {t("title")}
           </h1>
         </div>
 
-        <p className="min-w-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#8A857F] tabular-nums sm:text-[11px]">
+        <p className="min-w-0 font-mono text-[10px] uppercase tracking-[0.08em] text-[#6B6560] tabular-nums sm:text-[11px]">
           {total} {t("books")}
           {/* En pantallas angostas no entra, y el dato no vale una segunda línea. */}
           <span className="hidden sm:inline">
-            <span aria-hidden="true" className="mx-2 text-[#8A857F]">
+            <span aria-hidden="true" className="mx-2 text-[#6B6560]">
               ·
             </span>
-            <span className="text-[#FB923C]">
+            <span className="text-[#B84D1E]">
               {mustRead} {verdictLabels["must-read"]}
             </span>
           </span>
@@ -309,51 +319,51 @@ export function ReadingClient({
               transition={{ duration: 0.28, ease: "easeOut" as const }}
             >
               <div className="flex items-center gap-3">
-                <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
+                <span className="font-mono text-[11px] text-[#6B6560] tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span aria-hidden="true" className="h-px w-8 bg-[#3D3935]" />
+                <span aria-hidden="true" className="h-px w-8 bg-[#12100E]/20" />
                 <span
                   className="font-mono text-[11px] uppercase tracking-[0.08em]"
-                  style={{ color: verdictColors[verdict].fg }}
+                  style={{ color: VERDICT_FG[verdict] }}
                 >
                   {verdictLabels[verdict]}
                 </span>
               </div>
 
-              <h2 className="mt-3 font-serif text-[27px] font-bold leading-[1.05] tracking-[-0.02em] text-white sm:text-[36px] md:mt-4 lg:text-[48px]">
+              <h2 className="mt-3 font-serif text-[27px] font-bold leading-[1.05] tracking-[-0.02em] text-[#12100E] sm:text-[36px] md:mt-4 lg:text-[48px]">
                 {current.title}
               </h2>
-              <p className="mt-2 text-[15px] text-[#A8A29E] sm:text-[16px] md:mt-3 md:text-[18px]">
+              <p className="mt-2 text-[15px] text-[#57534E] sm:text-[16px] md:mt-3 md:text-[18px]">
                 {current.author}
               </p>
 
               <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-3 sm:gap-x-10 md:mt-7 md:gap-y-4">
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B6560]">
                     {t("myScore")}
                   </dt>
-                  <dd className="mt-1 font-mono text-[16px] text-[#FAFAF9] tabular-nums md:mt-1.5 md:text-[17px]">
+                  <dd className="mt-1 font-mono text-[16px] text-[#12100E] tabular-nums md:mt-1.5 md:text-[17px]">
                     {current.rating}
-                    <span className="text-[#8A857F]">/5</span>
+                    <span className="text-[#6B6560]">/5</span>
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B6560]">
                     {t("category")}
                   </dt>
                   <dd
                     className="mt-1 font-mono text-[16px] md:mt-1.5 md:text-[17px]"
-                    style={{ color: CATEGORY_COLORS[current.category] ?? "#A8A29E" }}
+                    style={{ color: CATEGORY_COLORS[current.category] ?? "#57534E" }}
                   >
                     {current.category}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B6560]">
                     {t("read")}
                   </dt>
-                  <dd className="mt-1 font-mono text-[16px] text-[#FAFAF9] tabular-nums md:mt-1.5 md:text-[17px]">
+                  <dd className="mt-1 font-mono text-[16px] text-[#12100E] tabular-nums md:mt-1.5 md:text-[17px]">
                     {current.year}
                   </dd>
                 </div>
@@ -364,7 +374,7 @@ export function ReadingClient({
                   type="button"
                   onClick={() => setShowNote((v) => !v)}
                   aria-expanded={showNote}
-                  className="rounded-full border border-[#3D3935] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-[#FAFAF9]"
+                  className="rounded-full border border-[#12100E]/15 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] transition-colors duration-200 hover:border-[#12100E]/35 hover:text-[#12100E]"
                 >
                   {showNote ? t("hideAbout") : t("about")}
                 </button>
@@ -372,7 +382,7 @@ export function ReadingClient({
                 {noteSlug && (
                   <Link
                     href={`/notes/${noteSlug}`}
-                    className="group/n inline-flex items-center gap-2 rounded-full border border-[#FB923C]/40 bg-[#FB923C]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#FB923C] transition-colors duration-200 hover:border-[#FB923C] hover:bg-[#FB923C]/15"
+                    className="group/n inline-flex items-center gap-2 rounded-full border border-[#B84D1E]/40 bg-[#B84D1E]/[0.07] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#B84D1E] transition-colors duration-200 hover:border-[#B84D1E] hover:bg-[#B84D1E]/[0.12]"
                   >
                     {t("readNotes")}
                     <span
@@ -384,7 +394,7 @@ export function ReadingClient({
                   </Link>
                 )}
                 {current.appliedTo && (
-                  <span className="rounded-full bg-[#A3B86C]/10 px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A3B86C]">
+                  <span className="rounded-full bg-[#5F7034]/[0.08] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#5F7034]">
                     → {current.appliedTo}
                   </span>
                 )}
@@ -399,11 +409,11 @@ export function ReadingClient({
                     transition={{ duration: 0.25, ease: "easeOut" as const }}
                     className="overflow-hidden"
                   >
-                    <p className="mt-5 max-w-[46ch] text-[14px] leading-relaxed text-[#A8A29E] md:text-[15px]">
+                    <p className="mt-5 max-w-[46ch] text-[14px] leading-relaxed text-[#57534E] md:text-[15px]">
                       {current.takeaway ?? current.note}
                     </p>
                     {current.quote && (
-                      <p className="mt-4 max-w-[46ch] border-l-2 border-[#3D3935] pl-3 font-serif text-[14px] italic leading-relaxed text-[#D6D3D1] md:text-[15px]">
+                      <p className="mt-4 max-w-[46ch] border-l-2 border-[#12100E]/15 pl-3 font-serif text-[14px] italic leading-relaxed text-[#44403C] md:text-[15px]">
                         “{current.quote}”
                       </p>
                     )}
@@ -426,7 +436,7 @@ export function ReadingClient({
                 Va sólo de contorno para que no tape las tapas que pasan por detrás. */}
             <span
               aria-hidden="true"
-              style={{ WebkitTextStroke: "1px #2A2522" }}
+              style={{ WebkitTextStroke: "1px rgba(18,16,14,0.16)" }}
               className="pointer-events-none absolute -right-12 -top-10 z-10 hidden select-none font-serif text-[110px] font-bold leading-none text-transparent sm:block lg:-right-16 lg:-top-14 lg:text-[170px]"
             >
               {String(index + 1).padStart(2, "0")}
@@ -457,7 +467,7 @@ export function ReadingClient({
                       aria-selected={active}
                       className={`relative h-[210px] w-[140px] shrink-0 snap-center overflow-hidden rounded-[3px] transition-all duration-500 ease-out sm:h-[270px] sm:w-[180px] lg:h-[360px] lg:w-[240px] ${
                         active
-                          ? "scale-100 opacity-100 shadow-2xl shadow-black/70 ring-1 ring-white/15"
+                          ? "scale-100 opacity-100 shadow-xl shadow-[#12100E]/15 ring-1 ring-[#12100E]/15"
                           : "scale-[0.82] opacity-30 hover:opacity-60"
                       }`}
                     >
@@ -465,7 +475,7 @@ export function ReadingClient({
                       {/* El lomo: lo que hace que se lea como un libro y no como una foto. */}
                       <span
                         aria-hidden="true"
-                        className="absolute inset-y-0 left-0 w-[7px] bg-gradient-to-r from-black/55 to-transparent"
+                        className="absolute inset-y-0 left-0 w-[7px] bg-gradient-to-r from-black/30 to-transparent"
                       />
                     </button>
                   )
@@ -476,7 +486,7 @@ export function ReadingClient({
             {/* La pista se desvanece en cuanto se empuja el reel por primera vez. */}
             <p
               aria-hidden="true"
-              className={`pointer-events-none absolute -bottom-6 left-1/2 w-max -translate-x-1/2 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#8A857F] transition-opacity duration-500 ${
+              className={`pointer-events-none absolute -bottom-6 left-1/2 w-max -translate-x-1/2 text-center font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6560] transition-opacity duration-500 ${
                 touched ? "opacity-0" : "opacity-100"
               }`}
             >
@@ -492,7 +502,7 @@ export function ReadingClient({
           type="button"
           onClick={() => go(index - 1)}
           aria-label={t("previous")}
-          className="hidden size-10 shrink-0 place-items-center rounded-full border border-[#3D3935] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-[#FAFAF9] sm:grid"
+          className="hidden size-10 shrink-0 place-items-center rounded-full border border-[#12100E]/15 text-[#57534E] transition-colors duration-200 hover:border-[#12100E]/35 hover:text-[#12100E] sm:grid"
         >
           ↑
         </button>
@@ -519,7 +529,7 @@ export function ReadingClient({
                   aria-current={active}
                   className={`relative h-[40px] w-[28px] shrink-0 overflow-hidden rounded-[2px] transition-all duration-300 sm:h-[46px] sm:w-[32px] md:h-[54px] md:w-[38px] ${
                     active
-                      ? "-translate-y-1.5 opacity-100 ring-1 ring-[#FB923C]"
+                      ? "-translate-y-1.5 opacity-100 ring-1 ring-[#B84D1E]"
                       : "opacity-40 hover:opacity-75"
                   }`}
                 >
@@ -530,7 +540,7 @@ export function ReadingClient({
           )}
         </div>
 
-        <span className="shrink-0 font-mono text-[10px] text-[#8A857F] tabular-nums sm:text-[11px]">
+        <span className="shrink-0 font-mono text-[10px] text-[#6B6560] tabular-nums sm:text-[11px]">
           {index + 1} / {total}
         </span>
 
@@ -538,7 +548,7 @@ export function ReadingClient({
           type="button"
           onClick={() => go(index + 1)}
           aria-label={t("next")}
-          className="hidden size-10 shrink-0 place-items-center rounded-full border border-[#3D3935] text-[#A8A29E] transition-colors duration-200 hover:border-[#57534E] hover:text-[#FAFAF9] sm:grid"
+          className="hidden size-10 shrink-0 place-items-center rounded-full border border-[#12100E]/15 text-[#57534E] transition-colors duration-200 hover:border-[#12100E]/35 hover:text-[#12100E] sm:grid"
         >
           ↓
         </button>

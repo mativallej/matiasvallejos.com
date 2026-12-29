@@ -17,12 +17,13 @@ export function ReflexionesHome({ reflexiones }: ReflexionesHomeProps) {
 
 
   return (
-    <section id="reflexiones" className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto">
-      <span className="block font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
-        {t("label")}
-      </span>
-
-      <ReflexionBubbles items={reflexiones} more={{ href: "/reflexiones", label: t("more") }} />
+    <section
+      id="reflexiones"
+      data-surface="light"
+      className="bg-[#FAFAF9] px-4 pb-20 pt-2 md:pb-28 lg:px-8"
+    >
+      {/* Sin etiqueta de sección: el árbol de arriba ya dice qué viene. */}
+      <ReflexionBubbles items={reflexiones} more={{ href: "/blog#reflexiones", label: t("more") }} />
 
     </section>
   )

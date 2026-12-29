@@ -30,14 +30,14 @@ export function PlanUpdatedAt({
           aria-hidden="true"
           className={cn(
             "size-[6px] rounded-full flex-shrink-0",
-            level === "fresh" && "bg-[#A3B86C]",
-            level === "stale" && "bg-[#FBBF24]",
-            level === "outdated" && "bg-[#F87171]",
+            level === "fresh" && "bg-[#5F7034]",
+            level === "stale" && "bg-[#7A5C1F]",
+            level === "outdated" && "bg-[#B91C1C]",
           )}
         />
-        <span className="text-[#A8A29E]">{dateLabel}</span>
+        <span className="text-[#57534E]">{dateLabel}</span>
         {level !== "fresh" && agoLabel && (
-          <span className={cn(level === "outdated" ? "text-[#F87171]" : "text-[#FBBF24]")}>
+          <span className={cn(level === "outdated" ? "text-[#B91C1C]" : "text-[#7A5C1F]")}>
             · {agoLabel}
           </span>
         )}
@@ -46,7 +46,7 @@ export function PlanUpdatedAt({
       {level === "outdated" && warning && (
         <p
           role="status"
-          className="rounded-lg border border-[#F87171]/40 bg-[#F87171]/[0.07] px-3 py-2 text-body-sm text-[#A8A29E] leading-relaxed max-w-[560px]"
+          className="rounded-lg border border-[#F87171]/40 bg-[#B91C1C]/[0.07] px-3 py-2 text-body-sm text-[#57534E] leading-relaxed max-w-[560px]"
         >
           {warning}
         </p>

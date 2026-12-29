@@ -58,13 +58,13 @@ export default async function NotePage({
   const concepts = noteConceptCount(note)
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <Navbar />
 
-      <article className="px-4 lg:px-8 py-10 md:py-16 max-w-[760px] mx-auto">
+      <article className="mx-auto max-w-[760px] px-4 pb-24 pt-24 md:pt-32 lg:px-8">
         <Link
           href="/notes"
-          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors hover:text-[#FAFAF9]"
+          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#57534E] transition-colors hover:text-[#12100E]"
         >
           <span
             aria-hidden="true"
@@ -77,7 +77,7 @@ export default async function NotePage({
 
         <header className="mt-8 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
           {note.cover && (
-            <div className="relative h-[186px] w-[124px] shrink-0 overflow-hidden rounded-[3px] shadow-xl shadow-black/60 ring-1 ring-white/10">
+            <div className="relative h-[186px] w-[124px] shrink-0 overflow-hidden rounded-[3px] ring-1 ring-[#12100E]/10">
               <Image
                 src={note.cover}
                 alt={`${note.title} — ${note.author}`}
@@ -89,22 +89,22 @@ export default async function NotePage({
           )}
 
           <div className="min-w-0">
-            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#6B6560]">
               {note.category}
             </span>
-            <h1 className="mt-2 font-serif text-[30px] md:text-[40px] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+            <h1 className="mt-2 font-serif text-[clamp(30px,5vw,52px)] font-normal leading-[1.04] tracking-[-0.03em] text-[#12100E]">
               {note.title}
             </h1>
-            <p className="mt-2 text-[16px] text-[#A8A29E]">{note.author}</p>
+            <p className="mt-2 text-[16px] text-[#57534E]">{note.author}</p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#8A857F]">
+            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] text-[#6B6560]">
               {note.rate > 0 && (
                 <span
-                  className="text-[26px] leading-none tracking-[0.08em] text-[#FB923C]"
+                  className="text-[26px] leading-none tracking-[0.08em] text-[#B84D1E]"
                   aria-label={`${note.rate} de 5`}
                 >
                   {"★".repeat(note.rate)}
-                  <span className="text-[#8A857F]">{"☆".repeat(5 - note.rate)}</span>
+                  <span className="text-[#6B6560]">{"☆".repeat(5 - note.rate)}</span>
                 </span>
               )}
               <span className="tabular-nums">
@@ -113,7 +113,7 @@ export default async function NotePage({
               {note.bookId !== null && (
                 <Link
                   href="/reading"
-                  className="text-[#A8A29E] underline-offset-4 transition-colors hover:text-[#FAFAF9] hover:underline"
+                  className="text-[#57534E] underline-offset-4 transition-colors hover:text-[#12100E] hover:underline"
                 >
                   {t("seeInReading")} →
                 </Link>
@@ -131,14 +131,14 @@ export default async function NotePage({
         </header>
 
         {note.focused && (
-          <p className="mt-8 border-l-2 border-[#3D3935] pl-4 font-serif text-[17px] italic leading-relaxed text-[#D6D3D1]">
+          <p className="mt-8 border-l-2 border-[#12100E]/15 pl-4 font-serif text-[17px] italic leading-relaxed text-[#44403C]">
             {note.focused}
           </p>
         )}
 
         {note.html && (
           <div
-            className="prose prose-invert mt-10 max-w-none prose-headings:font-serif prose-headings:tracking-tight prose-h2:text-[20px] prose-h2:mb-2 prose-p:text-[#A8A29E] prose-p:leading-relaxed prose-a:text-[#FB923C]"
+            className="prose prose-light mt-10 max-w-none prose-headings:font-serif prose-headings:tracking-tight prose-h2:text-[20px] prose-h2:mb-2 prose-p:leading-relaxed"
             dangerouslySetInnerHTML={{ __html: note.html }}
           />
         )}
@@ -147,7 +147,7 @@ export default async function NotePage({
             publicaron se abren; las que quedaron fuera se leen como texto. */}
         {note.sections.length > 0 && (
           <section className="mt-12">
-            <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
+            <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B6560]">
               {t("conceptIndex")}
             </h2>
 
@@ -155,7 +155,7 @@ export default async function NotePage({
               {note.resolved.map((section, i) => (
                 <div key={`${section.heading}-${i}`}>
                   {section.heading && (
-                    <h3 className="font-serif text-[15px] italic text-[#A8A29E]">
+                    <h3 className="font-serif text-[15px] italic text-[#57534E]">
                       {section.heading}
                     </h3>
                   )}
@@ -165,19 +165,19 @@ export default async function NotePage({
                         key={`${item.label}-${j}`}
                         className="flex items-baseline gap-2.5 text-body-sm leading-relaxed"
                       >
-                        <span aria-hidden="true" className="font-mono text-[11px] text-[#8A857F]">
+                        <span aria-hidden="true" className="font-mono text-[11px] text-[#6B6560]">
                           ↳
                         </span>
                         {/* El que tiene nota escrita se abre; el que no, se lee y ya. */}
                         {item.slug ? (
                           <Link
                             href={`/notes/${note.slug}/${item.slug}`}
-                            className="min-w-0 text-[#D6D3D1] underline decoration-[#3D3935] decoration-1 underline-offset-4 transition-colors duration-200 hover:text-white hover:decoration-[#FB923C]"
+                            className="min-w-0 text-[#44403C] underline decoration-[#A8A29E] decoration-1 underline-offset-4 transition-colors duration-200 hover:text-[#12100E] hover:decoration-[#B84D1E]"
                           >
                             {item.label}
                           </Link>
                         ) : (
-                          <span className="min-w-0 text-[#99938D]">{item.label}</span>
+                          <span className="min-w-0 text-[#6B6560]">{item.label}</span>
                         )}
                       </li>
                     ))}
@@ -186,7 +186,7 @@ export default async function NotePage({
               ))}
             </div>
 
-            <p className="mt-8 font-mono text-[11px] text-[#8A857F]">{t("conceptsNote")}</p>
+            <p className="mt-8 font-mono text-[11px] text-[#6B6560]">{t("conceptsNote")}</p>
           </section>
         )}
       </article>

@@ -2,17 +2,18 @@ import type { Metadata } from "next"
 import { getTranslations, setRequestLocale } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/hero"
-import { Now } from "@/components/now"
+import { Statement } from "@/components/statement"
+import { Building } from "@/components/building"
 import { Products } from "@/components/products"
 import { Writing } from "@/components/writing"
 import { ReflexionesHome } from "@/components/reflexiones-home"
+import { Tree } from "@/components/tree"
 import { Press } from "@/components/press"
-import { OpenSource } from "@/components/open-source"
+import { NowRows } from "@/components/now-rows"
 import { Contact } from "@/components/contact"
 import { Mantra } from "@/components/mantra"
 import { PlanSection } from "@/components/plan-section"
-import { Library } from "@/components/library"
-import { NotesIndex } from "@/components/notes-index"
+import { FieldNotes } from "@/components/field-notes"
 import { Footer } from "@/components/footer"
 
 import { JsonLd } from "@/components/json-ld"
@@ -24,7 +25,7 @@ import { getLatestReflexiones } from "@/lib/reflexiones"
 import { plan } from "@/data/plan"
 import { books } from "@/data/books"
 import { getAllNotes, noteConceptCount } from "@/lib/notes"
-import { type WritingEntry } from "@/components/writing-card"
+import { type WritingEntry } from "@/components/writing-latest"
 import { format, parseISO } from "date-fns"
 
 export async function generateMetadata({
@@ -49,7 +50,11 @@ export default async function Page({
   // El texto de los hitos vive en `Plan.content.past`; `plan.ts` pone el orden y el
   // año. PlanSection los recibe ya resueltos y no necesita saber de claves.
   const tPlan = await getTranslations("Plan")
-  const milestones = plan.past.map((m) => ({
+  // Una selección de hitos, no todos: el listado completo vive en /plan.
+  const KEPT_MILESTONES = ["futbol", "cursillo", "codigo", "libre", "dejar", "cafe", "tegu"]
+  const milestones = plan.past
+    .filter((m) => KEPT_MILESTONES.includes(m.key))
+    .map((m) => ({
     when: m.when,
     title: tPlan(`content.past.${m.key}.title`),
     note: tPlan.has(`content.past.${m.key}.note`)
@@ -106,9 +111,10 @@ export default async function Page({
     })),
   ]
   // En la home va solo una muestra de los destacados; el resto vive en /blog.
-  const posts = featured.slice(0, 4).map((post) => ({
+  const posts = featured.slice(0, 5).map((post) => ({
     slug: post.slug,
     title: post.title,
+    description: post.description,
     date: format(parseISO(post.date), "MMM yyyy"),
     tags: post.tags,
   }))
@@ -122,16 +128,17 @@ export default async function Page({
           esta decision viene a cerrar. */}
       {locale === routing.defaultLocale && <JsonLd data={profilePageSchema()} />}
       <Navbar />
-      <Hero writing={writing} />
-      <Now />
+      <Hero />
+      <Statement />
       <Products />
+      <Press />
+      <NowRows />
+      <Building entries={writing} />
       <Writing posts={posts} />
-      <PlanSection milestones={milestones} />
+      <Tree />
       <ReflexionesHome reflexiones={latestReflexiones} />
-      <Library books={shelf} total={books.length} />
-      <NotesIndex notes={noteEntries} />
-      <OpenSource />
-      <Press locale={locale} />
+      <PlanSection milestones={milestones} />
+      <FieldNotes books={shelf} totalBooks={books.length} />
       <Contact />
       <Mantra />
       <Footer />

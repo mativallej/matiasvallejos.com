@@ -8,13 +8,11 @@ import { SITE_URL } from "@/lib/seo"
 const STATIC_ROUTES: { path: string; changeFrequency: "weekly" | "monthly"; priority: number }[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/projects", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/crafts", changeFrequency: "weekly", priority: 0.9 },
   { path: "/reading", changeFrequency: "monthly", priority: 0.6 },
   { path: "/notes", changeFrequency: "weekly", priority: 0.6 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/press", changeFrequency: "monthly", priority: 0.8 },
   { path: "/plan", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/reflexiones", changeFrequency: "weekly", priority: 0.7 },
 ]
 
 /**
@@ -113,7 +111,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const product of products) {
-    const urls = localized(`/projects/${product.slug}`)
+    const urls = localized(`/crafts/${product.slug}`)
     entries.push({
       url: urls.en,
       lastModified: now,

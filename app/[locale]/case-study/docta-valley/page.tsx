@@ -6,13 +6,11 @@ import { Footer } from "@/components/footer"
 import { Link } from "@/i18n/navigation"
 import { buildAlternates, metaDescription } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
-import { CaseMetrics } from "@/components/case-metrics"
 import { JsonLd } from "@/components/json-ld"
 import { doctaValleySchema } from "@/lib/schema"
 
 type DVLocale = "en" | "es"
 
-const LOGO_BG = "#F5E6B0"
 const IMAGES = {
   logo: "/images/projects/docta-valley/logo.jpg",
   gallery: [
@@ -72,6 +70,39 @@ const CONTENT: Record<DVLocale, {
   },
 }
 
+/** Tomados de doctavalley.com.ar/members — nombre y rol tal cual los publica
+ *  la comunidad. Las fotos viven en este repo para no depender de su CDN. */
+const MEMBERS = [
+  { name: "Matias Vallejos", role: "Founder de Tegu · Cofounder de Docta Valley", img: "matias-vallejos.jpg" },
+  { name: "Lucas Nasich", role: "Founder de Mercantis · Cofounder de Docta Valley", img: "lucas-nasich.jpeg" },
+  { name: "Leandro Pisaroni", role: "General Partner en Kalei Ventures", img: "leandro-pisaroni.jpeg" },
+  { name: "Sebastián Rinaldi", role: "Founder y CEO de Laburen", img: "seba-rinaldi.jpeg" },
+  { name: "Luciano Joaquín Alfonso", role: "Founder y CEO de Jobly", img: "luciano-joaquin-alfonso.jpeg" },
+  { name: "Matias Sidler", role: "CTO y cofounder de Chatsell", img: "matias-sidler.jpeg" },
+  { name: "Ivan Hadrowa", role: "CEO y cofounder de Chatsell", img: "ivan-hadrowa.jpeg" },
+  { name: "Juan Rios", role: "COO de Phorus Group", img: "juan-rios.jpeg" },
+  { name: "Carla Palmieri", role: "Córdoba, Argentina", img: "carla-palmieri.jpeg" },
+  { name: "Luciano Juarez", role: "Córdoba, Argentina", img: "luciano-juarez.jpeg" },
+]
+
+/** Tomadas de doctavalley.com.ar/startups, con el rubro que publica cada una. */
+const STARTUPS = [
+  { name: "Tegu", kind: "Marketplace", img: "tegu-logo.jpeg" },
+  { name: "Mercantis", kind: "E-commerce", img: "mercantis.png" },
+  { name: "Laburen", kind: "IA", img: "laburen.jpeg" },
+  { name: "Trama", kind: "IA", img: "trama.png" },
+  { name: "SyncedBits", kind: "Software", img: "syncedbit_logo.jpeg" },
+  { name: "Rocbird", kind: "Software", img: "rocbird_logo.jpeg" },
+  { name: "Clickie", kind: "Marketplace", img: "clickie.jpeg" },
+  { name: "Chatsell", kind: "IA", img: "chatsell.png" },
+  { name: "Phorus Group", kind: "Software", img: "phorus.png" },
+  { name: "INNO Prospect", kind: "Marketing B2B", img: "inno.jpeg" },
+  { name: "Fidelando", kind: "Fidelización", img: "fidelando.jpeg" },
+]
+
+const DV_LABEL =
+  "font-mono text-[11px] uppercase tracking-[0.14em] text-[#57534E] transition-colors hover:text-[#12100E]"
+
 export async function generateMetadata({
   params,
 }: {
@@ -104,108 +135,147 @@ export default async function DoctaValleyCaseStudyPage({
   setRequestLocale(locale)
   const c = CONTENT[(locale as DVLocale)] ?? CONTENT.en
 
+  // Las métricas eran tres cards con borde. Como línea siguen siendo los mismos
+  // números, sin tres cajas compitiendo con el texto.
+  const metrics = c.metrics.map((m) => `${m.value} ${m.label}`).join("  ·  ")
+
   return (
-    <main className="min-h-screen bg-[#080706] flex flex-col text-[#FAFAF9]">
+    <main
+      data-surface="light"
+      className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#12100E]"
+    >
       <JsonLd data={doctaValleySchema(c.intro)} />
       <Navbar />
 
-      {/* Hero */}
-      <header className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full pt-20 pb-10">
-        <div className="flex items-center gap-3 mb-6">
-          <span
-            className="flex items-center justify-center w-10 h-10 rounded-full overflow-hidden flex-shrink-0 border border-[#3D3935]/60"
-            style={{ backgroundColor: LOGO_BG }}
+      {/* Un artículo, no una ficha: el titular es la frase, abajo la imagen y
+          después prosa corrida. Sin encabezados de sección, sin grilla de meta
+          y sin cards de métricas — el texto es el que manda. */}
+      <article className="mx-auto w-full max-w-[1080px] px-4 lg:px-8">
+        <header className="pt-24 md:pt-32">
+          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
+            {c.label}
+          </p>
+          <h1 className="mt-5 max-w-[900px] text-balance font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.03em] sm:text-[52px] md:text-[62px]">
+            {c.tagline}
+          </h1>
+          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#57534E]">
+            <span className="text-[#12100E]">Docta Valley</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.cat}</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.role}</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.year}</span>
+            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
+            <span>{c.meta.loc}</span>
+          </p>
+        </header>
+
+        <figure className="relative mt-10 aspect-[16/9] w-full overflow-hidden bg-[#EFEDEA] md:mt-14">
+          <Image
+            src={IMAGES.gallery[0]}
+            alt={c.galleryHeading}
+            fill
+            priority
+            sizes="(max-width: 1080px) 100vw, 1080px"
+            className="object-cover"
+          />
+        </figure>
+
+        <div className="mx-auto mt-14 flex max-w-[680px] flex-col gap-6 md:mt-20">
+          <p className="text-[20px] leading-[1.55] tracking-[-0.01em] text-[#12100E] md:text-[23px]">
+            {c.intro}
+          </p>
+          {c.body.map((paragraph, i) => (
+            <p key={i} className="text-[17px] leading-[1.75] text-[#44403C]">
+              {paragraph}
+            </p>
+          ))}
+          <p className="mt-2 font-mono text-[12px] uppercase tracking-[0.1em] text-[#57534E]">
+            {metrics}
+          </p>
+        </div>
+
+        <figure className="relative mt-14 aspect-[16/9] w-full overflow-hidden bg-[#EFEDEA] md:mt-20">
+          <Image
+            src={IMAGES.gallery[1]}
+            alt={c.galleryHeading}
+            fill
+            sizes="(max-width: 1080px) 100vw, 1080px"
+            className="object-cover"
+          />
+        </figure>
+
+        {/* Quiénes son y qué construyen. Sin encabezado de sección: la etiqueta
+            es también el link a la página de la comunidad. */}
+        <div className="mx-auto mt-16 max-w-[680px] md:mt-24">
+          <a
+            href="https://www.doctavalley.com.ar/members"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={DV_LABEL}
           >
-            <Image src={IMAGES.logo} alt="Docta Valley" width={40} height={40} className="w-full h-full object-cover" />
-          </span>
-          <span className="font-mono text-caption text-[#8A857F] uppercase tracking-[0.12em]">{c.label}</span>
+            {locale === "es" ? "Miembros" : "Members"} ↗
+          </a>
+          <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-3">
+            {MEMBERS.map((m) => (
+              <li key={m.name} className="flex flex-col gap-2">
+                <span className="relative h-14 w-14 overflow-hidden rounded-full bg-[#EFEDEA]">
+                  <Image src={`/images/case-study/docta-valley/members/${m.img}`} alt={m.name} fill sizes="56px" className="object-cover" />
+                </span>
+                <span className="text-[14px] leading-tight text-[#12100E]">{m.name}</span>
+                <span className="text-[12px] leading-snug text-[#6B6560]">{m.role}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div className="flex flex-col gap-4 max-w-[760px]">
-          <h1 className="font-serif text-[44px] sm:text-[60px] md:text-[72px] leading-[0.98] tracking-tight">Docta Valley</h1>
-          <p className="font-serif text-[21px] sm:text-[26px] leading-[1.2] tracking-tight text-[#E7E5E4]">{c.tagline}</p>
-          <p className="text-body text-[#A8A29E] leading-relaxed mt-2 max-w-[620px]">{c.intro}</p>
+
+        <div className="mx-auto mt-16 max-w-[680px] md:mt-20">
+          <a
+            href="https://www.doctavalley.com.ar/startups"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={DV_LABEL}
+          >
+            Startups ↗
+          </a>
+          <ul className="mt-6 grid grid-cols-2 gap-x-5 gap-y-6 sm:grid-cols-3">
+            {STARTUPS.map((st) => (
+              <li key={st.name} className="flex items-center gap-3">
+                <span className="relative h-9 w-9 shrink-0 overflow-hidden rounded-md bg-[#EFEDEA]">
+                  <Image src={`/images/case-study/docta-valley/startups/${st.img}`} alt={st.name} fill sizes="36px" className="object-contain" />
+                </span>
+                <span className="flex min-w-0 flex-col">
+                  <span className="truncate text-[14px] leading-tight text-[#12100E]">{st.name}</span>
+                  <span className="truncate text-[12px] leading-snug text-[#6B6560]">{st.kind}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </header>
 
-      {/* Meta bar */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 py-6 border-y border-[#3D3935]/60">
-          {[
-            [c.meta.roleL, c.meta.role],
-            [c.meta.yearL, c.meta.year],
-            [c.meta.locL, c.meta.loc],
-            [c.meta.catL, c.meta.cat],
-          ].map(([label, value]) => (
-            <div key={label} className="flex flex-col gap-1">
-              <span className="font-mono text-micro uppercase tracking-[0.08em] text-[#8A857F]">{label}</span>
-              <span className="text-body-sm text-[#FAFAF9] leading-snug">{value}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Outcomes */}
-      <CaseMetrics metrics={c.metrics} />
-
-      {/* What it is */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-14 border-t border-[#3D3935]/40">
-        <a
-          href="https://www.doctavalley.com.ar"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 mb-6"
-        >
-          <h2 className="font-mono text-caption uppercase tracking-[0.08em] text-[#A8A29E] group-hover:text-white transition-colors">
-            {c.bodyHeading}
-          </h2>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-[#8A857F] group-hover:text-white group-hover:translate-x-0.5 transition-all">
-            <line x1="7" y1="17" x2="17" y2="7" />
-            <polyline points="7 7 17 7 17 17" />
-          </svg>
-        </a>
-        <div className="flex flex-col gap-4 max-w-[720px]">
-          {c.body.map((p, i) => (
-            <p key={i} className="text-body text-[#A8A29E] leading-relaxed">{p}</p>
-          ))}
-        </div>
-      </section>
-
-      {/* Gallery */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-14 border-t border-[#3D3935]/40">
-        <h2 className="font-mono text-caption uppercase tracking-[0.08em] text-[#A8A29E] mb-6">{c.galleryHeading}</h2>
-        <div className="grid sm:grid-cols-2 gap-4">
-          {IMAGES.gallery.map((src, i) => (
-            <div key={src} className="relative aspect-[4/3] rounded-2xl overflow-hidden border border-[#3D3935]/60 bg-[#0C0A09]">
-              <Image src={src} alt={`Docta Valley — evento ${i + 1}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="px-4 lg:px-8 max-w-[1080px] mx-auto w-full py-16 border-t border-[#3D3935]/40">
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="mx-auto mt-14 flex max-w-[680px] flex-wrap items-center gap-x-7 gap-y-3 font-mono text-[12px] uppercase tracking-[0.1em] md:mt-20">
           <a
             href="https://www.doctavalley.com.ar"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption font-semibold uppercase bg-[#E8742A] text-[#080706] px-5 py-3 rounded-md hover:bg-[#D4622A] transition-colors duration-200"
+            className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
           >
-            {c.cta.visit} →
+            {c.cta.visit}
           </a>
           <a
             href="https://x.com/DoctaValley"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-mono text-caption uppercase text-[#A8A29E] border border-[#3D3935]/60 px-5 py-3 rounded-md hover:text-white hover:border-[#57534E] transition-colors duration-200"
+            className="text-[#57534E] transition-colors hover:text-[#12100E]"
           >
-            {c.cta.x} →
+            {c.cta.x}
           </a>
-          <Link href="/" className="font-mono text-caption text-[#8A857F] hover:text-white transition-colors duration-200 ml-auto">
+          <Link href="/" className="text-[#57534E] transition-colors hover:text-[#12100E]">
             ← {c.cta.back}
           </Link>
         </div>
-      </section>
+      </article>
 
       <Footer />
     </main>

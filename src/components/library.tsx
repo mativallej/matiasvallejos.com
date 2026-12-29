@@ -38,17 +38,17 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
   if (books.length === 0) return null
 
   return (
-    <section id="library" className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto">
-      <div className="flex items-baseline justify-between gap-4 mb-10">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
+    <div id="library" className="flex flex-col items-end">
+      <div className="mb-6 flex w-full items-baseline justify-end gap-4">
+        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B6560]">
           {t("label")}
         </span>
-        <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">{total}</span>
+        <span className="font-mono text-[11px] text-[#6B6560] tabular-nums">{total}</span>
       </div>
 
       {/* El estante: los lomos apoyados sobre una línea */}
-      <div className="relative">
-        <ul className="flex items-end gap-1.5 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="relative w-full">
+        <ul className="flex items-end justify-end gap-1.5 overflow-x-auto pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {books.map((book, i) => {
             const height = HEIGHTS[i % HEIGHTS.length]
             const edge = EDGE[book.category] ?? EDGE_FALLBACK
@@ -74,7 +74,7 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
                 <Link
                   href={href}
                   aria-label={`${book.title} — ${book.author}`}
-                  className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden rounded-t-[3px] rounded-b-[2px] bg-[#1C1917] group-hover:bg-[#12100E] ring-1 ring-inset ring-[#3D3935]/80 group-hover:ring-[#57534E] pt-3 pb-3 transition-colors duration-300"
+                  className="relative flex h-full w-full flex-col items-center justify-between overflow-hidden rounded-t-[3px] rounded-b-[2px] bg-[#DED8CF] group-hover:bg-[#D3CCC1] ring-1 ring-inset ring-[#12100E]/15 group-hover:ring-[#12100E]/30 pt-3 pb-3 transition-colors duration-300"
                 >
                   {/* La tapa entra entera — `object-contain` — para que no se recorte
                       ni el título ni el autor de la portada. */}
@@ -101,7 +101,7 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
                   />
 
                   <span
-                    className="font-serif text-[13px] md:text-[14px] leading-none tracking-tight text-[#E7E5E4] transition-opacity duration-200 group-hover:opacity-0 overflow-hidden text-ellipsis whitespace-nowrap"
+                    className="font-serif text-[13px] md:text-[14px] leading-none tracking-tight text-[#12100E] transition-opacity duration-200 group-hover:opacity-0 overflow-hidden text-ellipsis whitespace-nowrap"
                     // vertical-rl hace que el texto corra de arriba hacia abajo,
                     // como en el lomo de un libro parado.
                     style={{ writingMode: "vertical-rl", maxHeight: height - 64 }}
@@ -110,7 +110,7 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
                   </span>
 
                   <span
-                    className="font-mono text-[8px] uppercase tracking-[0.08em] text-[#8A857F] transition-opacity duration-200 group-hover:opacity-0 overflow-hidden text-ellipsis whitespace-nowrap"
+                    className="font-mono text-[8px] uppercase tracking-[0.08em] text-[#57534E] transition-opacity duration-200 group-hover:opacity-0 overflow-hidden text-ellipsis whitespace-nowrap"
                     style={{ writingMode: "vertical-rl", maxHeight: 70 }}
                   >
                     {book.author}
@@ -119,21 +119,30 @@ export function Library({ books, total }: { books: ShelfBook[]; total: number })
               </motion.li>
             )
           })}
+          {/* "Ver lo que leo" es un lomo más, el más finito del estante. */}
+          <li className="group shrink-0">
+            <Link
+              href="/reading"
+              aria-label={t("cta")}
+              className="flex h-[150px] w-[34px] flex-col items-center justify-between rounded-t-[3px] rounded-b-[2px] bg-transparent px-1 pb-3 pt-3 ring-1 ring-inset ring-[#12100E]/20 transition-colors duration-300 group-hover:bg-[#DED8CF] group-hover:ring-[#12100E]/35 md:h-[168px] md:w-[38px]"
+            >
+              <span
+                className="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.06em] text-[#57534E] transition-colors group-hover:text-[#12100E]"
+                style={{ writingMode: "vertical-rl", maxHeight: 118 }}
+              >
+                {t("cta")}
+              </span>
+              <span
+                aria-hidden="true"
+                className="font-mono text-[11px] leading-none text-[#6B6560] transition-colors group-hover:text-[#12100E]"
+              >
+                →
+              </span>
+            </Link>
+          </li>
         </ul>
-
-        {/* La repisa */}
-        <div className="h-px w-full bg-[#3D3935]" aria-hidden="true" />
       </div>
 
-      <Link
-        href="/reading"
-        className="group inline-flex items-center gap-2 mt-8 font-mono text-[12px] uppercase tracking-[0.08em] text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-4 py-2 hover:text-[#FAFAF9] hover:border-[#57534E] transition-colors duration-200"
-      >
-        {t("cta")}
-        <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-          →
-        </span>
-      </Link>
-    </section>
+    </div>
   )
 }

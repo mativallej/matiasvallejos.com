@@ -55,7 +55,7 @@ export default async function ReflexionPage({
 
   const breadcrumbs = breadcrumbSchema(
     buildBreadcrumbs(locale as Locale, [
-      { key: "reflexiones", path: "/reflexiones" },
+      { key: "reflexiones", path: "/blog" },
       { key: "reflexiones", path: `/reflexiones/${reflexion.slug}`, nameOverride: reflexion.title },
     ]),
   )
@@ -68,7 +68,7 @@ export default async function ReflexionPage({
       {/* Columna angosta: ~65 caracteres de ancho, centrada, sin nada al costado. */}
       <article className="px-4 lg:px-8 pt-14 pb-24 md:pt-20 mx-auto max-w-[40rem]">
         <Link
-          href="/reflexiones"
+          href="/blog#reflexiones"
           className="inline-flex items-center gap-1.5 font-mono text-caption text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-3 py-1 hover:text-white hover:border-[#57534E] transition-colors duration-200 mb-12"
         >
           <span className="text-[#8A857F]">←</span>

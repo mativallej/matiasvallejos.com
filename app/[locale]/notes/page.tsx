@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Image from "next/image"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -26,6 +25,18 @@ export async function generateMetadata({
   }
 }
 
+/**
+ * El cuaderno abierto: una lista numerada a mano y nada más.
+ *
+ * Antes eran cards con tapa, estrellas y una sección por carpeta del vault —
+ * tres niveles de estructura para catorce notas. Acá la estructura es el orden:
+ * `getAllNotes()` ya las ordena por puntaje y por cuánto hay para leer, así que
+ * el número de cada fila *es* el ranking. La carpeta quedó como texto al pie de
+ * cada título, que es todo el peso que tiene.
+ *
+ * El naranja aparece sólo en el número que estás tocando: es el único acento de
+ * la página, y a ese tamaño hace de cursor.
+ */
 export default async function NotesPage({
   params,
 }: {
@@ -37,100 +48,81 @@ export default async function NotesPage({
   const t = await getTranslations("NotesPage")
   const notes = getAllNotes()
 
-  // Una sección por carpeta del vault, en el orden en que pesan.
-  const categories = [...new Set(notes.map((n) => n.category))].sort((a, b) => {
-    const count = (c: string) => notes.filter((n) => n.category === c).length
-    return count(b) - count(a) || a.localeCompare(b)
-  })
-
   const breadcrumbs = breadcrumbSchema(
     buildBreadcrumbs(locale as Locale, [{ key: "notes", path: "/notes" }]),
   )
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <main
+      data-surface="light"
+      className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#12100E]"
+    >
       <JsonLd data={breadcrumbs} />
       <Navbar />
 
-      <div className="mx-auto max-w-[1080px] px-4 py-10 md:py-16 lg:px-8">
+      <div className="mx-auto w-full max-w-[1080px] px-4 pt-24 md:pt-32 lg:px-8">
         <div className="flex items-baseline justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
+          <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
             {t("label")}
           </span>
-          <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
+          <span className="font-mono text-[11px] tabular-nums text-[#6B6560]">
             {notes.length}
           </span>
         </div>
 
-        <h1 className="mt-6 max-w-[18ch] font-serif text-[32px] font-bold leading-[1.08] tracking-[-0.02em] text-white md:text-[44px]">
+        <h1 className="mt-8 max-w-[16ch] font-hand text-[clamp(2.75rem,9vw,5.5rem)] leading-[1.02]">
           {t("title")}
         </h1>
-        <p className="mt-4 max-w-[58ch] text-body-sm leading-relaxed text-[#99938D]">
+        <p className="mt-7 max-w-[52ch] font-mono text-[12px] leading-relaxed text-[#57534E]">
           {t("description")}
         </p>
 
-        <div className="mt-12 flex flex-col gap-12">
-          {categories.map((category) => (
-            <section key={category}>
-              <h2 className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#FB923C]">
-                {category}
-              </h2>
+        <ul className="mt-16 md:mt-20">
+          {notes.map((note, i) => (
+            <li key={note.slug} className="border-t border-[#12100E]/10 last:border-b">
+              <Link
+                href={`/notes/${note.slug}`}
+                className="group flex items-center gap-5 py-5 md:gap-9 md:py-7"
+              >
+                {/* Escrito a mano y a dos dígitos: con el cero adelante todas
+                    las filas arrancan en la misma columna sin tabular-nums,
+                    que en Caveat no existe. */}
+                <span
+                  aria-hidden="true"
+                  className="shrink-0 font-hand text-[clamp(2.1rem,6vw,3.5rem)] leading-none text-[#12100E]/25 transition-colors duration-200 group-hover:text-[#B84D1E] w-[2.2ch]"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
 
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-                {notes
-                  .filter((note) => note.category === category)
-                  .map((note) => (
-                    <li key={note.slug}>
-                      <Link
-                        href={`/notes/${note.slug}`}
-                        className="group flex h-full gap-4 rounded-2xl border border-[#3D3935]/60 bg-[#0C0A09] p-4 transition-colors duration-200 hover:border-[#57534E]"
-                      >
-                        {note.cover ? (
-                          <div className="relative h-[84px] w-[56px] shrink-0 overflow-hidden rounded-[2px] ring-1 ring-white/10">
-                            <Image
-                              src={note.cover}
-                              alt=""
-                              fill
-                              sizes="56px"
-                              className="object-cover"
-                            />
-                          </div>
-                        ) : (
-                          <div className="h-[84px] w-[56px] shrink-0 rounded-[2px] bg-[#1C1917]" />
-                        )}
+                <span className="min-w-0 flex-1 transition-transform duration-300 ease-out group-hover:translate-x-1">
+                  <span className="block font-serif text-[19px] leading-[1.15] tracking-[-0.02em] md:text-[26px]">
+                    {note.title}
+                  </span>
+                  <span className="mt-2 block font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B6560]">
+                    {note.author}
+                    {note.category && (
+                      <>
+                        <span aria-hidden="true" className="px-2 text-[#A8A29E]">
+                          ·
+                        </span>
+                        {note.category}
+                      </>
+                    )}
+                  </span>
+                </span>
 
-                        <div className="flex min-w-0 flex-col">
-                          <span className="text-body-sm font-semibold leading-snug text-[#E7E5E4] transition-colors duration-200 group-hover:text-white">
-                            {note.title}
-                          </span>
-                          <span className="mt-1 font-mono text-[11px] text-[#8A857F]">
-                            {note.author}
-                          </span>
-                          <span className="mt-auto flex items-center gap-3 pt-2 font-mono text-[11px] text-[#8A857F]">
-                            {note.rate > 0 && (
-                              <span
-                                className="text-[22px] leading-none tracking-[0.08em] text-[#FB923C]"
-                                aria-label={`${note.rate} de 5`}
-                              >
-                                {"★".repeat(note.rate)}
-                                <span className="text-[#8A857F]">{"☆".repeat(5 - note.rate)}</span>
-                              </span>
-                            )}
-                            <span className="tabular-nums">
-                              {noteConceptCount(note)} {t("concepts")}
-                            </span>
-                          </span>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-            </section>
+                <span className="hidden shrink-0 font-mono text-[11px] tabular-nums text-[#A8A29E] transition-colors duration-200 group-hover:text-[#57534E] sm:block">
+                  {noteConceptCount(note)} {t("concepts")}
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
 
-      <Footer />
+      <div className="mt-auto">
+        <Footer />
+      </div>
     </main>
   )
 }

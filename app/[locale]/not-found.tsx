@@ -86,7 +86,7 @@ export default function NotFound() {
               {isEs ? "Leer el blog" : "Read the blog"}
             </Link>
             <Link
-              href="/projects"
+              href="/crafts"
               className="inline-flex items-center justify-center gap-2 font-mono text-[12px] font-semibold uppercase tracking-[0.04em] text-text-muted border border-[#3D3935] px-4 py-2.5 rounded-md hover:text-white hover:border-[#57534E] transition-colors duration-200"
             >
               {isEs ? "Ver proyectos" : "See projects"}

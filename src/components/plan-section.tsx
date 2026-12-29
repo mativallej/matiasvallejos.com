@@ -10,9 +10,37 @@ export type PlanMilestone = {
   when: string
   title: string
   note?: string
+  /** El artículo que cuenta ese hito en largo, cuando existe. */
+  href?: string
+  linkLabel?: string
 }
 
-export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
+/**
+ * La línea de tiempo. La usan el plan de la home y la historia de `/about`:
+ * son la misma pieza —un riel que se enciende con el scroll y un año que crece
+ * cuando pasa por el medio de la pantalla— con otro contenido.
+ *
+ * Sin props extra se comporta como siempre: título "El plan", el rango de años
+ * a la derecha y el link a `/plan` abajo.
+ */
+export function PlanSection({
+  milestones,
+  id = "plan",
+  heading,
+  intro,
+  caption,
+  cta,
+}: {
+  milestones: PlanMilestone[]
+  id?: string
+  heading?: string
+  /** Una línea de contexto debajo del título. */
+  intro?: string
+  /** El dato chico de la derecha. `null` lo saca. */
+  caption?: string | null
+  /** `null` saca el botón del pie. */
+  cta?: { href: string; label: string } | null
+}) {
   const t = useTranslations("PlanSection")
   const ref = useRef<HTMLDivElement>(null)
 
@@ -33,23 +61,32 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
   if (milestones.length === 0) return null
 
   return (
-    <section id="plan" className="px-4 lg:px-8 py-16 md:py-24 max-w-[1080px] mx-auto">
-      <div className="flex items-baseline justify-between gap-4 mb-10 md:mb-14">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#8A857F]">
-          {t("label")}
-        </span>
-        <span className="font-mono text-[11px] text-[#8A857F] tabular-nums">
-          {milestones[0]?.when} — {milestones[milestones.length - 1]?.when}
-        </span>
+    <section id={id} data-surface="light" className="bg-[#FAFAF9] px-4 pb-12 pt-12 md:pb-16 md:pt-16 lg:px-8">
+      <div className="mx-auto max-w-[1080px]">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3 md:mb-7">
+        <h2 className="font-serif text-[22px] leading-[1.2] tracking-[-0.02em] text-[#12100E] md:text-[26px]">
+          {heading ?? t("label")}
+        </h2>
+        {caption !== null && (
+          <span className="font-mono text-[11px] tabular-nums text-[#6B6560]">
+            {caption ?? `${milestones[0]?.when} — ${milestones[milestones.length - 1]?.when}`}
+          </span>
+        )}
       </div>
+
+      {intro && (
+        <p className="mb-9 max-w-[62ch] text-body-sm leading-relaxed text-[#57534E] md:mb-11">
+          {intro}
+        </p>
+      )}
 
       <div ref={ref} className="relative pl-7 md:pl-10">
         {/* Riel apagado de fondo */}
-        <div className="absolute left-[3px] md:left-[7px] top-2 bottom-2 w-px bg-[#3D3935]/60" aria-hidden="true" />
+        <div className="absolute left-[3px] md:left-[7px] top-2 bottom-2 w-px bg-[#12100E]/15" aria-hidden="true" />
         {/* El mismo riel, encendido, escalando con el scroll */}
         <motion.div
           style={{ scaleY: progress, transformOrigin: "top" }}
-          className="absolute left-[3px] md:left-[7px] top-2 bottom-2 w-px bg-[#FB923C]"
+          className="absolute left-[3px] md:left-[7px] top-2 bottom-2 w-px bg-[#B84D1E]"
           aria-hidden="true"
         />
 
@@ -67,9 +104,9 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                 className="relative py-4 md:py-5"
               >
                 <span
-                  className={`absolute -left-7 md:-left-10 top-[24px] md:top-[27px] rounded-full ring-4 ring-[#080706] transition-all duration-300 ${
+                  className={`absolute -left-7 md:-left-10 top-[24px] md:top-[27px] rounded-full ring-4 ring-[#FAFAF9] transition-all duration-300 ${
                     active
-                      ? "h-[11px] w-[11px] -ml-[2px] bg-[#FB923C]"
+                      ? "h-[11px] w-[11px] -ml-[2px] bg-[#B84D1E]"
                       : "h-[7px] w-[7px] bg-[#57534E]"
                   }`}
                   aria-hidden="true"
@@ -79,7 +116,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                   <span
                     className={`font-mono tabular-nums shrink-0 leading-none transition-all duration-300 sm:w-[76px] md:w-[88px] ${
                       active
-                        ? "text-[16px] md:text-[19px] text-[#FB923C]"
+                        ? "text-[16px] md:text-[19px] text-[#B84D1E]"
                         : "text-[12px] md:text-[13px] text-[#8A857F]"
                     }`}
                   >
@@ -88,7 +125,7 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                   <div className="min-w-0 mt-2 sm:mt-0">
                     <p
                       className={`text-body leading-snug transition-colors duration-300 ${
-                        active ? "text-[#FAFAF9]" : "text-[#A8A29E]"
+                        active ? "text-[#12100E]" : "text-[#57534E]"
                       }`}
                     >
                       {m.title}
@@ -96,11 +133,19 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
                     {m.note && (
                       <p
                         className={`mt-1 text-body-sm leading-relaxed transition-colors duration-300 ${
-                          active ? "text-[#A8A29E]" : "text-[#99938D]"
+                          active ? "text-[#57534E]" : "text-[#6B6560]"
                         }`}
                       >
                         {m.note}
                       </p>
+                    )}
+                    {m.href && m.linkLabel && (
+                      <Link
+                        href={m.href}
+                        className="mt-3 inline-block font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B6560] transition-colors duration-200 hover:text-[#12100E]"
+                      >
+                        {m.linkLabel} <span aria-hidden="true">→</span>
+                      </Link>
                     )}
                   </div>
                 </div>
@@ -110,15 +155,18 @@ export function PlanSection({ milestones }: { milestones: PlanMilestone[] }) {
         </ol>
       </div>
 
-      <Link
-        href="/plan"
-        className="group inline-flex items-center gap-2 mt-10 font-mono text-[12px] uppercase tracking-[0.08em] text-[#A8A29E] border border-[#3D3935]/60 rounded-full px-4 py-2 hover:text-[#FAFAF9] hover:border-[#57534E] transition-colors duration-200"
-      >
-        {t("cta")}
-        <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
-          →
-        </span>
-      </Link>
+      {cta !== null && (
+        <Link
+          href={cta?.href ?? "/plan"}
+          className="group inline-flex items-center gap-2 mt-10 font-mono text-[12px] uppercase tracking-[0.08em] text-[#57534E] border border-[#12100E]/15 rounded-full px-4 py-2 hover:text-[#12100E] hover:border-[#12100E]/40 transition-colors duration-200"
+        >
+          {cta?.label ?? t("cta")}
+          <span className="transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true">
+            →
+          </span>
+        </Link>
+      )}
+      </div>
     </section>
   )
 }

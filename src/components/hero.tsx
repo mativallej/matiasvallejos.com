@@ -6,9 +6,7 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { LocaleSwitcher } from '@/components/locale-switcher';
 import { STARSHIP_BODY, STARSHIP_FLAME } from '@/components/starship';
-import { Building } from './building';
 import { cn } from '@/lib/utils';
-import { type WritingEntry } from './writing-card';
 
 /**
  * El hero es una sola oración: nombre + rol + lugar + organizaciones.
@@ -33,7 +31,7 @@ import { type WritingEntry } from './writing-card';
  */
 /** El mismo set que el navbar global, recortado a lo que entra en el fold. */
 const heroNav = [
-  { key: 'products', href: '/projects' },
+  { key: 'products', href: '/crafts' },
   { key: 'blog', href: '/blog' },
   { key: 'reflexiones', href: '/reflexiones' },
   { key: 'about', href: '/about' },
@@ -72,12 +70,17 @@ function CordobaClock({ label }: { label: string }) {
   );
 }
 
-export function Hero({ writing }: { writing: WritingEntry[] }) {
+export function Hero() {
   const t = useTranslations('Hero');
   const tLauncher = useTranslations('Launcher');
   const tNav = useTranslations('Navbar');
   const lines = t.raw('sentenceLines') as string[];
   const [flagOpen, setFlagOpen] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  // Mismo guard que el sol: un arrastre termina en `click` y no tiene que
+  // disparar la reproducción.
+  const draggedSong = useRef(false);
   // El arrastre se limita a la tarjeta y no al disco: el disco se corta contra
   // el borde, así que constreñirlo ahí dejaría soltar el sol en la parte oculta.
   const cardRef = useRef<HTMLDivElement>(null);
@@ -85,8 +88,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
   const dragged = useRef(false);
 
   return (
-    <>
-      <section id="about">
+    <section id="about" data-surface="light">
         <div ref={cardRef}
           className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#FAFAF9] px-6 py-7 sm:px-9 md:px-[clamp(40px,5vw,72px)] md:py-10">
           {/* El navbar global se esconde mientras se ve el hero: acá adentro la
@@ -102,7 +104,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
             <Link
               href="/building-in-public"
               aria-label={tLauncher('aria')}
-              className="group pointer-events-auto absolute left-[32%] top-[18%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[58%] md:top-[66%]"
+              className="group pointer-events-auto absolute left-[28%] top-[20%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[58%] md:top-[66%]"
             >
               <motion.svg
                 viewBox="0 0 16 16"
@@ -139,7 +141,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t('teguAria')}
-              className="group pointer-events-auto absolute left-[38%] top-[36%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[80%] md:top-[57%]"
+              className="group pointer-events-auto absolute left-[46%] top-[34%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[80%] md:top-[57%]"
             >
               {/* El emoji del lagarto, pasado a silueta: `brightness(0)` aplasta
                   cualquier color a negro, así queda monocromo como los demás. */}
@@ -154,13 +156,89 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
               </span>
             </a>
 
+            {/* Satélite 5 — el disco. Gira sólo mientras suena, así el estado
+                se ve sin leer nada. El audio va con `preload="none"`: son 5,7 MB
+                y no tienen por qué bajar si nadie lo toca. */}
+            <div className="pointer-events-none absolute left-[30%] top-[42%] z-20 -translate-x-1/2 -translate-y-1/2 md:left-[58%] md:top-[30%]">
+            <motion.button
+              type="button"
+              drag
+              dragConstraints={cardRef}
+              dragElastic={0.1}
+              dragMomentum={false}
+              onPointerDown={() => {
+                draggedSong.current = false;
+              }}
+              onDrag={() => {
+                draggedSong.current = true;
+              }}
+              whileDrag={{ scale: 1.1 }}
+              animate={{ scale: playing ? 1.25 : 1 }}
+              transition={{ type: 'spring', stiffness: 300, damping: 20 }}
+              onClick={() => {
+                if (draggedSong.current) return;
+                const el = audioRef.current;
+                if (!el) return;
+                if (el.paused) {
+                  void el.play();
+                  setPlaying(true);
+                } else {
+                  el.pause();
+                  setPlaying(false);
+                }
+              }}
+              aria-label={t('songAria')}
+              aria-pressed={playing}
+              className="group pointer-events-auto relative flex h-14 w-14 cursor-grab touch-none items-center justify-center rounded-full border border-[#12100E]/25 transition-colors duration-300 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:border-[#12100E] active:cursor-grabbing"
+            >
+              {/* La onda: dos anillos que salen del disco mientras suena. */}
+              {playing ? (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 animate-ping rounded-full border border-[#12100E]/40 [animation-duration:1.8s]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -inset-2 animate-ping rounded-full border border-[#12100E]/25 [animation-duration:2.6s]"
+                  />
+                </>
+              ) : null}
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                className={`relative h-7 w-7 text-[#12100E] ${
+                  playing ? 'animate-spin [animation-duration:3.5s]' : ''
+                }`}
+              >
+                <circle cx="12" cy="12" r="11" fill="currentColor" />
+                <circle cx="12" cy="12" r="7.6" fill="none" stroke="#FB923C" strokeOpacity="0.5" strokeWidth="0.7" />
+                <circle cx="12" cy="12" r="5.2" fill="none" stroke="#FB923C" strokeOpacity="0.35" strokeWidth="0.7" />
+                <circle cx="12" cy="12" r="2.7" fill="#FAFAF9" />
+                <circle cx="12" cy="12" r="0.8" fill="currentColor" />
+              </svg>
+              <span className="pointer-events-none absolute left-1/2 top-full mt-2.5 -translate-x-1/2 whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.12em] text-[#12100E] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 md:text-[9px]">
+                {t('songLabel')}
+              </span>
+            </motion.button>
+            </div>
+
+            <audio
+              ref={audioRef}
+              src="/audio/bad-dreams.m4a"
+              preload="none"
+              onEnded={() => setPlaying(false)}
+              onPause={() => setPlaying(false)}
+              onPlay={() => setPlaying(true)}
+            />
+
             {/* Satélite 3 — la única acción del fold. El hero viejo tenía dos
                 CTAs; al restar quedaron cero, y una web personal sin forma de
                 escribirte no sirve. `#contact` es la sección de esta misma página. */}
             <a
               href="#contact"
               aria-label={t('contactAria')}
-              className="group pointer-events-auto absolute left-[50%] top-[16%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[70%] md:top-[80%]"
+              className="group pointer-events-auto absolute left-[50%] top-[14%] z-20 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-[#12100E]/25 text-[#12100E] transition-[transform,background-color,border-color] duration-300 hover:scale-110 hover:border-[#12100E] hover:bg-[#12100E]/10 focus-visible:scale-110 focus-visible:border-[#12100E] md:left-[70%] md:top-[80%]"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -184,7 +262,7 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
                 suelto por todo el sitio; ahora se arrastra dentro del hero y al
                 tocarlo abre el video. El wrapper hace el centrado porque el
                 `transform` del drag pisa cualquier translate de clase. */}
-            <div className="pointer-events-none absolute left-[13%] top-[34%] z-20 -translate-x-1/2 -translate-y-1/2 md:left-[80%] md:top-[42%]">
+            <div className="pointer-events-none absolute left-[12%] top-[38%] z-20 -translate-x-1/2 -translate-y-1/2 md:left-[80%] md:top-[42%]">
               <motion.button
                 type="button"
                 drag
@@ -293,11 +371,6 @@ export function Hero({ writing }: { writing: WritingEntry[] }) {
             <CordobaClock label={t('clockLabel')} />
           </div>
         </div>
-      </section>
-
-      <div className="mx-auto max-w-[1080px] px-4 pt-12 lg:px-8">
-        <Building writing={writing} />
-      </div>
-    </>
+    </section>
   );
 }

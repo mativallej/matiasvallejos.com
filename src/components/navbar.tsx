@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link, usePathname, useRouter } from "@/i18n/navigation"
@@ -9,9 +8,8 @@ import { LocaleSwitcher } from "@/components/locale-switcher"
 
 const navLinks = [
   { key: "about", href: "/about", scroll: false },
-  { key: "products", href: "/projects", scroll: false },
+  { key: "products", href: "/crafts", scroll: false },
   { key: "blog", href: "/blog", scroll: false },
-  { key: "reflexiones", href: "/reflexiones", scroll: false },
   { key: "reading", href: "/reading", scroll: false },
   { key: "plan", href: "/plan", scroll: false },
 ] as const
@@ -22,17 +20,18 @@ export function Navbar() {
   const t = useTranslations("Navbar")
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
-  // La home arranca con el hero claro a pantalla completa. Mientras el navbar
-  // flota encima, sus colores oscuros son ilegibles: se invierte hasta que el
-  // scroll lo saca del hero.
+  // La página alterna fondos claros y oscuros. Sobre el hero el navbar se
+  // retira del todo —esa tarjeta lleva sus propios links—; sobre cualquier otra
+  // superficie clara vuelve, pero invertido: en oscuro sería ilegible.
   const [onHeroCard, setOnHeroCard] = useState(false)
+  const [onLight, setOnLight] = useState(false)
 
   // Inner pages always show the border. Home only shows it after scroll.
   const isInnerPage = pathname !== "/" && pathname !== ""
   const showBorder = isInnerPage || scrolled || menuOpen
-  // Mientras el hero claro ocupa el fold, el navbar global se retira: la tarjeta
-  // del hero lleva sus propios links. Vuelve al entrar en la parte oscura.
-  const light = onHeroCard && !menuOpen
+  // Retirado sólo sobre el hero; invertido mientras siga habiendo fondo claro.
+  const hidden = onHeroCard && !menuOpen
+  const light = onLight && !menuOpen
   const linkTone = light
     ? "text-[#57534E] hover:text-[#12100E]"
     : "text-[#A8A29E] hover:text-white"
@@ -43,6 +42,15 @@ export function Navbar() {
       const hero = document.getElementById("about")
       setOnHeroCard(
         hero !== null && window.scrollY < hero.offsetTop + hero.offsetHeight - 96,
+      )
+      // Qué hay justo debajo de la barra. Cada sección clara se marca con
+      // `data-surface="light"`, así sumar una nueva no toca este archivo.
+      const middle = 24
+      setOnLight(
+        Array.from(document.querySelectorAll('[data-surface="light"]')).some((el) => {
+          const r = el.getBoundingClientRect()
+          return r.top <= middle && r.bottom >= middle
+        }),
       )
     }
     onScroll()
@@ -90,14 +98,13 @@ export function Navbar() {
   return (
     <>
       <nav
-        className={`${isInnerPage ? "sticky" : "fixed inset-x-0"} top-0 z-50 backdrop-blur-[6px] transition-all duration-200 ${light ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"} ${showBorder ? (light ? "border-b border-[#12100E]/10" : "border-b border-[#3D3935]/60") : "border-b border-transparent"}`}
+        className={`${isInnerPage ? "sticky" : "fixed inset-x-0"} top-0 z-50 backdrop-blur-[6px] transition-all duration-200 ${hidden ? "pointer-events-none -translate-y-full opacity-0" : "translate-y-0 opacity-100"} ${showBorder ? (light ? "border-b border-[#12100E]/10" : "border-b border-[#3D3935]/60") : "border-b border-transparent"}`}
         role="navigation"
         aria-label="Main navigation"
       >
         <div className="flex items-center justify-between h-12 px-4 lg:px-8 max-w-[1080px] mx-auto">
           <a
             href="/"
-            aria-label="Home"
             onClick={(e) => {
               e.preventDefault()
               if (pathname === "/") {
@@ -108,14 +115,16 @@ export function Navbar() {
             }}
             className="hover:opacity-80 transition-opacity cursor-pointer"
           >
-            <Image
-              src="/images/emoji.webp"
-              alt="Matias Vallejos"
-              width={32}
-              height={32}
-              priority
-              className="rounded-full"
-            />
+            {/* Monograma en STIX, no el memoji: hereda el tono del navbar y no
+                compite con nada. El favicon y el manifest siguen con la foto. */}
+            <span
+              className={`font-serif text-[18px] font-semibold leading-none tracking-[-0.04em] ${
+                light ? "text-[#12100E]" : "text-[#FAFAF9]"
+              }`}
+            >
+              MV
+              <span className="sr-only"> — Matias Vallejos, inicio</span>
+            </span>
           </a>
 
           {/* Desktop nav */}

@@ -22,7 +22,14 @@
       }
     },
     "ctaStory": "Read my story",
-    "ctaWriting": "what I write"
+    "ctaWriting": "what I write",
+    "bio": {
+      "p1": "I combine technology, growth and product: I put my energy into understanding the whole path, from closing a sale to shipping the code. Along the way I built three brands: <tegu>Tegu</tegu>, <x>@mativallej</x> and <docta>Docta Valley</docta>, a community of 300+ founders and tech builders that I co-founded.",
+      "p2": "Today I put my time and effort into <tegu>Tegu</tegu>, so anyone can hire help for their home simply and safely. What started as an Obsidian note now has more than 5,000 users, with no outside funding, in a market that historically lived in informality.",
+      "p3": "My personal brand was the main driver along the way: 3.2 million impressions on X in the last 12 months, and coverage in Canal 10, Continental, Cadena 3, Perfil and El Canciller without paying for it. I also publish <github>open source</github> projects, with 200+ stars on GitHub, and <blog>write</blog> about technology, product and philosophy.",
+      "p4": "If you're at zero and want to reach your first thousand users, I've already walked that road. I can help you walk it: <mail>message me</mail> and tell me what stage you're at."
+    },
+    "closer": "Don't take my word for it. Go and find your own conclusions. But act. Always act."
   },
   "AboutStory": {
     "label": "The story",
@@ -99,12 +106,18 @@
     "statsWords": "{count, plural, one {word} other {words}}",
     "statsMinutes": "min read",
     "reflexionesLink": "Reflexiones",
-    "reflexionesPrefix": "latest:"
+    "reflexionesPrefix": "latest:",
+    "navArticles": "Articles",
+    "navReflexiones": "Reflections",
+    "reflexionesIntro": "What I pick up along the way. Short pieces, written in one sitting.",
+    "navPress": "Press",
+    "pressIntro": "Every outlet picked up the story on its own — no agency, no trade."
   },
   "BlogPost": {
     "backToBlog": "back to blog",
     "readOnTwitter": "read on twitter",
-    "buyCafecito": "invitame un cafecito"
+    "buyCafecito": "invitame un cafecito",
+    "toc": "Sections"
   },
   "Building": {
     "communityTitle": "Builders in Docta Valley",
@@ -118,6 +131,11 @@
   "Contact": {
     "label": "Let's work together",
     "statement": "If you're at zero and want to reach your first thousand users, I've already walked that road. I can help you walk it.",
+    "pillars": [
+      "Product",
+      "Growth",
+      "Technology"
+    ],
     "bubble1": "I took Tegu from 0 to 5,020 users. No growth team, no funding, from Córdoba.",
     "bubble2": "What are you working on?",
     "placeholder": "I'm building…",
@@ -149,6 +167,8 @@
     "teguLabel": "tegu",
     "flagAria": "Play the Argentine flag video",
     "flagLabel": "Argentina",
+    "songAria": "Play Bad Dreams by Teddy Swims",
+    "songLabel": "bad dreams",
     "greeting": "hi, I'm",
     "status": "open to talk",
     "identityShort": "I'm someone who writes, builds and brings value to people.",
@@ -170,14 +190,11 @@
       "chartLabel": "Total users (cumulative)",
       "tldr": [
         "5,020 registered users · Córdoba, organic",
-        "Installments live with 0% commission · first $150K job offered in cuotas",
         "Tegu 1.3: no form — 100% conversational AI · 6 quotes in 10 min"
       ],
       "pages": [
         [
-          "August 2026 — Installments land in the app",
-          "You can now pay a job in installments from the app, with no commission from Tegu.",
-          "The first pro offered a $150,000 job in installments.",
+          "August 2026",
           "Tegu 1.3: the entire form is gone — posting a service is now 100% a conversation with the AI assistant.",
           "One request got 6 quotes in 10 minutes: density working.",
           "We passed 3,000 registered users."
@@ -296,9 +313,9 @@
     "tagline": "Matias Vallejos",
     "now": "now",
     "about": "about",
-    "products": "projects",
+    "products": "crafts",
     "blog": "blog",
-    "reading": "reading",
+    "reading": "books",
     "plan": "plan",
     "reflexiones": "reflections"
   },
@@ -344,6 +361,8 @@
     "updated": "Updated {date}",
     "teguMetrics": "Tegu — public metrics",
     "buildLogs": "Monthly build logs",
+    "viewMore": "view {count} more",
+    "viewLess": "view less",
     "whatNow": "What I'm doing now",
     "consolePlaceholder": "try: git checkout tegu · or type a log entry",
     "buildLog": {
@@ -601,7 +620,8 @@
     "features": "features",
     "viewMore": "view {count} more",
     "viewLess": "view less",
-    "viewAllPress": "see all press →"
+    "viewAllPress": "see all press →",
+    "play": "play the video"
   },
   "PressPage": {
     "label": "Press",
@@ -619,6 +639,7 @@
   "Products": {
     "title": "Things I've shipped",
     "viewAll": "view all →",
+    "more": "see more",
     "also": "Also shipped"
   },
   "ProjectCard": {
@@ -649,7 +670,12 @@
         "title": "Iterate with purpose",
         "text": "Feedback drives direction. Every change is a response to something real, not a guess."
       }
-    }
+    },
+    "hint": "swipe — the rail keeps going",
+    "site": "site",
+    "caso": "case study",
+    "code": "code",
+    "more": "Other things I shipped"
   },
   "ReadingPage": {
     "back": "back",
@@ -667,6 +693,8 @@
   },
   "Reflexiones": {
     "label": "Reflections",
+    "tree": "I write to understand myself",
+    "signature": "Matias Vallejos",
     "more": "see more",
     "mantra": "I build from confidence, not from fear. Every obstacle shows me who I'm becoming."
   },
@@ -717,5 +745,9 @@
     "reflexiones": "reflections",
     "kindBlog": "Latest article",
     "kindReflexion": "Latest reflection"
+  },
+  "FieldNotes": {
+    "title": "Matias' Field Notes",
+    "cta": "see all notes"
   }
 }

@@ -98,7 +98,7 @@ export const plan: PlanData = {
       when: "Mar 2026",
       links: [
         { key: "marketplace", href: "/quien-me-manda-a-hacer-un-marketplace" },
-        { key: "press", href: "/press" },
+        { key: "press", href: "/blog#prensa" },
         { key: "site", href: "https://tegu.ar" },
       ],
     },
