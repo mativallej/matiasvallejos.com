@@ -16,17 +16,17 @@ Hoy creo que aprender a aprender es lo fundamental y lo central. Y desde ahí, c
 
 ## Por qué ahora
 
-Esto es una locura, es una revolución, es algo que me vive sorprendiendo todos los días. Avanza muy rápido, y lo que digo en este post mañana queda obsoleto. No hubo nunca un tiempo tan dinámico.
+La inteligencia artificial es una locura, es una revolución, es algo que me vive sorprendiendo todos los días. Avanza muy rápido, y lo que digo en este post mañana queda obsoleto. No hubo nunca un tiempo tan dinámico.
 
-En Tegu, con un presupuesto muy bajo, se pudo crear valor, aportarlo a un mercado determinado y llegar a 5.000 usuarios. Eso es en parte por la inteligencia artificial, porque te ayuda en toda la cadena de creación de valor. Después está la creatividad y la forma de trabajar de cada uno.
+En Tegu, con un presupuesto muy bajo, se pudo crear valor, aportarlo a un mercado determinado y llegar a 5.000 usuarios. Eso es en parte por la IA, porque te ayuda en toda la cadena de creación de valor. Después está la creatividad y la forma de trabajar de cada uno.
 
-El año pasado lo escribí [en X](https://x.com/mativallej_/status/1995564762101637316):
+El año pasado escribí esto [en X](https://x.com/mativallej_/status/1995564762101637316):
 
 ![Mi tuit del 1 de diciembre de 2025: "Aprender a aprender es una habilidad esencial y fundamental para lo que viene", con 226,9 mil vistas](/images/blog/aprender-a-aprender/tweet-habilidad.png)
 
 ## Cómo aprendía antes
 
-Pasé por varias etapas. Arranqué aprendiendo Python, JavaScript, C#, un poco de Unity. Lo básico de todo. Ahí tomé la decisión de apostar por mi aprendizaje autodidacta (cursos, materiales, libros).
+Pasé por varias etapas. Después de esas notas de HTML vinieron Python, JavaScript, C#, un poco de Unity. Lo básico de todo. Ahí tomé la decisión de apostar por mi aprendizaje autodidacta (cursos, materiales, libros).
 
 De ahí surgió Obsidian y Zettelkasten. Pasé de notas gigantes a notas atómicas conectando conceptos, y de leer muchos libros a definir objetivos de lectura en base a lo que necesito.
 
@@ -82,7 +82,7 @@ Del libro tengo varias notas cortas, enlazadas entre sí. Una se llama "Outcomes
 
 ![El grafo de mis notas en Obsidian: cada punto es una nota y cada línea una conexión](/images/blog/aprender-a-aprender/grafo-obsidian.jpg)
 
-En Tegu se lanzaron más de 100 experimentos, y esto cambió la forma de cómo uno estructura el pensamiento lógico de un producto. Lean Startup es la filosofía de mejora continua, es decir, un producto que va mejorando continuamente en el tiempo, no en base a lo que nosotros queremos o necesitamos, sino en base a lo que los usuarios nos dicen. Por eso se plantea un MVP y ahí se va iterando.
+Por ejemplo, en Tegu se lanzaron más de 100 experimentos, y esto cambió la forma de cómo uno estructura el pensamiento lógico de un producto. Lean Startup es la filosofía de mejora continua, es decir, un producto que va mejorando continuamente en el tiempo, no en base a lo que nosotros queremos o necesitamos, sino en base a lo que los usuarios nos dicen. Por eso se plantea un MVP y ahí se va iterando.
 
 Es una metodología muy aplicable para el mundo startup, pero también sirve para múltiples procesos, ya sea para la vida de uno, para un gimnasio, para lo que sea, ir iterando en el tiempo, con esos pequeños experimentos.
 
@@ -98,21 +98,21 @@ Tener el voice mode, o la posibilidad de ir preguntando, repreguntando, reflexio
 
 Leo, si no entiendo algo, pregunto. Reflexiono, conecto conceptos, hago analogías. Eso es pensar activamente. Y hoy, tener una AI para dialogar mientras leés es una ventaja.
 
-## Las empresas también tienen que aprender
+## Qué tiene que ver con las empresas
 
 Se habla mucho de que cierran empresas en Argentina, y muchas veces me pongo a pensar por qué cierran. Cada caso es distinto (hay crisis, hay costos, hay de todo) y no me toca a mí juzgar a nadie.
 
 Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces se ve al empleado como un recurso más, y no como algo valioso.
 
-Obviamente que todos somos un recurso para determinadas circunstancias, pero cambia el enfoque. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al equipo, a la organización.
+Obviamente que todos somos un recurso para determinadas circunstancias, pero hay dos enfoques. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al equipo, a la organización.
 
-Entonces, si la creatividad toma relevancia, lo que toma relevancia en este caso es un poco el capital humano. Porque no es lo mismo analizar un mercado con un background de Argentina, entendiendo bien cómo piensa y funciona la gente, que analizarlo con el background de una inteligencia artificial.
+Entonces, si con la inteligencia artificial la creatividad toma relevancia, lo que toma relevancia en este caso es un poco el capital humano. Porque no es lo mismo analizar un mercado con un background de Argentina, entendiendo bien cómo piensa y funciona la gente, que analizarlo con el background de una inteligencia artificial.
 
 ## Qué cambia para el que lidera
 
 Yo no soy quién para dar consejos sobre liderar, pero sí puedo decir que liderar es dejar fluir la creatividad de las personas en pos de un objetivo determinado y sacar el máximo potencial de esto. Eso implica también entender qué tipo de metodologías utilizás, saber comunicar bien las cosas y saber crear valor en el proceso.
 
-Y esto no significa trabajar menos, sino saber enfocar en qué trabajar y saber delegarles a los agentes los diferentes procesos.
+Y esto no significa trabajar menos, sino saber enfocar en qué trabajar y saber delegarles los diferentes procesos a los agentes de inteligencia artificial.
 
 No estamos hablando solo de tiempo, porque crear valor implica iterar, y si la inteligencia artificial te da las herramientas para iterar más rápido, podés crear más valor. No menos.
 
