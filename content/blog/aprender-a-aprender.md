@@ -22,21 +22,25 @@ Esto es una locura, es una revolución, es algo que me vive sorprendiendo todos 
 
 En Tegu, con un presupuesto muy bajo, se pudo crear valor, aportarlo a un mercado determinado y llegar a 5.000 usuarios. Eso es en parte por la inteligencia artificial, porque te ayuda en toda la cadena de creación de valor. Después está la creatividad y la forma de trabajar de cada uno.
 
+El año pasado lo escribí [en X](https://x.com/mativallej_/status/1995564762101637316):
+
+![Mi tuit del 1 de diciembre de 2025: "Aprender a aprender es una habilidad esencial y fundamental para lo que viene", con 226,9 mil vistas](/images/blog/aprender-a-aprender/tweet-habilidad.png)
+
 ## Cómo aprendía antes
 
 Pasé por varias etapas. Arranqué aprendiendo Python, JavaScript, C#, un poco de Unity. Lo básico de todo. Ahí tomé la decisión de apostar por mi aprendizaje autodidacta (cursos, materiales, libros).
 
 De ahí surgió Obsidian y Zettelkasten. Pasé de notas gigantes a notas atómicas conectando conceptos, y de leer muchos libros a definir objetivos de lectura en base a lo que necesito.
 
-![Mi Kindle con la biblioteca abierta: Marco Aurelio, Kahneman, Dale Carnegie, Eloquent JavaScript y Head First Design Patterns](/images/blog/aprender-a-aprender/kindle.jpg)
+![Mi tuit con las notas de HTML escritas a mano, con el mate al lado: "No hay atajos. Hay hábitos."](/images/blog/aprender-a-aprender/tweet-notas.png)
 
 Muchas veces consumimos páginas como si fueran contenido infinito. Pero aprender no es consumir. Es "codificar". Spaced Repetition funciona solo si primero hubo buen encoding. Si el concepto entró superficialmente, repetirlo no lo salva.
 
 ## Mi sistema
 
-Llevo unos años iterando este proceso, y en febrero lo compartí en un [hilo de X](https://x.com/mativallej_/status/2024155708782948428) (tiene más de 500 guardados).
+Llevo unos años iterando este proceso, y en febrero lo compartí en un [hilo de X](https://x.com/mativallej_/status/2024155708782948428) (tiene más de 450 guardados).
 
-[![El primer tuit del hilo: "Llevo unos años iterando un proceso de aprender a aprender"](/images/blog/aprender-a-aprender/tweet-hilo.png)](https://x.com/mativallej_/status/2024155708782948428)
+![El primer tuit del hilo: "Llevo unos años iterando un proceso de aprender a aprender"](/images/blog/aprender-a-aprender/captura-hilo.png)
 
 Cómo lo hago práctico:
 
