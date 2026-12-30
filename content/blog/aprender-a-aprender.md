@@ -10,7 +10,7 @@ twitterUrl: "https://x.com/mativallej_/status/2024155708782948428"
 
 Me costó mucho entender un libro: *Escaping the Build Trap*, de Melissa Perri.
 
-Leerlo, lo leí. Pero yo venía de una forma de trabajar muy diferente, y una cosa es leer un concepto y otra es que te cambie la forma de pensar.
+Leerlo, lo leí. Pero yo venía de programar, y una cosa es leer un concepto y otra es que te cambie la forma de pensar.
 
 La idea es que hay organizaciones que viven de sacar features y otras que se guían por el valor que crea el producto. Las primeras miden cuánto entregaron. Las segundas, qué cambió para la persona que lo usa.
 
@@ -88,7 +88,7 @@ Leer es dialogar con las ideas, y hoy tengo con quién dialogar mientras leo. Pe
 
 Se habla mucho de que en Argentina cierran empresas, y muchas veces me pregunto qué hay detrás de cada una. Cada caso es distinto. Hay crisis, costos y condiciones que no dependen de quien la conduce, y no me toca a mí juzgar a nadie.
 
-Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces vimos al empleado como un recurso más, y no como algo valioso.
+Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces se ve al empleado como un recurso más, y no como algo valioso.
 
 Creo que con la IA eso se vuelve central. Si los agentes se encargan de lo repetitivo, lo que toma relevancia es la creatividad, el criterio, entender cómo piensa y cómo funciona la gente de acá. Y eso lo ponen las personas.
 
