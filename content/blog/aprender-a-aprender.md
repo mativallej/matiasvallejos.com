@@ -68,7 +68,7 @@ Del libro no me quedó un resumen. Me quedaron varias notas cortas, enlazadas en
 
 Una se llama "Outcomes vs Output". El output es lo que producís: lanzar una feature, publicar un informe. El outcome es el impacto que eso genera. Otra es sobre organizaciones product-led, y se apoya en una sola pregunta: ¿esto le resuelve un problema real a un usuario y hace avanzar el negocio?
 
-Escrito así parece obvio. A mí me terminó de caer con un golpe propio.
+Escrito así parece obvio. Hoy lo veo claro en un golpe propio.
 
 En un momento, en Tegu, la apuesta para crecer fue sumar categorías nuevas. Parecía avance, porque había más para mostrar. Lo único que logró fue repartir la misma demanda entre más casilleros vacíos.
 
