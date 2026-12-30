@@ -47,7 +47,7 @@ En febrero lo compartí en un [hilo de X](https://x.com/mativallej_/status/20241
 Llevo unos años iterándolo. Hoy es más o menos así:
 
 1. **Leo con un objetivo.** Elijo el libro por lo que necesito resolver.
-2. **Leo lento y pauso.** Si no entiendo algo, no sigo.
+2. **Leo lento y pauso.** Si no entiendo algo, pregunto.
 3. **Lo explico en voz alta.** Se lo cuento al voice mode de la IA, pregunto, repregunto.
 4. **Tomo notas a mano.** Es más lento, y esa fricción ayuda.
 5. **Armo analogías y diagramas propios,** en papel o en Excalidraw.
@@ -62,13 +62,19 @@ Todo eso está en un repositorio abierto en GitHub, [learn-to-learn](https://git
 
 ## Con el libro de Perri
 
-Del libro no me quedó un resumen. Me quedaron varias notas cortas, enlazadas entre sí.
+Del libro tengo varias notas cortas, enlazadas entre sí.
 
 ![El grafo de mis notas en Obsidian: cada punto es una nota y cada línea una conexión](/images/blog/aprender-a-aprender/grafo-obsidian.jpg)
 
 Una se llama "Outcomes vs Output". El output es lo que producís: lanzar una feature, publicar un informe. El outcome es el impacto que eso genera. Otra es sobre organizaciones product-led, y se apoya en una sola pregunta: ¿esto le resuelve un problema real a un usuario y hace avanzar el negocio?
 
-Escrito así parece obvio. Cuando venís de trabajar de otra forma, no lo es.
+En Tegu se lanzaron más de 100 experimentos, y esto cambió la forma de cómo uno estructura el pensamiento lógico de un producto. Lean Startup es la filosofía de mejora continua, es decir, un producto que va mejorando continuamente en el tiempo, no en base a lo que nosotros queremos o necesitamos, sino en base a lo que los usuarios nos dicen. Por eso se plantea un MVP y ahí se va iterando.
+
+Es una metodología muy aplicable para el mundo startup, pero también sirve para múltiples procesos, ya sea para la vida de uno, para un gimnasio, para lo que sea, ir iterando en el tiempo, con esos pequeños experimentos.
+
+Es decir, no sabés si te gusta programar, andá y programá. No sabés si te gusta crear, andá y creá. No sabés si te gusta dibujar, andá y dibujá. Metete a trabajar y te vas a dar cuenta muy rápido. Es el MVP de tu vida.
+
+Este tipo de filosofías, que vienen de Japón y vienen de Toyota, te sirven para estructurar no solo el producto, sino en general tu vida entera.
 
 Por eso, si no lo puedo explicar con mis palabras o aplicarlo a un problema real, para mí todavía no lo entendí.
 
@@ -87,8 +93,6 @@ Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas v
 Creo que con la IA eso se vuelve central. Si los agentes se encargan de lo repetitivo, lo que toma relevancia es la creatividad, el criterio, entender cómo piensa y cómo funciona la gente de acá. Y eso lo ponen las personas.
 
 Una empresa aprende si aprende su gente. Puede comprar todas las herramientas que quiera, pero si nadie tiene lugar para probar, equivocarse y volver a probar, va a hacer lo mismo de siempre, más rápido.
-
-Es lo del libro otra vez: mucho output.
 
 ## Qué cambia para el que lidera
 
