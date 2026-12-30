@@ -6,6 +6,12 @@ tags: ["ai", "leadership", "product", "books"]
 category: "life"
 featured: true
 twitterUrl: "https://x.com/mativallej_/status/2024155708782948428"
+cover:
+  src: "/images/blog/aprender-a-aprender/cover-1200x480.png"
+  width: 1200
+  height: 480
+  alt: "La curva del olvido: con cada repaso, el recuerdo cae más lento"
+  caption: "Cada repaso resetea la curva."
 ---
 
 Cuando escribí estas notas de HTML a mano, no sabía ni lo que era una línea de código.
