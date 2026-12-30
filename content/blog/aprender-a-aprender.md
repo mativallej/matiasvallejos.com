@@ -50,13 +50,23 @@ Cómo lo hago práctico:
 - Conecto conceptos con otros (Zettelkasten)
 - Una vez consolidado, paso las notas a mi PKM (Personal Knowledge Management)
 
-Obsidian también me permitió generar flashcards para repasar conocimiento todos los días. Si no estás recordando activamente, probablemente estás olvidando.
-
-![Una flashcard en Obsidian, con el grafo de notas de fondo](/images/blog/aprender-a-aprender/flashcards-obsidian.jpg)
-
 Todo esto está en un repo abierto en GitHub, [learn-to-learn](https://github.com/mativallej/learn-to-learn), con mis notas. Este es el flujo:
 
 ![El flujo en seis pasos: definir la pregunta, consumir con intención, codificar, generar flashcards, repasar y hacer una retro que abre un nuevo ciclo](/images/blog/aprender-a-aprender/flujo.png)
+
+## La curva del olvido
+
+El año pasado conocí un concepto que me cambió la forma de aprender: [spaced repetition](https://x.com/mativallej_/status/1995573722720403870). Por qué mierda no lo aprendí antes? No sé. Esto debería enseñarse en todas las escuelas.
+
+La curva del olvido es brutal: olvidamos cerca del 70% de lo que aprendemos en 24hs. Por qué? Porque el cerebro borra lo que no necesita para ahorrar energía.
+
+![La curva del olvido: sin repaso el recuerdo cae rápido; con cada repaso vuelve a subir y cae más lento](/images/blog/aprender-a-aprender/curva-del-olvido.svg)
+
+Ebbinghaus demostró que cada repaso resetea la curva. Por eso el active recall y los repasos espaciados son clave para retener a largo plazo.
+
+Obsidian también me permitió generar flashcards para repasar conocimiento todos los días. Si no estás recordando activamente, probablemente estás olvidando.
+
+![Una flashcard en Obsidian, con el grafo de notas de fondo](/images/blog/aprender-a-aprender/flashcards-obsidian.jpg)
 
 ## Con el libro de Perri
 
