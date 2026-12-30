@@ -98,15 +98,11 @@ Una empresa aprende si aprende su gente.
 
 ## Qué cambia para el que lidera
 
-Me parece que hay que liderar desde un lugar mucho más humano. Eso no significa trabajar menos. Significa saber en qué enfocarse y qué delegarle a los agentes.
+Creo que liderar es una palabra que no me compete, porque no me considero un gran líder. Pero sí puedo decir que liderar es dejar fluir la creatividad de las personas en pos de un objetivo determinado y sacar el máximo potencial de esto. Eso implica también entender qué tipo de metodologías utilizás, saber comunicar bien las cosas y saber crear valor en el proceso.
 
-Un ejemplo de lo mío es programar. Hoy podés delegar gran parte de la escritura del código y usar ese tiempo para planear: qué construir, para quién y por qué.
+Y esto no significa trabajar menos, sino saber enfocar en qué trabajar y saber delegarles a los agentes los diferentes procesos.
 
-Ahí la pregunta de un lunes a la mañana es otra. En vez de "¿qué entregaste?", "¿qué aprendiste, y qué te está trabando?".
-
-Y no hablo solo de ahorrar tiempo. Crear valor implica iterar, porque un producto se construye en el tiempo. Si un equipo puede iterar más rápido, puede aprender más rápido, y ahí crea más valor.
-
-No soy quién para dar consejos sobre esto. Yo también lo estoy aprendiendo.
+No estamos hablando solo de tiempo, porque crear valor implica iterar, y si la inteligencia artificial te da las herramientas para iterar más rápido, podés crear más valor. No menos.
 
 ## Lo que me queda
 
