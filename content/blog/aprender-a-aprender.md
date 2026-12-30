@@ -90,7 +90,7 @@ Se habla mucho de que en Argentina cierran empresas, y muchas veces me pregunto 
 
 Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces se ve al empleado como un recurso más, y no como algo valioso.
 
-Por ejemplo, una metáfora con el fútbol: podés tomar a un jugador como parte reemplazable de un equipo, o como una pieza fundamental dentro del equipo. Obviamente que todos somos un recurso para determinadas circunstancias, pero cambia el enfoque. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos, es decir, cuántos goles hago dentro del equipo. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al club, al equipo, a la organización.
+Podés tomar a una persona como parte reemplazable de un equipo, o como una pieza fundamental dentro del equipo. Obviamente que todos somos un recurso para determinadas circunstancias, pero cambia el enfoque. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al equipo, a la organización.
 
 Creo que con la IA eso se vuelve central. Si los agentes se encargan de lo repetitivo, lo que toma relevancia es la creatividad, el criterio, entender cómo piensa y cómo funciona la gente de acá. Y eso lo ponen las personas.
 
