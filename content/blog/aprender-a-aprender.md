@@ -1,6 +1,6 @@
 ---
 title: "Aprender a aprender"
-description: "La IA avanza tan rápido que lo que queda es la capacidad de aprender. El sistema con el que aprendo yo, y qué les pide eso a las empresas y a los que lideran."
+description: "El sistema con el que aprendo, la curva del olvido, y qué tiene que ver todo esto con las empresas y con liderar."
 date: "2026-12-30"
 tags: ["ai", "leadership", "product", "books"]
 category: "life"
@@ -8,13 +8,11 @@ featured: true
 twitterUrl: "https://x.com/mativallej_/status/2024155708782948428"
 ---
 
-Uno de los principales conceptos que me costó entender es el de *Escaping the Build Trap* (el libro de Melissa Perri).
+Cuando escribí estas notas de HTML a mano, no sabía ni lo que era una línea de código.
 
-Es decir, hay dos tipos de organizaciones. Podemos construir una organización product-led, o podemos construir una organización basada en features. Esto es fundamental a la hora de entender qué somos y cómo creamos valor en el proceso. Y es fundamental ahora, para entender el tipo de organizaciones que se vienen.
+![Mi tuit con las notas de HTML escritas a mano, con el mate al lado: "No hay atajos. Hay hábitos."](/images/blog/aprender-a-aprender/tweet-notas.png)
 
-Creo que la parte de producto tiene eso de creatividad, de marca, de crecimiento, de entendimiento del humano, del usuario final, de la experiencia. Y no digo que todo se va a mover hacia el lado del producto, pero sí hacia la mentalidad y la filosofía de producto.
-
-Eso me costó entenderlo, porque yo venía de programar.
+Hoy creo que aprender a aprender es lo fundamental y lo central. Y desde ahí, construir un camino, incierto probablemente en un futuro, pero muy cierto en el presente.
 
 ## Por qué ahora
 
@@ -31,8 +29,6 @@ El año pasado lo escribí [en X](https://x.com/mativallej_/status/1995564762101
 Pasé por varias etapas. Arranqué aprendiendo Python, JavaScript, C#, un poco de Unity. Lo básico de todo. Ahí tomé la decisión de apostar por mi aprendizaje autodidacta (cursos, materiales, libros).
 
 De ahí surgió Obsidian y Zettelkasten. Pasé de notas gigantes a notas atómicas conectando conceptos, y de leer muchos libros a definir objetivos de lectura en base a lo que necesito.
-
-![Mi tuit con las notas de HTML escritas a mano, con el mate al lado: "No hay atajos. Hay hábitos."](/images/blog/aprender-a-aprender/tweet-notas.png)
 
 Muchas veces consumimos páginas como si fueran contenido infinito. Pero aprender no es consumir. Es "codificar". Spaced Repetition funciona solo si primero hubo buen encoding. Si el concepto entró superficialmente, repetirlo no lo salva.
 
@@ -72,7 +68,15 @@ Obsidian también me permitió generar flashcards para repasar conocimiento todo
 
 ![Una flashcard en Obsidian, con el grafo de notas de fondo](/images/blog/aprender-a-aprender/flashcards-obsidian.jpg)
 
-## Con el libro de Perri
+## Un concepto que me costó entender
+
+Uno de los principales conceptos que me costó entender es el de *Escaping the Build Trap* (el libro de Melissa Perri).
+
+Es decir, hay dos tipos de organizaciones. Podemos construir una organización product-led, o podemos construir una organización basada en features. Esto es fundamental a la hora de entender qué somos y cómo creamos valor en el proceso. Y es fundamental ahora, para entender el tipo de organizaciones que se vienen.
+
+Creo que la parte de producto tiene eso de creatividad, de marca, de crecimiento, de entendimiento del humano, del usuario final, de la experiencia. Y no digo que todo se va a mover hacia el lado del producto, pero sí hacia la mentalidad y la filosofía de producto.
+
+Eso me costó entenderlo, porque yo venía de programar.
 
 Del libro tengo varias notas cortas, enlazadas entre sí. Una se llama "Outcomes vs Output" (el output es lo que producís, por ejemplo una feature, y el outcome es el impacto que eso genera).
 
@@ -96,17 +100,17 @@ Leo, si no entiendo algo, pregunto. Reflexiono, conecto conceptos, hago analogí
 
 ## Las empresas también tienen que aprender
 
-Se habla mucho de que cierran empresas en Argentina, y muchas veces me pongo a pensar por qué cierran. Cada caso es distinto (hay crisis, costos y condiciones que no dependen de quien la conduce), y no me toca a mí juzgar a nadie.
+Se habla mucho de que cierran empresas en Argentina, y muchas veces me pongo a pensar por qué cierran. Cada caso es distinto (hay crisis, hay costos, hay de todo) y no me toca a mí juzgar a nadie.
 
 Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces se ve al empleado como un recurso más, y no como algo valioso.
 
-Podés tomar a una persona como parte reemplazable de un equipo, o como una pieza fundamental dentro del equipo. Obviamente que todos somos un recurso para determinadas circunstancias, pero cambia el enfoque. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al equipo, a la organización.
+Obviamente que todos somos un recurso para determinadas circunstancias, pero cambia el enfoque. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al equipo, a la organización.
 
 Entonces, si la creatividad toma relevancia, lo que toma relevancia en este caso es un poco el capital humano. Porque no es lo mismo analizar un mercado con un background de Argentina, entendiendo bien cómo piensa y funciona la gente, que analizarlo con el background de una inteligencia artificial.
 
 ## Qué cambia para el que lidera
 
-Creo que liderar es una palabra que no me compete, porque no me considero un gran líder. Pero sí puedo decir que liderar es dejar fluir la creatividad de las personas en pos de un objetivo determinado y sacar el máximo potencial de esto. Eso implica también entender qué tipo de metodologías utilizás, saber comunicar bien las cosas y saber crear valor en el proceso.
+Yo no soy quién para dar consejos sobre liderar, pero sí puedo decir que liderar es dejar fluir la creatividad de las personas en pos de un objetivo determinado y sacar el máximo potencial de esto. Eso implica también entender qué tipo de metodologías utilizás, saber comunicar bien las cosas y saber crear valor en el proceso.
 
 Y esto no significa trabajar menos, sino saber enfocar en qué trabajar y saber delegarles a los agentes los diferentes procesos.
 
@@ -116,7 +120,7 @@ No estamos hablando solo de tiempo, porque crear valor implica iterar, y si la i
 
 Soy optimista. La verdad, no tengo conocimiento técnico para afirmar nada de lo que va a pasar en un futuro, pero sí puedo dar mi perspectiva. Si crear valor es mucho más barato, consecuentemente hay muchas cosas que van a empezar a mejorar, y ya están mejorando.
 
-Y aquellas empresas o personas que sobrevivan a esto van a ser las que tengan mayor capacidad de aprendizaje. Aprender a aprender es lo fundamental, y esa habilidad es innegociable.
+Y aquellas empresas o personas que sobrevivan a esto van a ser las que tengan mayor capacidad de aprendizaje. Esa habilidad es innegociable.
 
 No hay una clave, ni mucho menos. Son sistemas. Así como este, hay muchos otros que te pueden servir. Encontrá el tuyo e iteralo en el tiempo.
 
