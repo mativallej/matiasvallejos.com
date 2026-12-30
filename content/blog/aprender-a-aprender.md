@@ -1,8 +1,8 @@
 ---
 title: "Aprender a aprender"
-description: "La IA avanza tan rápido que lo que digo hoy mañana puede quedar obsoleto. El sistema de 7 pasos con el que aprendo, aplicado al libro que más me costó entender."
+description: "La IA avanza tan rápido que lo que queda es la capacidad de aprender. El sistema con el que aprendo yo, y qué les pide eso a las empresas y a los que lideran."
 date: "2026-12-30"
-tags: ["ai", "product", "books", "habits"]
+tags: ["ai", "leadership", "product", "books"]
 category: "life"
 featured: true
 twitterUrl: "https://x.com/mativallej_/status/2024155708782948428"
@@ -14,7 +14,9 @@ Leerlo, lo leí. Pero yo venía de una forma de trabajar muy diferente, y una co
 
 La idea es que hay organizaciones que viven de sacar features y otras que se guían por el valor que crea el producto. Las primeras miden cuánto entregaron. Las segundas, qué cambió para la persona que lo usa.
 
-Hoy creo que entender eso es fundamental, por lo que se viene.
+Hoy creo que entender eso es fundamental, por lo que se viene. Les cambia el trabajo a las personas, y también a las empresas y a los que las lideran.
+
+Este post es sobre las dos cosas: cómo aprendo yo, y qué pasa cuando la que tiene que aprender es una empresa.
 
 ## Por qué ahora
 
@@ -80,9 +82,33 @@ Hay algo que me parece muy loco de todo esto. La misma tecnología que me obliga
 
 Leer es dialogar con las ideas, y hoy tengo con quién dialogar mientras leo. Pero la IA me sirve para eso, para que me pregunte y para repreguntarle. Si le pido el resumen y sigo de largo, vuelvo a consumir.
 
+## Las empresas también tienen que aprender
+
+Se habla mucho de que en Argentina cierran empresas, y muchas veces me pregunto qué hay detrás de cada una. Cada caso es distinto. Hay crisis, costos y condiciones que no dependen de quien la conduce, y no me toca a mí juzgar a nadie.
+
+Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces vimos al empleado como un recurso más, y no como algo valioso.
+
+Creo que con la IA eso se vuelve central. Si los agentes se encargan de lo repetitivo, lo que toma relevancia es la creatividad, el criterio, entender cómo piensa y cómo funciona la gente de acá. Y eso lo ponen las personas.
+
+Una empresa aprende si aprende su gente. Puede comprar todas las herramientas que quiera, pero si nadie tiene lugar para probar, equivocarse y volver a probar, va a hacer lo mismo de siempre, más rápido.
+
+Es lo del libro otra vez: mucho output.
+
+## Qué cambia para el que lidera
+
+Me parece que hay que liderar desde un lugar mucho más humano. Eso no significa trabajar menos. Significa saber en qué enfocarse y qué delegarle a los agentes.
+
+Un ejemplo de lo mío es programar. Hoy podés delegar gran parte de la escritura del código y usar ese tiempo para planear: qué construir, para quién y por qué.
+
+Ahí la pregunta de un lunes a la mañana es otra. En vez de "¿qué entregaste?", "¿qué aprendiste, y qué te está trabando?".
+
+Y no hablo solo de ahorrar tiempo. Crear valor implica iterar, porque un producto se construye en el tiempo. Si un equipo puede iterar más rápido, puede aprender más rápido, y ahí crea más valor.
+
+No soy quién para dar consejos sobre esto. Yo también lo estoy aprendiendo.
+
 ## Lo que me queda
 
-Si estás pensando en meterte en tecnología, no sé si la IA te va a reemplazar. Creo que las personas y las empresas que mejor se adapten van a ser las que tengan más capacidad de aprender.
+No sé a quién va a reemplazar la IA. Soy optimista, porque si crear valor es más barato, creo que muchas cosas pueden mejorar. Y creo que las personas y las empresas que mejor se adapten van a ser las que tengan más capacidad de aprender.
 
 No hay una clave, ni mucho menos. Son sistemas, y este es el mío. Encontrá el tuyo e iteralo.
 
