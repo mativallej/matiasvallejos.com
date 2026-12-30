@@ -8,65 +8,61 @@ featured: true
 twitterUrl: "https://x.com/mativallej_/status/2024155708782948428"
 ---
 
-Me costó mucho entender un libro: *Escaping the Build Trap*, de Melissa Perri.
+Uno de los principales conceptos que me costó entender es el de *Escaping the Build Trap* (el libro de Melissa Perri).
 
-Leerlo, lo leí. Pero yo venía de programar, y una cosa es leer un concepto y otra es que te cambie la forma de pensar.
+Es decir, hay dos tipos de organizaciones. Podemos construir una organización product-led, o podemos construir una organización basada en features. Esto es fundamental a la hora de entender qué somos y cómo creamos valor en el proceso. Y es fundamental ahora, para entender el tipo de organizaciones que se vienen.
 
-La idea es que hay organizaciones que viven de sacar features y otras que se guían por el valor que crea el producto. Las primeras miden cuánto entregaron. Las segundas, qué cambió para la persona que lo usa.
+Creo que la parte de producto tiene eso de creatividad, de marca, de crecimiento, de entendimiento del humano, del usuario final, de la experiencia. Y no digo que todo se va a mover hacia el lado del producto, pero sí hacia la mentalidad y la filosofía de producto.
 
-Hoy creo que entender eso es fundamental, por lo que se viene. Les cambia el trabajo a las personas, y también a las empresas y a los que las lideran.
-
-Este post es sobre las dos cosas: cómo aprendo yo, y qué pasa cuando la que tiene que aprender es una empresa.
+Eso me costó entenderlo, porque yo venía de programar.
 
 ## Por qué ahora
 
-La inteligencia artificial avanza tan rápido que lo que digo hoy mañana puede quedar obsoleto. No sé qué va a pasar. Nadie sabe.
+Esto es una locura, es una revolución, es algo que me vive sorprendiendo todos los días. Avanza muy rápido, y lo que digo en este post mañana queda obsoleto. No hubo nunca un tiempo tan dinámico.
 
-Sí veo lo que ya cambió. Tegu llegó a 5.000 usuarios con un presupuesto muy bajo, algo impensado hace unos años, y en parte fue por la IA.
-
-Cuando escribir el código es cada vez más barato, la pregunta pasa a ser qué vale la pena construir. Ahí entran la creatividad, la marca, la experiencia, entender al usuario final. No digo que todo se vaya a mover hacia el lado del producto, pero sí hacia esa mentalidad.
-
-Yo eso no lo sabía. Lo tuve que aprender. Y para eso primero tuve que aprender a aprender.
+En Tegu, con un presupuesto muy bajo, se pudo crear valor, aportarlo a un mercado determinado y llegar a 5.000 usuarios. Eso es en parte por la inteligencia artificial, porque te ayuda en toda la cadena de creación de valor. Después está la creatividad y la forma de trabajar de cada uno.
 
 ## Cómo aprendía antes
 
-Arranqué con Python, JavaScript, C#, un poco de Unity. Lo básico de todo.
+Pasé por varias etapas. Arranqué aprendiendo Python, JavaScript, C#, un poco de Unity. Lo básico de todo. Ahí tomé la decisión de apostar por mi aprendizaje autodidacta (cursos, materiales, libros).
 
-Leía muchos libros y tomaba notas gigantes. Muchas veces consumimos páginas como si fueran contenido infinito, y yo hacía eso.
+De ahí surgió Obsidian y Zettelkasten. Pasé de notas gigantes a notas atómicas conectando conceptos, y de leer muchos libros a definir objetivos de lectura en base a lo que necesito.
 
 ![Mi Kindle con la biblioteca abierta: Marco Aurelio, Kahneman, Dale Carnegie, Eloquent JavaScript y Head First Design Patterns](/images/blog/aprender-a-aprender/kindle.jpg)
 
-Pero aprender no es consumir. Es codificar: que la idea entre bien la primera vez, conectada con algo que ya sabés. Después podés repasar todo lo que quieras, pero si el concepto entró superficialmente, repetirlo no lo salva.
+Muchas veces consumimos páginas como si fueran contenido infinito. Pero aprender no es consumir. Es "codificar". Spaced Repetition funciona solo si primero hubo buen encoding. Si el concepto entró superficialmente, repetirlo no lo salva.
 
 ## Mi sistema
 
-En febrero lo compartí en un [hilo de X](https://x.com/mativallej_/status/2024155708782948428), y mucha gente se lo guardó.
+Llevo unos años iterando este proceso, y en febrero lo compartí en un [hilo de X](https://x.com/mativallej_/status/2024155708782948428) (tiene más de 500 guardados).
 
 [![El primer tuit del hilo: "Llevo unos años iterando un proceso de aprender a aprender"](/images/blog/aprender-a-aprender/tweet-hilo.png)](https://x.com/mativallej_/status/2024155708782948428)
 
-Llevo unos años iterándolo. Hoy es más o menos así:
+Cómo lo hago práctico:
 
-1. **Leo con un objetivo.** Elijo el libro por lo que necesito resolver.
-2. **Leo lento y pauso.** Si no entiendo algo, pregunto.
-3. **Lo explico en voz alta.** Se lo cuento al voice mode de la IA, pregunto, repregunto.
-4. **Tomo notas a mano.** Es más lento, y esa fricción ayuda.
-5. **Armo analogías y diagramas propios,** en papel o en Excalidraw.
-6. **Lo paso a notas atómicas.** Una idea por nota, conectada con otras.
-7. **Repaso con flashcards.** Si no lo estoy recordando activamente, probablemente me lo estoy olvidando.
+- Leo más lento
+- Pauso
+- Le explico la idea al voice mode
+- Conecto con proyectos reales
+- Tomo notas a mano
+- Creo analogías propias
+- Genero diagramas, con Excalidraw o en papel
+- Conecto conceptos con otros (Zettelkasten)
+- Una vez consolidado, paso las notas a mi PKM (Personal Knowledge Management)
+
+Obsidian también me permitió generar flashcards para repasar conocimiento todos los días. Si no estás recordando activamente, probablemente estás olvidando.
 
 ![Una flashcard en Obsidian, con el grafo de notas de fondo](/images/blog/aprender-a-aprender/flashcards-obsidian.jpg)
 
-Todo eso está en un repositorio abierto en GitHub, [learn-to-learn](https://github.com/mativallej/learn-to-learn), con mis notas sobre cada parte. Este es el flujo completo:
+Todo esto está en un repo abierto en GitHub, [learn-to-learn](https://github.com/mativallej/learn-to-learn), con mis notas. Este es el flujo:
 
 ![El flujo en seis pasos: definir la pregunta, consumir con intención, codificar, generar flashcards, repasar y hacer una retro que abre un nuevo ciclo](/images/blog/aprender-a-aprender/flujo.png)
 
 ## Con el libro de Perri
 
-Del libro tengo varias notas cortas, enlazadas entre sí.
+Del libro tengo varias notas cortas, enlazadas entre sí. Una se llama "Outcomes vs Output" (el output es lo que producís, por ejemplo una feature, y el outcome es el impacto que eso genera).
 
 ![El grafo de mis notas en Obsidian: cada punto es una nota y cada línea una conexión](/images/blog/aprender-a-aprender/grafo-obsidian.jpg)
-
-Una se llama "Outcomes vs Output". El output es lo que producís: lanzar una feature, publicar un informe. El outcome es el impacto que eso genera. Otra es sobre organizaciones product-led, y se apoya en una sola pregunta: ¿esto le resuelve un problema real a un usuario y hace avanzar el negocio?
 
 En Tegu se lanzaron más de 100 experimentos, y esto cambió la forma de cómo uno estructura el pensamiento lógico de un producto. Lean Startup es la filosofía de mejora continua, es decir, un producto que va mejorando continuamente en el tiempo, no en base a lo que nosotros queremos o necesitamos, sino en base a lo que los usuarios nos dicen. Por eso se plantea un MVP y ahí se va iterando.
 
@@ -76,25 +72,23 @@ Es decir, no sabés si te gusta programar, andá y programá. No sabés si te gu
 
 Este tipo de filosofías, que vienen de Japón y vienen de Toyota, te sirven para estructurar no solo el producto, sino en general tu vida entera.
 
-Por eso, si no lo puedo explicar con mis palabras o aplicarlo a un problema real, para mí todavía no lo entendí.
+Si no puedo explicarlo con mis palabras, o aplicarlo, no lo entendí.
 
 ## Pensar con la IA al lado
 
-Hay algo que me parece muy loco de todo esto. La misma tecnología que me obliga a aprender más rápido es la que me ayuda a hacerlo.
+Tener el voice mode, o la posibilidad de ir preguntando, repreguntando, reflexionando, me cambió la forma o el flujo en el que aprendo.
 
-Leer es dialogar con las ideas, y hoy tengo con quién dialogar mientras leo. Pero la IA me sirve para eso, para que me pregunte y para repreguntarle. Si le pido el resumen y sigo de largo, vuelvo a consumir.
+Leo, si no entiendo algo, pregunto. Reflexiono, conecto conceptos, hago analogías. Eso es pensar activamente. Y hoy, tener una AI para dialogar mientras leés es una ventaja.
 
 ## Las empresas también tienen que aprender
 
-Se habla mucho de que en Argentina cierran empresas, y muchas veces me pregunto qué hay detrás de cada una. Cada caso es distinto. Hay crisis, costos y condiciones que no dependen de quien la conduce, y no me toca a mí juzgar a nadie.
+Se habla mucho de que cierran empresas en Argentina, y muchas veces me pongo a pensar por qué cierran. Cada caso es distinto (hay crisis, costos y condiciones que no dependen de quien la conduce), y no me toca a mí juzgar a nadie.
 
 Pero hay una parte que sí depende de nosotros, y es el capital humano. Muchas veces se ve al empleado como un recurso más, y no como algo valioso.
 
 Podés tomar a una persona como parte reemplazable de un equipo, o como una pieza fundamental dentro del equipo. Obviamente que todos somos un recurso para determinadas circunstancias, pero cambia el enfoque. Uno está enfocado en el proceso, en formar parte y cumplir en base a objetivos. Y el otro está enfocado en el valor que uno puede aportar, es decir, cuánto valor le aporto al equipo, a la organización.
 
-Creo que con la IA eso se vuelve central. Si los agentes se encargan de lo repetitivo, lo que toma relevancia es la creatividad, el criterio, entender cómo piensa y cómo funciona la gente de acá. Y eso lo ponen las personas.
-
-Una empresa aprende si aprende su gente.
+Entonces, si la creatividad toma relevancia, lo que toma relevancia en este caso es un poco el capital humano. Porque no es lo mismo analizar un mercado con un background de Argentina, entendiendo bien cómo piensa y funciona la gente, que analizarlo con el background de una inteligencia artificial.
 
 ## Qué cambia para el que lidera
 
@@ -106,9 +100,11 @@ No estamos hablando solo de tiempo, porque crear valor implica iterar, y si la i
 
 ## Lo que me queda
 
-No sé a quién va a reemplazar la IA. Soy optimista, porque si crear valor es más barato, creo que muchas cosas pueden mejorar. Y creo que las personas y las empresas que mejor se adapten van a ser las que tengan más capacidad de aprender.
+Soy optimista. La verdad, no tengo conocimiento técnico para afirmar nada de lo que va a pasar en un futuro, pero sí puedo dar mi perspectiva. Si crear valor es mucho más barato, consecuentemente hay muchas cosas que van a empezar a mejorar, y ya están mejorando.
 
-No hay una clave, ni mucho menos. Son sistemas, y este es el mío. Encontrá el tuyo e iteralo.
+Y aquellas empresas o personas que sobrevivan a esto van a ser las que tengan mayor capacidad de aprendizaje. Aprender a aprender es lo fundamental, y esa habilidad es innegociable.
+
+No hay una clave, ni mucho menos. Son sistemas. Así como este, hay muchos otros que te pueden servir. Encontrá el tuyo e iteralo en el tiempo.
 
 No me crean nada. Vayan y busquen sus propias conclusiones. Pero actúen. Siempre actúen.
 
