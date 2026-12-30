@@ -12,6 +12,8 @@ Cuando escribí estas notas de HTML a mano, no sabía ni lo que era una línea d
 
 ![Mi tuit con las notas de HTML escritas a mano, con el mate al lado: "No hay atajos. Hay hábitos."](/images/blog/aprender-a-aprender/tweet-notas.png)
 
+*7 de febrero de 2026, [@mativallej_ en X](https://x.com/mativallej_)*
+
 Hoy creo que aprender a aprender es lo fundamental y lo central. Y desde ahí, construir un camino, incierto probablemente en un futuro, pero muy cierto en el presente.
 
 ## Por qué ahora
@@ -23,6 +25,8 @@ En Tegu, con un presupuesto muy bajo, se pudo crear valor, aportarlo a un mercad
 El año pasado escribí esto [en X](https://x.com/mativallej_/status/1995564762101637316):
 
 ![Mi tuit del 1 de diciembre de 2025: "Aprender a aprender es una habilidad esencial y fundamental para lo que viene", con 226,9 mil vistas](/images/blog/aprender-a-aprender/tweet-habilidad.png)
+
+*1 de diciembre de 2025, [ver el tuit](https://x.com/mativallej_/status/1995564762101637316)*
 
 ## Cómo aprendía antes
 
@@ -37,6 +41,8 @@ Muchas veces consumimos páginas como si fueran contenido infinito. Pero aprende
 Llevo unos años iterando este proceso, y en febrero lo compartí en un [hilo de X](https://x.com/mativallej_/status/2024155708782948428) (tiene más de 450 guardados).
 
 ![El primer tuit del hilo: "Llevo unos años iterando un proceso de aprender a aprender"](/images/blog/aprender-a-aprender/captura-hilo.png)
+
+*18 de febrero de 2026, [ver el hilo completo](https://x.com/mativallej_/status/2024155708782948428)*
 
 Cómo lo hago práctico:
 
@@ -54,6 +60,8 @@ Todo esto está en un repo abierto en GitHub, [learn-to-learn](https://github.co
 
 ![El flujo en seis pasos: definir la pregunta, consumir con intención, codificar, generar flashcards, repasar y hacer una retro que abre un nuevo ciclo](/images/blog/aprender-a-aprender/flujo.png)
 
+*El flujo completo, en [learn-to-learn](https://github.com/mativallej/learn-to-learn)*
+
 ## La curva del olvido
 
 El año pasado conocí un concepto que me cambió la forma de aprender: [spaced repetition](https://x.com/mativallej_/status/1995573722720403870). Por qué mierda no lo aprendí antes? No sé. Esto debería enseñarse en todas las escuelas.
@@ -62,11 +70,15 @@ La curva del olvido es brutal: olvidamos cerca del 70% de lo que aprendemos en 2
 
 ![La curva del olvido: sin repaso el recuerdo cae rápido; con cada repaso vuelve a subir y cae más lento](/images/blog/aprender-a-aprender/curva-del-olvido.svg)
 
+*La curva del olvido. Lo conté en [este tuit](https://x.com/mativallej_/status/1995573722720403870)*
+
 Ebbinghaus demostró que cada repaso resetea la curva. Por eso el active recall y los repasos espaciados son clave para retener a largo plazo.
 
 Obsidian también me permitió generar flashcards para repasar conocimiento todos los días. Si no estás recordando activamente, probablemente estás olvidando.
 
 ![Una flashcard en Obsidian, con el grafo de notas de fondo](/images/blog/aprender-a-aprender/flashcards-obsidian.jpg)
+
+*Mis flashcards en Obsidian. Cómo las uso, en [learn-to-learn](https://github.com/mativallej/learn-to-learn/blob/main/docs/Flashcards.md)*
 
 ## Un concepto que me costó entender
 
@@ -81,6 +93,8 @@ Eso me costó entenderlo, porque yo venía de programar.
 Del libro tengo varias notas cortas, enlazadas entre sí. Una se llama "Outcomes vs Output" (el output es lo que producís, por ejemplo una feature, y el outcome es el impacto que eso genera).
 
 ![El grafo de mis notas en Obsidian: cada punto es una nota y cada línea una conexión](/images/blog/aprender-a-aprender/grafo-obsidian.jpg)
+
+*El grafo de mis notas en Obsidian. Cómo funciona, en [learn-to-learn](https://github.com/mativallej/learn-to-learn/blob/main/docs/Que%20es%20Zettelkasten.md)*
 
 Por ejemplo, en Tegu se lanzaron más de 100 experimentos, y esto cambió la forma de cómo uno estructura el pensamiento lógico de un producto. Lean Startup es la filosofía de mejora continua, es decir, un producto que va mejorando continuamente en el tiempo, no en base a lo que nosotros queremos o necesitamos, sino en base a lo que los usuarios nos dicen. Por eso se plantea un MVP y ahí se va iterando.
 
