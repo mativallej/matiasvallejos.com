@@ -71,6 +71,21 @@ function traceLines(root: HTMLElement) {
   for (const [el, mark] of marks) el.setAttribute("data-line", mark)
 }
 
+// La hoja en la que quedó el libro, para volver a ella. Va en la entrada del historial, que
+// es la que recuperan el atrás y recargar, y acá para cuando se vuelve con el "MV".
+const PLACE = "mvSheet"
+let lastPlace: string | undefined
+
+function keepPlace(id: string) {
+  lastPlace = id
+  if (window.history.state?.[PLACE] === id) return
+  // Si ya no se está en la hoja del `#`, se saca: al volver, el navegador salta solo a él.
+  const anchor = window.location.hash.slice(1)
+  const at = anchor && (document.getElementById(anchor)?.closest<HTMLElement>(".bk-page")?.dataset.page ?? anchor)
+  // El router le suma lo suyo al estado, y con la URL se entera del cambio.
+  window.history.replaceState({ [PLACE]: id }, "", anchor && at !== id ? window.location.pathname + window.location.search : undefined)
+}
+
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
 
 /** Un punto del lienzo agarrado con los dedos: qué hoja es y en qué parte de ella. */
@@ -499,12 +514,27 @@ export function Book({ pages }: { pages: BookPage[] }) {
     [scrollToPage],
   )
 
+  /** Primero manda la entrada del historial: su `#` puede ser de por dónde se entró y no de
+   *  dónde se estaba. Una recién abierta no trae hoja, y ahí vale el `#`. */
+  const openHere = useCallback(
+    (smooth: boolean) => {
+      const back = window.history.state?.[PLACE]
+      return (back && openHash(`#${back}`, smooth)) || openHash(window.location.hash, smooth)
+    },
+    [openHash],
+  )
+
+  // Al volver se abre donde se había dejado, antes de pintar.
+  useIsoLayoutEffect(() => {
+    if (!openHere(false) && lastPlace) openHash(`#${lastPlace}`, false)
+  }, [openHere, openHash])
+
   useEffect(() => {
-    openHash(window.location.hash, false)
-    const onHash = () => openHash(window.location.hash)
+    // Volver también dispara `hashchange`, con el libro ya abierto en su hoja.
+    const onHash = () => openHere(true)
     window.addEventListener("hashchange", onHash)
     return () => window.removeEventListener("hashchange", onHash)
-  }, [openHash])
+  }, [openHere])
 
   useEffect(() => {
     const el = scrollRef.current
@@ -512,13 +542,17 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
     let idle = 0
     const onScroll = () => {
+      // Al irse puede quedar un scroll en camino, con el libro ya desmontado.
+      if (!stripRef.current) return
       placeBall()
       // La que está al medio: agrandada, una hoja es más ancha que la pantalla.
-      const page = Math.max(0, Math.min(last, Math.floor((el.scrollLeft + el.clientWidth / 2 - stripRef.current!.offsetLeft - sheets()[0].offsetLeft) / pitch())))
+      const page = Math.max(0, Math.min(last, Math.floor((el.scrollLeft + el.clientWidth / 2 - stripRef.current.offsetLeft - sheets()[0].offsetLeft) / pitch())))
       setIndex(page)
       window.clearTimeout(idle)
       idle = window.setTimeout(() => {
-        if (!spring.current.frame && !coast.current) target.current = page
+        if (spring.current.frame || coast.current) return
+        target.current = page
+        keepPlace(pages[page].id)
       }, 140)
     }
 
@@ -666,7 +700,7 @@ export function Book({ pages }: { pages: BookPage[] }) {
       el.removeEventListener("scroll", onScroll)
       el.removeEventListener("wheel", onWheel)
     }
-  }, [last, glide, fling, halt, grab, hold, drop, placeBall])
+  }, [last, pages, glide, fling, halt, grab, hold, drop, placeBall])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
