@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
 import { PlanTabs } from "@/components/plan-tabs"
+import { Messages } from "@/components/messages"
 import { JsonLd } from "@/components/json-ld"
 import { plan } from "@/data/plan"
 import { formatUpdatedAt, planFreshness } from "@/lib/plan"
@@ -59,15 +60,17 @@ export default async function PlanPage({
       </h1>
 
       <div className="mx-auto max-w-[760px] px-3 pb-40 pt-8 md:pt-[14vh]">
-        <PlanTabs
-          updated={[
-            t("updated", { date: formatUpdatedAt(plan.updatedAt, locale) }),
-            freshness.level !== "fresh" ? t("staleAgo", { months: freshness.months }) : "",
-          ]
-            .filter(Boolean)
-            .join(" · ")}
-          warning={freshness.level === "outdated" ? t("outdatedWarning") : undefined}
-        />
+        <Messages also={["Plan"]}>
+          <PlanTabs
+            updated={[
+              t("updated", { date: formatUpdatedAt(plan.updatedAt, locale) }),
+              freshness.level !== "fresh" ? t("staleAgo", { months: freshness.months }) : "",
+            ]
+              .filter(Boolean)
+              .join(" · ")}
+            warning={freshness.level === "outdated" ? t("outdatedWarning") : undefined}
+          />
+        </Messages>
       </div>
     </main>
   )

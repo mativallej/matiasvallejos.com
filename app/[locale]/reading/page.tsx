@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { setRequestLocale } from "next-intl/server"
 import { ReadingClient } from "./reading-client"
+import { Messages } from "@/components/messages"
 import { Navbar } from "@/components/navbar"
 import { JsonLd } from "@/components/json-ld"
 import { booksItemListSchema, breadcrumbSchema } from "@/lib/schema"
@@ -50,7 +51,9 @@ export default async function ReadingPage({
       <JsonLd data={breadcrumbs} />
       <JsonLd data={booksItemListSchema()} />
       <Navbar />
-      <ReadingClient noteByBook={noteByBook} />
+      <Messages also={["ReadingPage"]}>
+        <ReadingClient noteByBook={noteByBook} />
+      </Messages>
     </main>
   )
 }

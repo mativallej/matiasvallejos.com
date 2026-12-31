@@ -15,6 +15,7 @@ import { Mantra } from "@/components/mantra"
 import { Plan } from "@/components/plan"
 import { FieldNotes } from "@/components/field-notes"
 import { Links } from "@/components/links"
+import { Messages } from "@/components/messages"
 
 import { JsonLd } from "@/components/json-ld"
 import { pressItemListSchema, profilePageSchema } from "@/lib/schema"
@@ -77,7 +78,9 @@ export default async function Page({
           reclamarian ser la pagina de la persona, que es la canibalizacion que
           esta decision viene a cerrar. */}
       {locale === routing.defaultLocale && <JsonLd data={profilePageSchema()} />}
-      <Book pages={pages} />
+      <Messages also={["Hero", "Launcher", "Meta", "Reader", "Building", "Contact", "Reflexiones", "Board"]}>
+        <Book pages={pages} />
+      </Messages>
     </>
   )
 }

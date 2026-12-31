@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { setRequestLocale } from "next-intl/server"
+import { Messages } from "@/components/messages"
 import { Navbar } from "@/components/navbar"
 import { WorkNav } from "@/components/inner-nav"
 import { ProjectCard } from "@/components/project-card"
@@ -62,13 +63,15 @@ export default async function ProjectsPage({
       <h1 className="sr-only">{title}</h1>
       <WorkNav current="products" />
       {/* Las cards son hojas sobre la misma mesa que el libro. */}
-      <ul className="grid grid-cols-1 gap-2 px-2 pb-20 sm:grid-cols-[5fr_6fr] lg:grid-cols-[5fr_6fr_6fr] lg:items-start">
-        {products.map((project, i) => (
-          <li key={project.id} className={`min-w-0 ${(LAYOUT[i] ?? WIDE).cell}`}>
-            <ProjectCard project={project} shape={(LAYOUT[i] ?? WIDE).shape} />
-          </li>
-        ))}
-      </ul>
+      <Messages also={["ProjectsPage"]}>
+        <ul className="grid grid-cols-1 gap-2 px-2 pb-20 sm:grid-cols-[5fr_6fr] lg:grid-cols-[5fr_6fr_6fr] lg:items-start">
+          {products.map((project, i) => (
+            <li key={project.id} className={`min-w-0 ${(LAYOUT[i] ?? WIDE).cell}`}>
+              <ProjectCard project={project} shape={(LAYOUT[i] ?? WIDE).shape} />
+            </li>
+          ))}
+        </ul>
+      </Messages>
     </main>
   )
 }

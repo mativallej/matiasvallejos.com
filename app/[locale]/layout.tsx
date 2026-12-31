@@ -2,7 +2,7 @@ import React from "react"
 import type { Metadata, Viewport } from "next"
 import { STIX_Two_Text, JetBrains_Mono, Caveat } from "next/font/google"
 import { notFound } from "next/navigation"
-import { NextIntlClientProvider, hasLocale } from "next-intl"
+import { hasLocale } from "next-intl"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Analytics } from "@vercel/analytics/next"
 import { Clarity } from "@/components/clarity"
@@ -10,6 +10,7 @@ import { routing, type Locale } from "@/i18n/routing"
 import { SITE_URL, LOCALE_HTML_LANG, LOCALE_OG_LOCALE, shareImage } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
 import { Decorations } from "@/components/decorations"
+import { Messages } from "@/components/messages"
 import { SmoothScroll } from "@/components/smooth-scroll"
 import { rootGraph } from "@/lib/schema"
 import "@/styles/globals.css"
@@ -138,9 +139,7 @@ export default async function LocaleLayout({
     <html lang={htmlLang} data-scroll-behavior="smooth" className={`${stixTwoText.variable} ${jetBrainsMono.variable} ${caveat.variable}`}>
       <body className="font-sans antialiased bg-[#FAFAF9] text-[#12100E]">
         <JsonLd data={rootGraph({ jobTitle: tMeta("jobTitle"), identity: tMeta("identity") })} />
-        <NextIntlClientProvider>
-          {children}
-        </NextIntlClientProvider>
+        <Messages>{children}</Messages>
         <SmoothScroll />
         <Decorations />
         {process.env.VERCEL && <Analytics />}
