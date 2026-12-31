@@ -1,235 +1,153 @@
-# matiasvallejos.com — Personal Brand Website
+# matiasvallejos.com
 
-[![X (formerly Twitter) Follow](https://img.shields.io/twitter/follow/mativallej_?style=social)](https://x.com/mativallej_)
-[![GitHub top language](https://img.shields.io/github/languages/top/mativallej/matiasvallejos.com?color=1081c2)](https://github.com/mativallej/matiasvallejos.com/search?l=typescript)
-![License](https://img.shields.io/github/license/mativallej/matiasvallejos.com?label=license&logo=github&color=f80&logoColor=fff)
-![Forks](https://img.shields.io/github/forks/mativallej/matiasvallejos.com.svg)
+[![Follow @mativallej_ on X](https://img.shields.io/twitter/follow/mativallej_?style=social)](https://x.com/mativallej_)
+![Top language](https://img.shields.io/github/languages/top/mativallej/matiasvallejos.com?color=1081c2)
 ![Stars](https://img.shields.io/github/stars/mativallej/matiasvallejos.com.svg)
-![Watchers](https://img.shields.io/github/watchers/mativallej/matiasvallejos.com.svg)
+![Forks](https://img.shields.io/github/forks/mativallej/matiasvallejos.com.svg)
 
-> Personal brand and portfolio site for Matías Vallejos — Founder of Tegu and co-founder of Docta Valley. Built with Next.js 16, React 19, Tailwind, and next-intl. Multilingual (EN/ES) by design.
+The personal site of Matías Vallejos, founder of [Tegu](https://tegu.ar) and co-founder of [Docta Valley](https://www.doctavalley.com.ar). In English and Spanish.
 
-Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
+**Live:** [matiasvallejos.com](https://matiasvallejos.com) · [matiasvallejos.com/es](https://matiasvallejos.com/es)
 
-## Introduction
+[![Matias Vallejos is an entrepreneur from Córdoba, founder of Tegu and co-founder of Docta Valley](public/og-en.jpg)](https://matiasvallejos.com)
 
-**matiasvallejos.com** is my digital home — a curated portfolio that doubles as a writing platform and a public log of what I'm shipping. It treats product and engineering as one discipline, and uses the site itself as a working example of the principles I write about.
+## The idea
 
-**What lives here:**
-- **Writing** – Long-form essays and notes on product, engineering, and building in LatAm.
-- **Projects** – Case studies of what I've built (Tegu, Docta Valley, open source).
-- **Books & Reading List** – What I'm reading and what I've taken away from it.
-- **Ship Log** – A live feed of the latest things I've shipped, with story-style cards.
-- **Bilingual (EN/ES)** – Full i18n via `next-intl` with locale-aware routing.
+The home is a book you browse sideways, one sheet per section. An orange ball leaves the cover and travels through it: it becomes the dot in "tegu.", the "o" in "products" and the centre of the notes graph.
 
-## Key Features
+- **Read it like a Kindle.** Sheets turn horizontally, on phones too, where you can also zoom.
+- **Draw on it like Excalidraw.** Pencil, highlighter, shapes, text and notes. Pieces can be picked up and moved.
+- **Explore the notes like Obsidian.** Books and their concepts, in a graph.
+- **Leave a note.** The last sheet is a board shared by every visitor.
 
-- **Next.js 16 + React 19** – App Router, server components, modern rendering pipeline.
-- **Internationalization** – `next-intl` with `en` / `es` locales, locale-aware routing (`/`, `/es/...`), and full message catalogs.
-- **Tailwind CSS** – Light, minimalist and hand-written, with no component library.
-- **Custom Cursor Dot** – Brand-orange follower with `mix-blend-difference` contrast and morph-on-hover for interactive elements.
-- **Markdown Blog** – Posts authored in Markdown under `content/blog/`, rendered through a `unified` + `remark` + `rehype` pipeline with autolinked headings.
-- **Live Ship Status** – Floating story-mode card with swipe nav, drag-aware click handling, and full-card linking.
-- **Framer Motion** – Smooth, opinionated motion across hero, cards, and overlays.
-- **Analytics** – `@vercel/analytics` wired up for production deploys, plus Microsoft Clarity (production only; it loads on the first gesture).
+Inspired by [rauno.me](https://rauno.me), [iprados.com](https://www.iprados.com), Excalidraw and Kindle.
 
-## Quick Start
+### Keyboard shortcuts on the home
 
-### Prerequisites
-- **Node.js** 20+ recommended
-- **npm** (both `package-lock.json` and `pnpm-lock.yaml` exist — `npm` is the canonical one)
+| Key | Tool | Key | Tool |
+| --- | --- | --- | --- |
+| `H` | Hand | `A` | Arrow |
+| `V` | Select and move | `T` | Text |
+| `P` | Pencil | `N` | Note |
+| `M` | Highlighter | `E` | Eraser |
+| `R` | Rectangle | `L` | See everything as lines |
+| `O` | Oval | | |
 
-### Steps
+## Run it
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/mativallej/matiasvallejos.com.git
-   cd matiasvallejos.com
-   ```
+You need Node.js 20.9 or later.
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
-
-3. **Run the dev server**
-   ```bash
-   npm run dev
-   ```
-   The site is available at [http://localhost:3000](http://localhost:3000).
-
-4. **Build for production**
-   ```bash
-   npm run build
-   npm run start
-   ```
-
-### Available Scripts
-
-| Command            | Description                                        |
-| ------------------ | -------------------------------------------------- |
-| `npm run dev`      | Start the Next.js dev server                       |
-| `npm run build`    | Production build                                   |
-| `npm run start`    | Serve the production build                         |
-| `npm run lint`     | Run ESLint                                         |
-| `npx tsc --noEmit` | Type-check (the build itself ignores type errors)  |
-
-## Detailed Setup (Developers)
-
-### Tech Stack
-
-**Framework & Rendering**
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-
-**Styling & UI**
-- Tailwind CSS + `tailwindcss-animate` + `@tailwindcss/typography`
-- Framer Motion for animation
-
-**Internationalization**
-- `next-intl` with `localePrefix: "as-needed"` (default `en` has no prefix, `/es/...` for Spanish)
-- Messages in `messages/en.json` and `messages/es.json`
-- Routing middleware lives in `proxy.ts` at the repo root (Next.js 16 renamed `middleware.ts` → `proxy.ts`)
-
-**Content Layer**
-- **Blog posts**: Markdown files in `content/blog/` with gray-matter frontmatter. Source of truth: `src/lib/blog.ts` (unified + remark + rehype).
-- **Other content**: Plain TS modules in `src/data/` (products, books, articles, `now`).
-
-### Project Structure
-
-```
-.
-├── app/
-│   └── [locale]/              # All user-facing routes (locale-scoped)
-│       ├── layout.tsx         # Root layout (loads CursorDot, DraggableFlag, Analytics)
-│       ├── page.tsx
-│       ├── about/, blog/, case-study/, notes/, open-source/, plan/, products/, reading/, reflexiones/, [slug]/
-│       └── ...
-├── content/
-│   └── blog/                  # Markdown blog posts
-├── messages/
-│   ├── en.json                # English copy
-│   └── es.json                # Spanish copy
-├── public/                    # Static assets (images served as-is — image optimizer is disabled)
-├── src/
-│   ├── components/            # Section components (hero, products, writing, ship-status, ...)
-│   ├── components/book/       # The home: a book of horizontal sheets
-│   ├── data/                  # Static content modules (products, books, articles, now)
-│   ├── i18n/                  # Routing, request, and navigation helpers
-│   ├── lib/                   # blog.ts, schema, seo, utils
-│   └── styles/
-├── proxy.ts                   # next-intl middleware (renamed from middleware.ts in Next 16)
-├── next.config.mjs            # Wires next-intl plugin, disables image optimizer
-└── tailwind.config.ts
+```bash
+git clone https://github.com/mativallej/matiasvallejos.com.git
+cd matiasvallejos.com
+npm install
+npm run dev
 ```
 
-### Adding Content
+It opens at [localhost:3000](http://localhost:3000). Use `npm`: `package-lock.json` is the lockfile that is kept up to date.
 
-**Add a blog post**
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build. It ignores type errors |
+| `npm run start` | Serves the production build |
+| `npx tsc --noEmit` | Type check |
+| `node scripts/seo-watch.mjs` | Checks the sitemap, metadata, 404s and `robots.txt`. Add `--base <url>` for a local build |
+| `node scripts/lighthouse-watch.mjs --base <url>` | Mobile Lighthouse, median of 5 runs |
+| `node scripts/sync-notes.mjs <vault>` | Copies book notes from an Obsidian vault into `content/` |
 
-1. Create `content/blog/your-slug.md`:
-   ```md
-   ---
-   title: "Your post title"
-   description: "One-line summary"
-   date: "2026-05-22"
-   tags: ["product", "engineering"]
-   category: "engineering"
-   featured: false
-   ---
+There is no test runner.
 
-   Markdown body…
-   ```
-2. Posts are picked up automatically via `src/lib/blog.ts` (`getAllPosts`, `getAllPostSlugs`, `getPostBySlug`).
-3. `readTime` is auto-computed at 200 wpm.
+### Environment variables
 
-**Add a product / book / now entry**
+Only the notes board needs them. Everything else works without a `.env.local`.
 
-Edit the corresponding TS module under `src/data/` directly. Each module exports a typed array consumed by the matching section component.
-
-**Add a translation key**
-
-1. Add the key under the relevant namespace in `messages/en.json`.
-2. Mirror it in `messages/es.json`.
-3. Consume it with `useTranslations("Namespace")` in a client component or `getTranslations("Namespace")` in a server component.
-
-### Navigation & Routing
-
-Use the wrapped helpers from `src/i18n/navigation.ts` for locale-aware navigation:
-
-```ts
-import { Link, redirect, usePathname, useRouter } from "@/i18n/navigation";
+```bash
+SUPABASE_URL=
+SUPABASE_PUBLISHABLE_KEY=
 ```
 
-Do **not** import directly from `next/link` or `next/navigation` for routes that need to respect the active locale.
+To run your own board, apply the files in `supabase/migrations/` to a Supabase project, in order. The table is closed: the browser talks to `app/api/notes`, which only calls the functions defined there.
 
-## Architecture Overview
+## Stack
 
-### Routing Pipeline
+- **Next.js 16** (App Router), **React 19** and **TypeScript**
+- **Tailwind CSS**, with no component library
+- **next-intl** for English and Spanish
+- **Framer Motion** for motion, **matter-js** for the balls that fall and bounce, **perfect-freehand** for the pencil
+- **unified**, **remark** and **rehype** for Markdown
+- **Supabase** for the notes board
+- **Vercel** for hosting and analytics. Microsoft Clarity loads in production only, on the first gesture
 
-1. Request hits `proxy.ts` → `createMiddleware(routing)` (next-intl).
-2. The middleware resolves the active locale based on URL prefix (`/`, `/es/...`) or Accept-Language fallback.
-3. The locale is passed into `app/[locale]/layout.tsx` via the `params` promise and pinned with `setRequestLocale`.
-4. `NextIntlClientProvider` makes translations available to client components.
+## Where things live
 
-### Blog Rendering Pipeline
+```
+app/
+  [locale]/            Every page, in both languages
+  api/                 Notes board and GitHub stats
+content/
+  blog/                Articles
+  reflexiones/         Reflections
+  notes/  concepts/    Book notes and their concepts
+docs/seo/              SEO decisions and measurements
+messages/              Interface copy: en.json and es.json
+public/                Images, audio and video
+scripts/               Checks and the notes sync
+src/
+  components/book/     The home: engine, drawing tools and sheet list
+  components/          The sections and shared pieces
+  data/                Products, open source, press, books, plan, links
+  i18n/                Routing and navigation helpers
+  lib/                 Markdown, SEO, schema, drawing and board logic
+  styles/              Text sizes and prose
+supabase/migrations/   Notes board
+proxy.ts               Locale routing. Next.js 16 renamed middleware.ts to this
+```
 
-1. `src/lib/blog.ts` reads `.md` files from `content/blog/`.
-2. `gray-matter` extracts frontmatter and content.
-3. Content is piped through:
-   `unified()` → `remark-parse` → `remark-gfm` → `remark-rehype` → `rehype-slug` → `rehype-autolink-headings` → `rehype-stringify`.
-4. The page component renders the resulting HTML and metadata.
+## Add content
 
-### Build & Deploy
+**An article.** Create `content/blog/your-slug.md`. It is published at `/your-slug` and `/es/your-slug`, and the reading time is calculated for you.
 
-- Hosted on **Vercel** (production deploys via the `main` branch).
-- `next.config.mjs` sets `images.unoptimized: true` — the Next image optimizer is disabled and `public/` files are served as-is.
-- `typescript.ignoreBuildErrors: true` in `next.config.mjs` — type errors don't fail the build. Run `npx tsc --noEmit` locally for type safety.
-- `@vercel/analytics` is mounted only in production (`process.env.VERCEL`).
+```md
+---
+title: "Your title"
+description: "One line"
+date: "2026-12-30"
+tags: ["product"]
+category: "engineering"
+featured: false
+---
 
-## Usage Notes
+Your text.
+```
 
-- **Locales are first-class.** Anything user-facing should live under `app/[locale]/`. The top-level `app/page.tsx` / `app/layout.tsx` are intentionally removed — do not recreate them.
-- **`proxy.ts` is the middleware.** Next.js 16 renamed `middleware.ts` → `proxy.ts`. Don't rename it back.
-- **Edit content, not components, when possible.** Blog posts, products, books, and `now` updates should be edits to `content/` or `src/data/`, not new component code.
-- **No test runner.** There is no configured test framework in this repo. Type-check + lint is the safety net.
+**A reflection.** Create a file in `content/reflexiones/` with only `title` and `date`.
+
+**A product, book, link or press mention.** Edit its file in `src/data/`.
+
+**Interface copy.** Add the key to both `messages/en.json` and `messages/es.json`. If a client component uses a new namespace, list it in that page's `<Messages also={[...]}>`: each page sends only the copy it needs.
+
+**A sheet on the home.** Add it to `src/components/book/sheets.ts` and to `app/[locale]/page.tsx`.
+
+## Conventions
+
+- Pages live under `app/[locale]/`. Don't add routes without a locale.
+- For links and navigation, use `src/i18n/navigation.ts` instead of `next/link` and `next/navigation`.
+- Pages meant to be read share `src/components/reading.tsx`. Lists of rows share `src/components/row.tsx`.
+- Inner pages use six text sizes, from `text-title` to `text-sign`. They are defined in `src/styles/globals.css`.
+- Don't delete a URL: redirect it in `next.config.mjs`.
+- Before touching metadata, the sitemap or redirects, read [`docs/seo/README.md`](docs/seo/README.md).
+
+[`CLAUDE.md`](CLAUDE.md) has the longer version.
 
 ## Contributing
 
-Contributions and ideas are welcome — especially around accessibility, copy, and translations.
-
-1. Fork the repository.
-2. Create a feature branch.
-3. Make your changes:
-   - **Copy / translations** → `messages/{en,es}.json`
-   - **Blog posts** → `content/blog/*.md`
-   - **Static content** → `src/data/*.ts`
-   - **UI / sections** → `src/components/`
-4. Run locally:
-   ```bash
-   npm run dev
-   npm run lint
-   npx tsc --noEmit
-   ```
-5. Commit and push your changes.
-6. Open a Pull Request.
-
-**Guidelines:**
-- Keep both locales in sync when adding or editing user-facing copy.
-- Don't reintroduce locale-less top-level routes (`app/page.tsx`, etc.).
-- Use the wrapped navigation helpers from `src/i18n/navigation.ts`.
+Ideas and fixes are welcome, especially on accessibility and translations. Fork the repository, make your change in both languages, run `npx tsc --noEmit` and `npm run build`, and open a pull request.
 
 ## Contact
 
-If you have questions, suggestions, or want to collaborate:
-
-- **Name:** Matías Vallejos
-- [matiasvallejos.com](https://matiasvallejos.com)
-- [@mativallej_](https://x.com/mativallej_)
-- [LinkedIn](https://www.linkedin.com/in/mativallej/)
-- [GitHub](https://github.com/mativallej)
+[matiasvallejos.com](https://matiasvallejos.com) · [X](https://x.com/mativallej_) · [LinkedIn](https://www.linkedin.com/in/mativallej/) · [GitHub](https://github.com/mativallej)
 
 ## License
 
-This project is open source and available under the [MIT License](LICENSE).
+[MIT](https://opensource.org/license/mit)
