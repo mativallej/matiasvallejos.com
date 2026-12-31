@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { Link } from "@/i18n/navigation"
+import { ArrowOut } from "@/components/arrow-out"
 
 const ROW = "flex min-h-[46px] sm:min-h-[52px] items-center gap-3 rounded-xl px-3 py-2"
 const NAME = "font-serif text-body leading-[1.2] tracking-[-0.01em] text-balance"
@@ -20,7 +21,7 @@ export function To({ href, className = LINK, children }: { href: string; classNa
     </Link>
   ) : (
     <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
-      {children} ↗
+      {children} <ArrowOut />
     </a>
   )
 }

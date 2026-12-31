@@ -80,6 +80,9 @@ type Grip = {
   fy: number
   px: number
   py: number
+  /** Dónde está la tira sin mover, contra la ventana y sin el scroll. */
+  ox: number
+  oy: number
   from: number
   k: number
   x: number
@@ -317,7 +320,8 @@ export function Book({ pages }: { pages: BookPage[] }) {
   // la escala pasa a `--s` y la posición al scroll, y el texto vuelve a ser nítido.
   const grab = useCallback((x: number, y: number): Grip | null => {
     const strip = stripRef.current
-    if (!strip) return null
+    const el = scrollRef.current
+    if (!strip || !el) return null
     halt()
     const all = sheets()
     const page =
@@ -333,6 +337,8 @@ export function Book({ pages }: { pages: BookPage[] }) {
       fy: (y - box.top) / box.height,
       px: x - from.left,
       py: y - from.top,
+      ox: from.left + el.scrollLeft,
+      oy: from.top + el.scrollTop,
       from: view.current.zoom,
       k: 1,
       x,
@@ -342,11 +348,10 @@ export function Book({ pages }: { pages: BookPage[] }) {
 
   const hold = useCallback((g: Grip, k: number, x: number, y: number) => {
     const el = scrollRef.current!
-    const box = el.getBoundingClientRect()
     const most = Math.max(1, MAX_SCALE / view.current.whole)
     Object.assign(g, { k: Math.max(1 / g.from, Math.min(most / g.from, k)), x, y })
-    const left = x - box.left + el.scrollLeft - g.k * g.px
-    const top = y - box.top + el.scrollTop - g.k * g.py
+    const left = x - g.ox + el.scrollLeft - g.k * g.px
+    const top = y - g.oy + el.scrollTop - g.k * g.py
     stripRef.current!.style.transform = `translate(${left}px, ${top}px) scale(${g.k})`
   }, [])
 
@@ -371,6 +376,14 @@ export function Book({ pages }: { pages: BookPage[] }) {
         target.current = page
         const box = g.page.getBoundingClientRect()
         el.scrollBy({ left: box.left + g.fx * box.width - g.x, top: box.top + g.fy * box.height - g.y, behavior: "instant" })
+        // iOS puede recortar este scroll contra el largo de antes de agrandar: un cuadro
+        // después se repite, si nadie movió nada en el medio.
+        const { scrollLeft: left, scrollTop: top } = el
+        cancelAnimationFrame(coast.current)
+        coast.current = requestAnimationFrame(() => {
+          coast.current = 0
+          if (Math.abs(el.scrollLeft - left) + Math.abs(el.scrollTop - top) > 1) el.scrollTo({ left, top, behavior: "instant" })
+        })
       }
       // Lo que el borde no dejó acomodar se desliza hasta su lugar.
       const after = g.page.getBoundingClientRect()
