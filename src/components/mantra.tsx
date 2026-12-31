@@ -7,9 +7,8 @@ import { useTranslations } from "next-intl"
  * El mantra, al pie de la home y a tamaño de titular. Si la clave está vacía
  * no se renderiza nada: la frase la escribe Matías, no el código.
  *
- * En claro, como el resto. El naranja a sangre se probó acá y en la frase de
- * reflexiones: en las dos competía con el disco del hero, que es el único
- * lugar donde ese naranja funciona como campo.
+ * Es la única hoja naranja del libro (`orange` en `page.tsx`): la pelota que viene
+ * viajando desde la tapa llega acá y se funde con la hoja.
  */
 export function Mantra() {
   const t = useTranslations("Reflexiones")

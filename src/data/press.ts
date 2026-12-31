@@ -12,6 +12,8 @@ export interface PressItem {
   quote?: string
   product?: string
   logo?: string
+  /** Lo que se ve de un video antes de darle play. */
+  poster?: string
   /** When true, only the logo is shown (in the marquee). Item is hidden from the press list. */
   logoOnly?: boolean
 }
@@ -63,6 +65,7 @@ export const press: PressItem[] = [
     type: "video",
     language: "es",
     product: "Tegu",
+    poster: "/images/press/video-canal-10.webp",
   },
   {
     id: 5,

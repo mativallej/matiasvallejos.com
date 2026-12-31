@@ -27,6 +27,9 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // El globito de desarrollo tapa las herramientas del libro en el teléfono. Los
+  // errores se siguen mostrando.
+  devIndicators: false,
   typescript: {
     ignoreBuildErrors: true,
   },
@@ -50,15 +53,13 @@ const nextConfig = {
     return [
       { source: "/books", destination: "/reading", permanent: true },
       { source: "/es/books", destination: "/es/reading", permanent: true },
-      // /products fue la url de proyectos y hoy devuelve 404 con 33 impresiones en
-      // posicion 5,94. Un 404 tira la posicion y no vuelve cuando republicas.
-      { source: "/products", destination: "/crafts", permanent: true },
-      { source: "/es/products", destination: "/es/crafts", permanent: true },
-      // /projects paso a llamarse /crafts el 2026-12-29. Las fichas de cada
-      // proyecto se mudaron con ella, asi que el 301 va con comodin.
-      { source: "/projects", destination: "/crafts", permanent: true },
-      { source: "/es/projects", destination: "/es/crafts", permanent: true },
-      { source: "/projects/:slug", destination: "/crafts/:slug", permanent: true },
+      // La url de los proyectos es /products desde el 2026-12-30 (Matias). Antes fue
+      // /projects y, por un dia, /crafts. Las dos van directo, sin cadena, y con las
+      // fichas de cada proyecto.
+      { source: "/crafts/:slug*", destination: "/products/:slug*", permanent: true },
+      { source: "/es/crafts/:slug*", destination: "/es/products/:slug*", permanent: true },
+      { source: "/projects/:slug*", destination: "/products/:slug*", permanent: true },
+      { source: "/es/projects/:slug*", destination: "/es/products/:slug*", permanent: true },
       // El indice de reflexiones paso a ser una seccion de /blog el 2026-12-29.
       // Las reflexiones sueltas siguen en /reflexiones/<slug>: esto es la raiz sola.
       { source: "/reflexiones", destination: "/blog#reflexiones", permanent: true },
@@ -66,11 +67,15 @@ const nextConfig = {
       // Prensa paso a ser la tercera seccion de /blog el 2026-12-29.
       { source: "/press", destination: "/blog#prensa", permanent: true },
       { source: "/es/press", destination: "/es/blog#prensa", permanent: true },
-      { source: "/es/projects/:slug", destination: "/es/crafts/:slug", permanent: true },
       // El Wrapped salio en /wrapped-2026 el 2026-12-26 y ese mismo dia paso a ser la
       // pagina de building in public: el link ya estaba compartido.
       { source: "/wrapped-2026", destination: "/building-in-public", permanent: true },
       { source: "/es/wrapped-2026", destination: "/es/building-in-public", permanent: true },
+      // El CV viejo ("Product Engineer"): lo borro Matias el 2026-12-30.
+      { source: "/Profile.pdf", destination: "/about", permanent: true },
+      // La imagen vieja de compartir. Lo que ya se compartio la sigue pidiendo por su url.
+      { source: "/og-1200x630.jpg", destination: "/og-en.jpg", permanent: true },
+      { source: "/og-1536x1024.jpg", destination: "/og-es.jpg", permanent: true },
     ]
   },
 }

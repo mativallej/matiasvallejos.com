@@ -52,10 +52,6 @@ export const getAllReflexiones = cache((): Reflexion[] => {
   return reflexiones.sort((a, b) => (a.date > b.date ? -1 : 1))
 })
 
-export const getLatestReflexiones = cache((limit: number): Reflexion[] =>
-  getAllReflexiones().slice(0, limit),
-)
-
 export const getReflexionBySlug = cache(async (slug: string): Promise<ReflexionWithHtml | null> => {
   const filePath = path.join(REFLEXIONES_DIR, `${slug}.md`)
   if (!fs.existsSync(filePath)) return null

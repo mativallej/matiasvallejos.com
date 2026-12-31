@@ -4,7 +4,7 @@
 [`audit/`](audit/README.md) ni una serie como [`measure/`](measure/README.md). Es lo
 que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 
-**Última actualización:** 2026-12-16 (cierre de sesión)
+**Última actualización:** 2026-12-31 (rediseño)
 
 > **Qué es cada cosa, para no buscar dos veces.** [`README`](README.md) es la puerta ·
 > [`POSICIONAMIENTO`](POSICIONAMIENTO.md) es a quién le vende el sitio ·
@@ -19,6 +19,13 @@ que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 > `www`, el grafo usa el `@id` que publica cada organización, y las cifras de la comunidad
 > quedan unificadas en +300 personas, 6 eventos y 11 startups, que es lo que dice su sitio.
 > Abierta: [`D-13`](DECISIONES.md#d-13).
+
+> **2026-12-31 — Rediseño, medido contra un build local. Falta deploy.** El sitemap da
+> **113 URLs**, sin redirecciones; canarios 9/9, 404 4/4, ninguna invariante rota.
+> Lighthouse móvil: home 88, post 92, about 93, y 100 en accesibilidad, buenas prácticas
+> y SEO en las tres ([`measure/lighthouse.md`](measure/lighthouse.md)). `/projects` y
+> `/crafts` ahora son `/products`, y `/open-source` es nueva. Los totales de más abajo
+> son los del 2026-12-16.
 
 ---
 

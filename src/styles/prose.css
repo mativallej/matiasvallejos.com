@@ -1,131 +1,8 @@
-.prose-custom {
-  --tw-prose-body: #A8A29E;
-  --tw-prose-headings: #FAFAF9;
-  --tw-prose-links: #E8742A;
-  --tw-prose-bold: #FAFAF9;
-  --tw-prose-counters: #78716C;
-  --tw-prose-bullets: #57534E;
-  --tw-prose-hr: #3D3935;
-  --tw-prose-quotes: #A8A29E;
-  --tw-prose-quote-borders: #E8742A;
-  --tw-prose-captions: #78716C;
-  --tw-prose-code: #FB923C;
-  --tw-prose-th-borders: #3D3935;
-  --tw-prose-td-borders: #3D3935;
-}
+/* El cuerpo de lo que se lee: artículos, reflexiones, notas y casos (`reading.tsx`).
 
-.prose-custom :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color 0.2s ease;
-}
-
-.prose-custom :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
-  color: #FB923C;
-}
-
-.prose-custom :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background-color: #12100E;
-  border: 1px solid #3D3935;
-  border-radius: 8px;
-  padding: 1.25rem;
-  overflow-x: auto;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.prose-custom :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  background: none;
-  border: none;
-  padding: 0;
-  font-size: inherit;
-  color: #A8A29E;
-}
-
-.prose-custom :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *)) {
-  font-family: "JetBrains Mono", monospace;
-  background-color: #12100E;
-  border: 1px solid #3D3935;
-  border-radius: 4px;
-  padding: 0.15em 0.4em;
-  font-size: 0.875em;
-}
-
-.prose-custom :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *))::before {
-  content: none;
-}
-
-.prose-custom :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *))::after {
-  content: none;
-}
-
-.prose-custom :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border-left-color: #E8742A;
-  font-style: italic;
-}
-
-.prose-custom :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  scroll-margin-top: 5rem;
-}
-
-.prose-custom :where(table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  font-size: 14px;
-}
-
-.prose-custom :where(th):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: #FAFAF9;
-  font-weight: 600;
-}
-
-.prose-custom :where(strong):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: #FAFAF9;
-}
-
-/* Un párrafo con varias imágenes se muestra como grid: 2 imágenes quedan
-   una al lado de la otra, 4 quedan en 2x2. Debajo de 540px se apilan. */
-.prose-custom :where(p:has(> img + img)) {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-}
-
-.prose-custom :where(p:has(> img + img) > img) {
-  margin: 0;
-  width: 100%;
-}
-
-@media (min-width: 540px) {
-  .prose-custom :where(p:has(> img + img)) {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Con 4 fotos o más las celdas van cuadradas, para que la grilla lea pareja
-   aunque las fotos vengan en orientaciones distintas. */
-.prose-custom :where(p:has(> img:nth-of-type(4)) > img) {
-  aspect-ratio: 1;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-/* Una imagen sola se centra en la columna. Las capturas de tweets vienen verticales
-   y más angostas que los 720px del cuerpo, así que sin esto quedan contra el margen
-   izquierdo y la lectura se desalinea. La grilla de arriba se encarga de las demás. */
-.prose-custom :where(p:not(:has(> img + img)) > img:only-child) {
-  display: block;
-  margin-inline: auto;
-  border-radius: 6px;
-}
-
-/* Variante clara del cuerpo del artículo.
-   `prose-invert` de Tailwind está pensado para fondo oscuro; los posts pasaron
-   a #FAFAF9, así que acá se reasignan sólo los colores. La tipografía, los
-   tamaños y los espaciados siguen viniendo de `.prose-custom`.
-
-   Va con doble clase a propósito: este archivo entra por @import antes de
-   @tailwind, así que con una sola clase `.prose` del plugin lo pisaba. */
-.prose.prose.prose-light {
+   Las clases van repetidas a propósito: este archivo entra por @import antes de
+   @tailwind, así que con una sola el `.prose` del plugin lo pisaba. */
+.prose.prose.prose {
   --tw-prose-body: #44403C;
   --tw-prose-headings: #12100E;
   --tw-prose-lead: #57534E;
@@ -137,38 +14,113 @@
   --tw-prose-quotes: #12100E;
   --tw-prose-quote-borders: #B84D1E;
   --tw-prose-captions: #78716C;
+  --tw-prose-code: #12100E;
+  --tw-prose-pre-code: #44403C;
+  --tw-prose-pre-bg: #EFEDEA;
   --tw-prose-th-borders: rgba(18, 16, 14, 0.15);
   --tw-prose-td-borders: rgba(18, 16, 14, 0.1);
 }
 
-.prose.prose-light :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+.prose.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
   color: #B84D1E;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
 }
 
-.prose.prose-light :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
+.prose.prose :where(a):not(:where([class~="not-prose"], [class~="not-prose"] *)):hover {
   color: #12100E;
 }
 
-.prose.prose-light :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+.prose.prose :where(pre):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  border: 1px solid rgba(18, 16, 14, 0.12);
+  border-radius: 8px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-size: var(--t-small);
+  line-height: 1.7;
+}
+
+.prose.prose :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *)) {
   background-color: #EFEDEA;
   border: 1px solid rgba(18, 16, 14, 0.12);
+  border-radius: 4px;
+  padding: 0.15em 0.4em;
+  font-size: 0.875em;
+}
+
+.prose.prose :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *))::before,
+.prose.prose :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *))::after {
+  content: none;
+}
+
+.prose.prose :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  scroll-margin-top: 5rem;
+}
+
+.prose.prose :where(table):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: var(--t-small);
+}
+
+/* Los subtítulos van envueltos en un link a su ancla (`rehype-autolink-headings`): sin
+   esto se ven naranjas y subrayados, como un link más del texto. */
+.prose.prose :where(h1, h2, h3, h4) a:not(:where([class~="not-prose"] *)) {
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.prose.prose :where(h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
+  font-size: var(--t-lead);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+/* En el texto un link es el texto subrayado; el naranja aparece al pasar. */
+.prose.prose :where(p, li, blockquote, td) a:not(:where([class~="not-prose"] *)) {
   color: #12100E;
+  font-weight: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 16, 14, 0.3);
+  text-underline-offset: 4px;
 }
 
-.prose.prose-light :where(pre code):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: #44403C;
+.prose.prose :where(p, li, blockquote, td) a:not(:where([class~="not-prose"] *)):hover {
+  text-decoration-color: #FB923C;
 }
 
-.prose.prose-light :where(code):not(:where(pre code, [class~="not-prose"], [class~="not-prose"] *)) {
-  background-color: #EFEDEA;
-  border: 1px solid rgba(18, 16, 14, 0.12);
-  color: #12100E;
+/* Un párrafo con varias imágenes se muestra como grid: 2 imágenes quedan
+   una al lado de la otra, 4 quedan en 2x2. Debajo de 540px se apilan. */
+.prose :where(p:has(> img + img)) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
-.prose.prose-light :where(blockquote):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  border-left-color: #B84D1E;
+.prose :where(p:has(> img + img) > img) {
+  margin: 0;
+  width: 100%;
 }
 
-.prose.prose-light :where(h1, h2, h3, h4):not(:where([class~="not-prose"], [class~="not-prose"] *)) {
-  color: #12100E;
+@media (min-width: 540px) {
+  .prose :where(p:has(> img + img)) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Con 4 fotos o más las celdas van cuadradas, para que la grilla lea pareja
+   aunque las fotos vengan en orientaciones distintas. */
+.prose :where(p:has(> img:nth-of-type(4)) > img) {
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+/* Una imagen sola se centra en la columna. Las capturas de tweets vienen verticales
+   y más angostas que los 720px del cuerpo, así que sin esto quedan contra el margen
+   izquierdo y la lectura se desalinea. La grilla de arriba se encarga de las demás. */
+.prose :where(p:not(:has(> img + img)) > img:only-child) {
+  display: block;
+  margin-inline: auto;
+  border-radius: 6px;
 }

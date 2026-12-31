@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useState } from "react"
 
 /**
@@ -8,21 +9,26 @@ import { useState } from "react"
  * El iframe de YouTube estaba siempre: ~400KB de terceros, una cookie que Chrome
  * reporta en el panel de Issues (y que baja best-practices a 96) y trabajo de
  * hilo principal en una página donde el video casi nunca se mira. Acá hasta el
- * click no hay iframe: sólo un botón sobre el mismo panel.
+ * click no hay iframe: sólo su miniatura, que se sirve desde acá y no desde YouTube.
+ *
+ * El botón de play es la pelota del libro: viene por encima del video y para en el
+ * `data-ball`. Con el video andando se va atrás (`book.css`).
  */
 export function PressVideo({
   videoId,
   title,
+  poster,
   playLabel,
 }: {
   videoId: string
   title: string
+  poster?: string
   playLabel: string
 }) {
   const [playing, setPlaying] = useState(false)
 
   return (
-    <div className="relative mx-auto aspect-video w-full max-w-[620px] overflow-hidden bg-[#EFEDEA]">
+    <div data-piece="all" className="relative mx-auto aspect-video w-full max-w-[620px] overflow-hidden bg-[#EFEDEA]">
       {playing ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
@@ -35,20 +41,11 @@ export function PressVideo({
         <button
           type="button"
           onClick={() => setPlaying(true)}
-          className="group absolute inset-0 flex flex-col items-center justify-center gap-5 px-8 text-center transition-colors duration-300 hover:bg-[#E7E4E0]"
+          aria-label={`${playLabel}: ${title}`}
+          className="absolute inset-0 flex items-center justify-center"
         >
-          <span className="flex h-14 w-14 items-center justify-center rounded-full border border-[#12100E]/20 transition-colors duration-300 group-hover:border-[#12100E]/50">
-            <span
-              aria-hidden="true"
-              className="ml-[3px] border-y-[9px] border-l-[14px] border-y-transparent border-l-[#12100E]"
-            />
-          </span>
-          <span className="max-w-[46ch] font-serif text-[17px] leading-snug text-[#12100E] md:text-[20px]">
-            {title}
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6560] transition-colors duration-200 group-hover:text-[#12100E]">
-            {playLabel}
-          </span>
+          {poster ? <Image src={poster} alt="" fill sizes="(max-width: 1023px) 100vw, 620px" className="object-cover" /> : null}
+          <span data-ball="over" className="relative h-[108px] w-[108px]" />
         </button>
       )}
     </div>

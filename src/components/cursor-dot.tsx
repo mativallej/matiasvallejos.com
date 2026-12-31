@@ -70,12 +70,12 @@ export function CursorDot() {
     <div
       ref={dotRef}
       aria-hidden
-      className={`pointer-events-none fixed top-0 left-0 z-[9999] hidden dark:block rounded-full mix-blend-difference transition-[width,height,background-color,border-width,opacity] duration-300 ease-out will-change-transform ${
+      className={`cursor-dot pointer-events-none fixed top-0 left-0 z-[9999] rounded-full transition-[width,height,background-color,border-width,opacity] duration-300 ease-out will-change-transform ${
         visible ? "opacity-100" : "opacity-0"
       } ${
         active
-          ? "h-20 w-20 border-2 border-brand-orange bg-transparent"
-          : "h-4 w-4 border-0 bg-brand-orange"
+          ? "h-20 w-20 border-2 border-[#fb923c] bg-transparent"
+          : "h-4 w-4 border-0 bg-[#fb923c]"
       }`}
     />
   )

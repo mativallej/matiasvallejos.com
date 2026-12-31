@@ -16,13 +16,27 @@ function youTubeId(url: string): string | null {
  * todo y no queda margen donde dispersarlos, así que pasan a una fila.
  */
 const SCATTER = [
-  { top: "2%", left: "0%", rotate: -7 },
-  { top: "36%", left: "4%", rotate: 4 },
-  { top: "72%", left: "1%", rotate: -3 },
-  { top: "6%", right: "1%", rotate: 6 },
-  { top: "42%", right: "5%", rotate: -5 },
-  { top: "76%", right: "0%", rotate: 3 },
-]
+  { top: "2%", left: "0%", rotate: -7, from: [-330, -150, -40] },
+  { top: "36%", left: "2%", rotate: 4, from: [-380, 30, 30] },
+  { top: "72%", left: "1%", rotate: -3, from: [-330, 190, -35] },
+  { top: "6%", right: "1%", rotate: 6, from: [330, -170, 40] },
+  { top: "42%", right: "2%", rotate: -5, from: [380, -20, -30] },
+  { top: "76%", right: "0%", rotate: 3, from: [330, 170, 35] },
+] as const
+
+/** De dónde entra cada logo mientras la hoja pasa: afuera, a los costados. Lo mueve
+ *  `--off`, que pone `book.tsx`; cada uno arranca un poco después que el anterior. */
+const enter = (i: number) => {
+  const { from, rotate, ...place } = SCATTER[i]
+  return {
+    ...place,
+    rotate: `${rotate}deg`,
+    "--x": `${from[0]}px`,
+    "--y": `${from[1]}px`,
+    "--spin": `${from[2]}deg`,
+    "--lag": (i % 3) * 0.05,
+  } as unknown as React.CSSProperties
+}
 
 function Logo({ item, className, style }: { item: PressItem; className?: string; style?: React.CSSProperties }) {
   return (
@@ -69,8 +83,8 @@ export function Press() {
             <Logo
               key={item.outlet}
               item={item}
-              className="absolute z-10 hidden md:block"
-              style={{ ...SCATTER[i], rotate: `${SCATTER[i].rotate}deg` }}
+              className="bk-enter absolute z-10 hidden md:block"
+              style={enter(i)}
             />
           ))}
 
@@ -78,6 +92,7 @@ export function Press() {
             <PressVideo
               videoId={videoId}
               title={video?.title ?? t("title")}
+              poster={video?.poster}
               playLabel={t("play")}
             />
           ) : null}
@@ -95,7 +110,7 @@ export function Press() {
         <div className="mt-10 flex justify-center md:mt-16">
           <Link
             href="/blog#prensa"
-            className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#57534E] transition-colors duration-200 hover:text-[#12100E]"
+            className="font-mono text-[12px] lowercase text-[#57534E] transition-colors duration-200 hover:text-[#12100E]"
           >
             {t("viewAllPress")}
           </Link>

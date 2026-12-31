@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { Link } from "@/i18n/navigation"
+import { Reading } from "@/components/reading"
+import { Row, Rows } from "@/components/row"
 import {
   getAllConceptParams,
   getConcept,
@@ -93,73 +93,21 @@ export default async function ConceptPage({
   const next = at < siblings.length - 1 ? siblings[at + 1] : null
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <Navbar />
 
-      <article className="mx-auto max-w-[680px] px-4 py-10 md:py-16 lg:px-8">
-        <Link
-          href={`/notes/${slug}`}
-          className="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#A8A29E] transition-colors hover:text-[#FAFAF9]"
-        >
-          <span
-            aria-hidden="true"
-            className="transition-transform duration-200 group-hover:-translate-x-0.5"
-          >
-            ←
-          </span>
-          {book?.title ?? t("back")}
-        </Link>
-
-        {found.group && (
-          <span className="mt-8 block font-mono text-[10px] uppercase tracking-[0.1em] text-[#8A857F]">
-            {found.group}
-          </span>
-        )}
-
-        <h1 className="mt-2 font-serif text-[26px] font-bold leading-[1.15] tracking-[-0.015em] text-white md:text-[34px]">
-          {found.title}
-        </h1>
-
-        <div
-          className="prose prose-invert mt-8 max-w-none prose-p:text-[#A8A29E] prose-p:leading-relaxed prose-strong:text-[#E7E5E4] prose-li:text-[#A8A29E] prose-blockquote:border-l-[#3D3935] prose-blockquote:not-italic prose-blockquote:text-[#D6D3D1] prose-headings:font-serif prose-headings:tracking-tight prose-a:text-[#FB923C] prose-a:no-underline hover:prose-a:underline prose-table:text-[#A8A29E]"
-          dangerouslySetInnerHTML={{ __html: found.html }}
-        />
-
-        {(prev || next) && (
-          <nav className="mt-14 flex items-stretch justify-between gap-3 border-t border-[#3D3935]/60 pt-6">
-            {prev ? (
-              <Link
-                href={`/notes/${slug}/${prev.slug}`}
-                className="group flex max-w-[48%] flex-col gap-1 text-left"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8A857F]">
-                  {t("previous")}
-                </span>
-                <span className="line-clamp-2 text-body-sm text-[#A8A29E] transition-colors group-hover:text-[#FAFAF9]">
-                  {prev.title}
-                </span>
-              </Link>
-            ) : (
-              <span />
-            )}
-            {next && (
-              <Link
-                href={`/notes/${slug}/${next.slug}`}
-                className="group flex max-w-[48%] flex-col gap-1 text-right"
-              >
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#8A857F]">
-                  {t("next")}
-                </span>
-                <span className="line-clamp-2 text-body-sm text-[#A8A29E] transition-colors group-hover:text-[#FAFAF9]">
-                  {next.title}
-                </span>
-              </Link>
-            )}
-          </nav>
-        )}
-      </article>
-
-      <Footer />
+      <Reading
+        back={{ href: `/notes/${slug}`, label: book?.title ?? t("back") }}
+        meta={found.group && !found.group.startsWith(book?.title ?? slug) ? found.group : undefined}
+        title={found.title}
+        html={found.html}
+        after={
+          <Rows className="mt-14">
+            {prev && <Row as="span" href={`/notes/${slug}/${prev.slug}`} name={prev.title} value={t("previous")} />}
+            {next && <Row as="span" href={`/notes/${slug}/${next.slug}`} name={next.title} value={t("next")} />}
+          </Rows>
+        }
+      />
     </main>
   )
 }

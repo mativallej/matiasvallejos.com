@@ -1,0 +1,515 @@
+/* La home como libro: hojas sobre una mesa, que se pasan de costado.
+ *
+ * Los colores son los del sitio: la hoja es el #FAFAF9 de las secciones y la mesa
+ * es el gris de las cards, para que el borde de la hoja se lea sin sombra. */
+
+.bk {
+  --screen: #efedea;
+  --paper: #fafaf9;
+  --ink: #12100e;
+  --soft: #57534e;
+  --line: rgb(18 16 14 / 0.22);
+  --mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* La hoja mide --dw x --dh y se muestra escalada por --s (1 en desktop). */
+  --s: 1;
+  --dw: min(1240px, 100vw - 168px);
+  --dh: calc(100dvh - var(--top) - var(--bot) - 4px);
+  --page: calc(var(--dw) * var(--s));
+  --gap: 28px;
+  --top: 72px;
+  --bot: 40px;
+  /* La franja de mesa arriba de la hoja, con el nombre. Se mete abajo del mapa. */
+  --name: 26px;
+
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: var(--top) minmax(0, 1fr);
+  padding-bottom: var(--bot);
+  background: var(--screen);
+  color: var(--ink);
+  /* Un dedo mueve; el zoom de dos dedos lo hace el libro, no el navegador, para que
+     las barras queden quietas. */
+  touch-action: pan-x pan-y;
+}
+/* Sin versión mobile: la misma hoja de desktop, más chica. La escala la ajusta
+   `book.tsx`; esta cuenta es para que el primer pintado ya salga bien. */
+@media (max-width: 1023px) { .bk { --s: tan(atan2(100vw - 36px, 1024px)); --fit: var(--s); --dw: 1024px; --dh: 700px; --gap: 12px; --top: 72px; } }
+@media (max-height: 520px) { .bk { --top: 52px; --bot: 32px; --name: 18px; } }
+body:has(.bk) { background: #efedea; }
+
+.bk :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.bk button { cursor: pointer; }
+.bk button:disabled { cursor: default; }
+
+/* ---------- arriba ---------- */
+/* El mapa y los links están en `map.css`: son los mismos en todo el sitio. */
+.bk .bk-map [aria-current] i { width: 18px; height: 18px !important; border: 0; border-radius: 9px; background: #fb923c; opacity: 1; }
+
+/* ---------- abajo ---------- */
+.bk-clock { position: absolute; right: 24px; bottom: 0; height: var(--bot); display: flex; align-items: center; gap: 0.6em; font: 13px/1 var(--mono); color: var(--soft); }
+.bk-clock span { color: var(--ink); font-variant-numeric: tabular-nums; }
+.bk-zoom { position: absolute; z-index: 20; left: 12px; bottom: 0; height: var(--bot); display: flex; align-items: center; font: 13px/1 var(--mono); color: var(--ink); }
+.bk-zoom button { min-width: 44px; height: min(44px, var(--bot)); font-variant-numeric: tabular-nums; }
+.bk-zoom button:not(:nth-child(2)) { font-size: 18px; }
+.bk-zoom button:disabled { color: var(--soft); }
+@media (min-width: 1024px) { .bk-zoom:not([data-on]) { display: none; } }
+
+/* ---------- las hojas ---------- */
+/* Un lienzo que se agarra: queda donde se lo suelta, sin imán a la página. */
+.bk-scroll { position: relative; margin-top: calc(var(--name) * -1); overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; scrollbar-width: none; }
+@media (hover: hover) {
+  .bk-scroll { cursor: grab; -webkit-user-select: none; user-select: none; }
+  .bk-scroll :is(input, textarea) { -webkit-user-select: text; user-select: text; }
+  .bk-scroll[data-held], .bk-scroll[data-held] * { cursor: grabbing !important; }
+}
+.bk-scroll::-webkit-scrollbar { display: none; }
+/* De cerca se recorre para los dos lados. */
+[data-near] .bk-scroll { overflow: auto; }
+/* El recorte mantiene el largo del scroll mientras el zoom estira la tira. */
+.bk-clip { width: max-content; min-height: 100%; padding-top: var(--name); display: flex; contain: paint; }
+.bk-strip { position: relative; display: flex; align-items: center; gap: var(--gap); padding-inline: max(18px, (100vw - var(--page)) / 2); transform-origin: 0 0; }
+[data-near] .bk-strip { padding-bottom: 18px; }
+/* El papel lo pone la página y la sección va encima, transparente: entre los dos pasa
+   la pelota. */
+.bk-page { position: relative; flex: none; width: var(--page); height: calc(var(--dh) * var(--s)); background: var(--paper); }
+/* Como el nombre de un marco en Excalidraw: sobre la mesa, contra la esquina de la hoja. */
+.bk-name { position: absolute; left: 0; bottom: 100%; padding-bottom: calc(var(--name) * 0.3); font: min(13px, var(--name) * 0.6)/1 var(--mono); color: var(--soft); text-transform: lowercase; white-space: nowrap; pointer-events: none; }
+[data-near] .bk-name { display: none; }
+.bk-page[data-orange] { background: #fb923c; }
+.bk-sheet { position: relative; z-index: 2; container-type: inline-size; width: var(--dw); height: var(--dh); transform: scale(var(--s)); transform-origin: 0 0; overflow: hidden auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+/* La sección queda centrada en su hoja. El aire entre secciones lo ponía el
+   padding de cada una; acá lo pone la hoja. */
+.bk-fit { position: relative; overflow: clip; min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.bk-fit[data-full] { height: 100%; }
+.bk-fit:not([data-full]) > :is(section, footer) { padding-top: 24px; padding-bottom: 24px; }
+.bk-fit > :is(section, footer) { background: none; }
+.bk-fit:not([data-full]) > :is(section, footer):first-child { padding-top: 44px; }
+.bk-fit:not([data-full]) > :is(section, footer):nth-last-child(2) { padding-bottom: 44px; }
+
+/* Las hojas van sin título: dónde estás lo dice el mapa. El `h2` sigue en el HTML
+   para los lectores de pantalla y los buscadores, y lo que tenía al lado no se mueve. */
+.bk-sheet h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bk-sheet :has(> h2) { justify-content: flex-end; }
+
+/* La hoja que es una puerta: una palabra de punta a punta. Le falta una "o", que es la
+   pelota cuando llega; la letra sigue en el texto, sin tinta. */
+.bk-door { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: var(--font-stix), Georgia, serif; font-size: calc(210cqw / var(--letters)); line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.bk-door i { display: inline-block; width: 0.52em; height: 0.52em; margin: 0 0.02em -0.025em 0.035em; overflow: hidden; color: transparent; }
+
+/* Tegu tiene su propia pelota, verde y con el logo, que entra rodando. La del libro es
+   otra: para atrás de la palabra, como punto final. */
+.bk-tegu { gap: 2cqw; padding-bottom: 2cqh; font-size: min(24.5cqw, 48cqh); }
+.bk-tegu .bk-enter { position: relative; flex: none; width: min(46cqw, 82cqh); aspect-ratio: 1; border-radius: 50%; background: #4f9a69; --x: -105%; --y: 0px; --spin: -120deg; --lag: 0; }
+.bk-tegu .bk-enter::before { content: ""; position: absolute; inset: 8%; background: url(/images/projects/tegu/mark.svg) center / contain no-repeat; transition: rotate 400ms cubic-bezier(0.2, 0, 0, 1); }
+.bk-tegu:hover .bk-enter::before { rotate: -10deg; }
+.bk-tegu i { width: 0.17em; height: 0.17em; margin: 0 0 0 0.05em; }
+
+/* El blog: la frase, que entra por la izquierda, la firma, que se escribe, y tres pelotas.
+   Las pelotas las pone `book.tsx` atrás de la hoja; acá está el lugar y el nombre. */
+.bk-phrase { position: absolute; inset: 0; font-size: min(196cqw / var(--letters), 34cqh); }
+.bk-phrase > a { position: absolute; inset: 0; }
+.bk-phrase > a p { position: absolute; left: 0.24em; top: 0.2em; font-family: var(--font-stix), Georgia, serif; line-height: 0.96; letter-spacing: -0.035em; white-space: pre; }
+.bk-phrase > a p > span { display: block; }
+.bk-phrase p .bk-enter { display: inline-block; --x: -100cqw; --y: 0px; --spin: 0deg; }
+.bk-phrase > p { position: absolute; pointer-events: none; left: 4.5cqw; bottom: 11cqh; font: 600 min(6.2cqw, 12cqh)/1 var(--font-hand), cursive; rotate: -5deg; }
+.bk-phrase > p .bk-enter { --lag: 0; transform: none; clip-path: inset(-20% calc(-5% + 105% * var(--e)) -20% -5%); }
+.bk-phrase ul { position: absolute; right: 3.5cqw; bottom: 7cqh; display: flex; gap: 1.4cqw; }
+.bk-phrase li a { display: grid; place-items: center; width: min(17cqw, 33cqh); aspect-ratio: 1; border-radius: 50%; font: max(1.35cqw, 14px)/1 var(--mono); text-transform: lowercase; text-underline-offset: 0.4em; }
+.bk-phrase li a:hover { text-decoration: underline; }
+.bk-phrase li .bk-enter { --lag: 0; transform: none; opacity: calc(1 - var(--e) * 3); }
+
+/* Los vínculos (`links.tsx`): palabras grandes contra los bordes y el mail en la pelota. */
+.bk-links { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3cqh; padding: 3.5cqh 3.4cqw 3cqh; }
+.bk-links > ul { flex: 1; min-height: 0; display: grid; grid-template: repeat(3, 1fr) / 1fr auto 1fr; font: min(7.2cqw, 14cqh)/1 var(--font-stix), Georgia, serif; letter-spacing: -0.03em; }
+.bk-links > ul > li { display: flex; align-items: center; }
+.bk-links .bk-enter { position: relative; display: inline-block; --y: 0px; --spin: 0deg; }
+.bk-links small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 0.7em; font: max(1.1cqw, 13px)/1 var(--mono); letter-spacing: 0; }
+.bk-links a { text-decoration: underline transparent; text-decoration-thickness: 0.04em; text-underline-offset: 0.14em; transition: text-decoration-color 200ms; }
+.bk-links a:hover { text-decoration-color: currentColor; }
+.bk-links > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2cqw; font: 11px/1.8 var(--mono); color: var(--soft); }
+.bk-links > div p:first-child { text-transform: lowercase; }
+
+/* El plan: la palabra y, al lado de la cola de la "p", un ícono de píxeles por cada cosa
+   en marcha. Todo en `em` de la palabra, así entra igual en una hoja ancha que en una alta. */
+.bk-plan { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; font-family: var(--font-stix), Georgia, serif; font-size: min(52cqw, 80cqh); line-height: 1; white-space: nowrap; }
+.bk-plan > div { position: relative; padding-bottom: 0.145em; }
+.bk-plan > div > a { display: block; letter-spacing: -0.03em; }
+/* Encajada entre la "a" y la "n". */
+.bk-plan i { position: absolute; left: 1.067em; top: 0.12em; width: 0.21em; height: 0.21em; }
+.bk-plan ul { position: absolute; left: 0.54em; right: 0.02em; top: 0.835em; display: flex; justify-content: space-between; }
+.bk-plan li a { display: block; }
+.bk-plan svg { display: block; height: 0.2em; margin: 0 auto; fill: currentColor; overflow: hidden; transition: color 200ms; }
+.bk-plan li a:hover svg { color: #fb923c; }
+.bk-plan small { display: block; margin-top: 1.1em; overflow: hidden; font: 0.026em/1.4 var(--mono); }
+.bk-plan .bk-enter { --x: 0px; --spin: 0deg; }
+.bk-plan > div > a .bk-enter { display: inline-block; --y: -1.15em; --spin: -14deg; }
+.bk-plan > div > a .bk-enter:nth-child(even) { --spin: 14deg; }
+.bk-plan small .bk-enter { display: block; --y: 110%; }
+
+/* Contacto (`contact.tsx`): un chat. `em` es la letra; todo lo demás sale de ahí. */
+.bk-contact { position: absolute; inset: 0; container-type: size; display: flex; align-items: center; overflow: hidden; }
+.bk-sheet .bk-contact { justify-content: center; }
+.bk-chat { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35em; width: min(25em, 88cqw); font: clamp(17px, min(2.5cqw, 4.6cqh), 38px)/1.3 var(--font-stix), Georgia, serif; letter-spacing: -0.015em; color: var(--ink); }
+.bk-chat .bk-enter { --x: -40cqw; --y: 0px; --spin: 0deg; }
+.bk-bubble { max-width: 21em; padding: 0.6em 0.95em; border-radius: 1.2em; background: #efedea; text-wrap: pretty; }
+.bk-bubble:nth-of-type(2) { border-bottom-left-radius: 0.3em; }
+.bk-chat p a { text-decoration: underline; text-decoration-thickness: 0.05em; text-decoration-color: rgb(18 16 14 / 0.3); text-underline-offset: 0.2em; white-space: nowrap; transition: text-decoration-color 200ms; }
+.bk-chat p a:hover { text-decoration-color: #fb923c; }
+.bk-reply { display: flex; align-items: flex-end; align-self: stretch; gap: 0.5em; margin-top: 1em; padding: 0.35em 0.35em 0.35em 0.95em; border: 1.5px solid rgb(18 16 14 / 0.16); border-radius: 1.35em; transition: border-color 200ms; }
+.bk-reply:focus-within { border-color: #fb923c; }
+.bk-reply textarea { flex: 1; min-width: 0; max-height: 5.5em; padding: 0.27em 0; resize: none; background: none; font: inherit; letter-spacing: inherit; color: inherit; outline: none !important; caret-color: #fb923c; scrollbar-width: none; }
+.bk-reply textarea::placeholder { color: #6b6560; opacity: 1; }
+.bk-reply a { flex: none; width: 1.85em; height: 1.85em; padding: 0.45em; border-radius: 50%; background: #fb923c; transition: background-color 200ms; }
+.bk-reply a:hover { background: #f97f1f; }
+.bk-reply a svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bk-chat small { padding-left: 2.4em; font: 13px/1.4 var(--mono); letter-spacing: 0; text-transform: lowercase; color: var(--soft); }
+
+/* Los números (`building.tsx`): `--x0`, `--y0` y `--d` van contra una hoja de 100 × 60. */
+.bk-numbers { --u: min(1cqw, 1.66cqh); position: absolute; inset: 0; }
+.bk-numbers li { position: absolute; left: calc(50% + (var(--x0) - 50 - var(--d) / 2) * var(--u)); top: calc(50% + (var(--y0) - 30 - var(--d) / 2) * var(--u)); width: calc(var(--d) * var(--u)); aspect-ratio: 1; border-radius: 50%; }
+.bk-numbers .bk-enter { position: relative; width: 100%; height: 100%; border-radius: 50%; font-size: calc(var(--d) * var(--u) * 0.045); touch-action: pan-y; user-select: none; transform: scale(calc(1 - var(--e))); transition: scale 300ms cubic-bezier(0.2, 0, 0, 1); }
+.bk-numbers .bk-enter:hover { scale: 1.02; }
+.bk-numbers button { position: absolute; inset: 0; border-radius: 50%; cursor: pointer; }
+.bk-numbers strong { font: 400 6.2em/0.9 var(--font-stix), Georgia, serif; letter-spacing: -0.03em; }
+.bk-numbers small { max-width: 17em; font: max(1em, 11.5px)/1.3 var(--mono); text-transform: lowercase; text-align: center; text-wrap: balance; }
+/* Las caras van sobre un cilindro del ancho de la pelota: al girar, una se va por el borde
+   mientras la otra entra por el de enfrente. */
+.bk-numbers [data-face], .bk-numbers [data-face] a { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5em; border-radius: 50%; overflow: hidden; }
+.bk-numbers [data-face] { visibility: hidden; pointer-events: none; backface-visibility: hidden; --z: calc(var(--d) * var(--u) / 2); --roll: 90deg; }
+.bk-numbers [data-face="in"] { visibility: visible; }
+.bk-numbers [data-face="in"] a { pointer-events: auto; }
+.bk-numbers [data-spun] [data-face="in"] { animation: bk-roll 620ms cubic-bezier(0.3, 0, 0.15, 1); }
+.bk-numbers [data-spun] [data-face="out"] { --roll: -90deg; animation: bk-roll-out 620ms cubic-bezier(0.3, 0, 0.15, 1); }
+@keyframes bk-roll { from { transform: perspective(calc(var(--z) * 6)) translateZ(calc(var(--z) * -1)) rotateY(calc(var(--roll) * var(--dir))) translateZ(var(--z)); } to { transform: perspective(calc(var(--z) * 6)) translateZ(calc(var(--z) * -1)) rotateY(0deg) translateZ(var(--z)); } }
+@keyframes bk-roll-out { from { visibility: visible; transform: perspective(calc(var(--z) * 6)) translateZ(calc(var(--z) * -1)) rotateY(0deg) translateZ(var(--z)); } to { visibility: visible; transform: perspective(calc(var(--z) * 6)) translateZ(calc(var(--z) * -1)) rotateY(calc(var(--roll) * var(--dir))) translateZ(var(--z)); } }
+.bk-numbers p { position: absolute; left: 0; right: 0; bottom: 8%; display: flex; justify-content: center; gap: 0.5em; pointer-events: none; }
+.bk-numbers p span { width: max(0.4em, 4px); aspect-ratio: 1; border-radius: 50%; background: currentColor; opacity: 0.35; transition: opacity 300ms; }
+.bk-numbers p span[data-on] { opacity: 1; }
+.bk-numbers .bk-enter:has([data-face="in"] img) p { color: var(--paper); }
+.bk-numbers svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: currentColor; }
+.bk-numbers svg path:first-child { opacity: 0.16; }
+.bk-numbers svg path + path { fill: none; stroke: currentColor; stroke-width: 0.6; stroke-linejoin: round; }
+.bk-numbers svg + small { position: absolute; top: 24%; }
+@media (prefers-reduced-motion: reduce) { .bk-numbers [data-spun] [data-face] { animation: none; } }
+
+/* Las notas, como el grafo de Obsidian (`notes-graph.tsx`). Cada libro sale de la pelota
+   con todo lo suyo. El naranja aparece solo al pasar por arriba. */
+.bk-graph { flex: 1; min-height: 0; width: 100%; overflow: visible; font: 10.5px var(--mono); --accent: #b84d1e; }
+.bk-graph .bk-enter { transform-origin: var(--cx) var(--cy); --spin: -70deg; transform: rotate(calc(var(--spin) * var(--e))) scale(calc(1 - var(--e))); }
+.bk-graph [data-between] { --lag: 0; transform: none; opacity: calc(1 - var(--e) * 4); }
+.bk-graph line { stroke: rgb(18 16 14 / 0.17); stroke-width: 0.8; transition: stroke 200ms; }
+.bk-graph circle[data-n] { fill: #a39e98; stroke: transparent; stroke-width: 9; cursor: grab; transition: fill 200ms; }
+.bk-graph circle[data-book] { fill: var(--ink); }
+.bk-graph text { fill: #57534e; paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
+.bk-graph a, .bk-graph [data-between] { transition: opacity 200ms; }
+.bk-graph:has(a:not([data-title]):is(:hover, :focus-visible)) :is(a:not(:hover, :focus-visible, [data-title]), [data-between]) { opacity: 0.18; }
+.bk-graph a:is(:hover, :focus-visible) line { stroke: rgb(251 146 60 / 0.7); }
+.bk-graph a:is(:hover, :focus-visible) circle[data-book], .bk-graph circle[data-n]:hover { fill: var(--accent); }
+.bk-graph a:is(:hover, :focus-visible) text { fill: var(--ink); }
+.bk-graph[data-held], .bk-graph[data-held] * { cursor: grabbing !important; }
+.bk-graph [data-title] text { font: 600 47px var(--font-hand), cursive; fill: var(--ink); stroke-width: 12px; }
+.bk-graph [data-title] tspan { fill: #fb923c; font-weight: 400; transition: fill 200ms; }
+.bk-graph [data-title]:hover tspan { fill: var(--accent); }
+.bk-graph [data-tip] { fill: var(--accent); pointer-events: none; }
+
+/* Docta Valley: pelotas que caen y se apilan (`docta-balls.tsx`). Sin JS, o si se pide
+   menos movimiento, son filas quietas contra el piso. */
+.bk-balls { position: relative; flex: 1; min-height: 0; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; align-items: flex-start; justify-content: center; overflow: hidden; }
+.bk-balls > * { position: relative; flex: none; width: calc(var(--k, 1) * min(var(--d) * 1cqw, var(--d) * 1.66cqh)); aspect-ratio: 1; }
+/* En filas ocupan más que apiladas. */
+.bk-balls:not([data-live]) { --k: 0.84; }
+.bk-balls[data-live] > * { position: absolute; left: 0; top: 0; will-change: transform; }
+.bk-balls > :hover { z-index: 1; }
+.bk-balls [data-toss] { display: block; position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: #efedea; box-shadow: inset 0 0 0 1px rgb(18 16 14 / 0.08); }
+.bk-balls a[data-toss] { background: #f9e3b6 url(/images/projects/docta-valley/mark.svg) center / 112% no-repeat; }
+.bk-balls small { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); padding: 3px 7px; background: var(--ink); color: var(--paper); font: 11px/1.3 var(--mono); text-transform: lowercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 200ms; }
+.bk-balls > :hover small { opacity: 1; }
+
+/* Quién soy, leído en un Kindle (`statement.tsx`). Todo va en `em` contra el alto del
+   aparato, así se achica entero. La pelota pasa por atrás. */
+.bk-kindle { font-size: min(2.12cqh, 2.5cqw); width: 31.6em; height: 44em; display: flex; flex-direction: column; padding: 1.9em 1.9em 4.3em; border-radius: 1.9em; background: #1b1a19; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08), 0 1.6em 2.6em -1.6em rgb(18 16 14 / 0.5); position: relative; }
+.bk-kindle::after { content: "matias"; position: absolute; left: 0; right: 0; bottom: 1.05em; text-align: center; font-size: 1.15em; font-weight: 500; letter-spacing: -0.01em; color: #6f6b66; }
+.bk-kindle > div { flex: 1; min-height: 0; display: flex; flex-direction: column; border-radius: 0.35em; overflow: hidden; background: #ebe9e2; color: var(--ink); font-family: system-ui, sans-serif; }
+.bk-kindle header { padding: 0.95em 1.6em; border-bottom: 1px solid rgb(18 16 14 / 0.35); }
+.bk-kindle header + strong { padding: 0.75em 1.6em; border-bottom: 2px solid rgb(18 16 14 / 0.75); font-weight: 700; }
+.bk-kindle article { flex: 1; min-height: 0; padding: 2em 2.2em 0; font-family: var(--font-stix), Georgia, serif; }
+.bk-kindle article[hidden] { display: none; }
+.bk-kindle article > a { display: block; margin-bottom: 1.25em; padding: 0.3em 0.5em; background: rgb(18 16 14 / 0.13); font: 700 1.15em/1.4 system-ui, sans-serif; transition: background-color 200ms; }
+.bk-kindle article > a::first-letter { text-transform: uppercase; }
+.bk-kindle article > a:hover { background: rgb(18 16 14 / 0.22); }
+.bk-kindle article p { font-size: 2.3em; line-height: 1.22; letter-spacing: -0.015em; }
+.bk-kindle article p[data-long] { font-size: 1.48em; line-height: 1.55; letter-spacing: 0; text-align: justify; hyphens: auto; text-indent: 1.4em; }
+.bk-kindle article button { margin-top: 1.3em; font: 1.05em/1.4 system-ui, sans-serif; text-decoration: underline; text-underline-offset: 0.25em; }
+.bk-kindle footer { display: grid; grid-template-columns: 2.4em 1fr 2.4em; align-items: center; gap: 0.7em 0; padding: 0.7em 1.2em 1.3em; border-top: 2px solid rgb(18 16 14 / 0.75); text-align: center; }
+.bk-kindle footer button { display: grid; place-items: center; height: 2.4em; }
+.bk-kindle footer button:disabled { opacity: 0.25; }
+.bk-kindle footer svg { width: 1.4em; height: 1.4em; fill: currentColor; }
+.bk-kindle footer > i { position: relative; grid-column: 2; height: 1.1em; background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat; }
+.bk-kindle footer > i::after { content: ""; position: absolute; left: calc(var(--at) * (100% - 1.1em)); top: 0; width: 1.1em; height: 1.1em; border: 2px solid; border-radius: 50%; background: #ebe9e2; }
+/* La tinta electrónica: la pantalla se pone negra un instante y aparece la otra página. */
+@media (prefers-reduced-motion: no-preference) {
+  .bk-kindle[data-turned] article { animation: bk-eink 320ms steps(1); }
+}
+@keyframes bk-eink { 0% { background: var(--ink); color: var(--ink); } 35% { background: #ebe9e2; color: #ebe9e2; } 55% { background: #ebe9e2; color: #a9a6a0; } }
+
+/* ---------- la pelota ---------- */
+.bk-trail { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.bk-trail > div { position: sticky; left: 0; width: 100vw; height: 100%; }
+/* En la tapa, el disco del hero. De acá sale, y `book.tsx` la mueve a las demás. */
+.bk-ball {
+  --d: min(var(--page) * 0.62, var(--dh) * var(--s) * 0.92);
+  position: absolute;
+  left: calc(max(18px, (100vw - var(--page)) / 2) + var(--page) * 0.98 - var(--d));
+  top: calc(50% - var(--dh) * var(--s) * 0.46);
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  background: #fb923c;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.bk-ball[data-copy]:not([data-on]) { visibility: hidden; }
+
+/* La misma, por adelante de la hoja. Cuando para es el botón de play del video. */
+.bk-front { z-index: 3; transition: opacity 200ms; }
+.bk-front > div:not([data-on]) { visibility: hidden; }
+.bk-front svg { display: block; fill: var(--ink); opacity: var(--play, 0); transition: scale 200ms; }
+.bk:has(button:hover > [data-ball="over"]) .bk-front svg { scale: 1.18; }
+.bk:has([data-page="press"] iframe) .bk-front { opacity: 0; }
+
+/* Lo que entra desde afuera de la hoja mientras la hoja llega. */
+.bk-enter { --t: clamp(0, (var(--off, 0) - 0.06 - var(--lag)) * 2.4, 1); --e: calc(var(--t) * var(--t) * (3 - 2 * var(--t))); transform: translate(calc(var(--x) * var(--e)), calc(var(--y) * var(--e))) rotate(calc(var(--spin) * var(--e))); }
+
+/* ---------- lo rayado ---------- */
+/* Sin `z-index` propio: cada parte se ordena entre las cosas de la hoja. */
+.bk-ink { position: absolute; inset: 0; overflow: clip; pointer-events: none; }
+.bk-origin { position: absolute; left: 50%; top: 50%; width: 100px; height: 0; }
+.bk-origin svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.bk-marks { z-index: 30; mix-blend-mode: multiply; }
+.bk-lines { z-index: 32; }
+.bk-hit { fill: none; stroke: transparent; stroke-linecap: round; }
+.bk-words { position: absolute; z-index: 31; font-family: var(--font-hand), cursive; font-weight: 600; line-height: 1.15; white-space: pre; }
+.bk-words[data-note] { background: #fddcbd; color: var(--ink); white-space: pre-wrap; overflow-wrap: break-word; box-shadow: 0 6px 14px -8px rgb(18 16 14 / 0.4); }
+.bk-write { display: grid; pointer-events: auto; }
+.bk-write > * { grid-area: 1 / 1; min-width: 0.5em; }
+.bk-write > span { visibility: hidden; }
+.bk-write textarea { width: 100%; height: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; white-space: inherit; overflow-wrap: inherit; resize: none; overflow: hidden; caret-color: #fb923c; }
+.bk-pick { position: absolute; z-index: 33; border: calc(1px * var(--z)) dashed var(--ink); }
+.bk-pick[data-arrow] { border-color: transparent; }
+.bk-pick i { position: absolute; left: 100%; top: 100%; width: calc(11px * var(--z)); height: calc(11px * var(--z)); translate: -50% -50%; border: calc(1.5px * var(--z)) solid var(--ink); border-radius: 50%; background: #fb923c; cursor: nwse-resize; }
+.bk-pick i::after { content: ""; position: absolute; inset: calc(-9px * var(--z)); }
+.bk-pick[data-arrow] i { cursor: crosshair; }
+.bk-fit [data-moved] { z-index: 25; }
+.bk-fit [data-moved]:not([data-moved="free"]) { position: relative; }
+.bk-fit [data-moved="inline"] { display: inline-block; }
+.bk-fit [data-moving] { transition: none !important; }
+
+/* Con una herramienta en la mano el dedo dibuja en vez de scrollear. */
+.bk:not([data-tool="hand"]) .bk-scroll { -webkit-user-select: none; user-select: none; }
+/* También en lo de adentro: una hoja larga scrollea por su cuenta y se llevaría el trazo. */
+.bk:not([data-tool="hand"]) .bk-scroll :not(.bk-write, .bk-write *),
+.bk:not([data-tool="hand"]) .bk-scroll { touch-action: none; }
+.bk:is([data-tool="select"], [data-tool="eraser"]) .bk-hit { pointer-events: stroke; }
+.bk:is([data-tool="select"], [data-tool="eraser"]) .bk-words { pointer-events: auto; }
+.bk[data-tool="select"] :is(.bk-pick, .bk-pick i) { pointer-events: auto; }
+.bk:is([data-tool="pen"], [data-tool="mark"], [data-tool="rect"], [data-tool="oval"], [data-tool="arrow"], [data-tool="note"]) .bk-page * { cursor: crosshair !important; }
+.bk[data-tool="text"] .bk-page * { cursor: text !important; }
+.bk[data-tool="eraser"] .bk-page * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Ccircle cx='10' cy='10' r='7' fill='%23fff' stroke='%2312100e' stroke-width='1.5'/%3E%3C/svg%3E") 10 10, crosshair !important; }
+.bk[data-tool="select"] .bk-fit :is(li, a, button, p, [data-piece], .bk-pick, .bk-hit, .bk-words), .bk[data-tool="select"] .bk-fit :is(li, a, button, [data-piece]) * { cursor: move; }
+body:has(.bk) .cursor-dot { display: none !important; }
+
+/* ---------- el libro en líneas ---------- */
+/* Como "ver contornos" en un programa de diseño: la mesa y el papel son lo mismo y todo queda
+   en una línea de tinta. El relleno de la letra es el del papel y va encima de la mitad de
+   adentro del trazo: la fuente es variable y sin eso se verían los cruces de cada letra. */
+.bk[data-lines] { --paper: var(--screen); }
+.bk[data-lines] .bk-page { background: none; outline: 1px solid var(--ink); }
+.bk[data-lines] .bk-ball { background: none !important; color: transparent; box-shadow: inset 0 0 0 calc(1px * var(--thin, 1)) var(--ink); }
+.bk[data-lines] .bk-front svg { fill: none; stroke: var(--ink); stroke-width: 1; }
+.bk[data-lines] .bk-fit [data-line] { transition: none; }
+.bk[data-lines] .bk-fit [data-line~="type"] { color: var(--screen); -webkit-text-stroke: calc(2px / var(--s)) var(--ink); paint-order: stroke fill; }
+/* El trazo se hereda: lo chico que cuelga de una palabra grande sigue siendo letra llena. */
+.bk[data-lines] .bk-fit [data-line~="type"] :not([data-line]) { color: var(--ink); -webkit-text-stroke: 0; }
+.bk[data-lines] .bk-fit [data-line~="type"] > i[data-ball] { color: transparent; -webkit-text-stroke: 0; }
+.bk[data-lines] .bk-fit [data-line~="box"] { background: var(--screen); box-shadow: none; outline: calc(1px / var(--s)) solid var(--ink); outline-offset: calc(-1px / var(--s)); }
+.bk[data-lines] .bk-fit [data-line~="box"]:not([data-line~="type"]) { color: var(--ink); }
+/* Donde había una foto, el marco con la cruz de los planos. */
+.bk[data-lines] .bk-fit :is(img, video)[data-line] { object-position: -9999px 0; background: linear-gradient(to top right, transparent calc(50% - 0.5px), rgb(18 16 14 / 0.35) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)), linear-gradient(to bottom right, transparent calc(50% - 0.5px), rgb(18 16 14 / 0.35) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)), var(--screen); }
+.bk[data-lines] .bk-graph line { stroke: rgb(18 16 14 / 0.3); }
+.bk[data-lines] .bk-graph circle[data-n] { fill: var(--screen); stroke: var(--ink); stroke-width: 1; }
+.bk[data-lines] .bk-graph [data-title] :is(text, tspan) { fill: var(--screen); stroke: var(--ink); stroke-width: 2px; }
+.bk[data-lines] .bk-plan svg { fill: none; stroke: currentColor; stroke-width: 1px; overflow: visible; }
+.bk[data-lines] .bk-plan svg * { vector-effect: non-scaling-stroke; }
+.bk[data-lines] .bk-links { filter: grayscale(1); }
+.bk[data-lines] .bk-reply { border-color: var(--ink); }
+.bk[data-lines] .bk-reply > a { background: none; }
+/* El mismo logo, pero sólo el contorno. */
+.bk[data-lines] .bk-tegu .bk-enter::before { background-image: url(/images/projects/tegu/mark-lines.svg); }
+
+/* ---------- la caja de herramientas ---------- */
+/* La primera va en el medio de la hoja y no se mueve. La segunda aparece colgada de ella al
+   agarrar un lápiz: si ocupara lugar, la primera quedaría corrida para arriba. `--b` sale de
+   que entren las dos de la mitad para abajo. */
+.bk-tools { --b: min(38px, (50dvh - 42px) / 10.5); position: absolute; z-index: 32; left: 24px; top: var(--top); bottom: var(--bot); display: flex; flex-direction: column; justify-content: center; gap: 10px; pointer-events: none; }
+.bk-pill { display: flex; flex-direction: column; padding: 3px; border: 1px solid var(--line); border-radius: 22px; background: var(--paper); pointer-events: auto; transition: opacity 200ms, visibility 200ms; }
+.bk-pill + .bk-pill { position: absolute; top: calc(50% + var(--b) * 5.5 + 14px); }
+.bk-pill[data-off] { opacity: 0; visibility: hidden; }
+.bk-pill button { position: relative; display: grid; place-items: center; width: 36px; height: var(--b); border-radius: 19px; transition: background-color 200ms, opacity 200ms; }
+.bk-pill button svg { width: 19px; height: 19px; }
+.bk-pill button:disabled { opacity: 0.3; }
+.bk-pill [aria-pressed="true"]:not(.bk-swatch) { background: #fb923c; }
+.bk-lens svg { transition: rotate 300ms cubic-bezier(0.2, 0, 0, 1); }
+.bk-lens[aria-pressed="true"] svg { rotate: 180deg; }
+/* No es la herramienta que tenés en la mano: apretada va en tinta y no en naranja. */
+.bk-pill .bk-lens[aria-pressed="true"]:not(.bk-swatch) { background: var(--ink); color: var(--paper); }
+.bk-swatch i { width: 15px; height: 15px; border-radius: 50%; outline: 1.5px solid transparent; outline-offset: 3px; transition: outline-color 200ms; }
+.bk-swatch[aria-pressed="true"] i { outline-color: var(--ink); }
+.bk-pill button > span { position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%); padding: 6px 9px; border-radius: 6px; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 12px; line-height: 1; text-transform: lowercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 150ms; }
+.bk-pill kbd { margin-left: 5px; color: #fb923c; font: inherit; text-transform: uppercase; }
+.bk-pill button:focus-visible > span { opacity: 1; }
+@media (hover: hover) {
+  .bk-pill button:hover:not(:disabled, [aria-pressed="true"]) { background: rgb(18 16 14 / 0.07); }
+  .bk-pill button:hover:not(:disabled) > span { opacity: 1; }
+}
+/* Va al pie de la tapa, abajo del título, con la flecha subiendo por el margen. */
+.bk-hint { position: absolute; left: 14px; top: calc(50% + var(--b) * 5.5 + 16px); bottom: 26px; display: flex; align-items: flex-end; gap: 8px; width: max-content; font-family: var(--font-hand), cursive; font-size: 27px; line-height: 1; color: #6b6560; }
+/* Entra con un fundido porque se sabe recién en el navegador si ya la usaron. De golpe, además,
+   Lighthouse la contaba como lo más grande de la página y la home pasaba de 1 a 5 segundos. */
+@media (prefers-reduced-motion: no-preference) { .bk-hint { animation: bk-hint 500ms ease-out 200ms backwards; } }
+@keyframes bk-hint { from { opacity: 0; } }
+.bk-hint span { position: relative; width: 46px; height: calc(100% - 10px); margin-bottom: 10px; }
+.bk-hint svg { position: absolute; left: 0; top: 0; width: 100%; overflow: visible; }
+.bk-hint svg:first-child { height: 100%; }
+.bk-hint svg:last-child { height: 9px; }
+
+/* Parado, las herramientas van acostadas abajo de la hoja. */
+@media (max-width: 1023px) and (max-aspect-ratio: 5/4) {
+  .bk-tools { --b: 40px; left: 0; right: 0; top: auto; bottom: calc(var(--bot) + 6px); flex-direction: column-reverse; align-items: center; }
+  .bk-pill { flex-direction: row; }
+  .bk-pill + .bk-pill { position: static; }
+  .bk-pill button { width: min(40px, (100vw - 32px) / 11); border-radius: 20px; }
+  .bk-pill button > span { left: 50%; top: auto; bottom: calc(100% + 10px); transform: translateX(-50%); }
+  .bk-pill .bk-lens > span { left: auto; right: 0; transform: none; }
+  .bk-hint { left: 50%; top: auto; bottom: calc(100% - var(--b)); height: 64px; align-items: flex-start; transform: translateX(-50%); }
+  .bk-hint span { height: 46px; margin: 10px 0 0; transform: scaleY(-1); }
+}
+/* Un teléfono acostado no tiene alto para la fila: van de a dos. */
+@media (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .bk-tools { --b: min(34px, (50dvh - 32px) / 6); left: 12px; }
+  .bk-pill + .bk-pill { top: calc(50% + var(--b) + 10px); }
+  .bk-pill { flex-flow: row wrap; width: 80px; }
+  .bk-hint { display: none; }
+}
+
+/* En un teléfono, parado o acostado, la caja entera es una barra que tapa: quedan cuatro. */
+@media (max-width: 640px), (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .bk-pill [data-spare]:not([aria-pressed="true"]) { display: none; }
+}
+@media (max-width: 640px) and (max-aspect-ratio: 5/4) {
+  .bk-tools { --b: 34px; }
+  .bk-pill button { width: 38px; border-radius: 17px; }
+  .bk-pill button svg { width: 16px; height: 16px; }
+  /* Se dibuja chico y se toca grande. */
+  .bk-pill button::after { content: ""; position: absolute; inset: -5px 0; }
+  .bk-swatch i { width: 12px; height: 12px; }
+  .bk-hint { gap: 6px; height: 48px; font-size: 20px; }
+  .bk-hint span { width: 32px; height: 34px; }
+  .bk-name, .bk-clock, .bk-zoom { font-size: 11px; }
+  .bk-zoom button:not(:nth-child(2)) { font-size: 15px; }
+}
+
+/* ---------- las hojas en un teléfono ---------- */
+/* La hoja es la de desktop a un tercio, y a un tercio la letra chica no se lee y las palabras
+   grandes son lo único que se ve. Acá se acercan: `--px` es un píxel de pantalla con el libro
+   entero a la vista. Con zoom crece como todo lo demás. */
+@media (max-width: 640px), (max-height: 520px) and (min-aspect-ratio: 5/4) {
+  .bk-sheet { --px: calc(1px / var(--fit)); }
+  .bk-sheet .font-mono { font-size: calc(9.5px / var(--fit)); }
+  .bk-sheet .group > .font-mono { font-size: 8px; }
+  .bk-foot > p:first-child { display: none; }
+  .bk-door { font-size: calc(150cqw / var(--letters)); }
+  .bk-tegu { font-size: 21cqw; padding-bottom: 5cqh; }
+  .bk-tegu .bk-enter { width: 40cqw; }
+  .bk-satellite { scale: 1.45; }
+
+  .bk-phrase { font-size: calc(165cqw / var(--letters)); }
+  .bk-phrase > p { bottom: 41cqh; }
+  .bk-phrase ul { left: 3.5cqw; justify-content: space-between; }
+  .bk-phrase li a { width: 23cqw; font-size: calc(10px / var(--fit)); }
+
+  .bk-links > ul { font-size: 6.4cqw; }
+  .bk-links small { font-size: calc(9px / var(--fit)); }
+  .bk-links > div { font-size: calc(7.5px / var(--fit)); line-height: 1.5; }
+
+  .bk-plan { font-size: 44cqw; }
+  .bk-plan ul { left: 0.5em; right: -0.12em; }
+  .bk-plan small { margin-top: 0.7em; font-size: calc(9px / var(--fit)); line-height: 1.25; text-align: center; white-space: normal; }
+
+  .bk-chat { width: min(24.5em, 92cqw); font-size: calc(12.5px / var(--fit)); }
+  .bk-chat small { font-size: calc(9px / var(--fit)); }
+
+  .bk-numbers small { font-size: calc(9px / var(--fit)); max-width: 86%; }
+
+  .bk-kindle { width: 40em; }
+  .bk-kindle header, .bk-kindle header + strong { padding-block: 0.4em; font-size: 1.7em; }
+  .bk-kindle article { padding-top: 1.2em; }
+  .bk-kindle article > a { font-size: 1.6em; margin-bottom: 0.5em; }
+  .bk-kindle article p { font-size: 2.5em; line-height: 1.16; }
+  .bk-kindle article p[data-long] { font-size: 1.78em; line-height: 1.2; text-align: left; hyphens: none; text-indent: 0; }
+  .bk-kindle article button { font-size: 1.6em; margin-top: 0.5em; }
+  .bk-kindle footer { font-size: 1.5em; padding-block: 0.4em 0.8em; }
+
+  /* Un nombre de 9px por libro tapa el grafo: aparecen al acercarse. */
+  .bk:not([data-near]) .bk-graph a:not([data-title]) text { opacity: 0; }
+
+  .bk-invite[data-empty] { font-size: 40px; }
+}
+
+/* ---------- el tablero ---------- */
+/* La última hoja: puntos y nada más. Las notas se ubican como un `background-position`,
+   en el hueco libre, así ninguna se sale por más larga que sea. */
+.bk-fit > .bk-board { position: relative; height: 100%; font-family: var(--font-hand), cursive; background: radial-gradient(circle, rgb(18 16 14 / 0.2) 1.1px, transparent 1.6px) 50% 50% / 26px 26px; }
+.bk[data-tool="hand"] .bk-page[data-page="board"]:not([data-writing], :has([data-done])) { cursor: pointer; }
+.bk-sticky { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); translate: calc(var(--x) * -100%) calc(var(--y) * -100%); width: 180px; min-height: 132px; padding: 14px 16px; background: #fddcbd; color: var(--ink); font-size: 25px; font-weight: 600; line-height: 1.12; white-space: pre-wrap; overflow-wrap: anywhere; box-shadow: 0 6px 14px -8px rgb(18 16 14 / 0.4); }
+.bk-sticky[data-tint="1"] { background: #e2ebca; }
+.bk-sticky[data-tint="2"] { background: #f2e2c8; }
+.bk-sticky[data-tint="3"] { background: #d6e4ef; }
+.bk-board li { animation: bk-stick 320ms cubic-bezier(0.2, 0, 0, 1); }
+.bk-board li:is(:hover, :focus-within) { z-index: 3; }
+.bk-board li[data-drag-handle] { cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; }
+.bk-board li[data-drag-handle]:active { cursor: grabbing; }
+.bk-board li button { position: absolute; right: 0; top: 0; width: 32px; height: 32px; font-size: 24px; line-height: 1; opacity: 0; }
+.bk-board li:is(:hover, :focus-within) button { opacity: 1; }
+@media (hover: none) { .bk-board li button { opacity: 0.7; } }
+@keyframes bk-stick { from { opacity: 0; scale: 1.12; } }
+.bk-board form { z-index: 5; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; box-shadow: 0 14px 28px -14px rgb(18 16 14 / 0.5); }
+.bk-board form :is(textarea, input):focus-visible { outline: none; }
+.bk-board form textarea { min-height: 28px; }
+.bk-board form textarea::placeholder { color: rgb(18 16 14 / 0.62); }
+.bk-board cite { display: block; margin-top: 10px; font-size: 21px; font-style: normal; line-height: 1; text-align: right; }
+.bk-board cite a { display: block; margin-top: 2px; font-size: 19px; text-decoration: none; }
+.bk-board cite a:hover { text-decoration: underline 2px #fb923c; text-underline-offset: 3px; }
+/* El segundo paso de la nota: correo, nombre y usuario de X, un renglón cada uno. */
+.bk-board form label { display: block; font-size: 19px; line-height: 1; }
+.bk-board form input { width: 100%; padding: 3px 0; font: inherit; font-size: 24px; background: none; border-bottom: 1.5px solid rgb(18 16 14 / 0.4); border-radius: 0; caret-color: #b84d1e; }
+.bk-board form input:focus { padding-bottom: 2px; border-color: var(--ink); border-bottom-width: 2.5px; }
+.bk-board form small { margin-top: -4px; font-size: 17px; line-height: 1; opacity: 0.72; }
+.bk-board form > span:last-child { display: flex; justify-content: flex-end; }
+.bk-board form > span:last-child button:first-child:not(:last-child) { margin-right: auto; margin-left: -8px; text-decoration: none; }
+.bk-board form button { margin: -6px -8px -8px 0; padding: 6px 8px; font-size: 22px; line-height: 1; }
+.bk-board form button:not(:disabled) { text-decoration: underline 2px #fb923c; text-underline-offset: 4px; }
+/* Dónde caería la nota, siguiendo al mouse. */
+.bk-ghost { --x: 0.5; --y: 0.5; visibility: hidden; background: rgb(251 146 60 / 0.07); border: 1.5px dashed rgb(18 16 14 / 0.35); box-shadow: none; pointer-events: none; }
+@media (hover: hover) { .bk-board:hover:not([data-writing], [data-done], :has(li:hover, button:hover)) .bk-ghost { visibility: visible; } }
+.bk-invite { position: absolute; left: 50%; top: calc(100% - 44px); translate: -50% -50%; z-index: 4; width: max-content; padding: 8px 14px; background: var(--paper); border-radius: 12px; color: #6b6560; font-size: 27px; line-height: 1; transition: top 500ms cubic-bezier(0.2, 0, 0, 1), font-size 500ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms; }
+p.bk-invite { max-width: calc(100% - 32px); text-align: center; pointer-events: none; }
+.bk-invite[data-empty] { top: 50%; font-size: 44px; }
+/* En el teléfono la hoja se mira de cerca: en varios renglones entra igual. */
+@media (pointer: coarse) { .bk-invite[data-empty] { max-width: 7.5em; } }
+.bk-board[data-writing] .bk-invite { opacity: 0; pointer-events: none; }
+.bk-board form small[role="alert"] { margin-top: 0; color: #9a3412; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .bk-board li { animation: none; } .bk-invite { transition: none; } }

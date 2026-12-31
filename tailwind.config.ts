@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss"
+import plugin from "tailwindcss/plugin"
 
 const config: Config = {
-  darkMode: ["class"],
   content: [
     "./pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,92 +9,25 @@ const config: Config = {
     "*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
+    // `sm`, `md` y `lg` los define el plugin de abajo. Si también estuvieran acá,
+    // Tailwind los registra después y pisan a los del plugin.
+    screens: { xl: "1280px", "2xl": "1536px" },
     extend: {
-      colors: {
-        background: "hsl(var(--background))",
-        foreground: "hsl(var(--foreground))",
-        card: {
-          DEFAULT: "hsl(var(--card))",
-          foreground: "hsl(var(--card-foreground))",
-        },
-        popover: {
-          DEFAULT: "hsl(var(--popover))",
-          foreground: "hsl(var(--popover-foreground))",
-        },
-        primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
-        },
-        secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
-        },
-        muted: {
-          DEFAULT: "hsl(var(--muted))",
-          foreground: "hsl(var(--muted-foreground))",
-        },
-        accent: {
-          DEFAULT: "hsl(var(--accent))",
-          foreground: "hsl(var(--accent-foreground))",
-        },
-        destructive: {
-          DEFAULT: "hsl(var(--destructive))",
-          foreground: "hsl(var(--destructive-foreground))",
-        },
-        border: "hsl(var(--border))",
-        input: "hsl(var(--input))",
-        ring: "hsl(var(--ring))",
-        // Custom portfolio tokens
-        surface: "#12100E",
-        elevated: "#171412",
-        "neutral-400": "#3D3935",
-        "neutral-900": "#080706",
-        "text-body": "#A8A29E",
-        // Subidos el 2026-12-16 para pasar WCAG AA (4.5:1) sobre #080706 y sobre
-        // la mas clara de las cards, #1C1917. Los valores viejos —#78716C (4.20)
-        // y #57534E (2.64)— no pasaban en ningun fondo del sitio.
-        "text-secondary": "#99938D",
-        "text-muted": "#8A857F",
-        "brand-orange": "#E8742A",
-        "brand-hover": "#D4622A",
-        "accent-text": "#FB923C",
-        "accent-mate": "#A3B86C",
-        "accent-pampa": "#D4A76A",
-        "accent-sky": "#7CA5C4",
-      },
       fontFamily: {
         sans: ["var(--font-stix)", "Georgia", "serif"],
         serif: ["var(--font-stix)", "Georgia", "serif"],
         mono: ["var(--font-jetbrains)", "ui-monospace", "monospace"],
         hand: ["var(--font-hand)", "cursive"],
       },
+      // Los seis tamaños de las páginas de adentro. El número cambia con la pantalla y
+      // está en `globals.css`; acá va sólo el interlineado.
       fontSize: {
-        "display-lg": [
-          "48px",
-          { lineHeight: "1.15", letterSpacing: "-0.03em", fontWeight: "700" },
-        ],
-        display: [
-          "36px",
-          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" },
-        ],
-        heading: [
-          "24px",
-          { lineHeight: "1.3", letterSpacing: "-0.02em", fontWeight: "600" },
-        ],
-        subheading: [
-          "18px",
-          { lineHeight: "1.4", letterSpacing: "-0.01em", fontWeight: "600" },
-        ],
-        body: ["16px", { lineHeight: "1.7", fontWeight: "400" }],
-        "body-sm": ["14px", { lineHeight: "1.6", fontWeight: "400" }],
-        caption: [
-          "12px",
-          { lineHeight: "1.4", letterSpacing: "0.04em", fontWeight: "500" },
-        ],
-        micro: [
-          "11px",
-          { lineHeight: "1.4", letterSpacing: "0.04em", fontWeight: "500" },
-        ],
+        title: ["var(--t-title)", "1.15"],
+        lead: ["var(--t-lead)", "1.4"],
+        body: ["var(--t-body)", "1.65"],
+        small: ["var(--t-small)", "1.55"],
+        label: ["var(--t-label)", "1.5"],
+        sign: ["var(--t-sign)", "1"],
       },
       borderRadius: {
         sm: "4px",
@@ -102,36 +35,20 @@ const config: Config = {
         lg: "12px",
         xl: "16px",
       },
-      boxShadow: {
-        glow: "0 0 24px rgba(232,116,42,0.15)",
-        "glow-strong": "0 0 48px rgba(232,116,42,0.25)",
-      },
-      keyframes: {
-        "accordion-down": {
-          from: { height: "0" },
-          to: { height: "var(--radix-accordion-content-height)" },
-        },
-        "accordion-up": {
-          from: { height: "var(--radix-accordion-content-height)" },
-          to: { height: "0" },
-        },
-        pulse: {
-          "0%, 100%": { opacity: "1" },
-          "50%": { opacity: "0.4" },
-        },
-        marquee: {
-          "0%": { transform: "translateX(0)" },
-          "100%": { transform: "translateX(-50%)" },
-        },
-      },
-      animation: {
-        "accordion-down": "accordion-down 0.2s ease-out",
-        "accordion-up": "accordion-up 0.2s ease-out",
-        pulse: "pulse 2s ease-in-out infinite",
-        marquee: "marquee 12s linear infinite",
-      },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [
+    require("tailwindcss-animate"),
+    require("@tailwindcss/typography"),
+    // Las hojas del libro de la home no tienen versión mobile: en el teléfono son
+    // las de desktop, más chicas. Por eso adentro de `.bk-wide` los breakpoints
+    // valen siempre. El `:where()` no suma especificidad, así que el orden de la
+    // cascada es el mismo que en una pantalla grande.
+    plugin(({ addVariant }) => {
+      for (const [name, width] of Object.entries({ sm: 640, md: 768, lg: 1024 })) {
+        addVariant(name, [`@media (min-width: ${width}px)`, ":where(.bk-wide) &"])
+      }
+    }),
+  ],
 }
 export default config

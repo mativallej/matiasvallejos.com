@@ -1,9 +1,9 @@
+import type { ReactNode } from "react"
 import type { Metadata } from "next"
 import Image from "next/image"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { PlanSection } from "@/components/plan-section"
+import { Group, LINK, Row, Rows, To } from "@/components/row"
 import { Link } from "@/i18n/navigation"
 import { JsonLd } from "@/components/json-ld"
 import { breadcrumbSchema } from "@/lib/schema"
@@ -61,24 +61,31 @@ const CHAPTER_LINK: Partial<Record<(typeof CHAPTERS)[number], string>> = {
   hoy: "/mi-guia-para-hacer-crecer-un-marketplace-sin-inversion-externa",
 }
 
-const LINK =
-  "text-[#12100E] underline decoration-1 underline-offset-4 decoration-[#A8A29E] transition-colors duration-200 hover:decoration-[#12100E]"
-
-const MAIL = "mativallej@outlook.com"
+/** Los destinos que viajan dentro del texto, en vez de una fila de botones. */
+const to = (href: string) =>
+  function Tag(chunks: ReactNode) {
+    const Tag = href.startsWith("/") ? Link : "a"
+    return (
+      <Tag href={href} className={LINK} {...(href.startsWith("https") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+        {chunks}
+      </Tag>
+    )
+  }
+const TAGS = {
+  tegu: to("https://tegu.ar"),
+  docta: to("https://www.doctavalley.com.ar"),
+  x: to("https://x.com/mativallej_"),
+  github: to("/open-source"),
+  blog: to("/blog"),
+  mail: to("mailto:mativallej@outlook.com"),
+}
 
 /**
- * /about, leído como un artículo y no como una ficha.
+ * /about en la misma columna que un artículo: la frase con la foto al lado, el texto que
+ * escribió Matías, la historia en renglones que se abren y la línea con la que cierra.
  *
- * Antes eran cuatro piezas montadas —`AboutIntro` con la credencial y el toggle
- * de la versión larga, `WhatIDo` con cuatro cards de dibujitos, `AboutTimeline`
- * con su riel vertical—, cada una con su encabezado y su caja. Acá es el
- * titular con la foto al lado, el texto que escribió Matías y la historia en
- * una cronología de fechas al margen.
- *
- * El cuerpo es `About.bio`: su propio about, el más actualizado que tiene. Los
- * fundamentos (builder / emprendedor / escritor) y las cuatro cards de
- * `WhatIDo` quedaron afuera porque decían lo mismo que esos cuatro párrafos,
- * dos y tres veces.
+ * El cuerpo es `About.bio`: su propio about, el más actualizado que tiene. Los renglones
+ * cerrados siguen en el HTML.
  */
 export default async function AboutPage({
   params,
@@ -96,139 +103,61 @@ export default async function AboutPage({
     buildBreadcrumbs(locale as Locale, [{ key: "about", path: "/about" }]),
   )
 
-  /** Los destinos que viajan dentro del texto, en vez de una fila de botones. */
-  const tags = {
-    tegu: (chunks: React.ReactNode) => (
-      <a href="https://tegu.ar" target="_blank" rel="noopener noreferrer" className={LINK}>
-        {chunks}
-      </a>
-    ),
-    docta: (chunks: React.ReactNode) => (
-      <a
-        href="https://www.doctavalley.com.ar"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={LINK}
-      >
-        {chunks}
-      </a>
-    ),
-    x: (chunks: React.ReactNode) => (
-      <a
-        href="https://x.com/mativallej_"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={LINK}
-      >
-        {chunks}
-      </a>
-    ),
-    github: (chunks: React.ReactNode) => (
-      <a
-        href="https://github.com/mativallej"
-        target="_blank"
-        rel="noopener noreferrer"
-        className={LINK}
-      >
-        {chunks}
-      </a>
-    ),
-    blog: (chunks: React.ReactNode) => (
-      <Link href="/blog" className={LINK}>
-        {chunks}
-      </Link>
-    ),
-    mail: (chunks: React.ReactNode) => (
-      <a href={`mailto:${MAIL}`} className={LINK}>
-        {chunks}
-      </a>
-    ),
-  }
-
   return (
-    <main
-      data-surface="light"
-      className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#12100E]"
-    >
+    <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <JsonLd data={breadcrumbs} />
       <Navbar />
 
-      <article className="mx-auto w-full max-w-[1080px] px-4 lg:px-8">
-        <header className="pt-24 md:pt-32 lg:grid lg:grid-cols-[minmax(0,1fr)_380px] lg:items-end lg:gap-16">
-          <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
-              {t("label")}
-            </p>
-            <h1 className="mt-6 max-w-[15ch] text-balance font-serif text-[clamp(38px,6.2vw,74px)] font-normal leading-[1.03] tracking-[-0.035em]">
-              {tHero("identityShort")}{" "}
-              <span className="text-[#6B6560]">{tHero("identityShortTail")}</span>
-            </h1>
-          </div>
-
-          {/* El original es 1179×2096: a 3/4 el recorte se corre hacia arriba
-              para no cortarle la cara. */}
-          <figure className="relative mt-12 aspect-[3/4] w-full max-w-[420px] overflow-hidden bg-[#EFEDEA] lg:mt-0 lg:max-w-none">
-            <Image
-              src="/images/me-about.webp"
-              alt="Matias Vallejos"
-              fill
-              priority
-              sizes="(max-width: 1024px) 420px, 380px"
-              className="object-cover object-[50%_32%]"
-            />
-          </figure>
+      <article className="mx-auto max-w-[664px] px-6 pb-40 pt-8 md:px-3 md:pt-[14vh]">
+        <header className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+          <h1 className="text-balance font-serif text-title font-normal tracking-[-0.025em]">
+            {tHero("identityShort")} <span className="text-[#6B6560]">{tHero("identityShortTail")}</span>
+          </h1>
+          {/* El original es una vertical de celular: el recorte se queda con la cara. */}
+          <Image
+            src="/images/me-about.webp"
+            alt="Matias Vallejos"
+            width={1179}
+            height={2096}
+            priority
+            sizes="(max-width: 640px) 160px, 220px"
+            className="order-first aspect-[4/5] w-40 shrink-0 rounded-md object-cover object-[0_38%] sm:order-none sm:w-[220px]"
+          />
         </header>
 
-        <div className="mt-16 flex max-w-[680px] flex-col gap-6 md:mt-24">
+        <div className="mt-12 flex flex-col gap-6 text-body text-[#44403C]">
           {(["p1", "p2", "p3", "p4"] as const).map((key) => (
-            <p key={key} className="text-[17px] leading-[1.75] text-[#44403C]">
-              {t.rich(`bio.${key}`, tags)}
-            </p>
+            <p key={key}>{t.rich(`bio.${key}`, TAGS)}</p>
           ))}
         </div>
 
+        <Rows>
+          <Group title={tStory("label")}>
+            {CHAPTERS.map((key) => {
+              const href = CHAPTER_LINK[key]
+              return (
+                <Row key={key} name={tStory(`chapters.${key}.title`)} value={tStory(`chapters.${key}.when`)}>
+                  <p>{tStory(`chapters.${key}.note`)}</p>
+                  {href ? (
+                    <p className="pt-2">
+                      <To href={href}>{tStory(`chapters.${key}.link`)}</To>
+                    </p>
+                  ) : null}
+                </Row>
+              )
+            })}
+          </Group>
+          <div className="mt-8">
+            <Row as="span" href="/plan" name={tStory("planCta")} value={<span aria-hidden="true">→</span>} />
+            <Row as="span" href={plan.article.href} name={tStory("methodCta")} value={<span aria-hidden="true">→</span>} />
+          </div>
+        </Rows>
+
+        <p className="mt-20 text-balance font-serif text-lead tracking-[-0.01em]">{t("closer")}</p>
+        <p aria-hidden="true" className="mt-10 w-fit origin-left -rotate-[4deg] text-sign font-semibold [font-family:var(--font-hand),cursive]">
+          Matias Vallejos
+        </p>
       </article>
-
-      {/* La historia usa la misma línea de tiempo que el plan de la home: el
-          riel que se enciende con el scroll y el año que crece al pasar por el
-          medio. Es el mismo tipo de contenido, así que es la misma pieza. */}
-      <PlanSection
-        id="historia"
-        heading={tStory("label")}
-        intro={tStory("intro")}
-        caption={null}
-        cta={null}
-        milestones={CHAPTERS.map((key) => ({
-          when: tStory(`chapters.${key}.when`),
-          title: tStory(`chapters.${key}.title`),
-          note: tStory(`chapters.${key}.note`),
-          href: CHAPTER_LINK[key],
-          linkLabel: CHAPTER_LINK[key] ? tStory(`chapters.${key}.link`) : undefined,
-        }))}
-      />
-
-      <div className="mx-auto w-full max-w-[1080px] px-4 lg:px-8">
-        <p className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#6B6560]">
-          <Link href="/plan" className="transition-colors duration-200 hover:text-[#12100E]">
-            {tStory("planCta")} <span aria-hidden="true">→</span>
-          </Link>
-          <Link
-            href={plan.article.href}
-            className="transition-colors duration-200 hover:text-[#12100E]"
-          >
-            {tStory("methodCta")} <span aria-hidden="true">→</span>
-          </Link>
-        </p>
-
-        {/* Cierra con la línea con la que él cierra. */}
-        <p className="mt-24 max-w-[16ch] text-balance font-serif text-[clamp(28px,4.2vw,46px)] leading-[1.08] tracking-[-0.03em] text-[#12100E] md:mt-32">
-          {t("closer")}
-        </p>
-      </div>
-
-      <div className="mt-24 md:mt-32">
-        <Footer />
-      </div>
     </main>
   )
 }

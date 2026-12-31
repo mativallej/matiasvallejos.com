@@ -1,14 +1,17 @@
 "use client"
 
-import Link from "next/link"
 import Image from "next/image"
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import useEmblaCarousel from "embla-carousel-react"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
+import { Link } from "@/i18n/navigation"
+import { localized, type Product } from "@/data/products"
 
-import { Product } from "@/data/products"
+const SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 36vw"
+// Un teléfono va entero adentro de la card, con aire a los costados: se ve a la mitad del ancho.
+const SIZES_CONTAIN = "(max-width: 640px) 52vw, (max-width: 1024px) 42vw, 17vw"
 
-function Video({ src, className }: { src: string; className?: string }) {
+function Video({ src }: { src: string }) {
   const ref = useRef<HTMLVideoElement | null>(null)
   const [inView, setInView] = useState(false)
 
@@ -17,13 +20,9 @@ function Video({ src, className }: { src: string; className?: string }) {
     if (!el) return
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            setInView(true)
-            io.disconnect()
-            break
-          }
-        }
+        if (!entries.some((e) => e.isIntersecting)) return
+        setInView(true)
+        io.disconnect()
       },
       { rootMargin: "200px" },
     )
@@ -35,7 +34,7 @@ function Video({ src, className }: { src: string; className?: string }) {
     <video
       ref={ref}
       src={inView ? src : undefined}
-      className={className}
+      className="absolute inset-0 h-full w-full object-cover"
       autoPlay
       loop
       muted
@@ -45,11 +44,13 @@ function Video({ src, className }: { src: string; className?: string }) {
   )
 }
 
-function ImageCarousel({ images, title, fit = "cover" }: { images: string[]; title: string; fit?: "cover" | "contain" }) {
+function ImageCarousel({ project, eager }: { project: Product; eager: boolean }) {
+  const images = project.images ?? []
   const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true })
 
   useEffect(() => {
     if (!emblaApi || images.length <= 1) return
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
     // Offset inicial aleatorio: evita que todas las carousels avancen en el
     // mismo instante (Tegu y Docta Valley se veian sincronizadas).
     let interval: ReturnType<typeof setInterval> | undefined
@@ -63,19 +64,19 @@ function ImageCarousel({ images, title, fit = "cover" }: { images: string[]; tit
   }, [emblaApi, images.length])
 
   return (
-    <div
-      ref={emblaRef}
-      className="absolute inset-0 overflow-hidden bg-[#0C0A09]"
-    >
+    <div ref={emblaRef} className="absolute inset-0 overflow-hidden">
       <div className="flex h-full">
-        {images.map((src, index) => (
-          <div key={src} className="relative min-w-0 shrink-0 grow-0 basis-full h-full">
+        {images.map((src, i) => (
+          <div key={src} className="relative h-full min-w-0 shrink-0 grow-0 basis-full">
             <Image
               src={src}
-              alt={`${title} — ${index + 1}`}
+              alt={`${project.title} — ${i + 1}`}
               fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className={fit === "contain" ? "object-contain" : "object-cover"}
+              sizes={project.imagesFit === "contain" ? SIZES_CONTAIN : SIZES}
+              // La primera de cada card se ve al abrir la página; el resto espera su turno.
+              // Solo Tegu se precarga: en el teléfono es la única que entra en pantalla, y las otras no le tienen que competir.
+              {...(i > 0 ? {} : eager ? { priority: true } : { loading: "eager" as const, fetchPriority: "low" as const })}
+              className={project.imagesFit === "contain" ? "object-contain py-6" : "object-cover"}
             />
           </div>
         ))}
@@ -84,94 +85,72 @@ function ImageCarousel({ images, title, fit = "cover" }: { images: string[]; tit
   )
 }
 
-export default function ProjectCard({
-  project,
-  variant = "default",
-}: {
-  project: Product
-  variant?: "default" | "tall" | "wide"
-}) {
-  const t = useTranslations("ProjectCard")
-  const { title, subtitle, logo, emoji, logoBg, slug, description, tags, link, github, video, videoFit, imagesFit, image, images, caseStudy, date, metrics, instagram, tiktok, twitter, linkedin } = project
+/** Uno de los botones del pie. Si hay varios, se reparten el ancho. */
+export const BUTTON =
+  "flex h-10 flex-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#EFEDEA] font-mono text-label lowercase text-[#12100E] transition-colors duration-200 hover:bg-[#E3E0DB]"
 
-  // Tall variant (used by Tegu — vertical phone video) gets portrait aspect on mobile.
-  // Other variants stay square on mobile for visual consistency.
-  const aspectClass =
-    variant === "tall"
-      ? "aspect-[9/16] md:aspect-auto md:h-full"
-      : variant === "wide"
-        ? "aspect-square sm:aspect-[5/2]"
-        : "aspect-square md:aspect-[3/2]"
+/** La hoja sobre la mesa. */
+export function Card({ children }: { children: ReactNode }) {
+  return (
+    <div className="flex h-full flex-col gap-2 rounded-2xl border border-[#12100E]/10 bg-[#FAFAF9] p-2">
+      {children}
+    </div>
+  )
+}
 
-  const caseStudyHref = caseStudy ?? `/crafts/${slug}`
+/**
+ * La card de un proyecto: la imagen arriba, debajo el logo con el nombre y el año, y al
+ * pie los botones. Es la de antes del rediseño, en claro.
+ *
+ * `shape` es la proporción de la imagen: cada proyecto tiene la suya, porque un teléfono
+ * es alto y una foto de grupo es ancha.
+ */
+export function ProjectCard({ project, shape = "" }: { project: Product; shape?: string }) {
+  const t = useTranslations("ProjectsPage")
+  const { title, logo, emoji, logoBg, slug, link, github, video, caseStudy, date } = project
+  const href = caseStudy ?? `/products/${slug}`
 
   return (
-    <div className="bg-[#0C0A09] border border-[#3D3935]/60 rounded-2xl overflow-hidden transition-colors duration-200 h-full flex flex-col relative">
-      {/* Media area — same on mobile and desktop */}
-      <div className={`w-full ${aspectClass} p-2 pb-0 flex-1 min-h-0`}>
-        <Link
-          href={caseStudyHref}
-          aria-label={`${title} case study`}
-          className="relative flex flex-col w-full h-full rounded-lg overflow-hidden border border-[#3D3935]/60 hover:border-text-muted transition-colors duration-200"
-        >
-          {/* Media — fills the space above the title bar */}
-          <div className="relative flex-1 min-h-0 overflow-hidden bg-[#0C0A09]">
-            {video ? (
-              <Video src={video} className={`absolute inset-0 h-full w-full ${videoFit === "contain" ? "object-contain" : "object-cover"}`} />
-            ) : images && images.length > 0 ? (
-              <ImageCarousel images={images} title={title} fit={imagesFit} />
-            ) : image ? (
-              <Image
-                src={image}
-                alt={title}
-                className="absolute inset-0 h-full w-full object-cover"
-                width={1280}
-                height={720}
-              />
-            ) : (
-              <div className="absolute inset-0 bg-gradient-to-b from-brand-orange/10 via-surface to-[#0C0A09] flex items-center justify-center">
-                <span className="font-sans text-display text-accent-text">{title}</span>
-              </div>
-            )}
+    <Card>
+      <Link
+        href={href}
+        // Lleva al mismo lugar que el nombre: con el teclado alcanza con uno de los dos.
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`relative block w-full flex-1 overflow-hidden rounded-lg bg-[#EFEDEA] ${shape}`}
+      >
+        {video ? <Video src={video} /> : <ImageCarousel project={project} eager={project.id === 1} />}
+      </Link>
+      <div className="flex min-w-0 flex-col gap-2">
+        <Link href={href} className="flex items-center gap-3 px-2 py-1.5">
+          <span
+            className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full text-[15px]"
+            style={{ backgroundColor: logoBg }}
+          >
+            {logo ? <Image src={logo} alt="" width={36} height={36} className="h-full w-full object-cover" /> : emoji}
+          </span>
+          <div className="min-w-0 flex-1 sm:[&>*]:truncate">
+            <h2 className="font-serif text-body leading-tight tracking-[-0.01em]">{title}</h2>
+            <p className="font-mono text-label leading-[1.35] text-[#57534E]">{localized(project.subtitle, useLocale())}</p>
           </div>
-
-          {/* Title bar — flush below the media, never overlapping it */}
-          <div className="flex items-center gap-3 px-4 py-3 flex-shrink-0 bg-[#0C0A09] border-t border-[#3D3935]/60 text-text-body">
-            <span
-              className="flex items-center justify-center w-9 h-9 rounded-full flex-shrink-0 overflow-hidden font-serif text-[15px] font-bold text-white"
-              style={{ backgroundColor: logoBg ?? "#1C1917" }}
-            >
-              {logo ? (
-                <Image src={logo} alt={`${title} logo`} width={36} height={36} className="w-full h-full object-cover" />
-              ) : (
-                emoji ?? title.charAt(0)
-              )}
-            </span>
-            <div className="flex flex-col min-w-0">
-              <h3 className="text-body font-semibold text-white leading-tight truncate">{title}</h3>
-              {subtitle && (
-                <span className="font-mono text-[11px] text-white/75 truncate">{subtitle}</span>
-              )}
-            </div>
-          </div>
+          <span className="self-start pt-1 font-mono text-label tabular-nums text-[#57534E]">{date}</span>
         </Link>
+        <div className="flex gap-1">
+          {caseStudy ? (
+            <Link href={caseStudy} className={BUTTON}>
+              {t("caso")}
+            </Link>
+          ) : null}
+          <a href={link} target="_blank" rel="noopener noreferrer" className={BUTTON}>
+            {t("site")} <span aria-hidden="true">↗</span>
+          </a>
+          {github ? (
+            <a href={github} target="_blank" rel="noopener noreferrer" className={BUTTON}>
+              {t("code")} <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
+        </div>
       </div>
-
-      {/* Explore button */}
-      <div className="p-2 flex-shrink-0">
-        <Link
-          href={link}
-          target="_blank"
-          className="flex items-center justify-center gap-2 w-full font-mono text-caption uppercase py-2 rounded-md border border-[#3D3935]/60 text-text-muted hover:text-text-body hover:border-text-muted transition-colors duration-200"
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-            <polyline points="15 3 21 3 21 9" />
-            <line x1="10" x2="21" y1="14" y2="3" />
-          </svg>
-          {t("explore")}
-        </Link>
-      </div>
-    </div>
+    </Card>
   )
 }

@@ -1,82 +1,64 @@
+import type { CSSProperties } from "react"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 
-type FeaturedPost = {
-  slug: string
-  title: string
-  description: string
-  date: string
-  tags: string[]
-}
+/** Lo que hay en `/blog`. La del medio es la pelota del libro (`data-ball`); las otras dos
+ *  salen de ella cuando la hoja llega y vuelven cuando se va (`book.tsx`). Los colores son
+ *  los acentos del sistema de diseño: cielo, mate y pampa. */
+const DOORS = [
+  { id: "articulos", label: "navArticles", tint: "#7ca5c4" },
+  { id: "reflexiones", label: "navReflexiones", tint: "#a3b86c" },
+  { id: "prensa", label: "navPress", tint: "#d4a76a" },
+] as const
 
 /**
- * El blog, a sangre y en cards de texto.
+ * La puerta de `/blog`: por qué escribe, firmado, y una pelota por cada cosa que hay ahí.
+ * Toda la hoja es el link; cada pelota va directo a su lista.
  *
- * Sin imágenes a propósito: el título y la bajada alcanzan, y sólo 2 de 16
- * posts tienen cover, así que una grilla mixta quedaba despareja.
+ * La frase entra de izquierda a derecha con el scroll y la firma se escribe al final. No es
+ * una firma escaneada: es "Matias Vallejos" compuesto en Caveat.
  *
- * Todas las cards miden lo mismo: ninguna destacada, ninguna a dos columnas.
- *
- * Antes era una lista de filas con borde inferior dentro de un contenedor de
- * 1080px, todas del mismo tamaño.
+ * Había dos hojas, una con los artículos y otra con las reflexiones. Los títulos están en
+ * `/blog`.
  */
-export function Writing({ posts }: { posts: FeaturedPost[] }) {
+export function Writing() {
   const t = useTranslations("Writing")
-  const tProducts = useTranslations("Products")
-  // El string compartido ya trae la flecha; acá va suelta en la línea de abajo.
-  const viewAll = t("viewAll").replace("→", "").trim()
+  const tPhrase = useTranslations("Reflexiones")
+  const tBlog = useTranslations("BlogPage")
+  // El corte de renglón va en el mensaje: cada idioma se parte donde respira.
+  const lines = tPhrase("tree").split("\n")
+  const letters = Math.max(...lines.map((l) => l.length))
 
   return (
-    <section
-      id="writing"
-      data-surface="light"
-      className="bg-[#FAFAF9] px-2 py-12 md:px-3 md:py-16"
-    >
-      {/* Mismo contenedor que el resto de los títulos de sección. */}
-      <div className="mx-auto mb-9 max-w-[1080px] md:mb-12">
-        <h2 className="font-serif text-[22px] leading-[1.2] tracking-[-0.02em] text-[#12100E] md:text-[26px]">
-          {t("title")}
-        </h2>
-      </div>
-
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:gap-3 lg:auto-rows-[300px] lg:grid-cols-3">
-        {posts.map((post) => (
-          <Link
-            key={post.slug}
-            href={`/${post.slug}`}
-            className="group flex aspect-[4/3] flex-col justify-end gap-2 bg-[#EFEDEA] p-5 transition-colors duration-300 hover:bg-[#E7E4E0] md:p-6 lg:aspect-auto"
-          >
-            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6560]">
-              {post.date}
-            </span>
-            <span className="font-serif text-[21px] leading-[1.15] tracking-[-0.02em] text-[#12100E] md:text-[25px]">
-              {post.title}
-            </span>
-            <span className="line-clamp-3 text-[14px] leading-snug text-[#57534E]">
-              {post.description}
-            </span>
-          </Link>
-        ))}
-
-        {/* La misma pieza que el "ver todos" de proyectos: una card del layout,
-            con el título abajo a la izquierda. Suelto como barra quedaba raro. */}
-        <Link
-          href="/blog"
-          className="group flex aspect-[4/3] flex-col justify-end gap-2 bg-[#EFEDEA] p-5 transition-colors duration-300 hover:bg-[#E7E4E0] md:p-6 lg:aspect-auto"
-        >
-          <span className="font-serif text-[21px] leading-tight text-[#12100E] md:text-[25px]">
-            {viewAll}
-          </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#6B6560] transition-colors duration-200 group-hover:text-[#12100E]">
-            {tProducts("more")}
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-200 group-hover:translate-x-0.5"
-            >
-              →
-            </span>
-          </span>
+    <section data-surface="light" className="relative h-full text-[#12100E] [container-type:size]">
+      <h2>{t("title")}</h2>
+      <div className="bk-phrase" style={{ "--letters": letters } as CSSProperties}>
+        <Link href="/blog" data-door>
+          <p data-piece="all">
+            {lines.map((line, i) => (
+              <span key={line}>
+                {/* Adelante va la última palabra, así ninguna le pasa por encima a otra. */}
+                {line.split(" ").map((word, j, all) => (
+                  <span key={word} className="bk-enter" style={{ "--lag": 0.12 + 0.24 * ((j + 1) / all.length) - i * 0.1 } as CSSProperties}>
+                    {word}{" "}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </p>
         </Link>
+        <p data-piece="all">
+          <span className="bk-enter">{tPhrase("signature")}</span>
+        </p>
+        <ul>
+          {DOORS.map(({ id, label, tint }) => (
+            <li key={id} data-piece="all">
+              <Link href={`/blog#${id}`} data-door data-tint={tint} {...(id === "reflexiones" ? { "data-ball": "" } : { "data-twin": "" })}>
+                <span className="bk-enter">{tBlog(label)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
