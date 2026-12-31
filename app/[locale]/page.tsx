@@ -1,32 +1,30 @@
-import type { Metadata } from "next"
-import { getTranslations, setRequestLocale } from "next-intl/server"
-import { Navbar } from "@/components/navbar"
+import type { Metadata, Viewport } from "next"
+import { setRequestLocale } from "next-intl/server"
+import { Book, type BookPage } from "@/components/book/book"
 import { Hero } from "@/components/hero"
+import { Tegu } from "@/components/tegu"
+import { Docta } from "@/components/docta"
 import { Statement } from "@/components/statement"
 import { Building } from "@/components/building"
-import { Products } from "@/components/products"
+import { Products, Projects } from "@/components/products"
 import { Writing } from "@/components/writing"
-import { ReflexionesHome } from "@/components/reflexiones-home"
-import { Tree } from "@/components/tree"
 import { Press } from "@/components/press"
-import { NowRows } from "@/components/now-rows"
 import { Contact } from "@/components/contact"
+import { Board } from "@/components/board"
 import { Mantra } from "@/components/mantra"
-import { PlanSection } from "@/components/plan-section"
+import { Plan } from "@/components/plan"
 import { FieldNotes } from "@/components/field-notes"
-import { Footer } from "@/components/footer"
+import { Links } from "@/components/links"
 
 import { JsonLd } from "@/components/json-ld"
 import { pressItemListSchema, profilePageSchema } from "@/lib/schema"
 import { buildAlternates } from "@/lib/seo"
 import { routing, type Locale } from "@/i18n/routing"
-import { getFeaturedPosts } from "@/lib/blog"
-import { getLatestReflexiones } from "@/lib/reflexiones"
-import { plan } from "@/data/plan"
 import { books } from "@/data/books"
-import { getAllNotes, noteConceptCount } from "@/lib/notes"
-import { type WritingEntry } from "@/components/writing-latest"
-import { format, parseISO } from "date-fns"
+
+export const viewport: Viewport = {
+  themeColor: "#efedea",
+}
 
 export async function generateMetadata({
   params,
@@ -47,101 +45,39 @@ export default async function Page({
   const { locale } = await params
   setRequestLocale(locale)
 
-  // El texto de los hitos vive en `Plan.content.past`; `plan.ts` pone el orden y el
-  // año. PlanSection los recibe ya resueltos y no necesita saber de claves.
-  const tPlan = await getTranslations("Plan")
-  // Una selección de hitos, no todos: el listado completo vive en /plan.
-  const KEPT_MILESTONES = ["futbol", "cursillo", "codigo", "libre", "dejar", "cafe", "tegu"]
-  const milestones = plan.past
-    .filter((m) => KEPT_MILESTONES.includes(m.key))
-    .map((m) => ({
-    when: m.when,
-    title: tPlan(`content.past.${m.key}.title`),
-    note: tPlan.has(`content.past.${m.key}.note`)
-      ? tPlan(`content.past.${m.key}.note`)
-      : undefined,
-  }))
-
-  const notes = getAllNotes()
-  // De qué libro es cada nota, para que el lomo del estante lleve a lo que quedó
-  // de leerlo y no al listado entero.
-  const noteByBook = new Map(
-    notes.filter((n) => n.bookId !== null).map((n) => [n.bookId, n.slug]),
-  )
-
-  // Al estante solo van los destacados; el resto vive en /reading.
-  const shelf = books
-    .filter((b) => b.destacado)
-    .map((b) => ({
-      id: b.id,
-      title: b.title,
-      author: b.author,
-      category: b.category,
-      cover: b.cover,
-      noteSlug: noteByBook.get(b.id),
-    }))
-
-  // Las notas de libros viven justo debajo del estante: son lo que quedó de leerlos.
-  const noteEntries = notes.map((note) => ({
-    slug: note.slug,
-    title: note.title,
-    author: note.author,
-    concepts: noteConceptCount(note),
-  }))
-
-  const reflexiones = getLatestReflexiones(3)
-  const latestReflexiones = reflexiones.map((r) => ({
-    slug: r.slug,
-    title: r.title,
-  }))
-
-  const featured = getFeaturedPosts()
-
-  // La card de "Escribo" alterna entre lo ultimo del blog y las reflexiones.
-  const writing: WritingEntry[] = [
-    ...featured.slice(0, 2).map((post) => ({
-      href: `/${post.slug}`,
-      title: post.title,
-      kind: "blog" as const,
-    })),
-    ...reflexiones.slice(0, 2).map((r) => ({
-      href: `/reflexiones/${r.slug}`,
-      title: r.title,
-      kind: "reflexion" as const,
-    })),
+  // Cada sección es una hoja y la última es un tablero donde se dejan notas. Los nombres están en `sheets.ts`.
+  // `ball` es dónde para la pelota en cada una: detrás de una card o en el blanco, nunca
+  // debajo de texto gris chico. Donde no está, la hoja le guarda un lugar con `data-ball`:
+  // una letra, el play del video, la puerta del medio en el blog, el centro del grafo.
+  // Después de las notas se achica hasta irse, y en las últimas cuatro hojas ya no está.
+  const gone = [0, 0.5, 0] as const
+  const pages: BookPage[] = [
+    { id: "cover", node: <Hero />, full: true },
+    { id: "tegu", node: <Tegu />, full: true },
+    { id: "docta", node: <Docta />, full: true, ball: [0.8, 0.19, 0.24] },
+    { id: "who", node: <Statement />, full: true, ball: [0.67, 0.4, 0.68] },
+    { id: "products", node: <Products />, full: true },
+    { id: "open-source", node: <Projects />, full: true },
+    { id: "press", node: <Press /> },
+    { id: "numbers", node: <Building />, full: true },
+    { id: "writing", node: <Writing />, full: true },
+    { id: "plan", node: <Plan />, full: true },
+    { id: "notes", node: <FieldNotes totalBooks={books.length} />, full: true },
+    { id: "contact", node: <Contact />, full: true, ball: gone },
+    { id: "links", node: <Links />, full: true, ball: gone },
+    { id: "mantra", node: <Mantra />, orange: true, ball: gone },
+    { id: "board", node: <Board />, full: true, ball: gone },
   ]
-  // En la home va solo una muestra de los destacados; el resto vive en /blog.
-  const posts = featured.slice(0, 5).map((post) => ({
-    slug: post.slug,
-    title: post.title,
-    description: post.description,
-    date: format(parseISO(post.date), "MMM yyyy"),
-    tags: post.tags,
-  }))
 
   return (
-    <main className="min-h-screen bg-[#080706]">
+    <>
       <JsonLd data={pressItemListSchema()} />
       {/* La home es la URL que tiene que ganar el SERP del nombre — D-04.
           Solo el locale por defecto: si tambien lo emitiera /es, dos URLs
           reclamarian ser la pagina de la persona, que es la canibalizacion que
           esta decision viene a cerrar. */}
       {locale === routing.defaultLocale && <JsonLd data={profilePageSchema()} />}
-      <Navbar />
-      <Hero />
-      <Statement />
-      <Products />
-      <Press />
-      <NowRows />
-      <Building entries={writing} />
-      <Writing posts={posts} />
-      <Tree />
-      <ReflexionesHome reflexiones={latestReflexiones} />
-      <PlanSection milestones={milestones} />
-      <FieldNotes books={shelf} totalBooks={books.length} />
-      <Contact />
-      <Mantra />
-      <Footer />
-    </main>
+      <Book pages={pages} />
+    </>
   )
 }

@@ -12,6 +12,8 @@ type Options = {
 
 const FRAMES = 16
 const COLS = 4
+/** Pasar de hoja: las dos corren juntas por la mesa, como en la home. */
+const TURN = { duration: 720, easing: "cubic-bezier(.2,0,0,1)" }
 
 export function mount(root: HTMLElement, { assets, sizes, total }: Options): () => void {
   const off = new AbortController()
@@ -23,6 +25,8 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
   const prev = $<HTMLButtonElement>("prev")
   const next = $<HTMLButtonElement>("next")
   const play = $<HTMLButtonElement>("play")
+  const bars = $("bars")
+  const marks = $$<HTMLButtonElement>("#bars button")
   const fills = $$("#bars b")
   const slides = $$(".s")
   const canvases = $$<HTMLCanvasElement>("canvas")
@@ -107,18 +111,18 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
 
   const enter = (i: number, dir: number) => {
     const s = slides[i]
-    animate(
-      s.querySelector(".ob"),
-      [{ transform: `scale(${dir > 0 ? 0.62 : 1.3})`, opacity: 0 }, { transform: "none", opacity: 1 }],
-      { duration: 1000, delay: 120 },
-    )
+    // La primera no viene de ningún lado: ya está sobre la mesa.
+    if (dir) animate(s, [{ transform: `translateX(${dir * 100}vw)` }, { transform: "none" }], TURN)
+    animate(s.querySelector(".ob"), [{ transform: "scale(0.9)", opacity: 0 }, { transform: "none", opacity: 1 }], {
+      duration: 900,
+      delay: 120,
+    })
     animate(s.querySelector(".obj"), [{ translate: "0 -4px" }, { translate: "0 5px" }], {
       duration: 3200,
       direction: "alternate",
       iterations: Infinity,
       easing: "ease-in-out",
     })
-    $$(".tag", s).forEach((e) => rise(e, 120, 6))
     $$(".big", s).forEach((e) => rise(e, 260))
     let delay = 320
     $$(".q", s).forEach((e, k) => {
@@ -151,7 +155,7 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
 
   const paint = () =>
     fills.forEach((f, k) => {
-      const x = k < idx ? 1 : k > idx ? 0 : playing || t ? Math.min(1, t / each) : 1
+      const x = k !== idx ? 0 : playing || t ? Math.min(1, t / each) : 1
       f.style.transform = `scaleX(${x})`
     })
 
@@ -170,21 +174,18 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
     idx = i
     t = 0
     frozen = false
+    marks.forEach((m, k) => (k === i ? m.setAttribute("aria-current", "true") : m.removeAttribute("aria-current")))
+    bars.parentElement!.style.setProperty("--at", String(i))
     prev.disabled = i === 0
     next.disabled = i === last
     ;[i, i + 1, i + 2, i - 1].forEach(sheet)
     if (was >= 0) {
       const w = slides[was]
-      animate(
-        w.querySelector(".ob"),
-        [{ transform: "none", opacity: 1 }, { transform: `scale(${dir > 0 ? 1.7 : 0.6})`, opacity: 0 }],
-        { duration: 480, easing: "cubic-bezier(.5,0,.9,.5)" },
-      )
-      $$(".top, .bot", w).forEach((e) => animate(e, [{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "linear" }))
-      outTimer = window.setTimeout(() => w.classList.remove("out"), 520)
+      animate(w, [{ transform: "none" }, { transform: `translateX(${dir * -100}vw)` }], TURN)
+      outTimer = window.setTimeout(() => w.classList.remove("out"), TURN.duration)
     }
     draw(i, 0)
-    enter(i, dir)
+    enter(i, was < 0 ? 0 : dir)
     paint()
   }
   const go = (d: number) => show(idx + d, d)
@@ -232,6 +233,7 @@ export function mount(root: HTMLElement, { assets, sizes, total }: Options): () 
 
   prev.addEventListener("click", () => go(-1), on)
   next.addEventListener("click", () => go(1), on)
+  marks.forEach((m, k) => m.addEventListener("click", () => show(k, k < idx ? -1 : 1), on))
   play.addEventListener(
     "click",
     () => {

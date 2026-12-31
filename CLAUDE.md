@@ -14,12 +14,12 @@ Package manager: both `package-lock.json` and `pnpm-lock.yaml` exist; `package-l
 
 ## Architecture
 
-Personal-brand site built on **Next.js 16 (App Router) + React 19 + Tailwind + shadcn/ui (Radix) + next-intl**.
+Personal-brand site built on **Next.js 16 (App Router) + React 19 + Tailwind + next-intl**.
 
 ### Internationalization is the dominant architectural concern
 
 - Locales `en` and `es` are defined in `src/i18n/routing.ts` with `localePrefix: "as-needed"` (default `en` has no prefix, `/es/...` for Spanish).
-- All user-facing routes live under `app/[locale]/` — `page.tsx`, `about/`, `blog/`, `books/`, `products/`, `writing/`, `design-system/`, `[slug]/`, plus the root `layout.tsx`. The top-level `app/page.tsx`, `app/layout.tsx`, etc. shown as deleted in `git status` are intentionally removed in favor of the locale-scoped tree — do not recreate them.
+- All user-facing routes live under `app/[locale]/` — `page.tsx`, `about/`, `blog/`, `building-in-public/`, `case-study/`, `open-source/`, `products/`, `notes/`, `plan/`, `reading/`, `reflexiones/`, `[slug]/`, plus the root `layout.tsx`. The top-level `app/page.tsx`, `app/layout.tsx`, etc. shown as deleted in `git status` are intentionally removed in favor of the locale-scoped tree — do not recreate them.
 - Translation messages live in `messages/en.json` and `messages/es.json`, loaded by `src/i18n/request.ts`.
 - Routing middleware is in `proxy.ts` at the repo root. Next.js 16 renamed `middleware.ts` to `proxy.ts`; do not rename it back. It uses `createMiddleware(routing)` from `next-intl/middleware` and matches `/((?!api|_next|_vercel|.*\\..*).*)`.
 - Use the wrapped navigation helpers from `src/i18n/navigation.ts` (`Link`, `redirect`, `usePathname`, `useRouter`, `getPathname`) for any locale-aware navigation rather than `next/link` / `next/navigation` directly.
@@ -27,14 +27,34 @@ Personal-brand site built on **Next.js 16 (App Router) + React 19 + Tailwind + s
 
 ### Content layer
 
-- **Blog posts** are Markdown files in `content/blog/` with gray-matter frontmatter (`title`, `description`, `date`, `tags`, `category`, `featured`, `twitterUrl`). `src/lib/blog.ts` is the single source of truth for reading/rendering them — it composes `unified` + `remark-parse` + `remark-gfm` + `remark-rehype` + `rehype-slug` + `rehype-autolink-headings` + `rehype-stringify`, and computes `readTime` at 200 wpm. Pages should call `getAllPosts`, `getFeaturedPosts`, `getAllPostSlugs`, or `getPostBySlug` rather than re-reading the filesystem.
+- **Blog posts** are Markdown files in `content/blog/` with gray-matter frontmatter (`title`, `description`, `date`, `tags`, `category`, `featured`, `twitterUrl`). `src/lib/blog.ts` is the single source of truth for reading/rendering them — it composes `unified` + `remark-parse` + `remark-gfm` + `remark-rehype` + `rehype-slug` + `rehype-autolink-headings` + `rehype-stringify`, and computes `readTime` at 200 wpm. Pages should call `getAllPosts`, `getAllPostSlugs`, or `getPostBySlug` rather than re-reading the filesystem.
 - **Other content** (products, books, articles, `now`) is in plain TS modules under `src/data/` — edit those files directly to update site content.
 
 ### Component layout
 
-- `src/components/` holds page-section components (`hero`, `products`, `writing`, `books`, `latest-tweets`, `now`, `contact`, `navbar`, `footer`, `locale-switcher`, `dashboard`, `project-card`, etc.) consumed by route pages in `app/[locale]/`.
-- shadcn/ui is configured via `components.json`; primitives live under `src/components/ui/` (Radix-based). Use `cn` from `src/lib/utils.ts` for class composition.
-- Styling: Tailwind CSS, `tailwindcss-animate`, `@tailwindcss/typography`, plus `framer-motion` for motion. `next-themes` provides theming.
+- The home (`app/[locale]/page.tsx`) is a horizontal book: one sheet per section, plus a
+  shared notes board as the last one. The engine and its CSS live in `src/components/book/`;
+  sheet names are in `sheets.ts` and in `Book.*` in both message files. The sheets have no
+  mobile version: on a phone they are the desktop ones, scaled, with zoom (pinch, tap or
+  `− 100% +`).
+- Pages meant to be read (articles, reflexiones, notes, case studies) all go through
+  `src/components/reading.tsx`; lists of rows (name, thin line, value) use
+  `src/components/row.tsx`; `/products` and `/reading` share the `Card` in `project-card.tsx`.
+  Reuse those instead of adding a new layout.
+- Text sizes on inner pages are six, and no more: `text-title`, `text-lead`, `text-body`,
+  `text-small`, `text-label`, `text-sign`. They are `--t-*` in `src/styles/globals.css` and
+  shrink on phones there, so don't write a size by hand. The home sheets keep their own
+  sizes, because they scale as a whole.
+- The site is light only and has no colour tokens: colours are written where they are used.
+  Paper `#fafaf9`, table `#efedea`, ink `#12100e`, soft greys `#57534e` / `#6b6560`, orange
+  `#fb923c` (`#b84d1e` for text). STIX for text, JetBrains Mono in lowercase for labels.
+  `/building-in-public` uses the same palette but keeps its own CSS, and scrolls vertically
+  on every screen.
+- Styling: Tailwind CSS, `tailwindcss-animate`, `@tailwindcss/typography` (its overrides are
+  in `src/styles/prose.css`), plus `framer-motion` for motion.
+- The notes board talks to Supabase only from `app/api/notes/route.ts`. The table is closed;
+  access goes through the functions in `supabase/migrations/`. It needs `SUPABASE_URL` and
+  `SUPABASE_PUBLISHABLE_KEY`.
 
 ### SEO y entidad
 
@@ -69,4 +89,6 @@ mide y qué se puede tocar.
   pipelines (`blog.ts`, `notes.ts`, `reflexiones.ts`). Without it a single post
   shipped 914 KB of raw images — `docs/seo/ANTIPATRONES.md` E3.
 - TypeScript build errors are ignored at `next build`; rely on the editor / `tsc --noEmit` for type safety.
-- `@vercel/analytics` is wired in; production deploys are on Vercel.
+- `@vercel/analytics` is wired in; production deploys are on Vercel. Microsoft Clarity
+  (`src/components/clarity.tsx`) runs only in production and loads on the
+  first gesture. New forms with personal data carry `data-clarity-mask`.

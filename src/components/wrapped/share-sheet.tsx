@@ -1,16 +1,14 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { motion, useReducedMotion } from "framer-motion"
+import { BUTTON } from "@/components/project-card"
 
 type Format = "story" | "post"
 const FORMATS: Record<Format, { name: string; ratio: string; aspect: string }> = {
   story: { name: "Historia", ratio: "9:16", aspect: "9 / 16" },
   post: { name: "Post", ratio: "4:5", aspect: "4 / 5" },
 }
-
-const primary = "bg-[#FB923C] text-[#080706] hover:bg-[#FDBA74]"
-const secondary = "border border-[#3D3935] text-[#A8A29E] hover:border-[#57534E] hover:text-white"
-const action = "min-h-11 flex-1 whitespace-nowrap rounded-full px-3 font-mono text-[13px] transition-colors disabled:opacity-40"
 
 /**
  * Compartir el año: la imagen para Instagram (historia o post) o el link.
@@ -22,6 +20,7 @@ const action = "min-h-11 flex-1 whitespace-nowrap rounded-full px-3 font-mono te
 export function ShareSheet({ assets, url, onClose }: { assets: string; url: string; onClose: () => void }) {
   const [format, setFormat] = useState<Format>("story")
   const [files, setFiles] = useState<Partial<Record<Format, File>>>({})
+  const reduce = useReducedMotion()
   const [copied, setCopied] = useState(false)
   const close = useRef<HTMLButtonElement>(null)
   const src = (f: Format) => `${assets}/share-${f}.jpg`
@@ -84,26 +83,32 @@ export function ShareSheet({ assets, url, onClose }: { assets: string; url: stri
       aria-modal="true"
       aria-label="Compartir"
       lang="es"
-      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/75 backdrop-blur-sm md:items-center"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-[#12100E]/20 md:items-center"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-[440px] rounded-t-3xl border border-[#3D3935] bg-[#0C0A09] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:rounded-3xl md:p-5"
+        className="w-full max-w-[440px] rounded-t-2xl bg-[#FAFAF9] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:rounded-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-3">
-          <div role="group" aria-label="Formato" className="inline-flex rounded-full border border-[#3D3935] p-0.5">
+          <div role="group" aria-label="Formato" className="flex gap-x-5">
             {(Object.keys(FORMATS) as Format[]).map((f) => (
               <button
                 key={f}
                 type="button"
                 aria-pressed={format === f}
                 onClick={() => setFormat(f)}
-                className={`min-h-10 rounded-full px-3.5 font-mono text-[13px] transition-colors ${
-                  format === f ? "bg-[#FAFAF9] text-[#080706]" : "text-[#A8A29E] hover:text-[#FAFAF9]"
-                }`}
+                className="relative h-11 cursor-pointer font-mono text-[13px] lowercase text-[#57534E] transition-colors duration-200 hover:text-[#12100E] aria-pressed:text-[#12100E]"
               >
-                {FORMATS[f].name} <span className="ml-1">{FORMATS[f].ratio}</span>
+                {FORMATS[f].name} {FORMATS[f].ratio}
+                {format === f ? (
+                  <motion.i
+                    layoutId="share-ball"
+                    aria-hidden="true"
+                    transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute bottom-0 left-1/2 -ml-1 size-2 rounded-full bg-[#fb923c]"
+                  />
+                ) : null}
               </button>
             ))}
           </div>
@@ -112,7 +117,7 @@ export function ShareSheet({ assets, url, onClose }: { assets: string; url: stri
             type="button"
             onClick={onClose}
             aria-label="Cerrar"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#3D3935] text-[#A8A29E] transition-colors hover:border-[#57534E] hover:text-white"
+            className="-mr-3 flex size-11 cursor-pointer items-center justify-center text-[#57534E] transition-colors duration-200 hover:text-[#12100E]"
           >
             ✕
           </button>
@@ -122,26 +127,26 @@ export function ShareSheet({ assets, url, onClose }: { assets: string; url: stri
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src(format)}
-            alt="Mi 2026 en 60 segundos: 5.020 personas en Tegu, 3,19M impresiones en X, 300+ en Docta Valley y 16 artículos largos"
-            className="h-full rounded-xl border border-[#3D3935]/60 bg-[#080706]"
+            alt="Mi 2026 en 60 segundos: 5.020 personas en Tegu, 300+ builders y founders en Docta Valley, 3,19M impresiones y 4.630 seguidores en X, 200+ stars en GitHub y 22 piezas publicadas"
+            className="h-full rounded-lg bg-[#EFEDEA]"
             style={{ aspectRatio: FORMATS[format].aspect }}
           />
         </div>
 
         <div className="mt-4 flex gap-2">
           {canShare && (
-            <button type="button" onClick={share} className={`${action} ${primary}`}>
+            <button type="button" onClick={share} className={BUTTON}>
               Compartir
             </button>
           )}
           <a
             href={src(format)}
             download={`matias-vallejos-2026-${format}.jpg`}
-            className={`${action} inline-flex items-center justify-center ${canShare ? secondary : primary}`}
+            className={BUTTON}
           >
             Descargar
           </a>
-          <button type="button" onClick={copy} className={`${action} ${secondary}`}>
+          <button type="button" onClick={copy} className={BUTTON}>
             {copied ? "Copiado" : "Copiar link"}
           </button>
         </div>

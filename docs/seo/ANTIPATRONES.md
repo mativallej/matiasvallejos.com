@@ -904,6 +904,10 @@ de que pintara el primer párrafo, que es el elemento LCP de un post.
 Markdown (`blog.ts`, `notes.ts`, `reflexiones.ts`). Agrega `loading="lazy"` y manda el
 `src` por `/_next/image` con `srcset`.
 
+**2026-12-31:** el plugin también escribe `width` y `height` con la medida real del
+archivo. Sin eso el texto saltaba al llegar cada imagen: el CLS del mismo post pasó de
+**0.025 a 0**.
+
 **Guardia: `ninguna`.** El corte de peso de página todavía no está en
 `lighthouse-watch.mjs`.
 

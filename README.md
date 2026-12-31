@@ -26,13 +26,12 @@ Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 
 - **Next.js 16 + React 19** – App Router, server components, modern rendering pipeline.
 - **Internationalization** – `next-intl` with `en` / `es` locales, locale-aware routing (`/`, `/es/...`), and full message catalogs.
-- **Tailwind + shadcn/ui** – Radix-powered primitives with a hand-tuned design system, dark by default.
+- **Tailwind CSS** – Light, minimalist and hand-written, with no component library.
 - **Custom Cursor Dot** – Brand-orange follower with `mix-blend-difference` contrast and morph-on-hover for interactive elements.
 - **Markdown Blog** – Posts authored in Markdown under `content/blog/`, rendered through a `unified` + `remark` + `rehype` pipeline with autolinked headings.
 - **Live Ship Status** – Floating story-mode card with swipe nav, drag-aware click handling, and full-card linking.
 - **Framer Motion** – Smooth, opinionated motion across hero, cards, and overlays.
-- **Theming** – `next-themes` integration; sensible defaults.
-- **Analytics** – `@vercel/analytics` wired up for production deploys.
+- **Analytics** – `@vercel/analytics` wired up for production deploys, plus Microsoft Clarity (production only; it loads on the first gesture).
 
 ## Quick Start
 
@@ -86,9 +85,7 @@ Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 
 **Styling & UI**
 - Tailwind CSS + `tailwindcss-animate` + `@tailwindcss/typography`
-- shadcn/ui (Radix primitives) — `src/components/ui/`
 - Framer Motion for animation
-- `next-themes` for theming
 
 **Internationalization**
 - `next-intl` with `localePrefix: "as-needed"` (default `en` has no prefix, `/es/...` for Spanish)
@@ -107,7 +104,7 @@ Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 │   └── [locale]/              # All user-facing routes (locale-scoped)
 │       ├── layout.tsx         # Root layout (loads CursorDot, DraggableFlag, Analytics)
 │       ├── page.tsx
-│       ├── about/, blog/, reading/, products/, writing/, design-system/, [slug]/
+│       ├── about/, blog/, case-study/, notes/, open-source/, plan/, products/, reading/, reflexiones/, [slug]/
 │       └── ...
 ├── content/
 │   └── blog/                  # Markdown blog posts
@@ -117,15 +114,14 @@ Live site: **[matiasvallejos.com](https://matiasvallejos.com/)**
 ├── public/                    # Static assets (images served as-is — image optimizer is disabled)
 ├── src/
 │   ├── components/            # Section components (hero, products, writing, ship-status, ...)
-│   ├── components/ui/         # shadcn/ui primitives
+│   ├── components/book/       # The home: a book of horizontal sheets
 │   ├── data/                  # Static content modules (products, books, articles, now)
 │   ├── i18n/                  # Routing, request, and navigation helpers
 │   ├── lib/                   # blog.ts, schema, seo, utils
 │   └── styles/
 ├── proxy.ts                   # next-intl middleware (renamed from middleware.ts in Next 16)
 ├── next.config.mjs            # Wires next-intl plugin, disables image optimizer
-├── tailwind.config.ts
-└── components.json            # shadcn/ui config
+└── tailwind.config.ts
 ```
 
 ### Adding Content

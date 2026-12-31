@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 
 /**
- * Mi 2026 en trece tarjetas. Los datos son los del Wrapped que Matías declaró públicos
+ * Mi 2026 en trece hojas. Los datos son los del Wrapped que Matías declaró públicos
  * (docs/seo/DECISIONES.md, 2026-12-20) y son de 2026: no se actualizan solos.
  */
 export type WrappedSlide = {
@@ -45,11 +45,11 @@ function Q({ children, mute, muteFirst, small }: { children: string; mute?: stri
 }
 const Low = ({ children }: { children: string }) => <p className="low q">{words(children)}</p>
 
-const Stats = ({ items, four }: { items: [string, string, boolean?][]; four?: boolean }) => (
+const Stats = ({ items, four }: { items: [string, string][]; four?: boolean }) => (
   <div className={four ? "st four" : "st"}>
-    {items.map(([n, label, hot]) => (
+    {items.map(([n, label]) => (
       <p key={label}>
-        <b className={hot ? "a" : undefined}>{n}</b>
+        <b>{n}</b>
         {label}
       </p>
     ))}
@@ -86,7 +86,7 @@ export const wrapped2026: WrappedSlide[] = [
           <div className="nums">
             <p><b>108</b>día 1</p>
             <p><b>397</b>día 10</p>
-            <p><b className="a">843</b>fin de marzo</p>
+            <p><b>843</b>fin de marzo</p>
           </div>
         </div>
         <Low>Sin pagar publicidad: boca a boca y Twitter.</Low>
@@ -97,7 +97,7 @@ export const wrapped2026: WrappedSlide[] = [
     key: "users",
     size: [504, 528],
     tag: "mi número del año",
-    top: <div className="big a" data-n="5020">5.020</div>,
+    top: <div className="big" data-n="5020">5.020</div>,
     bottom: <Q small mute="y sin inversión externa.">personas en Tegu, con unos US$6.500</Q>,
   },
   {
@@ -105,7 +105,7 @@ export const wrapped2026: WrappedSlide[] = [
     size: [520, 501],
     tag: "tegu en diciembre",
     top: <Q>Lo que movió la red.</Q>,
-    bottom: <Stats items={[["900+", "pedidos"], ["245", "profesionales", true], ["2", "ciudades"]]} />,
+    bottom: <Stats items={[["900+", "pedidos"], ["245", "profesionales"], ["2", "ciudades"]]} />,
   },
   {
     key: "pivots",
@@ -144,7 +144,7 @@ export const wrapped2026: WrappedSlide[] = [
     tag: "mi año en internet",
     top: (
       <>
-        <div className="big a">3,19M</div>
+        <div className="big">3,19M</div>
         <p className="low">impresiones en X</p>
       </>
     ),
@@ -162,7 +162,7 @@ export const wrapped2026: WrappedSlide[] = [
     top: <Q>La comunidad no paró de crecer.</Q>,
     bottom: (
       <>
-        <div className="big a" data-n="300" data-s="+">300+</div>
+        <div className="big" data-n="300" data-s="+">300+</div>
         <Low>Una comunidad de builders y founders de Córdoba.</Low>
       </>
     ),
@@ -175,7 +175,7 @@ export const wrapped2026: WrappedSlide[] = [
     bottom: (
       <Stats
         four
-        items={[["16", "artículos largos"], ["757", "notas nuevas", true], ["59", "skills escritas"], ["6", "reflexiones"]]}
+        items={[["16", "artículos largos"], ["757", "notas nuevas"], ["59", "skills escritas"], ["6", "reflexiones"]]}
       />
     ),
   },

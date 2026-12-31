@@ -5,8 +5,9 @@ import { notFound } from "next/navigation"
 import { NextIntlClientProvider, hasLocale } from "next-intl"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Analytics } from "@vercel/analytics/next"
+import { Clarity } from "@/components/clarity"
 import { routing, type Locale } from "@/i18n/routing"
-import { SITE_URL, LOCALE_HTML_LANG, LOCALE_OG_LOCALE } from "@/lib/seo"
+import { SITE_URL, LOCALE_HTML_LANG, LOCALE_OG_LOCALE, shareImage } from "@/lib/seo"
 import { JsonLd } from "@/components/json-ld"
 import { Decorations } from "@/components/decorations"
 import { SmoothScroll } from "@/components/smooth-scroll"
@@ -25,15 +26,14 @@ const jetBrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
 })
 
-// Sólo la usa el bloque de Field Notes; se carga un peso para no pagar de más.
+// La usan Field Notes y lo que se escribe sobre el libro de la home; se carga un
+// peso para no pagar de más.
 const caveat = Caveat({
   subsets: ["latin"],
   display: "swap",
   weight: ["600"],
   variable: "--font-hand",
 })
-
-const SITE_OG_IMAGE = `${SITE_URL}/og-1200x630.jpg`
 
 export async function generateMetadata({
   params,
@@ -64,17 +64,15 @@ export async function generateMetadata({
     "LatAm",
     "Córdoba",
     "Argentina",
-    "Next.js",
-    "TypeScript",
-    "indie hacker",
   ],
   authors: [{ name: "Matias Vallejos", url: SITE_URL }],
   creator: "Matias Vallejos",
+  // El monograma de la barra. El .ico queda para los que lo piden solos en la raíz.
   icons: {
     icon: [
-      { url: "/images/emoji.webp", type: "image/webp" },
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/images/mv.svg", type: "image/svg+xml" },
     ],
-    shortcut: "/images/emoji.webp",
     apple: "/images/apple-touch-icon.png",
   },
   alternates: {
@@ -85,29 +83,18 @@ export async function generateMetadata({
       "x-default": "/",
     },
   },
+  // Sin title, description ni url: Next completa los dos primeros con los de cada pagina, y
+  // una url fija hacia que compartir /about mostrara la tarjeta de la home.
   openGraph: {
     type: "website",
-    url: SITE_URL,
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
     siteName: "Matias Vallejos",
     locale: LOCALE_OG_LOCALE[locale as Locale],
     alternateLocale: [LOCALE_OG_LOCALE[locale === "es" ? "en" : "es"]],
-    images: [
-      {
-        url: SITE_OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: t("ogAlt"),
-      },
-    ],
+    images: [shareImage(locale as Locale, t("ogAlt"))],
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
-    description: SITE_DESCRIPTION,
     creator: "@mativallej_",
-    images: [SITE_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -123,7 +110,7 @@ export async function generateMetadata({
 }
 
 export const viewport: Viewport = {
-  themeColor: "#080706",
+  themeColor: "#fafaf9",
 }
 
 export function generateStaticParams() {
@@ -148,13 +135,17 @@ export default async function LocaleLayout({
   const htmlLang = LOCALE_HTML_LANG[locale as Locale]
 
   return (
-    <html lang={htmlLang} className={`dark ${stixTwoText.variable} ${jetBrainsMono.variable} ${caveat.variable}`}>
-      <body className="font-sans antialiased bg-[#080706] text-white">
+    <html lang={htmlLang} data-scroll-behavior="smooth" className={`${stixTwoText.variable} ${jetBrainsMono.variable} ${caveat.variable}`}>
+      <body className="font-sans antialiased bg-[#FAFAF9] text-[#12100E]">
         <JsonLd data={rootGraph({ jobTitle: tMeta("jobTitle"), identity: tMeta("identity") })} />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        <NextIntlClientProvider>
+          {children}
+        </NextIntlClientProvider>
         <SmoothScroll />
         <Decorations />
         {process.env.VERCEL && <Analytics />}
+        {/* Solo en produccion: las visitas a un preview son nuestras. */}
+        {process.env.VERCEL_ENV === "production" && <Clarity />}
       </body>
     </html>
   )

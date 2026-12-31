@@ -775,6 +775,18 @@ Está escrito en español, así que lleva una sola canónica, la sin prefijo, y 
 sitemap (D-03). Las cifras son las del Wrapped, que ya eran públicas, y quedan fechadas
 en 2026: no se actualizan solas. `tegu.ar/building-in-public` es otra página y no cambia.
 
+### ✅ Los proyectos viven en `/products`
+
+Matías, el 2026-12-30: *"cambia crafts, por products"*. `/crafts` (que existió un día) y
+`/projects` van con 301 directo a `/products`, con las fichas de cada proyecto y sin
+cadena. El sitemap, las canónicas, las migas y los `@id` de cada producto siguen a la URL
+nueva. `/products` ya tenía 33 impresiones en posición 5,94 cuando devolvía 404
+(`ANTIPATRONES.md` C10): vuelve a ser una página.
+
+El mismo día: *"Agrega una page nueva open-source, que tenga los projects opensource que hay en
+products"*. `/open-source` es URL nueva, está en el sitemap y no redirige a nadie: los tres repos
+de `/products` nunca tuvieron página propia. Entra sólo lo que tiene licencia.
+
 ---
 
 <a id="d-13"></a>

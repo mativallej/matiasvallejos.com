@@ -1,229 +1,125 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import type { CSSProperties, PointerEvent, ReactNode } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
-import { useTranslations } from "next-intl"
+import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { now } from "@/data/now"
 import { FALLBACK_GITHUB_STATS, type GitHubStats } from "@/lib/github"
-import { lockScroll, unlockScroll } from "@/components/smooth-scroll"
-import { Sparkline, TEGU_SERIES } from "@/components/dashboard"
-import { WritingLatest } from "@/components/writing-latest"
-import { type WritingEntry } from "@/components/writing-latest"
 
 const DOCTA_PHOTOS = [
   "/images/projects/docta-valley/event-001.jpeg",
   "/images/projects/docta-valley/event-002.jpeg",
 ]
 
-type TileKey = "tegu" | "github" | "docta"
+/** Usuarios de Tegu a fin de mes, acumulados: `[mes, usuarios]`, de marzo a diciembre de 2026. */
+const TEGU_USERS = [[3, 600], [4, 2110], [5, 2200], [6, 2220], [7, 2220], [8, 3000], [12, 5020]]
 
-/**
- * El popup de una métrica: panel claro, sin borde ni sombra, cerrable con Esc,
- * con el backdrop o con la ×.
- *
- * Antes había dos modales distintos —el de Tegu con pestañas y gráfico, el de
- * Docta Valley con carrusel y flechas— los dos oscuros. Este es uno solo:
- * número, líneas y un link.
- */
-function MetricModal({
-  value,
-  label,
-  lines,
-  pages,
-  photos,
-  action,
-  onClose,
-}: {
-  value: string
-  label: string
-  lines?: string[]
-  /** Las páginas del relato: una tab aparte, como en el popup anterior. */
-  pages?: string[][]
-  photos?: string[]
-  action?: { href: string; text: string; internal?: boolean }
-  onClose: () => void
-}) {
-  const [tab, setTab] = useState<"updates" | "chart">("updates")
-  const [page, setPage] = useState(0)
-  const [scale, setScale] = useState<"monthly" | "historical">("monthly")
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose()
-    }
-    window.addEventListener("keydown", onKey)
-    const prev = document.body.style.overflow
-    document.body.style.overflow = "hidden"
-    // El overflow del body no frena a Lenis: hay que pararlo a mano.
-    lockScroll()
-    return () => {
-      window.removeEventListener("keydown", onKey)
-      document.body.style.overflow = prev
-      unlockScroll()
-    }
-  }, [onClose])
+type Ball = { x: number; y: number; d: number; lag: number; color: string }
 
+/** Dónde va cada pelota y cuánto mide, en partes del ancho de la hoja (`.bk-numbers`). El
+ *  verde es el de Tegu un punto más oscuro, para que el texto claro se lea. */
+const BALLS: Record<"tegu" | "github" | "docta", Ball> = {
+  tegu: { x: 34.5, y: 31, d: 42, lag: 0.3, color: "bg-[#3f8056] text-[#FAFAF9]" },
+  docta: { x: 71, y: 18, d: 30, lag: 0.15, color: "bg-[#f9e3b6]" },
+  github: { x: 64, y: 46, d: 23, lag: 0, color: "bg-[#12100E] text-[#FAFAF9]" },
+}
+
+const figure = (value: string, label: string) => (
+  <>
+    <strong>{value}</strong>
+    <small>{label}</small>
+  </>
+)
+
+const photo = (src: string) => <Image src={src} alt="" fill draggable={false} sizes="(max-width: 1023px) 310px, 30vw" className="object-cover" />
+
+/** La curva de usuarios, que llena la pelota desde abajo. */
+function Growth({ label }: { label: string }) {
+  const at = TEGU_USERS.map(([month, users]) => [9 + ((month - 3) / 9) * 80, 84 - (users / 5020) * 40])
+  const line = at.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L")
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-label={label}
-      onClick={onClose}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#12100E]/40 p-4 backdrop-blur-sm"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[86vh] w-full max-w-[560px] overflow-y-auto bg-[#FAFAF9] p-7 md:p-9"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute right-5 top-5 font-mono text-[15px] leading-none text-[#6B6560] transition-colors hover:text-[#12100E]"
-        >
-          ×
-        </button>
-
-        <span className="block font-serif text-[44px] leading-none tracking-tight text-[#12100E] md:text-[56px]">
-          {value}
-        </span>
-        <span className="mt-2 block text-[15px] text-[#57534E]">{label}</span>
-
-        {pages?.length ? (
-          <div className="mt-7 flex gap-6 border-b border-[#12100E]/10 font-mono text-[11px] uppercase tracking-[0.12em]">
-            {(["updates", "chart"] as const).map((key) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setTab(key)}
-                className={`-mb-px cursor-pointer border-b pb-2 transition-colors ${
-                  tab === key
-                    ? "border-[#12100E] text-[#12100E]"
-                    : "border-transparent text-[#6B6560] hover:text-[#12100E]"
-                }`}
-              >
-                {key === "updates" ? "updates" : "métricas"}
-              </button>
-            ))}
-          </div>
-        ) : null}
-
-        {pages?.length && tab === "chart" ? (
-          <div className="mt-6">
-            <Sparkline data={TEGU_SERIES[scale]} color="#B84D1E" height={150} showAxes />
-            <div className="mt-4 flex gap-5 font-mono text-[11px] uppercase tracking-[0.1em]">
-              {(["monthly", "historical"] as const).map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setScale(key)}
-                  className={`cursor-pointer transition-colors ${
-                    scale === key ? "text-[#12100E]" : "text-[#A8A29E] hover:text-[#12100E]"
-                  }`}
-                >
-                  {key === "monthly" ? "mensual" : "histórico"}
-                </button>
-              ))}
-            </div>
-          </div>
-        ) : null}
-
-        {lines?.length && (!pages?.length || tab === "updates") ? (
-          <ul className="mt-6 flex flex-col gap-3">
-            {lines.map((line) => (
-              <li
-                key={line}
-                className="border-t border-[#12100E]/10 pt-3 text-[15px] leading-snug text-[#44403C]"
-              >
-                {line}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-
-        {pages?.length && tab === "updates" ? (
-          <div className="mt-6 border-t border-[#12100E]/10 pt-5">
-            <ul className="flex flex-col gap-2">
-              {pages[page]?.map((line) => (
-                <li key={line} className="text-[15px] leading-snug text-[#44403C]">
-                  {line}
-                </li>
-              ))}
-            </ul>
-            {pages.length > 1 ? (
-              <div className="mt-5 flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.1em] text-[#6B6560]">
-                <button
-                  type="button"
-                  onClick={() => setPage((i) => Math.max(0, i - 1))}
-                  disabled={page === 0}
-                  className="cursor-pointer transition-colors hover:text-[#12100E] disabled:cursor-default disabled:opacity-35"
-                >
-                  ‹
-                </button>
-                <span className="tabular-nums">
-                  {page + 1} / {pages.length}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setPage((i) => Math.min(pages.length - 1, i + 1))}
-                  disabled={page === pages.length - 1}
-                  className="cursor-pointer transition-colors hover:text-[#12100E] disabled:cursor-default disabled:opacity-35"
-                >
-                  ›
-                </button>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
-        {photos?.length ? (
-          <div className="mt-7 grid grid-cols-2 gap-2">
-            {photos.map((src) => (
-              <span key={src} className="relative block aspect-[4/3] overflow-hidden bg-[#EFEDEA]">
-                <Image src={src} alt={label} fill sizes="260px" className="object-cover" />
-              </span>
-            ))}
-          </div>
-        ) : null}
-
-        {action ? (
-          <div className="mt-8 font-mono text-[11px] uppercase tracking-[0.12em]">
-            {action.internal ? (
-              <Link
-                href={action.href}
-                className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
-              >
-                {action.text} →
-              </Link>
-            ) : (
-              <a
-                href={action.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
-              >
-                {action.text} →
-              </a>
-            )}
-          </div>
-        ) : null}
-      </div>
-    </div>
+    <>
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <path d={`M0 100V${at[0][1]}L${line}L100 ${at[at.length - 1][1]}V100Z`} />
+        <path d={`M${line}`} />
+        {at.map(([x, y]) => (
+          <circle key={x} cx={x} cy={y} r="1.1" />
+        ))}
+      </svg>
+      <small>{label}</small>
+    </>
   )
 }
 
 /**
- * Las tres métricas, y nada más.
- *
- * Antes eran cinco cards con borde: estas tres más "aparecido en" (un marquee
- * de logos de prensa) y "último artículo". Las dos salieron — la prensa ya
- * tiene su propia sección y el blog la suya.
+ * Una pelota con un dato por cara. Tocarla la hace girar a la siguiente; arrastrarla, para
+ * el lado de la mano. La última cara es el link. Todas las caras están siempre en el HTML.
  */
-export function Building({ entries }: { entries: WritingEntry[] }) {
+function SpinBall({ ball, name, faces }: { ball: Ball; name: string; faces: ReactNode[] }) {
+  const [{ at, from, dir }, setTurn] = useState<{ at: number; from: number | null; dir: number }>({ at: 0, from: null, dir: 1 })
+  const hand = useRef<number | null>(null)
+  const swiped = useRef(false)
+  const spin = (dir: number) => setTurn(({ at }) => ({ at: (at + dir + faces.length) % faces.length, from: at, dir }))
+
+  const onPointerDown = (e: PointerEvent) => {
+    hand.current = e.clientX
+    swiped.current = false
+  }
+  const onPointerMove = (e: PointerEvent) => {
+    if (hand.current === null || !e.buttons || Math.abs(e.clientX - hand.current) < 18) return
+    spin(e.clientX < hand.current ? 1 : -1)
+    hand.current = null
+    swiped.current = true
+  }
+
+  return (
+    <li style={{ "--x0": ball.x, "--y0": ball.y, "--d": ball.d } as CSSProperties}>
+      <div
+        className={`bk-enter ${ball.color}`}
+        style={{ "--lag": ball.lag, "--dir": dir } as CSSProperties}
+        data-toss
+        data-spun={from !== null || undefined}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        // Soltar después de arrastrar no es un toque.
+        onClickCapture={(e) => {
+          if (!swiped.current || e.detail === 0) return
+          e.preventDefault()
+          e.stopPropagation()
+        }}
+      >
+        <button type="button" aria-label={name} onClick={() => spin(1)} data-door />
+        <div aria-live="polite">
+          {faces.map((face, i) => (
+            <div key={i} data-face={i === at ? "in" : i === from ? "out" : ""} inert={i !== at}>
+              {face}
+            </div>
+          ))}
+        </div>
+        <p aria-hidden="true">
+          {faces.map((_, i) => (
+            <span key={i} data-on={i === at || undefined} />
+          ))}
+        </p>
+      </div>
+    </li>
+  )
+}
+
+/**
+ * Los tres números, cada uno en su pelota y con el color de lo que cuenta: Tegu, Docta
+ * Valley y GitHub. Se inflan de a una a medida que la hoja llega. La del libro es la cuarta
+ * y se apoya entre las dos de la derecha.
+ *
+ * El detalle está en las otras caras de cada pelota. Antes se abría un popup con pestañas,
+ * gráfico y páginas, que para cuatro números de GitHub era mucho más caja que contenido.
+ */
+export function Building() {
   const t = useTranslations("Building")
-  const tImpact = useTranslations("Impact")
+  const locale = useLocale()
   const [stats, setStats] = useState<GitHubStats>(FALLBACK_GITHUB_STATS)
-  const [open, setOpen] = useState<TileKey | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -238,73 +134,50 @@ export function Building({ entries }: { entries: WritingEntry[] }) {
     }
   }, [])
 
-  const tiles = [
-    {
-      key: "tegu" as const,
-      value: now.teguMetrics[0]?.value ?? "5.020",
-      label: tImpact("tegu.label"),
-      lines: tImpact.raw("tegu.tldr") as string[],
-      pages: tImpact.raw("tegu.pages") as string[][],
-      action: { href: "https://tegu.ar/building-in-public", text: tImpact("visit") },
-    },
-    {
-      key: "github" as const,
-      value: `+${stats.totalStars}`,
-      label: "Stars on GitHub",
-      lines: [
-        `${stats.totalStars} stars`,
-        `${stats.totalForks} forks`,
-        `${stats.totalRepos} repos`,
-        `${stats.followers} followers`,
-      ],
-      action: { href: "https://github.com/mativallej", text: "GitHub" },
-    },
-    {
-      key: "docta" as const,
-      value: "+300",
-      label: t("communityTitle"),
-      photos: DOCTA_PHOTOS,
-      action: {
-        href: "/case-study/docta-valley",
-        text: t("communityTag"),
-        internal: true,
-      },
-    },
-  ]
-
-  const active = tiles.find((tile) => tile.key === open)
+  const users = now.teguMetrics[0].value
 
   return (
-    <section data-surface="light" className="bg-[#FAFAF9] px-4 py-12 md:py-16 lg:px-8">
-      <ul className="mx-auto grid max-w-[1080px] grid-cols-1 gap-2 sm:grid-cols-6 md:gap-3">
-        {tiles.map((tile) => (
-          <li key={tile.key} className="sm:col-span-2">
-            <button
-              type="button"
-              onClick={() => setOpen(tile.key)}
-              className="flex h-full w-full cursor-pointer flex-col items-start justify-between gap-6 bg-[#EFEDEA] p-6 text-left transition-colors duration-300 hover:bg-[#E7E4E0] md:p-7"
-            >
-              <span className="font-serif text-[40px] leading-none tracking-tight text-[#12100E] md:text-[52px]">
-                {tile.value}
-              </span>
-              <span className="text-[14px] leading-snug text-[#57534E]">{tile.label}</span>
-            </button>
-          </li>
-        ))}
-        <WritingLatest entries={entries} />
-      </ul>
-
-      {active ? (
-        <MetricModal
-          value={active.value}
-          label={active.label}
-          lines={active.lines}
-          pages={"pages" in active ? active.pages : undefined}
-          photos={active.photos}
-          action={active.action}
-          onClose={() => setOpen(null)}
+    <section data-surface="light" className="relative h-full text-[#12100E] [container-type:size]">
+      <ul className="bk-numbers">
+        <SpinBall
+          ball={BALLS.tegu}
+          name={t("spin", { name: "Tegu" })}
+          faces={[
+            figure(locale === "en" ? users.replace(".", ",") : users, t("users")),
+            <Growth key="growth" label={t("growth")} />,
+            figure("6", t("quotes")),
+            figure("+1M", t("views")),
+            <a key="link" href="https://tegu.ar/building-in-public" target="_blank" rel="noopener noreferrer" data-door>
+              {figure("↗", t("report"))}
+            </a>,
+          ]}
         />
-      ) : null}
+        <SpinBall
+          ball={BALLS.github}
+          name={t("spin", { name: "GitHub" })}
+          faces={[
+            figure(`+${stats.totalStars}`, t("stars")),
+            figure(`${stats.totalForks}`, t("forks")),
+            figure(`${stats.totalRepos}`, t("repos")),
+            figure(`${stats.followers}`, t("followers")),
+            <a key="link" href="https://github.com/mativallej" target="_blank" rel="noopener noreferrer" data-door>
+              {figure("↗", "GitHub")}
+            </a>,
+          ]}
+        />
+        <SpinBall
+          ball={BALLS.docta}
+          name={t("spin", { name: "Docta Valley" })}
+          faces={[
+            figure("+300", t("communityTitle")),
+            ...DOCTA_PHOTOS.map(photo),
+            <Link key="link" href="/case-study/docta-valley" data-door>
+              {figure("→", t("communityTag"))}
+            </Link>,
+          ]}
+        />
+        <li aria-hidden="true" data-ball style={{ "--x0": 80, "--y0": 39, "--d": 10 } as CSSProperties} />
+      </ul>
     </section>
   )
 }

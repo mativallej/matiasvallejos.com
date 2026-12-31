@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   }
 }
 
-/** /building-in-public — el año (el Wrapped) en trece tarjetas, a pantalla completa. */
+/** /building-in-public — el año (el Wrapped) en trece hojas que se pasan solas. */
 export default async function BuildingInPublicPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
   setRequestLocale(locale)
@@ -34,12 +34,8 @@ export default async function BuildingInPublicPage({ params }: { params: Promise
       slides={wrapped2026.map(({ key, size, tag, top, bottom }) => ({
         key,
         size,
-        content: (
-          <>
-            <p className="tag">{tag}</p>
-            {top}
-          </>
-        ),
+        tag,
+        content: top,
         bottom,
       }))}
     />

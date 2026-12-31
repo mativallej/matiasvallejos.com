@@ -4,23 +4,6 @@ import { useEffect } from "react"
 import Lenis from "lenis"
 
 /**
- * La instancia viva, para que un modal pueda frenarla.
- *
- * `document.body.style.overflow = "hidden"` no alcanza: Lenis no scrollea el
- * body, interpola por su cuenta en un rAF, así que la página seguía corriendo
- * por detrás del popup.
- */
-let instance: Lenis | null = null
-
-export function lockScroll() {
-  instance?.stop()
-}
-
-export function unlockScroll() {
-  instance?.start()
-}
-
-/**
  * Scroll con inercia, como el de las referencias.
  *
  * `scroll-behavior: smooth` de `globals.css` sólo suaviza los saltos a anclas;
@@ -44,7 +27,6 @@ export function SmoothScroll() {
       touchMultiplier: 1.6,
     })
 
-    instance = lenis
     let frame = 0
     const raf = (time: number) => {
       lenis.raf(time)
@@ -55,7 +37,6 @@ export function SmoothScroll() {
     return () => {
       cancelAnimationFrame(frame)
       lenis.destroy()
-      instance = null
     }
   }, [])
 

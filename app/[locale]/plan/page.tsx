@@ -1,10 +1,7 @@
 import type { Metadata } from "next"
 import { setRequestLocale, getTranslations } from "next-intl/server"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
-import { Mantra } from "@/components/mantra"
-import { PlanTimeline } from "@/components/plan-timeline"
-import { PlanUpdatedAt } from "@/components/plan-updated-at"
+import { PlanTabs } from "@/components/plan-tabs"
 import { JsonLd } from "@/components/json-ld"
 import { plan } from "@/data/plan"
 import { formatUpdatedAt, planFreshness } from "@/lib/plan"
@@ -57,38 +54,21 @@ export default async function PlanPage({
     <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <JsonLd data={breadcrumbs} />
       <Navbar />
+      <h1 className="sr-only">
+        {t("title")} {t("titleAccent")}
+      </h1>
 
-      {/* El mismo encabezado que /about y los casos de estudio: etiqueta, titular
-          y bajada. Los dos CTA que colgaban acá —"Hablemos" y "Sobre mí"— se
-          fueron: esta página es un texto que se lee, y mandaban afuera antes de
-          que empezara. */}
-      <header className="mx-auto w-full max-w-[1080px] px-4 pt-24 md:pt-32 lg:px-8">
-        <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
-          {t("label")}
-        </p>
-        <h1 className="mt-6 max-w-[18ch] text-balance font-serif text-[clamp(38px,6.2vw,74px)] font-normal leading-[1.03] tracking-[-0.035em]">
-          {t("title")}{" "}
-          <span className="text-[#6B6560]">{t("titleAccent")}</span>
-        </h1>
-        <p className="mt-7 max-w-[62ch] text-[17px] leading-[1.75] text-[#44403C]">
-          {t("description")}
-        </p>
-      </header>
-
-      {/* La fecha va arriba, antes de la línea de tiempo: la antigüedad es parte
-          del contenido y no se gana leyéndola al final. */}
-      <div className="mx-auto max-w-[1080px] px-4 pb-10 pt-12 lg:px-8">
-        <PlanUpdatedAt
-          level={freshness.level}
-          dateLabel={t("updated", { date: formatUpdatedAt(plan.updatedAt, locale) })}
-          agoLabel={t("staleAgo", { months: freshness.months })}
-          warning={t("outdatedWarning")}
+      <div className="mx-auto max-w-[760px] px-3 pb-40 pt-8 md:pt-[14vh]">
+        <PlanTabs
+          updated={[
+            t("updated", { date: formatUpdatedAt(plan.updatedAt, locale) }),
+            freshness.level !== "fresh" ? t("staleAgo", { months: freshness.months }) : "",
+          ]
+            .filter(Boolean)
+            .join(" · ")}
+          warning={freshness.level === "outdated" ? t("outdatedWarning") : undefined}
         />
       </div>
-
-      <PlanTimeline />
-      <Mantra />
-      <Footer />
     </main>
   )
 }

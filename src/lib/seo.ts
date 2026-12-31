@@ -102,11 +102,22 @@ export function absoluteUrl(path: string): string {
   return joinPath(SITE_URL, path)
 }
 
+/**
+ * La imagen que sale al compartir un link: la tapa del libro, en el idioma de la pagina.
+ *
+ * Una pagina que declara su propio `openGraph` pisa entero el del layout, imagen incluida,
+ * asi que tiene que volver a pasarla: `/blog` y `/open-source` se compartian sin imagen.
+ */
+export function shareImage(locale: Locale, alt = "Matias Vallejos") {
+  return { url: absoluteUrl(`/og-${locale}.jpg`), width: 1200, height: 630, alt }
+}
+
 const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
   en: {
     home: "Home",
     about: "About",
-    projects: "Projects",
+    products: "Products",
+    "open-source": "Open source",
     reading: "What I read",
     notes: "Notes",
     blog: "Blog",
@@ -117,7 +128,8 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
   es: {
     home: "Inicio",
     about: "Sobre mí",
-    projects: "Proyectos",
+    products: "Productos",
+    "open-source": "Open source",
     reading: "Lo que leo",
     notes: "Notas",
     blog: "Blog",
@@ -129,12 +141,12 @@ const BREADCRUMB_LABELS: Record<Locale, Record<string, string>> = {
 
 /**
  * Locale-aware breadcrumb labels + absolute URLs.
- * Pass the path *without* locale prefix (e.g. "/about", "/crafts/tegu").
+ * Pass the path *without* locale prefix (e.g. "/about", "/products/tegu").
  * Locale prefix and `Home` root are added automatically.
  */
 export function buildBreadcrumbs(
   locale: Locale,
-  segments: { key: "about" | "crafts" | "reading" | "notes" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
+  segments: { key: "about" | "products" | "open-source" | "reading" | "notes" | "blog" | "press" | "plan" | "reflexiones"; path: string; nameOverride?: string }[],
 ): { name: string; url: string }[] {
   const labels = BREADCRUMB_LABELS[locale]
   const localePrefix = locale === "es" ? "/es" : ""

@@ -118,7 +118,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
     label: "Startup case study",
     tagline: "An AI home-services marketplace, from Córdoba, Argentina.",
     intro:
-      "Tegu is the first app to put rules on one of Argentina's most informal markets: home services. It flips the usual script — you don't search for professionals, verified professionals find you. It's free for clients; the pro pays a subscription for real demand, not a commission per job. Built in public, decision by decision.",
+      "Tegu is the first app to put rules on one of Argentina's most informal markets: home services. It flips the usual script — you don't search for professionals, verified professionals find you. It's free for clients; the pro pays per lead, not a commission per job. Built in public, decision by decision.",
     meta: {
       roleLabel: "Role",
       role: "Founder — product, design, in public",
@@ -167,13 +167,13 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
         { title: "Tell it like you'd tell a friend", text: "You describe your problem with voice notes and photos. The assistant listens to the audio and looks at the images to build the task for you — no form." },
         { title: "Discover pros, not listings", text: "Explore professionals with their profiles, jobs and reviews — like a network, not a directory. Chat with AI before you hire." },
         { title: "Work comes to the pro", text: "Professionals see nearby tasks on a map and get alerts by proximity — not noise from the whole city." },
-        { title: "Pay in installments, 0% commission", text: "The professional doesn't pay per job — they pay a subscription for real demand. So the client can pay in installments with a QR, and the money goes straight to the pro: no Tegu commission on the work." },
+        { title: "Pay in installments, 0% commission", text: "The professional pays per lead, not a commission per job. So the client can pay in installments with a QR, and the money goes straight to the pro: no Tegu commission on the work." },
       ],
       videoNote: "Demo video coming soon.",
     },
     installments: {
       heading: "Pay in installments, 0% commission",
-      text: "The professional doesn't pay per job — they pay a subscription for the flow of demand they can't reach on their own. So the client can pay in installments with a QR, and the money goes straight to the pro: no Tegu commission on the work.",
+      text: "The professional pays per lead: for the demand they can't reach on their own, not a commission per job. So the client can pay in installments with a QR, and the money goes straight to the pro: no Tegu commission on the work.",
     },
     identity: {
       heading: "A new identity",
@@ -208,7 +208,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
       rows: [
         { label: "What the client pays", value: "$0", detail: "Searching, comparing and contacting pros is free, always." },
         { label: "Commission per job", value: "0%", detail: "100% of what the pro charges is the pro's. Tegu never takes a cut." },
-        { label: "Pro subscription", value: "Monthly", detail: "Our only revenue: an optional subscription for pros who want to scale." },
+        { label: "What the pro pays", value: "Per lead", detail: "The pro pays for each lead, not a cut of the job." },
         { label: "Service payment", value: "Direct", detail: "From client to pro, without passing through Tegu. We don't process or hold money." },
       ],
     },
@@ -267,7 +267,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
     label: "Caso de estudio",
     tagline: "Un marketplace de servicios para el hogar con IA, desde Córdoba, Argentina.",
     intro:
-      "Tegu es la primera app que le pone reglas a uno de los mercados más informales de Argentina: los servicios del hogar. Le damos la vuelta a lo de siempre: no buscás profesionales, los profesionales verificados te buscan a vos. Para el cliente es gratis; el profesional paga una suscripción por demanda real, no una comisión por trabajo. Todo construido en público, decisión por decisión.",
+      "Tegu es la primera app que le pone reglas a uno de los mercados más informales de Argentina: los servicios del hogar. Le damos la vuelta a lo de siempre: no buscás profesionales, los profesionales verificados te buscan a vos. Para el cliente es gratis; el profesional paga por lead, no una comisión por trabajo. Todo construido en público, decisión por decisión.",
     meta: {
       roleLabel: "Rol",
       role: "Founder — producto, diseño, en público",
@@ -316,13 +316,13 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
         { title: "Contalo como a un amigo", text: "Contás tu problema con notas de voz y fotos. El asistente escucha el audio y mira las imágenes para armar la tarea por vos — sin formulario." },
         { title: "Descubrí pros, no listados", text: "Explorá profesionales con sus perfiles, trabajos y reseñas — como una red, no un directorio. Chateá con la IA antes de contratar." },
         { title: "El trabajo llega al pro", text: "Los profesionales ven las tareas cercanas en un mapa y reciben avisos por cercanía — no ruido de toda la ciudad." },
-        { title: "Pagá en cuotas, 0% comisión", text: "El profesional no paga por cada trabajo: paga una suscripción por demanda real. Por eso el cliente puede pagar en cuotas con QR y la plata va directo al pro, sin comisión de Tegu sobre el trabajo." },
+        { title: "Pagá en cuotas, 0% comisión", text: "El profesional paga por lead, no una comisión por trabajo. Por eso el cliente puede pagar en cuotas con QR y la plata va directo al pro, sin comisión de Tegu sobre el trabajo." },
       ],
       videoNote: "Video demo, próximamente.",
     },
     installments: {
       heading: "Pagá en cuotas, 0% comisión",
-      text: "El profesional no paga por cada trabajo: paga una suscripción por el flujo de demanda que solo no consigue. Por eso el cliente puede pagar en cuotas con QR y la plata va directo al pro, sin comisión de Tegu sobre el trabajo.",
+      text: "El profesional paga por lead: por la demanda que solo no consigue, no una comisión por trabajo. Por eso el cliente puede pagar en cuotas con QR y la plata va directo al pro, sin comisión de Tegu sobre el trabajo.",
     },
     identity: {
       heading: "Una nueva identidad",
@@ -357,7 +357,7 @@ export const teguCase: Record<CaseLocale, TeguCaseContent> = {
       rows: [
         { label: "Lo que paga el cliente", value: "$0", detail: "Buscar, comparar y contactar profesionales es gratis, siempre." },
         { label: "Comisión por trabajo", value: "0%", detail: "El 100% de lo que cobra el pro es del pro. Tegu no cobra comisión." },
-        { label: "Suscripción profesional", value: "Mensual", detail: "Nuestro único ingreso: una suscripción opcional para los pros que quieren escalar." },
+        { label: "Lo que paga el profesional", value: "Por lead", detail: "El profesional paga por cada lead, no una parte del trabajo." },
         { label: "Pago del servicio", value: "Directo", detail: "Del cliente al profesional, sin pasar por Tegu. No procesamos ni retenemos plata." },
       ],
     },

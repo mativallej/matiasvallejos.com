@@ -1,17 +1,15 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { format, parseISO } from "date-fns"
 import { setRequestLocale, getTranslations } from "next-intl/server"
-import { Link } from "@/i18n/navigation"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import { PostToc } from "@/components/post-toc"
-import { AuthorBio } from "@/components/author-bio"
+import { FootLink, Reading } from "@/components/reading"
 import { PostAudio } from "@/components/post-audio"
 import { JsonLd } from "@/components/json-ld"
+import { CAFECITO } from "@/data/links"
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog"
 import { blogPostingSchema, breadcrumbSchema } from "@/lib/schema"
-import { buildAlternates, metaDescription, absoluteUrl, SITE_URL, buildBreadcrumbs } from "@/lib/seo"
+import { buildAlternates, metaDescription, absoluteUrl, SITE_URL, buildBreadcrumbs, shareImage } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 
 export async function generateStaticParams() {
@@ -30,9 +28,9 @@ export async function generateMetadata({
     const url = absoluteUrl(`/${slug}`)
     // og:image y twitter:image tienen que ser absolutas: una ruta relativa pasa los
     // validadores pero X y LinkedIn no la resuelven, y la tarjeta sale sin imagen.
-    const ogImage = post.cover
-      ? `${SITE_URL}${post.cover.src}`
-      : `${SITE_URL}/og-1200x630.jpg`
+    // Sin portada va la tapa en español, que es el idioma de los artículos.
+    const { src, ...size } = post.cover ?? { src: "" }
+    const image = src ? { url: absoluteUrl(src), ...size } : shareImage("es", post.title)
     return {
       title: post.title,
       description: metaDescription(post.description),
@@ -46,20 +44,13 @@ export async function generateMetadata({
         publishedTime: post.date,
         tags: post.tags,
         authors: ["Matias Vallejos"],
-        images: [
-          {
-            url: ogImage,
-            width: post.cover?.width ?? 1200,
-            height: post.cover?.height ?? 630,
-            alt: post.cover?.alt ?? post.title,
-          },
-        ],
+        images: [image],
       },
       twitter: {
         card: "summary_large_image",
         title: post.title,
         description: metaDescription(post.description),
-        images: [ogImage],
+        images: [image.url],
       },
     }
   } catch {
@@ -75,6 +66,7 @@ export default async function BlogPostPage({
   const { locale, slug } = await params
   setRequestLocale(locale)
   const t = await getTranslations("BlogPost")
+  const tBlog = await getTranslations("BlogPage")
 
   let post
   try {
@@ -91,104 +83,43 @@ export default async function BlogPostPage({
   )
 
   return (
-    <main
-      data-surface="light"
-      className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#12100E]"
-    >
+    <main data-surface="light" className="min-h-screen bg-[#FAFAF9] text-[#12100E]">
       <JsonLd data={blogPostingSchema(post, locale)} />
       <JsonLd data={breadcrumbs} />
       <Navbar />
 
-      {/* Misma estructura que los casos de estudio: etiqueta, titular grande,
-          línea de metadata, y después la imagen a todo el ancho. */}
-      <article className="mx-auto w-full max-w-[1080px] px-4 lg:px-8">
-        <header className="pt-24 md:pt-32">
-          <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#6B6560]">
-            {post.category}
-          </p>
-          <h1 className="mt-5 max-w-[900px] text-balance font-serif text-[36px] font-normal leading-[1.06] tracking-[-0.03em] sm:text-[52px] md:text-[62px]">
-            {post.title}
-          </h1>
-          <p className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[11px] uppercase tracking-[0.1em] text-[#57534E]">
-            <span className="text-[#12100E]">
-              {format(parseISO(post.date), "MMMM d, yyyy")}
-            </span>
-            <span aria-hidden="true" className="text-[#A8A29E]">·</span>
-            <span>{post.readTime}</span>
-            {post.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="flex items-center gap-3">
-                <span aria-hidden="true" className="text-[#A8A29E]">·</span>
-                <span>{tag}</span>
-              </span>
-            ))}
-          </p>
-        </header>
-
+      <Reading
+        back={{ href: "/blog#articulos", label: tBlog("navArticles") }}
+        date={post.date}
+        meta={post.readTime.replace(" read", "")}
+        title={post.title}
+        intro={post.description}
+        html={post.html}
+        aside={<PostToc label={t("toc")} />}
+        foot={
+          <>
+            {post.twitterUrl && <FootLink href={post.twitterUrl}>{t("readOnTwitter")}</FootLink>}
+            <FootLink href={CAFECITO}>{t("buyCafecito")}</FootLink>
+          </>
+        }
+      >
         {post.cover && (
-          <figure className="mt-10 md:mt-14">
+          <figure className="mt-8">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={post.cover.src}
               alt={post.cover.alt}
               width={post.cover.width}
               height={post.cover.height}
-              className="h-auto w-full"
+              className="h-auto w-full rounded-md"
             />
             {post.cover.caption && (
-              <figcaption className="mt-3 font-mono text-[11px] uppercase tracking-[0.1em] text-[#6B6560]">
-                {post.cover.caption}
-              </figcaption>
+              <figcaption className="mt-3 text-small text-[#6B6560]">{post.cover.caption}</figcaption>
             )}
           </figure>
         )}
-
-        {/* Dos columnas en lg: el índice vive en el margen izquierdo y el
-            texto mantiene su medida. Abajo de lg el índice no se renderiza. */}
-        <div className="mt-14 md:mt-20 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12">
-          <PostToc label={t("toc")} />
-
-          <div className="mx-auto w-full max-w-[680px]">
-          <p className="text-[20px] leading-[1.55] tracking-[-0.01em] text-[#12100E] md:text-[23px]">
-            {post.description}
-          </p>
-
-          {post.audio && <PostAudio audio={post.audio} locale={locale} />}
-
-          <div
-            className="prose prose-custom prose-light mt-10 max-w-none"
-            dangerouslySetInnerHTML={{ __html: post.html }}
-          />
-
-          <AuthorBio locale={locale} />
-
-          <div className="mt-14 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-[#12100E]/10 pt-7 font-mono text-[12px] uppercase tracking-[0.1em] md:mt-20">
-            <Link href="/blog" className="text-[#57534E] transition-colors hover:text-[#12100E]">
-              ← {t("backToBlog")}
-            </Link>
-            {post.twitterUrl && (
-              <a
-                href={post.twitterUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#57534E] transition-colors hover:text-[#12100E]"
-              >
-                {t("readOnTwitter")}
-              </a>
-            )}
-            <a
-              href="https://cafecito.app/mativallej"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-[#12100E] underline decoration-[#12100E]/25 underline-offset-4 transition-colors hover:decoration-[#12100E]"
-            >
-              {t("buyCafecito")}
-            </a>
-          </div>
-          </div>
-        </div>
-      </article>
-
-      <Footer />
+        {post.audio && <PostAudio audio={post.audio} locale={locale} />}
+      </Reading>
     </main>
   )
 }

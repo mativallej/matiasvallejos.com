@@ -21,20 +21,6 @@ export interface Book {
   appliedTo?: string
 }
 
-export const verdictLabels: Record<Verdict, string> = {
-  "must-read": "Must read",
-  "worth-it": "Worth it",
-  "skim": "Skim",
-  "skip": "Skip",
-}
-
-export const verdictColors: Record<Verdict, { fg: string; bg: string }> = {
-  "must-read": { fg: "#FB923C", bg: "rgba(251,146,60,0.15)" },
-  "worth-it": { fg: "#A3B86C", bg: "rgba(163,184,108,0.15)" },
-  "skim": { fg: "#A8A29E", bg: "rgba(168,162,158,0.10)" },
-  "skip": { fg: "#78716C", bg: "rgba(120,113,108,0.10)" },
-}
-
 export function getVerdict(book: Book): Verdict {
   if (book.verdict) return book.verdict
   if (book.rating >= 5 && book.destacado) return "must-read"

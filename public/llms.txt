@@ -9,8 +9,9 @@
 - [Sobre mí (ES)](https://www.matiasvallejos.com/es/about): Versión en español
 
 ## Products
-- [Projects](https://www.matiasvallejos.com/projects): Tegu, Docta Valley, AI Expense Tracker
-- [Tegu](https://tegu.ar): AI-powered marketplace connecting Argentine homeowners with verified pros — pay-per-lead + subscription
+- [Products](https://www.matiasvallejos.com/products): Tegu, Docta Valley, AI Expense Tracker
+- [Open source](https://www.matiasvallejos.com/open-source): MIT-licensed templates, tools and automations
+- [Tegu](https://tegu.ar): AI-powered marketplace connecting Argentine homeowners with verified pros — free for homeowners, pay-per-lead for pros
 - [Docta Valley](https://www.doctavalley.com.ar): Free community for tech founders and builders in Córdoba, Argentina (300+ members)
 
 ## Writing
@@ -22,7 +23,7 @@
 - [What I read](https://www.matiasvallejos.com/reading): Curated reading list with verdicts (must-read, worth-it, skim, skip)
 
 ## Press
-- [Press page](https://www.matiasvallejos.com/press): Full list of press coverage with quotes
+- [Press](https://www.matiasvallejos.com/blog#prensa): Full list of press coverage with quotes
 - Cadena 3 — "Crearon una app que conecta a plomeros y electricistas verificados con vecinos" (2026-05-04)
 - Continental Córdoba — "Córdoba estrena una plataforma para conectar hogares con profesionales verificados" (2026-03-26)
 - Perfil — "Tegu, la app cordobesa que conecta plomeros y electricistas verificados con vecinos" (2026-03-22)

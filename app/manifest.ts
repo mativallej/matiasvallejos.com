@@ -8,30 +8,13 @@ export default function manifest(): MetadataRoute.Manifest {
       "Founder of Tegu and co-founder of Docta Valley. Building product from Córdoba, Argentina.",
     start_url: "/",
     display: "standalone",
-    background_color: "#080706",
-    theme_color: "#080706",
+    background_color: "#fafaf9",
+    theme_color: "#fafaf9",
     icons: [
-      {
-        src: "/images/emoji.webp",
-        sizes: "96x96",
-        type: "image/webp",
-      },
-      {
-        src: "/images/emoji-180.webp",
-        sizes: "180x180",
-        type: "image/webp",
-      },
-      {
-        src: "/images/emoji-512.webp",
-        sizes: "512x512",
-        type: "image/webp",
-        // `any`, no `maskable`. Un icono maskable necesita zona segura —el contenido
-        // dentro del 80% central— porque Android lo recorta a circulo o squircle.
-        // No hay un asset con ese padding: declararlo igual significa publicar un
-        // icono que se va a ver cortado. Si alguna vez se genera uno, va como una
-        // entrada aparte con `purpose: "maskable"`.
-        purpose: "any",
-      },
+      { src: "/images/mv-192.png", sizes: "192x192", type: "image/png" },
+      { src: "/images/mv-512.png", sizes: "512x512", type: "image/png" },
+      // Android lo recorta a círculo: acá el monograma entra en el 80% del centro.
+      { src: "/images/mv-maskable.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   }
 }

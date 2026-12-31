@@ -42,13 +42,13 @@ export function planFreshness(updatedAt: string, now: Date = new Date()): Freshn
   return { level: "fresh", days, months: 0 }
 }
 
-/** La fecha de `updatedAt` en el formato largo del locale activo. */
+/** La fecha de `updatedAt` en el formato corto del locale activo. */
 export function formatUpdatedAt(updatedAt: string, locale: string): string {
   const updated = new Date(updatedAt)
   if (Number.isNaN(updated.getTime())) return updatedAt
   return new Intl.DateTimeFormat(locale === "es" ? "es-AR" : "en-US", {
     day: "numeric",
-    month: "long",
+    month: "short",
     year: "numeric",
     timeZone: "UTC",
   }).format(updated)

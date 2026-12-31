@@ -180,7 +180,7 @@ export function blogPostingSchema(
     keywords: post.tags.join(", "),
     author: { "@id": PERSON_ID },
     publisher: { "@id": PERSON_ID },
-    image: absoluteUrl(`/og-1536x1024.jpg`),
+    image: absoluteUrl("/og-es.jpg"),
   }
 }
 
@@ -203,11 +203,11 @@ export function creativeWorkSchema(product: Product): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
-    "@id": absoluteUrl(`/crafts/${product.slug}`),
+    "@id": absoluteUrl(`/products/${product.slug}`),
     name: product.title,
     headline: product.title,
     description: product.description,
-    url: absoluteUrl(`/crafts/${product.slug}`),
+    url: absoluteUrl(`/products/${product.slug}`),
     sameAs: product.link,
     dateCreated: product.date,
     creator: { "@id": PERSON_ID },
@@ -226,10 +226,10 @@ export function projectsItemListSchema() {
       position: i + 1,
       item: {
         "@type": "CreativeWork",
-        "@id": absoluteUrl(`/crafts/${p.slug}`),
+        "@id": absoluteUrl(`/products/${p.slug}`),
         name: p.title,
-        description: p.description,
-        url: absoluteUrl(`/crafts/${p.slug}`),
+        description: p.description.en,
+        url: absoluteUrl(`/products/${p.slug}`),
         sameAs: p.link,
         dateCreated: p.date,
         creator: { "@id": PERSON_ID },

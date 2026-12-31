@@ -75,15 +75,9 @@ export function PostAudio({ audio, locale }: Props) {
 
   return (
     <section
-      className="max-w-[720px] mb-12 rounded-xl border border-[#3D3935] bg-[#0C0A09] p-4 sm:p-5"
+      className="mt-8"
       aria-label={isEs ? "Versión en audio" : "Audio version"}
     >
-      <div className="flex items-center gap-2 mb-4 font-mono text-caption uppercase tracking-[0.08em]">
-        <span className="text-[#A3B86C]">{isEs ? "Escuchar" : "Listen"}</span>
-        <span className="text-[#8A857F]">{"/"}</span>
-        <span className="text-[#8A857F]">{readout}</span>
-      </div>
-
       <div className="flex items-center gap-4">
         <button
           type="button"
@@ -97,7 +91,7 @@ export function PostAudio({ audio, locale }: Props) {
                 ? "Reproducir audio"
                 : "Play audio"
           }
-          className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#FB923C]/15 text-[#FB923C] hover:bg-[#FB923C]/25 transition-colors duration-200"
+          className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-[#FB923C] text-[#12100E] transition-transform duration-200 hover:scale-105"
         >
           {playing ? (
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -111,31 +105,26 @@ export function PostAudio({ audio, locale }: Props) {
           )}
         </button>
 
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          {audio.title && (
-            <p className="truncate text-body-sm font-semibold text-white">{audio.title}</p>
-          )}
-          <div className="flex items-center gap-3">
-            <input
-              type="range"
-              min={0}
-              max={total > 0 ? total : 100}
-              step={1}
-              value={current}
-              disabled={total === 0}
-              onChange={(e) => seek(Number(e.target.value))}
-              aria-label={isEs ? "Progreso del audio" : "Audio progress"}
-              className="h-1 w-full cursor-pointer appearance-none rounded-full bg-[#3D3935] accent-[#FB923C] disabled:cursor-default"
-            />
-            <span className="flex-shrink-0 font-mono text-caption text-[#8A857F] tabular-nums">
-              {formatTime(current)}
-            </span>
-          </div>
+        <div className="flex min-w-0 flex-1 items-center gap-3">
+          <input
+            type="range"
+            min={0}
+            max={total > 0 ? total : 100}
+            step={1}
+            value={current}
+            disabled={total === 0}
+            onChange={(e) => seek(Number(e.target.value))}
+            aria-label={isEs ? "Progreso del audio" : "Audio progress"}
+            className="h-1 w-full cursor-pointer appearance-none rounded-full bg-[#12100E]/15 accent-[#12100E] disabled:cursor-default"
+          />
+          <span className="flex-shrink-0 font-mono text-label tabular-nums text-[#57534E]">
+            {current > 0 ? formatTime(current) : readout}
+          </span>
         </div>
       </div>
 
       {(audio.note || audio.sourceUrl) && (
-        <p className="mt-4 text-body-sm text-[#99938D] leading-relaxed">
+        <p className="mt-3 text-small text-[#6B6560]">
           {audio.note}
           {audio.sourceUrl && (
             <>
@@ -144,7 +133,7 @@ export function PostAudio({ audio, locale }: Props) {
                 href={audio.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#A8A29E] underline decoration-[#3D3935] underline-offset-4 hover:text-[#FB923C] hover:decoration-[#FB923C] transition-colors duration-200"
+                className="text-[#12100E] underline decoration-[#12100E]/30 underline-offset-4 hover:decoration-[#FB923C] transition-colors duration-200"
               >
                 {audio.sourceLabel ?? (isEs ? "Ver la fuente" : "View source")}
               </a>

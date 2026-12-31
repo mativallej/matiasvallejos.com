@@ -1,0 +1,51 @@
+/* La barra de arriba: el monograma, el mapa de las hojas y el idioma. Es la misma en la home
+ * (`.bk`) y en las páginas de adentro (`.bk-in`), a la misma altura, para que
+ * entrar a una no cambie nada de lugar. El color lo hereda de la página. */
+
+.bk-top { position: relative; z-index: 30; display: flex; align-items: center; justify-content: center; font-family: var(--font-jetbrains), ui-monospace, monospace; }
+.bk-map { display: flex; }
+.bk-map > * { position: relative; flex: none; display: grid; place-items: center; width: 24px; height: 44px; }
+.bk-map i { width: 1px; height: 18px; border-radius: 9px; background: currentColor; opacity: 0.45; transition: width 300ms, height 300ms, background-color 300ms, opacity 200ms; }
+.bk-map > :hover i { height: 28px; opacity: 1; }
+/* Las que tienen una página atrás se dibujan como una hojita; las demás son rayas. */
+.bk-map [data-page] i { width: 16px; height: 12px; border: 1px solid currentColor; border-radius: 2px; background: none; }
+.bk-map [data-page]:hover i { height: 16px; }
+.bk-map span { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: -4px; font-size: 12px; line-height: 1; text-transform: lowercase; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 200ms; }
+.bk-map > :focus-visible span { opacity: 1; }
+@media (hover: hover) { .bk-map > :hover span { opacity: 1; } }
+.bk-link { font-size: 13px; line-height: 44px; text-transform: lowercase; white-space: nowrap; opacity: 0.72; transition: opacity 200ms; }
+.bk-link:hover { opacity: 1; }
+
+/* ---------- en las páginas de adentro ---------- */
+.bk-in .bk-map [aria-current] i { width: 24px; height: 18px !important; border: 0; border-radius: 3px; background: #fb923c; opacity: 1; }
+
+body:has(.bk-in) { background: #fafaf9; }
+/* `--at` es el lugar de la hoja en la que estás: queda siempre en el medio. */
+.bk-in { position: sticky; top: 0; height: 72px; background: inherit; }
+.bk-in .bk-map { position: absolute; left: 50%; margin-left: calc(var(--at) * -24px - 12px); }
+.bk-home { position: absolute; left: 24px; font-family: var(--font-stix), Georgia, serif; font-size: 18px; font-weight: 600; line-height: 44px; letter-spacing: -0.04em; }
+.bk-lang { position: absolute; right: 24px; }
+.bk-top :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* Sin ancho para el mapa entero, se corre: la hoja en la que estás queda en el medio. */
+@media (max-width: 1023px) {
+  .bk-top .bk-map { position: absolute; left: 88px; right: 88px; margin: 0; overflow: auto hidden; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 18px calc(100% - 18px), transparent); }
+  .bk-top .bk-map > :first-child { margin-left: calc(50% - var(--at) * 24px - 12px); transition: margin 300ms; }
+  .bk-in { height: 60px; }
+}
+
+/* En un teléfono quince marcas son ruido: queda una línea y, encima, la hoja en la que
+   estás. Las demás siguen estando para el lector de pantalla y el teclado. */
+@media (max-width: 640px) {
+  .bk-top .bk-map { left: calc(50% - 64px); right: auto; width: 128px; height: 44px; overflow: visible; mask-image: none; }
+  .bk-top .bk-map::before { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; opacity: 0.25; }
+  .bk-top .bk-map > * { position: absolute; left: calc(var(--i) / var(--of) * 100% - 22px); width: 44px; }
+  .bk-top .bk-map > :first-child { margin: 0; }
+  .bk-top .bk-map > :not([aria-current], :focus-visible) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bk-top.bk-top .bk-map [aria-current] i { width: 14px; height: 14px !important; border-radius: 50%; }
+  .bk-home { font-size: 16px; }
+  /* Y sobra decir en qué idioma estás: queda sólo el otro. */
+  .bk-lang { right: 12px; }
+  .bk-lang [data-here], .bk-lang i { display: none; }
+  .bk-lang button { padding: 16px 12px; }
+}

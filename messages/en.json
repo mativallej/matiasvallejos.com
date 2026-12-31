@@ -96,32 +96,33 @@
   },
   "BlogPage": {
     "label": "Blog",
-    "title": "Thinking out loud.",
-    "titleAccent": "In long form.",
-    "description": "Essays on product building, design craft, and life as an independent maker in Argentina. No filler, no thought leadership — just honest reflections from the work.",
     "filterAll": "all",
     "post": "post",
     "posts": "posts",
-    "statsPosts": "{count, plural, one {article} other {articles}}",
-    "statsWords": "{count, plural, one {word} other {words}}",
-    "statsMinutes": "min read",
-    "reflexionesLink": "Reflexiones",
-    "reflexionesPrefix": "latest:",
     "navArticles": "Articles",
     "navReflexiones": "Reflections",
-    "reflexionesIntro": "What I pick up along the way. Short pieces, written in one sitting.",
     "navPress": "Press",
-    "pressIntro": "Every outlet picked up the story on its own — no agency, no trade."
+    "search": "search",
+    "results": "{count, plural, =0 {Nothing here.} one {# result} other {# results}}"
   },
   "BlogPost": {
-    "backToBlog": "back to blog",
     "readOnTwitter": "read on twitter",
     "buyCafecito": "invitame un cafecito",
     "toc": "Sections"
   },
   "Building": {
+    "users": "users on Tegu",
+    "stars": "stars on GitHub",
     "communityTitle": "Builders in Docta Valley",
-    "communityTag": "Community"
+    "communityTag": "Community",
+    "growth": "from 600 in March to 5,020 in December",
+    "quotes": "quotes in 10 minutes for one request",
+    "views": "impressions on X",
+    "report": "Read report",
+    "forks": "forks",
+    "repos": "repos",
+    "followers": "followers",
+    "spin": "Spin the {name} ball"
   },
   "ConceptPage": {
     "back": "back to the book",
@@ -130,18 +131,13 @@
   },
   "Contact": {
     "label": "Let's work together",
-    "statement": "If you're at zero and want to reach your first thousand users, I've already walked that road. I can help you walk it.",
-    "pillars": [
-      "Product",
-      "Growth",
-      "Technology"
-    ],
-    "bubble1": "I took Tegu from 0 to 5,020 users. No growth team, no funding, from Córdoba.",
-    "bubble2": "What are you working on?",
+    "statement": "I advise founders on <k>product</k>, <k>growth</k> and <k>brand</k> to get their first <m>1,000 users</m>.",
+    "proof": "I did it with Tegu: from 0 to 5,020, no growth team, no funding.",
+    "question": "What are you working on?",
     "placeholder": "I'm building…",
     "send": "send",
-    "hint": "Write here and I'll open your mail with the message ready.",
-    "sentNote": "I opened your mail with the message. Hit send and I'll get back to you.",
+    "hint": "I'll open your mail with the message ready.",
+    "sentNote": "I opened your mail. Hit send and I'll get back to you.",
     "mailSubject": "Hi Mati",
     "story": "how I did it"
   },
@@ -149,7 +145,8 @@
     "credit": "Made with 🧡 by Matias Vallejos",
     "source": "Source",
     "cafecito": "Cafecito",
-    "followOn": "Follow on {label}"
+    "followOn": "Follow on {label}",
+    "inspired": "Inspired by"
   },
   "Hero": {
     "sentenceLines": [
@@ -167,8 +164,6 @@
     "teguLabel": "tegu",
     "flagAria": "Play the Argentine flag video",
     "flagLabel": "Argentina",
-    "songAria": "Play Bad Dreams by Teddy Swims",
-    "songLabel": "bad dreams",
     "greeting": "hi, I'm",
     "status": "open to talk",
     "identityShort": "I'm someone who writes, builds and brings value to people.",
@@ -179,128 +174,9 @@
     "taglineWriting": "I <blog>write</blog> to understand myself — and so it's useful to someone else.",
     "intro": "For technical founders in LatAm who actually want to ship. I'm a entrepreneur — I write code, talk to users, and treat both as one discipline. Building from Córdoba is harder than from SF, and that's the unfair advantage. Currently shipping Tegu (5,020 users), Docta Valley (300+ builders), and open source (118K views on launch)."
   },
-  "Impact": {
-    "title": "Results",
-    "updated": "Live",
-    "tegu": {
-      "label": "Tegu updates",
-      "tagline": "Monthly log · updated Dec 2026",
-      "deltaMonth": "+800 month",
-      "deltaWeek": "+65 week",
-      "chartLabel": "Total users (cumulative)",
-      "tldr": [
-        "5,020 registered users · Córdoba, organic",
-        "Tegu 1.3: no form — 100% conversational AI · 6 quotes in 10 min"
-      ],
-      "pages": [
-        [
-          "August 2026",
-          "Tegu 1.3: the entire form is gone — posting a service is now 100% a conversation with the AI assistant.",
-          "One request got 6 quotes in 10 minutes: density working.",
-          "We passed 3,000 registered users."
-        ],
-        [
-          "July 2026 — New brand and the first paying pros",
-          "We launched a new identity: a minimalist lizard and an exact green.",
-          "The AI assistant starts building your request by chatting, instead of a form.",
-          "The subscription moved to bands by type of work — simpler.",
-          "We reverted the shift to «general services»: the brand is home again.",
-          "10 pros paying a subscription, steady."
-        ],
-        [
-          "June 2026 — Everything in public",
-          "We survived the World Cup: demand dropped ~15%, but supply rose +40%.",
-          "+40 newly verified pros.",
-          "We passed one million impressions on X.",
-          "We launched «Discover» and AI chat before hiring.",
-          "First dev-log post and the building-in-public page."
-        ],
-        [
-          "May 2026 — The subscription hits the market",
-          "8 pros paid in the first 4 days (with 1 churn).",
-          "Peak of 21 tasks in a single day.",
-          "Zero commission on jobs, always.",
-          "We dropped the discount cart for being too complex."
-        ],
-        [
-          "April 2026 — The month everything grew",
-          "From 843 to 2,110 users in a month.",
-          "193 tasks created across 8 categories.",
-          "30 verified pros.",
-          "13K visits with SEO working on its own.",
-          "WhatsApp stopped being an entry channel: almost no one used it."
-        ],
-        [
-          "March 2026 — We go to market",
-          "The app in production in Córdoba Capital.",
-          "First real tasks created and completed.",
-          "800K impressions on X in two weeks.",
-          "First radio interviews."
-        ]
-      ]
-    },
-    "community": {
-      "label": "Builders in the Docta Valley community"
-    },
-    "openSource": {
-      "label": "GitHub stars across 6 public repos"
-    },
-    "press": {
-      "label": "Press features on Tegu"
-    },
-    "reach": {
-      "label": "Views on a single product launch"
-    },
-    "makeIt": {
-      "label": "How I work",
-      "line1": "Make it useful.",
-      "line2": "Make it lean.",
-      "line3": "Make it crafted.",
-      "line4": "Make it ship."
-    },
-    "pillars": {
-      "label": "What I do",
-      "line1": "Strategy.",
-      "line2": "Product.",
-      "line3": "Code.",
-      "line4": "Impact."
-    },
-    "insight": {
-      "tag": "Insights",
-      "title": "Lessons from shipping Tegu: turning a side project into a real marketplace",
-      "by": "By",
-      "author": "Matias Vallejos"
-    },
-    "pressStrip": {
-      "tag": "As featured in",
-      "features": "features"
-    },
-    "scales": {
-      "monthly": "Monthly",
-      "weekly": "Weekly",
-      "historical": "Historical"
-    },
-    "views": {
-      "metrics": "Users",
-      "updates": "Updates"
-    },
-    "download": "Download CSV",
-    "downloadReport": "Download report",
-    "visit": "Read report",
-    "noData": "No data yet for this view"
-  },
-  "LatestTweets": {
-    "title": "Latest Tweets",
-    "follow": "follow on X →"
-  },
   "Library": {
     "label": "Library",
     "cta": "see what I read"
-  },
-  "Locale": {
-    "language": "Language",
-    "english": "English",
-    "spanish": "Spanish"
   },
   "Meta": {
     "title": "Matias Vallejos — Founder of Tegu, co-founder Docta Valley",
@@ -310,10 +186,15 @@
     "jobTitle": "Entrepreneur. Founder of Tegu and co-founder of Docta Valley"
   },
   "Navbar": {
+    "tegu": "Tegu",
+    "docta": "Docta Valley",
+    "home": "home",
     "tagline": "Matias Vallejos",
     "now": "now",
     "about": "about",
-    "products": "crafts",
+    "products": "products",
+    "openSource": "open source",
+    "work": "what I build",
     "blog": "blog",
     "reading": "books",
     "plan": "plan",
@@ -332,135 +213,28 @@
     "x": "share on X",
     "text": "My notes on {title}, by {author} —"
   },
-  "NotesIndex": {
-    "label": "Notes",
-    "wip": "coming soon",
-    "biblioteca": {
-      "note": "Notes from the books I read"
-    },
-    "myPath": {
-      "note": "Engineering, product and technology"
-    },
-    "behavior": {
-      "note": "How and why we do what we do"
-    },
-    "essays": {
-      "note": "Frameworks and long-form thinking"
-    },
-    "conceptsShort": "ideas",
-    "viewAll": "see all"
-  },
   "NotesPage": {
     "label": "Notes",
     "title": "What I kept from each book.",
     "description": "Not reviews — working notes. What the book is for, who wrote it, and the index of concepts I pulled out of it.",
     "concepts": "concepts"
   },
-  "Now": {
-    "title": "Now",
-    "updated": "Updated {date}",
-    "teguMetrics": "Tegu — public metrics",
-    "buildLogs": "Monthly build logs",
-    "viewMore": "view {count} more",
-    "viewLess": "view less",
-    "whatNow": "What I'm doing now",
-    "consolePlaceholder": "try: git checkout tegu · or type a log entry",
-    "buildLog": {
-      "2026-12": [
-        "Passed 5,020 registered users on Tegu",
-        "Docta Valley reached 300 people in the community"
-      ],
-      "2026-08": [
-        "Installments in the app: 0% commission, first $150K job offered",
-        "Tegu 1.3: no form — posting is 100% conversational AI (voice + photos)",
-        "Passed 3,000 registered users",
-        "Crossed 200 stars & 145 followers on GitHub",
-        "Launched the open-source building-in-public template"
-      ],
-      "2026-07": [
-        "New identity: minimalist lizard and an exact green (mono redesign)",
-        "The AI assistant builds your request by chatting, no form",
-        "Subscription moved to bands by type of work",
-        "Docta Valley reached 240 builders in the community"
-      ],
-      "2026-06": [
-        "Coverage map live at /mapa",
-        "Real prices backed by platform data in the blog",
-        "Public dev log and the building-in-public page"
-      ],
-      "2026-05": [
-        "Launched subscription: 8 pros paid in 4 days, 1 churn",
-        "Peak of 21 tasks in a single day",
-        "Iterated structure by talking to pros one by one",
-        "Launched shipstats: weekly metrics → poster for X"
-      ],
-      "2026-04": [
-        "Grew from 843 to 2,110 users in a month",
-        "1,000 active in a single week",
-        "13K visits with SEO working on its own"
-      ],
-      "2026-03": [
-        "Tegu launch",
-        "From 0 to 100 users",
-        "From 100 to 600 users"
-      ]
-    }
-  },
-  "OpenSource": {
-    "title": "Free for builders",
-    "viewAll": "view on GitHub →",
-    "featured": "Featured",
-    "archived": "Archived",
-    "viewMore": "view {count} more",
-    "viewLess": "view less"
-  },
-  "OpenSourceAll": {
-    "title": "Everything that's public",
-    "summary": "{repos} repos · {stars} stars · {forks} forks",
-    "filterLabel": "Filter by language",
-    "clear": "show all",
-    "blurb": "What I publish in the open: templates, automations and the code of this very site.",
-    "stars": "stars",
-    "forks": "forks",
-    "repos": "repos",
-    "followers": "GitHub followers",
-    "cta": "view on GitHub"
-  },
-  "Outro": {
-    "tag": "Thanks for stopping by",
-    "title": "I read every email.",
-    "subtitle": "If something here resonated, hit reply. I respond to every founder email within 48 hours.",
-    "cta": "say hi →",
-    "signature": "Made from Córdoba 🇦🇷 by Matias Vallejos"
-  },
-  "PageHeader": {
-    "backHome": "back home"
-  },
   "Plan": {
     "label": "Plan",
     "title": "Where I'm going.",
     "titleAccent": "Written while it runs.",
-    "description": "One timeline: where I come from, the plan I'm running right now, and the point it converges on. Published while it runs, not once it's done.",
     "updated": "Updated on {date}",
     "staleAgo": "{months, plural, one {not updated in # month} other {not updated in # months}}",
     "outdatedWarning": "This page hasn't been touched in over four months. The content may not reflect the real state of the plan.",
-    "pastLabel": "Where I come from",
-    "pastTitle": "2008 — 2026",
-    "pastIntro": "I don't retell this part here — the articles do. Each milestone links to the piece that tells it in full.",
-    "presentLabel": "Where I am",
-    "presentTitle": "The plan I'm running",
+    "pastLabel": "Where from",
+    "presentLabel": "Where now",
     "hoursTitle": "The hours",
     "blocksTitle": "The convergence blocks",
     "loopTitle": "The 30-day loop",
-    "futureLabel": "Where I'm going",
-    "futureTitle": "The point it converges on",
-    "destinationTitle": "The destination",
+    "futureLabel": "Where to",
     "principlesTitle": "How I decide what gets in",
     "metricsTitle": "How I measure it",
-    "caveatTitle": "The open part",
     "articleCta": "Read the method in full",
-    "contactCta": "Let's talk",
-    "aboutCta": "About me",
     "content": {
       "past": {
         "futbol": {
@@ -514,7 +288,6 @@
         }
       },
       "present": {
-        "title": "Convergence plan 2026 – 2027",
         "convergence": "Build a solid career in product, technology and strategy, bringing together technical execution, product thinking, continuous learning and professional communication in English.",
         "loop": "Every 30 days I review metrics, adjust the routine and redefine priorities. The goal isn't to complete the plan, it's to evolve with it."
       },
@@ -567,7 +340,7 @@
         }
       },
       "future": {
-        "destination": "Go from an engineer who executes to a product engineer with vision: build products end to end, with technical judgment and business sense, not run tickets.",
+        "destination": "Go from running tickets to building products end to end, with technical judgment and business sense.",
         "caveat": "This plan is running and it isn't done. I'm halfway, there's a bet on the table and there's no result yet. I don't know if it will work out. I publish it while it runs, not when it's over: from a finished plan the only thing you can copy is the ending, and the ending isn't the useful part."
       },
       "principles": {
@@ -604,15 +377,16 @@
           "value": "≥ 4 days a week of mental rest",
           "note": "Weekly"
         }
-      },
-      "article": {
-        "label": "how I changed careers"
       }
-    }
+    },
+    "caveatTitle": "The open part"
   },
   "PlanSection": {
     "label": "The plan",
-    "cta": "see the full plan"
+    "cta": "see the full plan",
+    "tegu": "building tegu",
+    "docta": "growing docta valley",
+    "reading": "reading 1 book / month"
   },
   "Press": {
     "title": "Press",
@@ -623,131 +397,120 @@
     "viewAllPress": "see all press →",
     "play": "play the video"
   },
-  "PressPage": {
-    "label": "Press",
-    "title": "In the news.",
-    "titleAccent": "No PR firm involved.",
-    "description": "Press coverage of Tegu and my work as a entrepreneur in Córdoba. Every outlet picked the story up on its own — no agency, no payola.",
-    "filterAll": "all",
-    "item": "story",
-    "items": "stories",
-    "typeArticle": "Article",
-    "typeRadio": "Radio",
-    "typeVideo": "Video",
-    "typePodcast": "Podcast"
+  "Tegu": {
+    "what": "marketplace for home services",
+    "how": "how we built it",
+    "visit": "Go to Tegu"
+  },
+  "Reader": {
+    "library": "Library",
+    "page": "Page {page} of {total}",
+    "next": "Next page",
+    "prev": "Previous page"
+  },
+  "Docta": {
+    "what": "a community of founders and builders in Córdoba",
+    "how": "inside the community",
+    "visit": "Go to Docta Valley"
   },
   "Products": {
-    "title": "Things I've shipped",
-    "viewAll": "view all →",
-    "more": "see more",
-    "also": "Also shipped"
+    "title": "Things I've shipped"
   },
-  "ProjectCard": {
-    "explore": "Explore"
+  "Projects": {
+    "title": "Open-source projects",
+    "word": "projects"
   },
   "ProjectCaseStudy": {
-    "title": "Project",
-    "description": "The full case study for this project is on the roadmap. Want the early version? Reach out and I'll send the deck.",
-    "visitProject": "Visit the live project",
-    "backHome": "Back home"
+    "visitProject": "Visit the live project"
   },
   "ProjectsPage": {
-    "label": "Projects",
-    "title": "Things I've shipped.",
-    "titleAccent": "And what's next.",
-    "description": "Lean digital products that solve real problems. Each one started small, shipped fast, and earned its place by the impact it created — not by the features it had.",
-    "philosophy": "How I build",
-    "pillars": {
-      "lean": {
-        "title": "Start lean",
-        "text": "Every product begins with the smallest version that delivers real value. No feature creep."
-      },
-      "ship": {
-        "title": "Ship fast",
-        "text": "Velocity matters. I aim for weekly shipping cycles, even if it's small iterations."
-      },
-      "iterate": {
-        "title": "Iterate with purpose",
-        "text": "Feedback drives direction. Every change is a response to something real, not a guess."
-      }
-    },
-    "hint": "swipe — the rail keeps going",
     "site": "site",
     "caso": "case study",
-    "code": "code",
-    "more": "Other things I shipped"
+    "code": "code"
   },
   "ReadingPage": {
-    "back": "back",
     "title": "What I read",
     "books": "books",
-    "myScore": "my score",
-    "category": "category",
-    "read": "read",
-    "about": "about",
-    "hideAbout": "hide",
-    "previous": "previous book",
-    "next": "next book",
-    "hint": "swipe · the shelf never ends",
-    "readNotes": "read my notes"
+    "search": "Search the library",
+    "filter": "Filter",
+    "filters": {
+      "all": "All",
+      "mustRead": "Must read",
+      "withNotes": "With notes",
+      "life": "Life",
+      "business": "Business",
+      "product": "Product"
+    },
+    "noResults": "No books match that search.",
+    "readNotes": "Read my notes"
   },
   "Reflexiones": {
     "label": "Reflections",
-    "tree": "I write to understand myself",
+    "tree": "I write to\nunderstand myself",
     "signature": "Matias Vallejos",
-    "more": "see more",
     "mantra": "I build from confidence, not from fear. Every obstacle shows me who I'm becoming."
-  },
-  "ReflexionesPage": {
-    "label": "Reflections",
-    "title": "Reflexiones",
-    "description": "What I'm learning along the way.",
-    "back": "back to reflections",
-    "empty": "No reflections published yet."
   },
   "Launcher": {
     "label": "building in public",
     "aria": "My 2026 in 60 seconds"
   },
-  "WhatIDo": {
-    "label": "What I do",
-    "viewAll": "see the projects",
-    "cards": {
-      "product": {
-        "title": "Product",
-        "text": "From problem to product: what to build and who for."
-      },
-      "code": {
-        "title": "Code",
-        "text": "I write it myself. First line in 2020, during the pandemic."
-      },
-      "writing": {
-        "title": "Writing",
-        "text": "Essays, reflections and what's left of each book."
-      },
-      "community": {
-        "title": "Community",
-        "text": "I co-founded Docta Valley: 300+ builders in Córdoba."
-      }
-    },
-    "curve": {
-      "from": "Problem",
-      "to": "Sale"
-    }
-  },
   "Writing": {
-    "title": "Blog",
-    "viewAll": "view all →"
-  },
-  "WritingCard": {
-    "label": "I write",
-    "blog": "blog",
-    "reflexiones": "reflections",
-    "kindBlog": "Latest article",
-    "kindReflexion": "Latest reflection"
+    "title": "Blog"
   },
   "FieldNotes": {
-    "title": "Matias' Field Notes",
+    "title": "Matias's Bibliography Notes",
+    "count": "{notes} books, {concepts} concepts",
     "cta": "see all notes"
+  },
+  "Book": {
+    "contents": "Contents",
+    "zoom": { "label": "Zoom", "in": "zoom in", "out": "zoom out", "reset": "see the whole sheet" },
+    "cover": "Cover",
+    "whoIAm": "Who I am",
+    "numbers": "In numbers",
+    "mantra": "Mantra",
+    "links": "Links",
+    "tools": {
+      "label": "Drawing tools",
+      "more": "Color and undo",
+      "hand": "Move the book",
+      "select": "Move things",
+      "pen": "Pencil",
+      "mark": "Highlighter",
+      "rect": "Rectangle",
+      "oval": "Circle",
+      "arrow": "Arrow",
+      "text": "Text",
+      "note": "Note",
+      "eraser": "Eraser",
+      "lines": "See in outlines",
+      "black": "Black ink",
+      "orange": "Orange ink",
+      "undo": "Undo",
+      "redo": "Redo",
+      "clear": "Clean sheet",
+      "hint": "grab the pencil, you can write on this book"
+    },
+    "board": "Board"
+  },
+  "Board": {
+    "title": "Notes board",
+    "list": "Notes left by visitors",
+    "write": "Your note",
+    "placeholder": "write here",
+    "stick": "stick it",
+    "remove": "Remove my note",
+    "invite": "tap anywhere and leave me a note",
+    "slow": "slow down, try again in a few minutes",
+    "down": "couldn't stick it, try again",
+    "send": "send",
+    "email": "your email",
+    "private": "only I see it",
+    "sign": "your name",
+    "back": "Back to the note",
+    "who": "I need a valid email, your name and your X user",
+    "one": "you already left a note from here",
+    "done": "one each: drag yours wherever you like",
+    "xUser": "your X user"
   }
 }

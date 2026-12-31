@@ -5,15 +5,15 @@ import { useEffect, useState } from "react"
 type Heading = { id: string; text: string }
 
 /**
- * Navegación por secciones, a la izquierda del artículo.
+ * Las secciones del artículo, en el margen: el mapa de arriba, parado. Una raya por
+ * sección y la pelota en la que estás leyendo; los nombres aparecen al pasar por encima o
+ * con el teclado.
  *
  * Los encabezados no se pasan por props: se leen del DOM ya renderizado,
  * porque el cuerpo del post entra como HTML desde el pipeline de Markdown
  * (`rehype-slug` ya le puso el id a cada uno).
  *
- * En `lg` es una columna fija en el margen izquierdo; abajo de eso no hay
- * margen donde anclarla sin comerle ancho al texto, así que pasa a un
- * desplegable arriba del artículo.
+ * Abajo de `lg` no hay margen donde ponerlo.
  */
 export function PostToc({ label }: { label: string }) {
   const [headings, setHeadings] = useState<Heading[]>([])
@@ -49,46 +49,29 @@ export function PostToc({ label }: { label: string }) {
   if (headings.length === 0) return null
 
   return (
-    <>
-      {/* Mobile: desplegable arriba del artículo. No hay margen izquierdo
-          donde anclar una columna sin comerle ancho al texto. */}
-      <details className="mb-10 border-y border-[#12100E]/10 lg:hidden">
-        <summary className="cursor-pointer list-none py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#57534E] marker:content-['']">
-          {label} ({headings.length})
-        </summary>
-        <ul className="flex flex-col gap-2.5 pb-4">
-          {headings.map((h) => (
-            <li key={h.id}>
-              <a href={`#${h.id}`} className="block text-[14px] leading-snug text-[#57534E]">
+    <nav aria-label={label} className="absolute inset-y-0 right-full hidden pr-5 pt-[14vh] lg:block">
+      <ul className="group sticky top-[14vh] flex flex-col items-end">
+        {headings.map((h) => (
+          <li key={h.id}>
+            <a
+              href={`#${h.id}`}
+              aria-current={active === h.id ? "true" : undefined}
+              className="flex h-6 items-center gap-3 text-[#57534E] transition-colors duration-200 hover:text-[#12100E] aria-[current]:text-[#12100E] [&:focus-visible>span]:opacity-100"
+            >
+              <span className="max-w-[calc(50vw-400px)] truncate font-serif text-small opacity-0 transition-opacity duration-200 group-hover:opacity-100">
                 {h.text}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </details>
-
-      {/* Desktop: columna fija en el margen izquierdo. */}
-      <nav aria-label={label} className="hidden lg:block">
-        <div className="sticky top-28">
-          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A8A29E]">
-            {label}
-          </span>
-          <ul className="mt-4 flex flex-col gap-2.5 border-l border-[#12100E]/10 pl-4">
-            {headings.map((h) => (
-              <li key={h.id}>
-                <a
-                  href={`#${h.id}`}
-                  className={`block text-[12px] leading-snug transition-colors duration-200 ${
-                    active === h.id ? "text-[#12100E]" : "text-[#A8A29E] hover:text-[#57534E]"
-                  }`}
-                >
-                  {h.text}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
-    </>
+              </span>
+              <span aria-hidden="true" className="flex w-4 justify-end">
+                <i
+                  className={
+                    active === h.id ? "size-2 rounded-full bg-[#fb923c]" : "h-px w-3 bg-current opacity-45"
+                  }
+                />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   )
 }

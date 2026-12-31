@@ -44,7 +44,7 @@ const CONTENT_DIRS = ["content/blog", "content/notes", "content/reflexiones", "c
 
 // Canarios: una URL fija por tipo de pagina. Fijas a proposito — un canario elegido
 // de nuevo cada semana no puede detectar que el de la semana pasada desaparecio.
-// El 2026-12-29 se mudaron tres: /projects -> /crafts, y /press y /reflexiones
+// El 2026-12-29 se mudaron tres: /projects -> /crafts (el 30, /products), y /press y /reflexiones
 // pasaron a ser secciones de /blog. Los canarios siguen a la URL viva, no a la
 // que redirige — de la redireccion se encarga el 301 de next.config.mjs.
 const CANARIES = [
@@ -52,7 +52,8 @@ const CANARIES = [
   "/es",
   "/about",
   "/blog",
-  "/crafts",
+  "/products",
+  "/open-source",
   "/reading",
   "/plan",
   "/notes",
@@ -64,7 +65,7 @@ const NOT_FOUND_CANARIES = [
   "/no-existe-fake-12345",
   "/es/no-existe-fake-12345",
   "/notes/no-existe-fake-12345",
-  "/crafts/no-existe-fake-12345",
+  "/products/no-existe-fake-12345",
 ]
 
 const failures = []
