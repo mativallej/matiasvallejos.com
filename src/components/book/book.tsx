@@ -400,8 +400,9 @@ export function Book({ pages }: { pages: BookPage[] }) {
     [scrollToPage, placeBall],
   )
 
-  /** Acerca o aleja `to` veces alrededor de un punto; sin punto, el medio de la pantalla. */
-  const zoomBy = (to: number, x?: number, y?: number) => {
+  /** Acerca o aleja `to` veces alrededor de un punto; sin punto, el medio de la pantalla.
+   *  Con `end`, el punto termina ahí en vez de quedarse quieto. */
+  const zoomBy = (to: number, x?: number, y?: number, end?: { x: number; y: number }) => {
     const box = scrollRef.current!.getBoundingClientRect()
     x ??= box.left + box.width / 2
     y ??= box.top + box.height / 2
@@ -411,7 +412,8 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const start = performance.now()
     const step = (now: number) => {
       const p = quick ? 1 : Math.min(1, Math.max(0, now - start) / 300)
-      hold(g, Math.pow(to, 1 - Math.pow(1 - p, 3)), x!, y!)
+      const ease = 1 - Math.pow(1 - p, 3)
+      hold(g, Math.pow(to, ease), x! + ((end?.x ?? x!) - x!) * ease, y! + ((end?.y ?? y!) - y!) * ease)
       if (p < 1) requestAnimationFrame(step)
       else drop(g)
     }
@@ -423,6 +425,19 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const { whole, zoom } = view.current
     const readable = Math.max(0.72, Math.min(1.1, (clipHeight() - 20) / TALL))
     zoomBy(zoom > 1 ? 1 / zoom : Math.max(1.6, readable / whole), x, y)
+  }
+
+  /** Acerca hasta que `el` ocupa la pantalla, entero y en el medio. */
+  const frame = (el: Element) => {
+    const box = el.getBoundingClientRect()
+    const table = scrollRef.current!.getBoundingClientRect()
+    // Con el teléfono acostado la caja de herramientas va a la izquierda, sobre la hoja.
+    const tools = document.querySelector(".bk-pill")?.getBoundingClientRect()
+    const side = tools && tools.right < table.width / 3 ? tools.right + 12 : 16
+    zoomBy(Math.min((table.width - 2 * side) / box.width, (table.height - 32) / box.height), box.left + box.width / 2, box.top + box.height / 2, {
+      x: table.left + table.width / 2,
+      y: table.top + table.height / 2,
+    })
   }
 
   // El tamaño de la hoja, y el de cada sección para entrar en la suya.
@@ -722,6 +737,13 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const page = at.closest<HTMLElement>(".bk-page")
     const i = page ? sheets().indexOf(page) : -1
     const free = !at.closest("a, button, input, textarea, label, video, [data-board]")
+    // El campo de contacto y el video: el toque ya escribe o reproduce, y además se
+    // encuadran. De cerca, sólo si no entran.
+    const framed = small && (i === index || near) ? at.closest("[data-frame]") : null
+    if (framed && (!near || framed.getBoundingClientRect().width > window.innerWidth + 1)) {
+      frame(framed)
+      return
+    }
     if (near) {
       // De cerca los links funcionan; dos toques sobre el papel alejan.
       if (e.detail === 2 && free) toggleZoom(e.clientX, e.clientY)

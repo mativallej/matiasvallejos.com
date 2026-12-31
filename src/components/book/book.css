@@ -438,7 +438,7 @@ body:has(.bk) .cursor-dot { display: none !important; }
   .bk-satellite { scale: 1.45; }
 
   .bk-phrase { font-size: calc(165cqw / var(--letters)); }
-  .bk-phrase > p { bottom: 41cqh; }
+  .bk-phrase > p { bottom: 45cqh; }
   .bk-phrase ul { left: 3.5cqw; justify-content: space-between; }
   .bk-phrase li a { width: 23cqw; font-size: calc(10px / var(--fit)); }
 
@@ -448,7 +448,7 @@ body:has(.bk) .cursor-dot { display: none !important; }
 
   .bk-plan { font-size: 44cqw; }
   .bk-plan ul { left: 0.5em; right: -0.12em; }
-  .bk-plan small { margin-top: 0.7em; font-size: calc(9px / var(--fit)); line-height: 1.25; text-align: center; white-space: normal; }
+  .bk-plan small { max-width: 13ch; margin: 0.7em auto 0; font-size: calc(9px / var(--fit)); line-height: 1.25; text-align: center; text-wrap: balance; white-space: normal; }
 
   .bk-chat { width: min(24.5em, 92cqw); font-size: calc(12.5px / var(--fit)); }
   .bk-chat small { font-size: calc(9px / var(--fit)); }
