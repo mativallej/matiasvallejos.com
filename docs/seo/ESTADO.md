@@ -21,8 +21,8 @@ que hay que leer primero para saber **dónde quedó todo** y qué sigue.
 > Abierta: [`D-13`](DECISIONES.md#d-13).
 
 > **2026-12-31 — Rediseño, medido contra un build local. Falta deploy.** El sitemap da
-> **112 URLs**, sin redirecciones; canarios 9/9, 404 4/4, ninguna invariante rota.
-> Lighthouse móvil: home 87, post 92, about 93, y 100 en accesibilidad, buenas prácticas
+> **113 URLs**, sin redirecciones; canarios 9/9, 404 4/4, ninguna invariante rota.
+> Lighthouse móvil: home 88, post 92, about 93, y 100 en accesibilidad, buenas prácticas
 > y SEO en las tres ([`measure/lighthouse.md`](measure/lighthouse.md)). `/projects` y
 > `/crafts` ahora son `/products`, y `/open-source` es nueva. Los totales de más abajo
 > son los del 2026-12-16.
