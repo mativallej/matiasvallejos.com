@@ -14,6 +14,7 @@ import { getAllReflexiones } from "@/lib/reflexiones"
 import { press } from "@/data/press"
 import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
+import { ArrowOut } from "@/components/arrow-out"
 
 export const viewport: Viewport = {
   themeColor: "#fafaf9",
@@ -113,7 +114,7 @@ export default async function BlogPage({
                   row: (
                     <a href={item.url} target="_blank" rel="noopener noreferrer" className={ROW_LINK}>
                       <h2 className={ROW_NAME}>
-                        {item.outlet} <span aria-hidden="true">↗</span>
+                        {item.outlet} <ArrowOut />
                       </h2>
                       <Thread date={item.date} label={dateOf(item.date)}>
                         {item.title}

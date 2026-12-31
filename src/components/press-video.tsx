@@ -28,15 +28,19 @@ export function PressVideo({
   const [playing, setPlaying] = useState(false)
 
   return (
-    <div data-piece="all" className="relative mx-auto aspect-video w-full max-w-[620px] overflow-hidden bg-[#EFEDEA]">
+    <div data-piece="all" data-frame className="relative mx-auto aspect-video w-full max-w-[620px] overflow-hidden bg-[#EFEDEA]">
       {playing ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
-          title={title}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
-          allowFullScreen
-          className="absolute inset-0 h-full w-full"
-        />
+        <>
+          {/* Sin este lugar la pelota vuelve al tamaño de la tapa y asoma por los costados. */}
+          <span data-ball="" aria-hidden="true" className="absolute left-1/2 top-1/2 size-[108px] -translate-x-1/2 -translate-y-1/2" />
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${videoId}?rel=0&autoplay=1`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="absolute inset-0 h-full w-full"
+          />
+        </>
       ) : (
         <button
           type="button"

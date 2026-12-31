@@ -433,11 +433,12 @@ body:has(.bk) .cursor-dot { display: none !important; }
   .bk-foot > p:first-child { display: none; }
   .bk-door { font-size: calc(150cqw / var(--letters)); }
   .bk-tegu { font-size: 21cqw; padding-bottom: 5cqh; }
-  .bk-tegu .bk-enter { width: 40cqw; }
+  /* Espera afuera del todo: con el largo de desktop asomaba, y la naranja le pasaba por atrás. */
+  .bk-tegu .bk-enter { width: 40cqw; --x: -60cqw; }
   .bk-satellite { scale: 1.45; }
 
   .bk-phrase { font-size: calc(165cqw / var(--letters)); }
-  .bk-phrase > p { bottom: 41cqh; }
+  .bk-phrase > p { bottom: 45cqh; }
   .bk-phrase ul { left: 3.5cqw; justify-content: space-between; }
   .bk-phrase li a { width: 23cqw; font-size: calc(10px / var(--fit)); }
 
@@ -447,21 +448,24 @@ body:has(.bk) .cursor-dot { display: none !important; }
 
   .bk-plan { font-size: 44cqw; }
   .bk-plan ul { left: 0.5em; right: -0.12em; }
-  .bk-plan small { margin-top: 0.7em; font-size: calc(9px / var(--fit)); line-height: 1.25; text-align: center; white-space: normal; }
+  .bk-plan small { max-width: 13ch; margin: 0.7em auto 0; font-size: calc(9px / var(--fit)); line-height: 1.25; text-align: center; text-wrap: balance; white-space: normal; }
 
   .bk-chat { width: min(24.5em, 92cqw); font-size: calc(12.5px / var(--fit)); }
   .bk-chat small { font-size: calc(9px / var(--fit)); }
 
   .bk-numbers small { font-size: calc(9px / var(--fit)); max-width: 86%; }
 
-  .bk-kindle { width: 40em; }
-  .bk-kindle header, .bk-kindle header + strong { padding-block: 0.4em; font-size: 1.7em; }
-  .bk-kindle article { padding-top: 1.2em; }
-  .bk-kindle article > a { font-size: 1.6em; margin-bottom: 0.5em; }
-  .bk-kindle article p { font-size: 2.5em; line-height: 1.16; }
-  .bk-kindle article p[data-long] { font-size: 1.78em; line-height: 1.2; text-align: left; hyphens: none; text-indent: 0; }
+  /* Las proporciones son las de desktop; la letra más grande entra porque el marco y los
+     márgenes son más finos. */
+  .bk-kindle { padding: 1.5em 1.5em 3.6em; }
+  .bk-kindle::after { bottom: 0.7em; }
+  .bk-kindle header, .bk-kindle header + strong { padding: 0.35em 0.9em; font-size: 1.6em; }
+  .bk-kindle article { padding: 1em 1.4em 0; }
+  .bk-kindle article > a { font-size: 1.5em; margin-bottom: 0.45em; }
+  .bk-kindle article p { font-size: 2.4em; line-height: 1.16; }
+  .bk-kindle article p[data-long] { font-size: 1.75em; line-height: 1.2; text-align: left; hyphens: none; text-indent: 0; }
   .bk-kindle article button { font-size: 1.6em; margin-top: 0.5em; }
-  .bk-kindle footer { font-size: 1.5em; padding-block: 0.4em 0.8em; }
+  .bk-kindle footer { font-size: 1.5em; gap: 0; padding-block: 0.15em 0.6em; }
 
   /* Un nombre de 9px por libro tapa el grafo: aparecen al acercarse. */
   .bk:not([data-near]) .bk-graph a:not([data-title]) text { opacity: 0; }

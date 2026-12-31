@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { now } from "@/data/now"
 import { FALLBACK_GITHUB_STATS, type GitHubStats } from "@/lib/github"
+import { ArrowOut } from "@/components/arrow-out"
 
 const DOCTA_PHOTOS = [
   "/images/projects/docta-valley/event-001.jpeg",
@@ -26,7 +27,7 @@ const BALLS: Record<"tegu" | "github" | "docta", Ball> = {
   github: { x: 64, y: 46, d: 23, lag: 0, color: "bg-[#12100E] text-[#FAFAF9]" },
 }
 
-const figure = (value: string, label: string) => (
+const figure = (value: ReactNode, label: string) => (
   <>
     <strong>{value}</strong>
     <small>{label}</small>
@@ -148,7 +149,7 @@ export function Building() {
             figure("6", t("quotes")),
             figure("+1M", t("views")),
             <a key="link" href="https://tegu.ar/building-in-public" target="_blank" rel="noopener noreferrer" data-door>
-              {figure("↗", t("report"))}
+              {figure(<ArrowOut />, t("report"))}
             </a>,
           ]}
         />
@@ -161,7 +162,7 @@ export function Building() {
             figure(`${stats.totalRepos}`, t("repos")),
             figure(`${stats.followers}`, t("followers")),
             <a key="link" href="https://github.com/mativallej" target="_blank" rel="noopener noreferrer" data-door>
-              {figure("↗", "GitHub")}
+              {figure(<ArrowOut />, "GitHub")}
             </a>,
           ]}
         />

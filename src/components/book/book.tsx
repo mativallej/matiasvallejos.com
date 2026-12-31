@@ -71,6 +71,21 @@ function traceLines(root: HTMLElement) {
   for (const [el, mark] of marks) el.setAttribute("data-line", mark)
 }
 
+// La hoja en la que quedó el libro, para volver a ella. Va en la entrada del historial, que
+// es la que recuperan el atrás y recargar, y acá para cuando se vuelve con el "MV".
+const PLACE = "mvSheet"
+let lastPlace: string | undefined
+
+function keepPlace(id: string) {
+  lastPlace = id
+  if (window.history.state?.[PLACE] === id) return
+  // Si ya no se está en la hoja del `#`, se saca: al volver, el navegador salta solo a él.
+  const anchor = window.location.hash.slice(1)
+  const at = anchor && (document.getElementById(anchor)?.closest<HTMLElement>(".bk-page")?.dataset.page ?? anchor)
+  // El router le suma lo suyo al estado, y con la URL se entera del cambio.
+  window.history.replaceState({ [PLACE]: id }, "", anchor && at !== id ? window.location.pathname + window.location.search : undefined)
+}
+
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect
 
 /** Un punto del lienzo agarrado con los dedos: qué hoja es y en qué parte de ella. */
@@ -80,6 +95,9 @@ type Grip = {
   fy: number
   px: number
   py: number
+  /** Dónde está la tira sin mover, contra la ventana y sin el scroll. */
+  ox: number
+  oy: number
   from: number
   k: number
   x: number
@@ -317,7 +335,8 @@ export function Book({ pages }: { pages: BookPage[] }) {
   // la escala pasa a `--s` y la posición al scroll, y el texto vuelve a ser nítido.
   const grab = useCallback((x: number, y: number): Grip | null => {
     const strip = stripRef.current
-    if (!strip) return null
+    const el = scrollRef.current
+    if (!strip || !el) return null
     halt()
     const all = sheets()
     const page =
@@ -333,6 +352,8 @@ export function Book({ pages }: { pages: BookPage[] }) {
       fy: (y - box.top) / box.height,
       px: x - from.left,
       py: y - from.top,
+      ox: from.left + el.scrollLeft,
+      oy: from.top + el.scrollTop,
       from: view.current.zoom,
       k: 1,
       x,
@@ -342,11 +363,10 @@ export function Book({ pages }: { pages: BookPage[] }) {
 
   const hold = useCallback((g: Grip, k: number, x: number, y: number) => {
     const el = scrollRef.current!
-    const box = el.getBoundingClientRect()
     const most = Math.max(1, MAX_SCALE / view.current.whole)
     Object.assign(g, { k: Math.max(1 / g.from, Math.min(most / g.from, k)), x, y })
-    const left = x - box.left + el.scrollLeft - g.k * g.px
-    const top = y - box.top + el.scrollTop - g.k * g.py
+    const left = x - g.ox + el.scrollLeft - g.k * g.px
+    const top = y - g.oy + el.scrollTop - g.k * g.py
     stripRef.current!.style.transform = `translate(${left}px, ${top}px) scale(${g.k})`
   }, [])
 
@@ -371,6 +391,14 @@ export function Book({ pages }: { pages: BookPage[] }) {
         target.current = page
         const box = g.page.getBoundingClientRect()
         el.scrollBy({ left: box.left + g.fx * box.width - g.x, top: box.top + g.fy * box.height - g.y, behavior: "instant" })
+        // iOS puede recortar este scroll contra el largo de antes de agrandar: un cuadro
+        // después se repite, si nadie movió nada en el medio.
+        const { scrollLeft: left, scrollTop: top } = el
+        cancelAnimationFrame(coast.current)
+        coast.current = requestAnimationFrame(() => {
+          coast.current = 0
+          if (Math.abs(el.scrollLeft - left) + Math.abs(el.scrollTop - top) > 1) el.scrollTo({ left, top, behavior: "instant" })
+        })
       }
       // Lo que el borde no dejó acomodar se desliza hasta su lugar.
       const after = g.page.getBoundingClientRect()
@@ -387,8 +415,9 @@ export function Book({ pages }: { pages: BookPage[] }) {
     [scrollToPage, placeBall],
   )
 
-  /** Acerca o aleja `to` veces alrededor de un punto; sin punto, el medio de la pantalla. */
-  const zoomBy = (to: number, x?: number, y?: number) => {
+  /** Acerca o aleja `to` veces alrededor de un punto; sin punto, el medio de la pantalla.
+   *  Con `end`, el punto termina ahí en vez de quedarse quieto. */
+  const zoomBy = (to: number, x?: number, y?: number, end?: { x: number; y: number }) => {
     const box = scrollRef.current!.getBoundingClientRect()
     x ??= box.left + box.width / 2
     y ??= box.top + box.height / 2
@@ -398,7 +427,8 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const start = performance.now()
     const step = (now: number) => {
       const p = quick ? 1 : Math.min(1, Math.max(0, now - start) / 300)
-      hold(g, Math.pow(to, 1 - Math.pow(1 - p, 3)), x!, y!)
+      const ease = 1 - Math.pow(1 - p, 3)
+      hold(g, Math.pow(to, ease), x! + ((end?.x ?? x!) - x!) * ease, y! + ((end?.y ?? y!) - y!) * ease)
       if (p < 1) requestAnimationFrame(step)
       else drop(g)
     }
@@ -410,6 +440,19 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const { whole, zoom } = view.current
     const readable = Math.max(0.72, Math.min(1.1, (clipHeight() - 20) / TALL))
     zoomBy(zoom > 1 ? 1 / zoom : Math.max(1.6, readable / whole), x, y)
+  }
+
+  /** Acerca hasta que `el` ocupa la pantalla, entero y en el medio. */
+  const frame = (el: Element) => {
+    const box = el.getBoundingClientRect()
+    const table = scrollRef.current!.getBoundingClientRect()
+    // Con el teléfono acostado la caja de herramientas va a la izquierda, sobre la hoja.
+    const tools = document.querySelector(".bk-pill")?.getBoundingClientRect()
+    const side = tools && tools.right < table.width / 3 ? tools.right + 12 : 16
+    zoomBy(Math.min((table.width - 2 * side) / box.width, (table.height - 32) / box.height), box.left + box.width / 2, box.top + box.height / 2, {
+      x: table.left + table.width / 2,
+      y: table.top + table.height / 2,
+    })
   }
 
   // El tamaño de la hoja, y el de cada sección para entrar en la suya.
@@ -471,12 +514,27 @@ export function Book({ pages }: { pages: BookPage[] }) {
     [scrollToPage],
   )
 
+  /** Primero manda la entrada del historial: su `#` puede ser de por dónde se entró y no de
+   *  dónde se estaba. Una recién abierta no trae hoja, y ahí vale el `#`. */
+  const openHere = useCallback(
+    (smooth: boolean) => {
+      const back = window.history.state?.[PLACE]
+      return (back && openHash(`#${back}`, smooth)) || openHash(window.location.hash, smooth)
+    },
+    [openHash],
+  )
+
+  // Al volver se abre donde se había dejado, antes de pintar.
+  useIsoLayoutEffect(() => {
+    if (!openHere(false) && lastPlace) openHash(`#${lastPlace}`, false)
+  }, [openHere, openHash])
+
   useEffect(() => {
-    openHash(window.location.hash, false)
-    const onHash = () => openHash(window.location.hash)
+    // Volver también dispara `hashchange`, con el libro ya abierto en su hoja.
+    const onHash = () => openHere(true)
     window.addEventListener("hashchange", onHash)
     return () => window.removeEventListener("hashchange", onHash)
-  }, [openHash])
+  }, [openHere])
 
   useEffect(() => {
     const el = scrollRef.current
@@ -484,13 +542,17 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
     let idle = 0
     const onScroll = () => {
+      // Al irse puede quedar un scroll en camino, con el libro ya desmontado.
+      if (!stripRef.current) return
       placeBall()
       // La que está al medio: agrandada, una hoja es más ancha que la pantalla.
-      const page = Math.max(0, Math.min(last, Math.floor((el.scrollLeft + el.clientWidth / 2 - stripRef.current!.offsetLeft - sheets()[0].offsetLeft) / pitch())))
+      const page = Math.max(0, Math.min(last, Math.floor((el.scrollLeft + el.clientWidth / 2 - stripRef.current.offsetLeft - sheets()[0].offsetLeft) / pitch())))
       setIndex(page)
       window.clearTimeout(idle)
       idle = window.setTimeout(() => {
-        if (!spring.current.frame && !coast.current) target.current = page
+        if (spring.current.frame || coast.current) return
+        target.current = page
+        keepPlace(pages[page].id)
       }, 140)
     }
 
@@ -638,7 +700,7 @@ export function Book({ pages }: { pages: BookPage[] }) {
       el.removeEventListener("scroll", onScroll)
       el.removeEventListener("wheel", onWheel)
     }
-  }, [last, glide, fling, halt, grab, hold, drop, placeBall])
+  }, [last, pages, glide, fling, halt, grab, hold, drop, placeBall])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -709,6 +771,13 @@ export function Book({ pages }: { pages: BookPage[] }) {
     const page = at.closest<HTMLElement>(".bk-page")
     const i = page ? sheets().indexOf(page) : -1
     const free = !at.closest("a, button, input, textarea, label, video, [data-board]")
+    // El campo de contacto y el video: el toque ya escribe o reproduce, y además se
+    // encuadran. De cerca, sólo si no entran.
+    const framed = small && (i === index || near) ? at.closest("[data-frame]") : null
+    if (framed && (!near || framed.getBoundingClientRect().width > window.innerWidth + 1)) {
+      frame(framed)
+      return
+    }
     if (near) {
       // De cerca los links funcionan; dos toques sobre el papel alejan.
       if (e.detail === 2 && free) toggleZoom(e.clientX, e.clientY)

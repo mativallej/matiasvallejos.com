@@ -44,7 +44,7 @@ export function Contact() {
           {t("proof")} <Link href={`/${STORY_SLUG}`}>{t("story")}</Link>
         </p>
 
-        <div className="bk-reply bk-enter" data-clarity-mask="true" style={lag(0)}>
+        <div className="bk-reply bk-enter" data-frame data-clarity-mask="true" style={lag(0)}>
           <textarea
             id="contact-draft"
             ref={textareaRef}

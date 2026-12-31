@@ -3,6 +3,7 @@ import { format, parseISO } from "date-fns"
 import { es as esLocale } from "date-fns/locale"
 import { getLocale, getTranslations } from "next-intl/server"
 import { Link } from "@/i18n/navigation"
+import { ArrowOut } from "@/components/arrow-out"
 
 const META = "font-mono text-label lowercase text-[#57534E]"
 const BACK = "-my-3 py-3 transition-colors duration-200 hover:text-[#12100E]"
@@ -11,7 +12,7 @@ const BACK = "-my-3 py-3 transition-colors duration-200 hover:text-[#12100E]"
 export function FootLink({ href, download, children }: { href: string; download?: boolean; children: ReactNode }) {
   return (
     <a href={href} className={BACK} {...(download ? { download: true } : { target: "_blank", rel: "noopener noreferrer" })}>
-      {children} <span aria-hidden="true">{download ? "↓" : "↗"}</span>
+      {children} {download ? <span aria-hidden="true">↓</span> : <ArrowOut />}
     </a>
   )
 }

@@ -54,7 +54,7 @@ export function Navbar({ nowhere = false }: { nowhere?: boolean }) {
           return (
             <Link
               key={s.id}
-              href={"href" in s ? s.href : s.id === "cover" ? "/" : `/#${s.id}`}
+              href={"href" in s ? s.href : `/#${s.id}`}
               style={{ "--i": n } as CSSProperties}
               aria-label={name}
               aria-current={current}

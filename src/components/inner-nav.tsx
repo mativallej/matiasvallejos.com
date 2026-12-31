@@ -5,19 +5,39 @@ import { motion, useReducedMotion } from "framer-motion"
 import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 
+const MOVED = "mv:urlchange"
+let patched = false
+
+/** Safari antes del 26.2 no tiene la Navigation API: ahí avisamos nosotros. Se envuelve una
+ *  sola vez y queda, porque el router envuelve estas mismas funciones. */
+function announceMoves() {
+  if (patched) return
+  patched = true
+  for (const name of ["pushState", "replaceState"] as const) {
+    const original = window.history[name]
+    window.history[name] = function (this: History, ...args: Parameters<History["pushState"]>) {
+      original.apply(this, args)
+      window.dispatchEvent(new Event(MOVED))
+    }
+  }
+}
+
 /** El router cambia el `#` con `pushState`, que no dispara `hashchange`: eso sólo lo avisa
- *  la Navigation API. Donde no está, quedan los eventos de siempre. El aviso llega en medio
- *  del commit del router, y ahí React no deja actualizar: por eso espera. */
+ *  la Navigation API, o `announceMoves` donde no está. El aviso llega en medio del commit
+ *  del router, y ahí React no deja actualizar: por eso espera. */
 function subscribe(onChange: () => void) {
   const nav = (window as { navigation?: EventTarget }).navigation
+  if (!nav) announceMoves()
   const later = () => queueMicrotask(onChange)
   nav?.addEventListener("currententrychange", later)
   window.addEventListener("hashchange", later)
   window.addEventListener("popstate", later)
+  window.addEventListener(MOVED, later)
   return () => {
     nav?.removeEventListener("currententrychange", later)
     window.removeEventListener("hashchange", later)
     window.removeEventListener("popstate", later)
+    window.removeEventListener(MOVED, later)
   }
 }
 

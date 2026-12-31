@@ -9,6 +9,7 @@ import { buildAlternates, buildBreadcrumbs } from "@/lib/seo"
 import { type Locale } from "@/i18n/routing"
 import { openSource } from "@/data/open-source"
 import { localized } from "@/data/products"
+import { ArrowOut } from "@/components/arrow-out"
 
 export const viewport: Viewport = {
   themeColor: "#fafaf9",
@@ -52,7 +53,7 @@ export default async function OpenSourcePage({ params }: { params: Promise<{ loc
         {openSource.map(({ title, what, href, date }) => (
           <a key={href} href={href} target="_blank" rel="noopener noreferrer" className={ROW_LINK}>
             <h2 className={ROW_NAME}>
-              {title} <span aria-hidden="true">↗</span>
+              {title} <ArrowOut />
               {/* Sin mouse no hay dónde pasar por encima: ahí va abajo del nombre. */}
               <span className="mt-1 hidden text-small leading-[1.35] text-[#6B6560] [@media(hover:none)]:block">{localized(what, locale)}</span>
             </h2>

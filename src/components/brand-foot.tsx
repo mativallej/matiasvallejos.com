@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/navigation"
 import type { Product } from "@/data/products"
+import { ArrowOut } from "@/components/arrow-out"
 
 const NAME = "pointer-events-auto relative transition-colors duration-200 hover:text-[#57534E]"
 
@@ -12,7 +13,7 @@ export function BrandFoot({ brand, what, how }: { brand: Product; what: string; 
         {how} <span aria-hidden="true">→</span>
       </Link>
       <a href={brand.link} target="_blank" rel="noopener noreferrer" className={NAME}>
-        {new URL(brand.link).host.replace("www.", "")} <span aria-hidden="true">↗</span>
+        {new URL(brand.link).host.replace("www.", "")} <ArrowOut />
       </a>
     </div>
   )

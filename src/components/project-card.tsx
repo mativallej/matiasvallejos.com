@@ -6,6 +6,7 @@ import useEmblaCarousel from "embla-carousel-react"
 import { useLocale, useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 import { localized, type Product } from "@/data/products"
+import { ArrowOut } from "@/components/arrow-out"
 
 const SIZES = "(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 36vw"
 // Un teléfono va entero adentro de la card, con aire a los costados: se ve a la mitad del ancho.
@@ -142,11 +143,11 @@ export function ProjectCard({ project, shape = "" }: { project: Product; shape?:
             </Link>
           ) : null}
           <a href={link} target="_blank" rel="noopener noreferrer" className={BUTTON}>
-            {t("site")} <span aria-hidden="true">↗</span>
+            {t("site")} <ArrowOut />
           </a>
           {github ? (
             <a href={github} target="_blank" rel="noopener noreferrer" className={BUTTON}>
-              {t("code")} <span aria-hidden="true">↗</span>
+              {t("code")} <ArrowOut />
             </a>
           ) : null}
         </div>

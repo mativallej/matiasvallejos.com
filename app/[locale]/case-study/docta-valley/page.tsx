@@ -9,6 +9,7 @@ import { type Locale } from "@/i18n/routing"
 import { JsonLd } from "@/components/json-ld"
 import { doctaValleySchema } from "@/lib/schema"
 import { MEMBERS, STARTUPS } from "@/data/docta-valley"
+import { ArrowOut } from "@/components/arrow-out"
 
 type DVLocale = "en" | "es"
 
@@ -159,13 +160,13 @@ export default async function DoctaValleyCaseStudyPage({
             />
             <h2 id="miembros">
               <a href="https://www.doctavalley.com.ar/members" target="_blank" rel="noopener noreferrer">
-                {locale === "es" ? "Miembros" : "Members"} ↗
+                {locale === "es" ? "Miembros" : "Members"} <ArrowOut />
               </a>
             </h2>
             <People dir="members" items={MEMBERS.map((m) => ({ ...m, line: m.role }))} />
             <h2 id="startups">
               <a href="https://www.doctavalley.com.ar/startups" target="_blank" rel="noopener noreferrer">
-                Startups ↗
+                Startups <ArrowOut />
               </a>
             </h2>
             <People dir="startups" items={STARTUPS.map((s) => ({ ...s, line: s.kind }))} />
